@@ -50,3 +50,7 @@ Desktop.ini
 # Testing
 playwright-report/
 test-results/
+
+
+# TypeScript incremental build cache
+*.tsbuildinfo

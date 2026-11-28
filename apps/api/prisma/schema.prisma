@@ -11,3 +11,97 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// ==========================================
+// 1. ACCOUNT - tai_khoan
+// ==========================================
+
+model Account {
+  id           String   @id(map: "pk_tai_khoan") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String   @unique(map: "uq_tai_khoan_1") @db.VarChar(254)
+  passwordHash String   @map("mat_khau_hash") @db.VarChar(255)
+  role         String   @default("USER") @db.VarChar(5)
+  status       String   @default("ACTIVE") @db.VarChar(6)
+  createdAt    DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  // One account can have one USER profile or one ADMIN profile.
+  userProfile  UserProfile?
+  adminProfile AdminProfile?
+
+  // One account can have multiple login sessions.
+  sessions AuthSession[]
+
+  @@map("tai_khoan")
+}
+
+// ==========================================
+// 2. JOB POSITION - vi_tri
+// Supporting model for UserProfile foreign key.
+// ==========================================
+
+model JobPosition {
+  id          String  @id(map: "pk_vi_tri") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String  @unique(map: "uq_vi_tri_1") @map("ten") @db.VarChar(150)
+  description String? @map("mo_ta") @db.Text
+  isActive    Boolean @default(true) @map("con_hieu_luc")
+
+  // One job position can be desired by many users.
+  userProfiles UserProfile[]
+
+  @@map("vi_tri")
+}
+
+// ==========================================
+// 3. USER PROFILE - ho_so_nguoi_dung
+// Shared primary key with Account.
+// ==========================================
+
+model UserProfile {
+  id                String  @id(map: "pk_ho_so_nguoi_dung") @db.Uuid
+  fullName          String  @map("ho_ten") @db.VarChar(150)
+  phone             String? @map("so_dien_thoai") @db.VarChar(20)
+  desiredPositionId String? @map("vi_tri_mong_muon_id") @db.Uuid
+  skills            String? @map("ky_nang") @db.Text
+
+  // Account and profile share the same ID.
+  account Account @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  // A desired job position is optional.
+  desiredPosition JobPosition? @relation(fields: [desiredPositionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([desiredPositionId], map: "ix_ho_so_nguoi_dung_vi_tri_mong_muon_id")
+  @@map("ho_so_nguoi_dung")
+}
+
+// ==========================================
+// 4. ADMIN PROFILE - ho_so_quan_tri
+// Shared primary key with Account.
+// ==========================================
+
+model AdminProfile {
+  id       String @id(map: "pk_ho_so_quan_tri") @db.Uuid
+  fullName String @map("ho_ten") @db.VarChar(150)
+
+  account Account @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@map("ho_so_quan_tri")
+}
+
+// ==========================================
+// 5. AUTH SESSION - phien_dang_nhap
+// Stores the hash of the authentication token.
+// ==========================================
+
+model AuthSession {
+  id        String    @id(map: "pk_phien_dang_nhap") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId String    @map("tai_khoan_id") @db.Uuid
+  tokenHash String    @unique(map: "uq_phien_dang_nhap_1") @map("token_hash") @db.Char(64)
+  createdAt DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  expiresAt DateTime  @map("het_han_at") @db.Timestamptz(6)
+  revokedAt DateTime? @map("thu_hoi_at") @db.Timestamptz(6)
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([accountId], map: "ix_phien_dang_nhap_tai_khoan_id")
+  @@map("phien_dang_nhap")
+}
