@@ -46,7 +46,9 @@ model JobPosition {
   isActive    Boolean @default(true) @map("con_hieu_luc")
 
   // One job position can be desired by many users.
-  userProfiles UserProfile[]
+  userProfiles   UserProfile[]
+  sampleTopics   Topic[]
+  codingProblems CodingProblem[]
 
   @@map("vi_tri")
 }
@@ -69,6 +71,8 @@ model UserProfile {
   // A desired job position is optional.
   desiredPosition JobPosition? @relation(fields: [desiredPositionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
+  favoriteProblems FavoriteProblem[]
+
   @@index([desiredPositionId], map: "ix_ho_so_nguoi_dung_vi_tri_mong_muon_id")
   @@map("ho_so_nguoi_dung")
 }
@@ -82,7 +86,8 @@ model AdminProfile {
   id       String @id(map: "pk_ho_so_quan_tri") @db.Uuid
   fullName String @map("ho_ten") @db.VarChar(150)
 
-  account Account @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  account        Account         @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  editedProblems CodingProblem[] @relation("ProblemLastEditor")
 
   @@map("ho_so_quan_tri")
 }
@@ -104,4 +109,81 @@ model AuthSession {
 
   @@index([accountId], map: "ix_phien_dang_nhap_tai_khoan_id")
   @@map("phien_dang_nhap")
+}
+
+model Topic {
+  id               String  @id(map: "pk_chu_de") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name             String  @unique(map: "uq_chu_de_1") @map("ten") @db.VarChar(150)
+  description      String  @map("mo_ta") @db.Text
+  sampleContent    String? @map("noi_dung_mau") @db.Text
+  samplePositionId String? @map("vi_tri_mau_id") @db.Uuid
+  isActive         Boolean @default(true) @map("con_hieu_luc")
+  isPublicSample   Boolean @default(false) @map("cong_khai_mau")
+
+  // Optional sample job position.
+  samplePosition JobPosition? @relation(fields: [samplePositionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  // A topic can contain multiple coding problems.
+  codingProblems CodingProblem[]
+
+  @@index([samplePositionId], map: "ix_chu_de_vi_tri_mau_id")
+  @@map("chu_de")
+}
+
+model CodingProblem {
+  id            String   @id(map: "pk_bai_toan") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  topicId       String   @map("chu_de_id") @db.Uuid
+  jobPositionId String   @map("vi_tri_id") @db.Uuid
+  title         String   @map("tieu_de") @db.VarChar(200)
+  description   String   @map("noi_dung") @db.Text
+  constraints   String?  @map("rang_buoc") @db.Text
+  difficulty    String   @db.VarChar(6)
+  status        String   @default("DRAFT") @db.VarChar(9)
+  lastEditorId  String   @map("quan_tri_id") @db.Uuid
+  createdAt     DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @default(dbgenerated("clock_timestamp()")) @map("updated_at") @db.Timestamptz(6)
+
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  jobPosition JobPosition @relation(fields: [jobPositionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  lastEditor AdminProfile @relation("ProblemLastEditor", fields: [lastEditorId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  testCases TestCase[]
+  favorites FavoriteProblem[]
+
+  @@index([topicId, jobPositionId, difficulty, status], map: "ix_bai_toan_loc")
+  @@index([jobPositionId], map: "ix_bai_toan_vi_tri_id")
+  @@index([lastEditorId], map: "ix_bai_toan_quan_tri_id")
+  @@map("bai_toan")
+}
+
+model TestCase {
+  id             String @id(map: "pk_test_case") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  problemId      String @map("bai_toan_id") @db.Uuid
+  sequence       Int    @map("thu_tu")
+  visibility     String @map("loai") @db.VarChar(6)
+  inputData      String @map("dau_vao") @db.Text
+  expectedOutput String @map("ket_qua_mong_doi") @db.Text
+  timeLimitMs    Int    @map("gioi_han_ms")
+  memoryLimitKb  Int    @map("gioi_han_kb")
+
+  problem CodingProblem @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([problemId, sequence], map: "uq_test_case_1")
+  @@map("test_case")
+}
+
+model FavoriteProblem {
+  id              String   @id(map: "pk_yeu_thich") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userProfileId   String   @map("nguoi_dung_id") @db.Uuid
+  codingProblemId String   @map("bai_toan_id") @db.Uuid
+  createdAt       DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  userProfile   UserProfile   @relation(fields: [userProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  codingProblem CodingProblem @relation(fields: [codingProblemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([userProfileId, codingProblemId], map: "uq_yeu_thich_1")
+  @@index([codingProblemId], map: "ix_yeu_thich_bai_toan_id")
+  @@map("yeu_thich")
 }
