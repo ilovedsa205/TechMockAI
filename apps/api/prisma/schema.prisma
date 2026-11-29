@@ -20,8 +20,8 @@ model Account {
   id           String   @id(map: "pk_tai_khoan") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   email        String   @unique(map: "uq_tai_khoan_1") @db.VarChar(254)
   passwordHash String   @map("mat_khau_hash") @db.VarChar(255)
-  role         String   @default("USER") @db.VarChar(5)
-  status       String   @default("ACTIVE") @db.VarChar(6)
+  role         String   @default("USER") @map("vai_tro") @db.VarChar(5)
+  status       String   @default("ACTIVE") @map("trang_thai") @db.VarChar(6)
   createdAt    DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
 
   // One account can have one USER profile or one ADMIN profile.
@@ -46,9 +46,10 @@ model JobPosition {
   isActive    Boolean @default(true) @map("con_hieu_luc")
 
   // One job position can be desired by many users.
-  userProfiles   UserProfile[]
-  sampleTopics   Topic[]
-  codingProblems CodingProblem[]
+  userProfiles      UserProfile[]
+  sampleTopics      Topic[]
+  codingProblems    CodingProblem[]
+  interviewSessions InterviewSession[]
 
   @@map("vi_tri")
 }
@@ -71,7 +72,12 @@ model UserProfile {
   // A desired job position is optional.
   desiredPosition JobPosition? @relation(fields: [desiredPositionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
-  favoriteProblems FavoriteProblem[]
+  favoriteProblems         FavoriteProblem[]
+  entitlements             UserEntitlement[]
+  resumes                  Resume[]
+  questionnaireSubmissions QuestionnaireSubmission[]
+  interviewSessions        InterviewSession[]
+  feedbacks                UserFeedback[]
 
   @@index([desiredPositionId], map: "ix_ho_so_nguoi_dung_vi_tri_mong_muon_id")
   @@map("ho_so_nguoi_dung")
@@ -86,8 +92,14 @@ model AdminProfile {
   id       String @id(map: "pk_ho_so_quan_tri") @db.Uuid
   fullName String @map("ho_ten") @db.VarChar(150)
 
-  account        Account         @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  editedProblems CodingProblem[] @relation("ProblemLastEditor")
+  account Account @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  managedPlans            ServicePlan[]
+  publishedPromptVersions PromptVersion[]
+  editedProblems          CodingProblem[] @relation("ProblemLastEditor")
+  rubricVersions          RubricVersion[]
+  aiDrafts                AiDraft[]
+  assignedFeedbacks       UserFeedback[]
 
   @@map("ho_so_quan_tri")
 }
@@ -124,7 +136,8 @@ model Topic {
   samplePosition JobPosition? @relation(fields: [samplePositionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
   // A topic can contain multiple coding problems.
-  codingProblems CodingProblem[]
+  codingProblems    CodingProblem[]
+  interviewSessions InterviewSession[]
 
   @@index([samplePositionId], map: "ix_chu_de_vi_tri_mau_id")
   @@map("chu_de")
@@ -137,8 +150,8 @@ model CodingProblem {
   title         String   @map("tieu_de") @db.VarChar(200)
   description   String   @map("noi_dung") @db.Text
   constraints   String?  @map("rang_buoc") @db.Text
-  difficulty    String   @db.VarChar(6)
-  status        String   @default("DRAFT") @db.VarChar(9)
+  difficulty    String   @map("do_kho") @db.VarChar(6)
+  status        String   @default("DRAFT") @map("trang_thai") @db.VarChar(9)
   lastEditorId  String   @map("quan_tri_id") @db.Uuid
   createdAt     DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime @default(dbgenerated("clock_timestamp()")) @map("updated_at") @db.Timestamptz(6)
@@ -149,8 +162,11 @@ model CodingProblem {
 
   lastEditor AdminProfile @relation("ProblemLastEditor", fields: [lastEditorId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
-  testCases TestCase[]
-  favorites FavoriteProblem[]
+  testCases          TestCase[]
+  favorites          FavoriteProblem[]
+  interviewQuestions InterviewQuestion[]
+  aiDrafts           AiDraft[]
+  feedbacks          UserFeedback[]
 
   @@index([topicId, jobPositionId, difficulty, status], map: "ix_bai_toan_loc")
   @@index([jobPositionId], map: "ix_bai_toan_vi_tri_id")
@@ -170,6 +186,8 @@ model TestCase {
 
   problem CodingProblem @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
+  executionResults CodeExecutionTestResult[]
+
   @@unique([problemId, sequence], map: "uq_test_case_1")
   @@map("test_case")
 }
@@ -186,4 +204,591 @@ model FavoriteProblem {
   @@unique([userProfileId, codingProblemId], map: "uq_yeu_thich_1")
   @@index([codingProblemId], map: "ix_yeu_thich_bai_toan_id")
   @@map("yeu_thich")
+}
+
+model ServicePlan {
+  id             String  @id(map: "pk_goi_dich_vu") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code           String  @unique(map: "uq_goi_dich_vu_1") @map("ma") @db.VarChar(40)
+  name           String  @map("ten") @db.VarChar(150)
+  publishedPrice Decimal @map("gia_cong_bo") @db.Decimal(14, 2)
+  currencyCode   String  @map("don_vi_tien") @db.Char(3)
+  benefits       String  @map("quyen_loi") @db.Text
+  sessionLimit   Int?    @map("gioi_han_phien")
+  hintLimit      Int?    @map("gioi_han_goi_y")
+  durationDays   Int?    @map("thoi_han_ngay")
+  isPublic       Boolean @default(false) @map("cong_khai")
+  isDefault      Boolean @default(false) @map("mac_dinh")
+  isActive       Boolean @default(true) @map("con_hieu_luc")
+  adminId        String  @map("quan_tri_id") @db.Uuid
+
+  admin AdminProfile @relation(fields: [adminId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  entitlements UserEntitlement[]
+
+  @@index([adminId], map: "ix_goi_dich_vu_quan_tri_id")
+  @@map("goi_dich_vu")
+}
+
+model UserEntitlement {
+  id            String    @id(map: "pk_quyen_su_dung_goi") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userProfileId String    @map("nguoi_dung_id") @db.Uuid
+  servicePlanId String    @map("goi_id") @db.Uuid
+  startsAt      DateTime  @map("bat_dau_at") @db.Timestamptz(6)
+  endsAt        DateTime? @map("ket_thuc_at") @db.Timestamptz(6)
+  sessionLimit  Int?      @map("gioi_han_phien")
+  hintLimit     Int?      @map("gioi_han_goi_y")
+  createdAt     DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  userProfile UserProfile @relation(fields: [userProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  servicePlan ServicePlan @relation(fields: [servicePlanId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  interviewSessions InterviewSession[]
+  interviewUsages   InterviewUsage[]
+
+  @@index([userProfileId], map: "ix_quyen_su_dung_goi_nguoi_dung_id")
+  @@index([servicePlanId], map: "ix_quyen_su_dung_goi_goi_id")
+  @@map("quyen_su_dung_goi")
+}
+
+model AiConfiguration {
+  id           String  @id(map: "pk_cau_hinh_ai") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  providerName String  @map("ten_dich_vu") @db.VarChar(100)
+  modelName    String  @map("ten_mo_hinh") @db.VarChar(150)
+  parameters   Json    @map("tham_so") @db.JsonB
+  isActive     Boolean @default(true) @map("con_hieu_luc")
+
+  promptVersions PromptVersion[]
+
+  @@map("cau_hinh_ai")
+}
+
+model PromptTemplate {
+  id       String  @id(map: "pk_prompt_template") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code     String  @unique(map: "uq_prompt_template_1") @map("ma") @db.VarChar(60)
+  name     String  @map("ten") @db.VarChar(150)
+  purpose  String  @map("muc_dich") @db.VarChar(32)
+  isActive Boolean @default(true) @map("con_hieu_luc")
+
+  versions PromptVersion[]
+
+  @@map("prompt_template")
+}
+
+model PromptVersion {
+  id                String   @id(map: "pk_phien_ban_prompt") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  promptTemplateId  String   @map("prompt_id") @db.Uuid
+  versionNumber     Int      @map("so_phien_ban")
+  aiConfigurationId String   @map("cau_hinh_ai_id") @db.Uuid
+  content           String   @map("noi_dung") @db.Text
+  adminId           String   @map("quan_tri_id") @db.Uuid
+  createdAt         DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  promptTemplate PromptTemplate @relation(fields: [promptTemplateId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  aiConfiguration AiConfiguration @relation(fields: [aiConfigurationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  admin AdminProfile @relation(fields: [adminId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  resumeAnalyses          Resume[]
+  questionnaireAnalyses   QuestionnaireSubmission[]
+  interviewQuestions      InterviewQuestion[]
+  interviewHints          InterviewHint[]
+  interviewFeedbacks      InterviewFeedback[]
+  evaluationReports       EvaluationReport[]
+  optimizationSuggestions OptimizationSuggestion[]
+  aiDrafts                AiDraft[]
+
+  @@unique([promptTemplateId, versionNumber], map: "uq_phien_ban_prompt_1")
+  @@index([aiConfigurationId], map: "ix_phien_ban_prompt_cau_hinh_ai_id")
+  @@index([adminId], map: "ix_phien_ban_prompt_quan_tri_id")
+  @@map("phien_ban_prompt")
+}
+
+model Rubric {
+  id       String  @id(map: "pk_rubric") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code     String  @unique(map: "uq_rubric_1") @map("ma") @db.VarChar(60)
+  name     String  @map("ten") @db.VarChar(150)
+  isActive Boolean @default(true) @map("con_hieu_luc")
+
+  versions RubricVersion[]
+
+  @@map("rubric")
+}
+
+model RubricVersion {
+  id            String   @id(map: "pk_phien_ban_rubric") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  rubricId      String   @map("rubric_id") @db.Uuid
+  versionNumber Int      @map("so_phien_ban")
+  status        String   @default("DRAFT") @map("trang_thai") @db.VarChar(9)
+  adminId       String   @map("quan_tri_id") @db.Uuid
+  createdAt     DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  rubric Rubric @relation(fields: [rubricId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  admin AdminProfile @relation(fields: [adminId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  criteria          RubricCriterion[]
+  interviewSessions InterviewSession[]
+
+  @@unique([rubricId, versionNumber], map: "uq_phien_ban_rubric_1")
+  @@index([adminId], map: "ix_phien_ban_rubric_quan_tri_id")
+  @@map("phien_ban_rubric")
+}
+
+model RubricCriterion {
+  id              String  @id(map: "pk_tieu_chi_rubric") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  rubricVersionId String  @map("phien_ban_rubric_id") @db.Uuid
+  code            String  @map("ma") @db.VarChar(40)
+  name            String  @map("ten") @db.VarChar(150)
+  description     String  @map("mo_ta") @db.Text
+  weight          Decimal @map("trong_so") @db.Decimal(6, 5)
+  maxScore        Decimal @map("diem_toi_da") @db.Decimal(8, 3)
+  sequence        Int     @map("thu_tu")
+
+  rubricVersion RubricVersion @relation(fields: [rubricVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  scores CriterionScore[]
+
+  @@unique([rubricVersionId, code], map: "uq_tieu_chi_rubric_1")
+  @@unique([rubricVersionId, sequence], map: "uq_tieu_chi_rubric_2")
+  @@map("tieu_chi_rubric")
+}
+
+model Resume {
+  id              String    @id(map: "pk_tep_cv") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userProfileId   String    @map("nguoi_dung_id") @db.Uuid
+  storageKey      String    @unique(map: "uq_tep_cv_1") @map("khoa_luu_tru") @db.VarChar(255)
+  originalName    String    @map("ten_goc") @db.VarChar(255)
+  format          String    @map("dinh_dang") @db.VarChar(4)
+  sizeBytes       BigInt    @map("dung_luong_byte")
+  consentedAt     DateTime  @map("dong_y_at") @db.Timestamptz(6)
+  status          String    @default("UPLOADED") @map("trang_thai") @db.VarChar(9)
+  extractedText   String?   @map("van_ban_trich_xuat") @db.Text
+  promptVersionId String?   @map("phien_ban_prompt_id") @db.Uuid
+  aiData          Json?     @map("du_lieu_ai") @db.JsonB
+  errorCode       String?   @map("ma_loi") @db.VarChar(80)
+  createdAt       DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  fileDeletedAt   DateTime? @map("da_xoa_tep_at") @db.Timestamptz(6)
+
+  userProfile UserProfile @relation(fields: [userProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  promptVersion PromptVersion? @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  confirmations ResumeConfirmation[]
+
+  @@index([userProfileId], map: "ix_tep_cv_nguoi_dung_id")
+  @@index([promptVersionId], map: "ix_tep_cv_phien_ban_prompt_id")
+  @@map("tep_cv")
+}
+
+model ResumeConfirmation {
+  id            String   @id(map: "pk_cv_xac_nhan") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  resumeId      String   @map("tep_cv_id") @db.Uuid
+  confirmedData Json     @map("du_lieu_xac_nhan") @db.JsonB
+  confirmedAt   DateTime @default(dbgenerated("clock_timestamp()")) @map("xac_nhan_at") @db.Timestamptz(6)
+
+  resume Resume @relation(fields: [resumeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  interviewSessions InterviewSession[]
+
+  @@index([resumeId], map: "ix_cv_xac_nhan_tep_cv_id")
+  @@map("cv_xac_nhan")
+}
+
+model QuestionnaireSubmission {
+  id                   String    @id(map: "pk_phieu_khao_sat") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userProfileId        String    @map("nguoi_dung_id") @db.Uuid
+  questionnaireVersion String    @map("ma_phien_ban_bang_hoi") @db.VarChar(40)
+  requestKey           String    @map("request_key") @db.VarChar(80)
+  answers              Json      @map("cau_tra_loi") @db.JsonB
+  consentedAt          DateTime  @map("dong_y_xu_ly_at") @db.Timestamptz(6)
+  promptVersionId      String?   @map("phien_ban_prompt_id") @db.Uuid
+  aiData               Json?     @map("du_lieu_ai") @db.JsonB
+  status               String    @default("SUBMITTED") @map("trang_thai") @db.VarChar(10)
+  errorCode            String?   @map("ma_loi") @db.VarChar(80)
+  createdAt            DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  analyzedAt           DateTime? @map("phan_tich_at") @db.Timestamptz(6)
+
+  userProfile UserProfile @relation(fields: [userProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  promptVersion PromptVersion? @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  confirmation QuestionnaireConfirmation?
+
+  @@unique([userProfileId, requestKey], map: "uq_phieu_khao_sat_nguoi_dung_request_key")
+  @@index([userProfileId, createdAt(sort: Desc)], map: "ix_phieu_khao_sat_nguoi_dung_created_at")
+  @@index([promptVersionId], map: "ix_phieu_khao_sat_phien_ban_prompt_id")
+  @@map("phieu_khao_sat")
+}
+
+model QuestionnaireConfirmation {
+  id                        String   @id(map: "pk_khao_sat_xac_nhan") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  questionnaireSubmissionId String   @unique(map: "uq_khao_sat_xac_nhan_1") @map("phieu_khao_sat_id") @db.Uuid
+  confirmedData             Json     @map("du_lieu_xac_nhan") @db.JsonB
+  confirmedAt               DateTime @default(dbgenerated("clock_timestamp()")) @map("xac_nhan_at") @db.Timestamptz(6)
+
+  questionnaireSubmission QuestionnaireSubmission @relation(fields: [questionnaireSubmissionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  interviewSessions InterviewSession[]
+
+  @@map("khao_sat_xac_nhan")
+}
+
+model InterviewSession {
+  id String @id(map: "pk_phien_phong_van") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  userProfileId String @map("nguoi_dung_id") @db.Uuid
+  topicId       String @map("chu_de_id") @db.Uuid
+  jobPositionId String @map("vi_tri_id") @db.Uuid
+
+  topicNameSnapshot       String @map("ten_chu_de_snapshot") @db.VarChar(150)
+  jobPositionNameSnapshot String @map("ten_vi_tri_snapshot") @db.VarChar(150)
+
+  difficulty      String @map("do_kho") @db.VarChar(6)
+  durationMinutes Int    @map("thoi_luong_phut")
+
+  resumeConfirmationId        String? @map("cv_xac_nhan_id") @db.Uuid
+  questionnaireConfirmationId String? @map("khao_sat_xac_nhan_id") @db.Uuid
+
+  userEntitlementId String @map("quyen_goi_id") @db.Uuid
+  hintLimitSnapshot Int?   @map("gioi_han_goi_y_snapshot")
+
+  rubricVersionId String @map("phien_ban_rubric_id") @db.Uuid
+
+  status String @default("READY") @map("trang_thai") @db.VarChar(9)
+
+  createdAt   DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  startedAt   DateTime? @map("bat_dau_at") @db.Timestamptz(6)
+  expiresAt   DateTime? @map("het_han_at") @db.Timestamptz(6)
+  completedAt DateTime? @map("ket_thuc_at") @db.Timestamptz(6)
+
+  completionReason String? @map("ly_do_ket_thuc") @db.VarChar(7)
+
+  userProfile UserProfile @relation(fields: [userProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  topic       Topic       @relation(fields: [topicId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  jobPosition JobPosition @relation(fields: [jobPositionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  resumeConfirmation        ResumeConfirmation?        @relation(fields: [resumeConfirmationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  questionnaireConfirmation QuestionnaireConfirmation? @relation(fields: [questionnaireConfirmationId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  userEntitlement UserEntitlement @relation(fields: [userEntitlementId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  rubricVersion   RubricVersion   @relation(fields: [rubricVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  usage            InterviewUsage?
+  evaluationReport EvaluationReport?
+
+  entries ConversationEntry[]
+
+  @@index([userProfileId, createdAt(sort: Desc)], map: "ix_phien_lich_su")
+  @@index([topicId], map: "ix_phien_phong_van_chu_de_id")
+  @@index([jobPositionId], map: "ix_phien_phong_van_vi_tri_id")
+  @@index([resumeConfirmationId], map: "ix_phien_phong_van_cv_xac_nhan_id")
+  @@index([questionnaireConfirmationId], map: "ix_phien_phong_van_khao_sat_xac_nhan_id")
+  @@index([userEntitlementId], map: "ix_phien_phong_van_quyen_goi_id")
+  @@index([rubricVersionId], map: "ix_phien_phong_van_phien_ban_rubric_id")
+  @@map("phien_phong_van")
+}
+
+model InterviewUsage {
+  id String @id(map: "pk_luot_phong_van") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  sessionId         String @unique(map: "uq_luot_phong_van_1") @map("phien_id") @db.Uuid
+  userEntitlementId String @map("quyen_goi_id") @db.Uuid
+
+  createdAt DateTime @map("created_at") @db.Timestamptz(6)
+
+  session         InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  userEntitlement UserEntitlement  @relation(fields: [userEntitlementId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([userEntitlementId], map: "ix_luot_phong_van_quyen_goi_id")
+  @@map("luot_phong_van")
+}
+
+model ConversationEntry {
+  id String @id(map: "pk_ban_ghi_hoi_thoai") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  sessionId  String @map("phien_id") @db.Uuid
+  sequence   Int    @map("thu_tu")
+  type       String @map("loai") @db.VarChar(8)
+  requestKey String @map("request_key") @db.VarChar(96)
+
+  createdAt DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  session InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  question InterviewQuestion?
+  answer   InterviewAnswer?
+  hint     InterviewHint?
+  feedback InterviewFeedback?
+
+  @@unique([sessionId, sequence], map: "uq_ban_ghi_hoi_thoai_1")
+  @@unique([sessionId, requestKey], map: "uq_ban_ghi_hoi_thoai_2")
+  @@map("ban_ghi_hoi_thoai")
+}
+
+model InterviewQuestion {
+  id String @id(map: "pk_cau_hoi_phien") @db.Uuid
+
+  problemId         String? @map("bai_toan_id") @db.Uuid
+  questionType      String  @map("loai_cau_hoi") @db.VarChar(4)
+  content           String  @map("noi_dung") @db.Text
+  statementSnapshot String? @map("de_bai_snapshot") @db.Text
+
+  promptVersionId String @map("phien_ban_prompt_id") @db.Uuid
+
+  entry         ConversationEntry @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  problem       CodingProblem?    @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  promptVersion PromptVersion     @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  answers           InterviewAnswer[]
+  hints             InterviewHint[]
+  codeExecutionRuns CodeExecutionRun[]
+  feedbacks         UserFeedback[]
+
+  @@index([problemId], map: "ix_cau_hoi_phien_bai_toan_id")
+  @@index([promptVersionId], map: "ix_cau_hoi_phien_phien_ban_prompt_id")
+  @@map("cau_hoi_phien")
+}
+
+model InterviewAnswer {
+  id String @id(map: "pk_cau_tra_loi") @db.Uuid
+
+  questionId String @map("cau_hoi_id") @db.Uuid
+
+  content        String? @map("noi_dung") @db.Text
+  sourceCode     String? @map("ma_nguon") @db.Text
+  language       String? @map("ngon_ngu") @db.VarChar(40)
+  runtimeVersion String? @map("phien_ban_runtime") @db.VarChar(80)
+
+  entry    ConversationEntry @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  question InterviewQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  feedbacks               InterviewFeedback[]
+  codeExecutionRuns       CodeExecutionRun[]
+  optimizationSuggestions OptimizationSuggestion[]
+
+  @@index([questionId], map: "ix_cau_tra_loi_cau_hoi_id")
+  @@map("cau_tra_loi")
+}
+
+model InterviewHint {
+  id String @id(map: "pk_goi_y") @db.Uuid
+
+  questionId      String @map("cau_hoi_id") @db.Uuid
+  content         String @map("noi_dung") @db.Text
+  promptVersionId String @map("phien_ban_prompt_id") @db.Uuid
+
+  entry         ConversationEntry @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  question      InterviewQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  promptVersion PromptVersion     @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([questionId], map: "ix_goi_y_cau_hoi_id")
+  @@index([promptVersionId], map: "ix_goi_y_phien_ban_prompt_id")
+  @@map("goi_y")
+}
+
+model InterviewFeedback {
+  id String @id(map: "pk_phan_hoi_ai") @db.Uuid
+
+  answerId        String @map("cau_tra_loi_id") @db.Uuid
+  content         String @map("noi_dung") @db.Text
+  promptVersionId String @map("phien_ban_prompt_id") @db.Uuid
+
+  entry         ConversationEntry @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  answer        InterviewAnswer   @relation(fields: [answerId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  promptVersion PromptVersion     @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([answerId], map: "ix_phan_hoi_ai_cau_tra_loi_id")
+  @@index([promptVersionId], map: "ix_phan_hoi_ai_phien_ban_prompt_id")
+  @@map("phan_hoi_ai")
+}
+
+model CodeExecutionRun {
+  id String @id(map: "pk_ket_qua_chay_code") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  questionId String  @map("cau_hoi_id") @db.Uuid
+  answerId   String? @map("cau_tra_loi_id") @db.Uuid
+
+  requestKey String @map("request_key") @db.VarChar(96)
+  purpose    String @map("muc_dich") @db.VarChar(6)
+
+  sourceCodeSnapshot String @map("ma_nguon_snapshot") @db.Text
+  language           String @map("ngon_ngu") @db.VarChar(40)
+  runtimeVersion     String @map("phien_ban_runtime") @db.VarChar(80)
+
+  status       String  @default("QUEUED") @map("trang_thai") @db.VarChar(7)
+  errorMessage String? @map("thong_bao_loi") @db.Text
+
+  createdAt   DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  completedAt DateTime? @map("hoan_tat_at") @db.Timestamptz(6)
+
+  question InterviewQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  answer   InterviewAnswer?  @relation(fields: [answerId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  testResults CodeExecutionTestResult[]
+
+  @@unique([questionId, requestKey], map: "uq_ket_qua_chay_code_1")
+  @@index([answerId], map: "ix_ket_qua_chay_code_cau_tra_loi_id")
+  @@map("ket_qua_chay_code")
+}
+
+model CodeExecutionTestResult {
+  id String @id(map: "pk_ket_qua_test_case") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  executionRunId String @map("ket_qua_chay_id") @db.Uuid
+  testCaseId     String @map("test_case_id") @db.Uuid
+
+  sequence     Int    @map("thu_tu")
+  typeSnapshot String @map("loai_snapshot") @db.VarChar(6)
+
+  inputSnapshot          String @map("dau_vao_snapshot") @db.Text
+  expectedOutputSnapshot String @map("mong_doi_snapshot") @db.Text
+
+  timeLimitMsSnapshot   Int @map("gioi_han_ms_snapshot")
+  memoryLimitKbSnapshot Int @map("gioi_han_kb_snapshot")
+
+  actualOutput String? @map("ket_qua_thuc_te") @db.Text
+
+  status          String   @default("QUEUED") @map("trang_thai") @db.VarChar(7)
+  executionTimeMs Decimal? @map("thoi_gian_ms") @db.Decimal(12, 3)
+  memoryUsedKb    BigInt?  @map("bo_nho_kb")
+
+  executionRun CodeExecutionRun @relation(fields: [executionRunId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  testCase     TestCase         @relation(fields: [testCaseId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([executionRunId, testCaseId], map: "uq_ket_qua_test_case_1")
+  @@unique([executionRunId, sequence], map: "uq_ket_qua_test_case_2")
+  @@index([testCaseId], map: "ix_ket_qua_test_case_test_case_id")
+  @@map("ket_qua_test_case")
+}
+
+model EvaluationReport {
+  id String @id(map: "pk_bao_cao_danh_gia") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  sessionId       String @unique(map: "uq_bao_cao_danh_gia_1") @map("phien_id") @db.Uuid
+  promptVersionId String @map("phien_ban_prompt_id") @db.Uuid
+
+  status String @default("PENDING") @map("trang_thai") @db.VarChar(10)
+
+  totalScore Decimal? @map("tong_diem") @db.Decimal(8, 3)
+
+  summaryComment             String? @map("nhan_xet") @db.Text
+  strengths                  String? @map("diem_manh") @db.Text
+  improvementAreas           String? @map("diem_can_cai_thien") @db.Text
+  improvementRecommendations String? @map("de_xuat_cai_thien") @db.Text
+
+  errorCode String? @map("ma_loi") @db.VarChar(80)
+
+  createdAt   DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  completedAt DateTime? @map("hoan_tat_at") @db.Timestamptz(6)
+
+  session       InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  promptVersion PromptVersion    @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  criterionScores CriterionScore[]
+
+  @@index([promptVersionId], map: "ix_bao_cao_danh_gia_phien_ban_prompt_id")
+  @@map("bao_cao_danh_gia")
+}
+
+model CriterionScore {
+  id String @id(map: "pk_diem_tieu_chi") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  reportId          String @map("bao_cao_id") @db.Uuid
+  rubricCriterionId String @map("tieu_chi_id") @db.Uuid
+
+  score   Decimal @map("diem") @db.Decimal(8, 3)
+  comment String  @map("nhan_xet") @db.Text
+
+  report          EvaluationReport @relation(fields: [reportId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  rubricCriterion RubricCriterion  @relation(fields: [rubricCriterionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([reportId, rubricCriterionId], map: "uq_diem_tieu_chi_1")
+  @@index([rubricCriterionId], map: "ix_diem_tieu_chi_tieu_chi_id")
+  @@map("diem_tieu_chi")
+}
+
+model OptimizationSuggestion {
+  id String @id(map: "pk_de_xuat_toi_uu") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  answerId        String @map("cau_tra_loi_id") @db.Uuid
+  promptVersionId String @map("phien_ban_prompt_id") @db.Uuid
+
+  requestKey String @map("request_key") @db.VarChar(96)
+  status     String @default("PENDING") @map("trang_thai") @db.VarChar(10)
+
+  explanation         String? @map("noi_dung") @db.Text
+  suggestedSourceCode String? @map("ma_nguon_de_xuat") @db.Text
+
+  errorCode String? @map("ma_loi") @db.VarChar(80)
+
+  createdAt DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  answer        InterviewAnswer @relation(fields: [answerId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  promptVersion PromptVersion   @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([answerId, requestKey], map: "uq_de_xuat_toi_uu_1")
+  @@index([promptVersionId], map: "ix_de_xuat_toi_uu_phien_ban_prompt_id")
+  @@map("de_xuat_toi_uu")
+}
+
+model AiDraft {
+  id String @id(map: "pk_ban_nhap_ai") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  adminProfileId  String @map("quan_tri_id") @db.Uuid
+  promptVersionId String @map("phien_ban_prompt_id") @db.Uuid
+
+  requestKey String @map("request_key") @db.VarChar(96)
+  request    String @map("yeu_cau") @db.Text
+
+  status String @default("PENDING") @map("trang_thai") @db.VarChar(8)
+
+  proposal  Json?   @map("de_xuat") @db.JsonB
+  problemId String? @map("bai_toan_id") @db.Uuid
+
+  errorCode String? @map("ma_loi") @db.VarChar(80)
+
+  createdAt  DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  reviewedAt DateTime? @map("duyet_at") @db.Timestamptz(6)
+
+  adminProfile  AdminProfile   @relation(fields: [adminProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  promptVersion PromptVersion  @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  problem       CodingProblem? @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([adminProfileId, requestKey], map: "uq_ban_nhap_ai_1")
+  @@index([promptVersionId], map: "ix_ban_nhap_ai_phien_ban_prompt_id")
+  @@index([problemId], map: "ix_ban_nhap_ai_bai_toan_id")
+  @@map("ban_nhap_ai")
+}
+
+model UserFeedback {
+  id String @id(map: "pk_phan_hoi") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  userProfileId String @map("nguoi_dung_id") @db.Uuid
+
+  problemId  String? @map("bai_toan_id") @db.Uuid
+  questionId String? @map("cau_hoi_id") @db.Uuid
+
+  type    String @map("loai") @db.VarChar(10)
+  content String @map("noi_dung") @db.Text
+
+  status String @default("OPEN") @map("trang_thai") @db.VarChar(11)
+
+  assignedAdminProfileId String? @map("quan_tri_xu_ly_id") @db.Uuid
+  resolutionResult       String? @map("ket_qua_xu_ly") @db.Text
+
+  createdAt  DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  resolvedAt DateTime? @map("xu_ly_at") @db.Timestamptz(6)
+
+  userProfile   UserProfile        @relation(fields: [userProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  problem       CodingProblem?     @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  question      InterviewQuestion? @relation(fields: [questionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  assignedAdmin AdminProfile?      @relation(fields: [assignedAdminProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([userProfileId], map: "ix_phan_hoi_nguoi_dung_id")
+  @@index([problemId], map: "ix_phan_hoi_bai_toan_id")
+  @@index([questionId], map: "ix_phan_hoi_cau_hoi_id")
+  @@index([assignedAdminProfileId], map: "ix_phan_hoi_quan_tri_xu_ly_id")
+  @@map("phan_hoi")
 }
