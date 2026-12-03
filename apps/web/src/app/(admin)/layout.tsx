@@ -12,6 +12,7 @@ const groups = [
     heading: "Người dùng",
     items: [
       { label: "Tài khoản người dùng", href: "/admin/users" },
+      { label: "Đơn mua gói", href: "/admin/orders" },
       { label: "Phản hồi", href: "/admin/feedback" },
     ],
   },
@@ -29,7 +30,6 @@ const groups = [
       { label: "Prompt", href: "/admin/prompts" },
       { label: "Rubric", href: "/admin/rubrics" },
       { label: "Gói dịch vụ", href: "/admin/plans" },
-      { label: "Đơn mua gói", href: "/admin/orders" },
     ],
   },
 ];

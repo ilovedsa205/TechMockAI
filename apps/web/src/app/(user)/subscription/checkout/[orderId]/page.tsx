@@ -45,7 +45,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ order
         actions={<Link href="/subscription" className="btn btn-secondary">Về trang gói</Link>}
       />
 
-      <div className="grid max-w-5xl items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <section className="panel p-5" aria-labelledby="order-summary">
           <h2 id="order-summary" className="font-semibold">Đơn mua gói</h2>
           <dl className="mt-3 divide-y divide-border text-sm">

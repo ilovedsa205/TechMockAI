@@ -34,12 +34,10 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader title="Hồ sơ cá nhân" description="Xem thông tin tài khoản, gói phỏng vấn và cập nhật hồ sơ ứng tuyển." />
-      <div className="grid max-w-5xl items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <div className="min-w-0 space-y-5">
           <AccountSummary fullName={profile.fullName} email={profile.account.email} role="USER" createdAt={profile.account.createdAt} />
           <ProfileForm profile={profile} positions={positions} />
-          <ChangePasswordForm />
-          <CloseAccountForm email={profile.account.email} hasPassword={profile.account.hasPassword} />
         </div>
         <div className="min-w-0 space-y-5">
           <Suspense fallback={<div className="skeleton h-40 rounded-xl" aria-label="Đang tải gói phỏng vấn" aria-busy="true" />}>
@@ -59,6 +57,8 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
               )}
             </section>
           )}
+          <ChangePasswordForm />
+          <CloseAccountForm email={profile.account.email} hasPassword={profile.account.hasPassword} />
         </div>
       </div>
     </>

@@ -34,9 +34,10 @@ export default async function CvPage() {
         description="Tải CV để AI đặt câu hỏi sát với kinh nghiệm của bạn. Bước này không bắt buộc."
         actions={<Link href="/survey" className="btn btn-secondary">Chưa có CV? Điền phiếu khảo sát</Link>}
       />
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
       <UploadForm />
       {resumes.length === 0 ? (
-        <EmptyState title="Chưa có CV nào" description="Tải một tệp PDF hoặc DOCX ở trên để bắt đầu." />
+        <EmptyState title="Chưa có CV nào" description="Tải một tệp PDF hoặc DOCX để bắt đầu." />
       ) : (
         <div className="panel overflow-x-auto">
           <table className="data-table">
@@ -66,6 +67,7 @@ export default async function CvPage() {
           </table>
         </div>
       )}
+      </div>
     </div>
   );
 }

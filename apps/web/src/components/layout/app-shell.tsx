@@ -15,14 +15,14 @@ function Brand({ home }: { home: string }) {
   );
 }
 
-function UserMenu({ user }: { user: CurrentUser }) {
+function UserMenu({ user, compact }: { user: CurrentUser; compact: boolean }) {
   const name = user.fullName || user.email;
 
   return (
     <div className="flex items-center gap-3">
-      <Link href={user.role === "ADMIN" ? "/admin/account" : "/profile"} aria-label="Tài khoản của tôi" className="btn btn-quiet btn-sm gap-2 p-0 sm:pr-2">
+      <Link href={user.role === "ADMIN" ? "/admin/account" : "/profile"} aria-label="Tài khoản của tôi" title={name} className={`btn btn-quiet btn-sm gap-2 p-0 ${compact ? "" : "sm:pr-2"}`}>
         <span aria-hidden="true" className="avatar">{name.trim().charAt(0).toUpperCase()}</span>
-        <span className="hidden max-w-48 truncate text-sm text-muted-foreground sm:inline">{name}</span>
+        {!compact && <span className="hidden max-w-48 truncate text-sm text-muted-foreground sm:inline">{name}</span>}
       </Link>
       <form action={logoutAction}>
         <button type="submit" className="btn btn-quiet btn-sm">
@@ -49,23 +49,25 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const allItems = groups.flatMap((group) => group.items);
+  // The top bar variant has few destinations and reading-width pages, so bar and content share one centred width.
+  const width = variant === "top" ? "max-w-6xl" : "max-w-[88rem]";
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border bg-card">
-        <div className="mx-auto flex h-14 max-w-[88rem] items-center justify-between gap-6 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-6">
+        <div className={`mx-auto flex h-14 ${width} items-center justify-between gap-6 px-4 sm:px-6`}>
+          <div className="flex min-w-0 items-center gap-6 xl:gap-8">
             <Brand home={homeFor(user.role)} />
             {variant === "top" && (
-              <nav aria-label="Điều hướng chính" className="hidden md:block">
+              <nav aria-label="Điều hướng chính" className="hidden xl:block">
                 <NavLinks items={allItems} orientation="row" />
               </nav>
             )}
           </div>
-          <UserMenu user={user} />
+          <UserMenu user={user} compact={variant === "top"} />
         </div>
         {variant === "top" && (
-          <nav aria-label="Điều hướng chính" className="overflow-x-auto border-t border-border px-4 py-1 md:hidden">
+          <nav aria-label="Điều hướng chính" className="overflow-x-auto border-t border-border px-4 py-1 xl:hidden">
             <NavLinks items={allItems} orientation="row" />
           </nav>
         )}
@@ -75,8 +77,7 @@ export function AppShell({
           </nav>
         )}
       </header>
-
-      <div className="mx-auto flex w-full max-w-[88rem] flex-1">
+      <div className={`mx-auto flex w-full ${width} flex-1`}>
         {variant === "side" && (
           <aside className="hidden w-60 shrink-0 border-r border-border lg:block">
             <nav aria-label="Điều hướng quản trị" className="sticky top-14.25 max-h-[calc(100dvh-3.5625rem)] divide-y divide-border overflow-y-auto px-3 py-5">

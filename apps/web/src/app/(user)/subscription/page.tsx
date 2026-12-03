@@ -43,7 +43,7 @@ export default async function SubscriptionPage() {
         description="Chọn gói, quét mã QR để thanh toán và dùng ngay. Mã QR hiện là mã ảo để thử nghiệm: không có tiền thật được chuyển."
       />
 
-      <div className="max-w-5xl space-y-8">
+      <div className="space-y-8">
         <section className="panel p-5" aria-labelledby="current-plan">
           <h2 id="current-plan" className="font-semibold">Gói đang dùng</h2>
           {current ? (

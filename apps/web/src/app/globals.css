@@ -276,7 +276,7 @@ html:has(dialog[open]) {
     animation: skeleton-pulse 1.4s ease-in-out infinite;
   }
   .brand {
-    @apply flex items-center gap-2.5 font-semibold tracking-tight;
+    @apply flex shrink-0 items-center gap-2.5 whitespace-nowrap font-semibold tracking-tight;
   }
   .brand-mark {
     @apply flex size-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground;
