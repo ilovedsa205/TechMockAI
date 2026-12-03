@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { ListDialog } from "@/components/app/list-dialog";
 import { PageHeader } from "@/components/app/page-header";
 import { ErrorState } from "@/components/app/states";
 import { BarChart } from "@/features/admin/dashboard/bar-chart";
-import { NoData, RegionError, RegionHeading } from "@/features/admin/dashboard/region";
+import { NoData, RegionError } from "@/features/admin/dashboard/region";
 import {
   formatDay,
   formatNumber,
@@ -72,27 +73,29 @@ export default async function DashboardPage({ searchParams }: { searchParams: Se
 
   const retryHref = data ? `/admin/dashboard?from=${data.range.from}&to=${data.range.to}` : currentHref;
 
+  const filter = (
+    <form action="/admin/dashboard" className="panel flex flex-wrap items-end gap-3 p-3" aria-label="Khoảng thời gian">
+      <div>
+        <label htmlFor="dash-from" className="mb-1 block text-sm text-muted-foreground">Từ ngày</label>
+        <input key={data?.range.from ?? from} id="dash-from" name="from" type="date" required defaultValue={data?.range.from ?? from} className="field h-9 w-40" />
+      </div>
+      <div>
+        <label htmlFor="dash-to" className="mb-1 block text-sm text-muted-foreground">Đến ngày</label>
+        <input key={data?.range.to ?? to} id="dash-to" name="to" type="date" required defaultValue={data?.range.to ?? to} className="field h-9 w-40" />
+      </div>
+      <button type="submit" className="btn btn-primary h-9">Áp dụng</button>
+      <Link href={retryHref} className="btn btn-secondary h-9">Làm mới</Link>
+      {(from || to) && <Link href="/admin/dashboard" className="btn btn-quiet h-9">30 ngày gần nhất</Link>}
+    </form>
+  );
+
   return (
     <>
       <PageHeader
         title="Tổng quan"
-        description="Số liệu hoạt động của hệ thống. Chỉ đọc, lấy trực tiếp từ dữ liệu nghiệp vụ."
+        description="Số liệu chỉ đọc, lấy trực tiếp từ dữ liệu nghiệp vụ."
+        actions={filter}
       />
-
-      <form action="/admin/dashboard" className="mb-4 flex flex-wrap items-end gap-3">
-        <div>
-          <label htmlFor="dash-from" className="field-label">Từ ngày</label>
-          <input key={data?.range.from ?? from} id="dash-from" name="from" type="date" required defaultValue={data?.range.from ?? from} className="field w-44" />
-        </div>
-        <div>
-          <label htmlFor="dash-to" className="field-label">Đến ngày</label>
-          <input key={data?.range.to ?? to} id="dash-to" name="to" type="date" required defaultValue={data?.range.to ?? to} className="field w-44" />
-        </div>
-        <button type="submit" className="btn btn-primary">Áp dụng</button>
-        <Link href={retryHref} className="btn btn-secondary">Làm mới</Link>
-        {(from || to) && <Link href="/admin/dashboard" className="btn btn-quiet">30 ngày gần nhất</Link>}
-      </form>
-      <p className="field-hint mb-4 mt-0">Khoảng thời gian tối đa 366 ngày. Mặc định là 30 ngày gần nhất.</p>
 
       <FormErrors errors={rangeErrors} />
 
@@ -108,128 +111,131 @@ export default async function DashboardPage({ searchParams }: { searchParams: Se
   );
 }
 
+function Kpi({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="bg-card px-4 py-3">
+      <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
+      {children}
+    </div>
+  );
+}
+
 function DashboardBody({ data, retryHref }: { data: DashboardData; retryHref: string }) {
   const { users, sessions, sessionsPerDay, problems, feedback, reports } = data;
   const perDayTotal = isFailed(sessionsPerDay) ? 0 : sessionsPerDay.reduce((sum, row) => sum + row.count, 0);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
         Kỳ báo cáo từ <span className="num">{formatDay(data.range.from)}</span> đến{" "}
-        <span className="num">{formatDay(data.range.to)}</span> (<span className="num">{data.range.days}</span> ngày).
+        <span className="num">{formatDay(data.range.to)}</span> (<span className="num">{data.range.days}</span> ngày, tối đa 366 ngày).
         Cập nhật lúc <span className="num">{time.format(new Date(data.generatedAt))}</span>.
       </p>
 
       <section aria-label="Các chỉ số chính" className="panel grid gap-px overflow-hidden bg-border sm:grid-cols-2 lg:grid-cols-4">
-        <div className="bg-card p-4">
-          <h2 className="mb-2 text-sm font-medium text-muted-foreground">Tài khoản người dùng</h2>
+        <Kpi title="Tài khoản người dùng">
           {isFailed(users) ? (
             <RegionError retryHref={retryHref} />
           ) : (
             <>
-              <p className="num text-3xl font-semibold">{formatNumber(users.total)}</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                <span className="num">{formatNumber(users.active)}</span> đang hoạt động,{" "}
-                <span className="num">{formatNumber(users.locked)}</span> đã khóa
+              <p className="num mt-1 text-2xl font-semibold">{formatNumber(users.total)}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                <span className="num">{formatNumber(users.active)}</span> hoạt động, <span className="num">{formatNumber(users.locked)}</span> đã khóa
               </p>
-              <Link href="/admin/users" className="link mt-3 inline-block text-sm">Quản lý tài khoản</Link>
+              <Link href="/admin/users" className="link mt-2 inline-block text-sm">Quản lý tài khoản</Link>
             </>
           )}
-        </div>
+        </Kpi>
 
-        <div className="bg-card p-4">
-          <h2 className="mb-2 text-sm font-medium text-muted-foreground">Phiên đã thi trong kỳ</h2>
+        <Kpi title="Phiên đã thi trong kỳ">
           {isFailed(sessions) ? (
             <RegionError retryHref={retryHref} />
           ) : sessions.total === 0 ? (
-            <NoData />
+            <div className="mt-1"><NoData /></div>
           ) : (
             <>
-              <p className="num text-3xl font-semibold">{formatNumber(sessions.taken)}</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Phiên sẵn sàng (<span className="num">{formatNumber(sessions.byStatus.READY)}</span>) chưa bắt đầu nên không tính.
+              <p className="num mt-1 text-2xl font-semibold">{formatNumber(sessions.taken)}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                <span className="num">{formatNumber(sessions.byStatus.READY)}</span> phiên sẵn sàng chưa bắt đầu, không tính.
               </p>
             </>
           )}
-        </div>
+        </Kpi>
 
-        <div className="bg-card p-4">
-          <h2 className="mb-2 text-sm font-medium text-muted-foreground">Bài toán công khai</h2>
+        <Kpi title="Bài toán công khai">
           {isFailed(problems) ? (
             <RegionError retryHref={retryHref} />
           ) : (
             <>
-              <p className="num text-3xl font-semibold">{formatNumber(problems.published)}</p>
-              <p className="mt-1 text-sm text-muted-foreground">Bài toán người dùng đang thấy trong ngân hàng.</p>
-              <Link href="/admin/problems" className="link mt-3 inline-block text-sm">Quản lý bài toán</Link>
+              <p className="num mt-1 text-2xl font-semibold">{formatNumber(problems.published)}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">Người dùng đang thấy trong ngân hàng.</p>
+              <Link href="/admin/problems" className="link mt-2 inline-block text-sm">Quản lý bài toán</Link>
             </>
           )}
-        </div>
+        </Kpi>
 
-        <div className="bg-card p-4">
-          <h2 className="mb-2 text-sm font-medium text-muted-foreground">Phản hồi chờ xử lý</h2>
+        <Kpi title="Phản hồi chờ xử lý">
           {isFailed(feedback) ? (
             <RegionError retryHref={retryHref} />
           ) : (
             <>
-              <p className="num text-3xl font-semibold">{formatNumber(feedback.awaiting)}</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                <span className="num">{formatNumber(feedback.open)}</span> mới tiếp nhận,{" "}
-                <span className="num">{formatNumber(feedback.inProgress)}</span> đang xử lý
+              <p className="num mt-1 text-2xl font-semibold">{formatNumber(feedback.awaiting)}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                <span className="num">{formatNumber(feedback.open)}</span> mới, <span className="num">{formatNumber(feedback.inProgress)}</span> đang xử lý
               </p>
-              <Link href="/admin/feedback" className="link mt-3 inline-block text-sm">Xử lý phản hồi</Link>
+              <Link href="/admin/feedback" className="link mt-2 inline-block text-sm">Xử lý phản hồi</Link>
             </>
           )}
-        </div>
+        </Kpi>
       </section>
 
-      <section aria-labelledby="per-day-title">
-        <RegionHeading id="per-day-title" title="Phiên đã thi theo ngày" />
-        {isFailed(sessionsPerDay) ? (
-          <RegionError retryHref={retryHref} />
-        ) : perDayTotal === 0 ? (
-          <div className="panel p-5"><NoData /></div>
-        ) : (
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <div className="panel p-4">
-              <BarChart
-                bars={sessionsPerDay.map((row) => ({ label: row.date.slice(5).split("-").reverse().join("/"), value: row.count }))}
-                summary={`Số phiên đã thi mỗi ngày từ ${formatDay(data.range.from)} đến ${formatDay(data.range.to)}, tổng ${perDayTotal} phiên. Bảng số liệu bên cạnh có đủ từng ngày.`}
-              />
-            </div>
-            <div className="panel max-h-72 overflow-auto">
-              <table className="data-table">
-                <caption>Số phiên đã thi theo từng ngày</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Ngày</th>
-                    <th scope="col" className="text-right">Số phiên</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {sessionsPerDay.map((row) => (
-                    <tr key={row.date}>
-                      <td className="num">{formatDay(row.date)}</td>
-                      <td className="num text-right">{formatNumber(row.count)}</td>
+      <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <section className="panel p-4" aria-labelledby="per-day-title">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="per-day-title" className="font-semibold">Phiên đã thi theo ngày</h2>
+            {!isFailed(sessionsPerDay) && perDayTotal > 0 && (
+              <ListDialog bare title="Số phiên theo từng ngày" count={sessionsPerDay.length} buttonLabel="Xem số liệu từng ngày">
+                <table className="data-table [&_th]:sticky [&_th]:top-0">
+                  <caption>Số phiên đã thi theo từng ngày</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Ngày</th>
+                      <th scope="col" className="text-right">Số phiên</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {sessionsPerDay.map((row) => (
+                      <tr key={row.date}>
+                        <td className="num">{formatDay(row.date)}</td>
+                        <td className="num text-right">{formatNumber(row.count)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </ListDialog>
+            )}
           </div>
-        )}
-      </section>
-
-      <div className="grid items-start gap-8 lg:grid-cols-2">
-        <section aria-labelledby="sessions-title">
-          <RegionHeading id="sessions-title" title="Phiên theo trạng thái" />
-          {isFailed(sessions) ? (
-            <RegionError retryHref={retryHref} />
-          ) : sessions.total === 0 ? (
-            <div className="panel p-5"><NoData /></div>
+          {isFailed(sessionsPerDay) ? (
+            <div className="mt-3"><RegionError retryHref={retryHref} /></div>
+          ) : perDayTotal === 0 ? (
+            <div className="mt-3"><NoData /></div>
           ) : (
-            <div className="panel overflow-x-auto">
-              <table className="data-table">
+            <BarChart
+              bars={sessionsPerDay.map((row) => ({ label: row.date.slice(5).split("-").reverse().join("/"), value: row.count }))}
+              summary={`Số phiên đã thi mỗi ngày từ ${formatDay(data.range.from)} đến ${formatDay(data.range.to)}, tổng ${perDayTotal} phiên. Bảng số liệu có đủ từng ngày.`}
+            />
+          )}
+        </section>
+
+        <section className="panel" aria-labelledby="sessions-title">
+          <h2 id="sessions-title" className="px-4 pt-4 font-semibold">Phiên theo trạng thái</h2>
+          {isFailed(sessions) ? (
+            <div className="p-4"><RegionError retryHref={retryHref} /></div>
+          ) : sessions.total === 0 ? (
+            <div className="p-4"><NoData /></div>
+          ) : (
+            <div className="mt-2 overflow-x-auto">
+              <table className="data-table [&_td]:py-2.5 [&_th]:py-2.5">
                 <caption>Số phiên tạo trong kỳ theo trạng thái</caption>
                 <thead>
                   <tr>
@@ -251,50 +257,56 @@ function DashboardBody({ data, retryHref }: { data: DashboardData; retryHref: st
             </div>
           )}
         </section>
-
-        <section aria-labelledby="reports-title">
-          <RegionHeading id="reports-title" title="Báo cáo đánh giá" />
-          {isFailed(reports) ? (
-            <RegionError retryHref={retryHref} />
-          ) : reports.total === 0 ? (
-            <div className="panel p-5"><NoData /></div>
-          ) : (
-            <div className="panel">
-              <div className="overflow-x-auto">
-                <table className="data-table">
-                  <caption>Số báo cáo đánh giá tạo trong kỳ theo trạng thái</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Trạng thái</th>
-                      <th scope="col" className="text-right">Số báo cáo</th>
-                      <th scope="col" className="text-right">Tỷ lệ</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(Object.keys(reportStatusLabels) as (keyof typeof reportStatusLabels)[]).map((key) => (
-                      <tr key={key}>
-                        <td>{reportStatusLabels[key]}</td>
-                        <td className="num text-right">{formatNumber(reports.byStatus[key])}</td>
-                        <td className="num text-right">{Math.round((reports.byStatus[key] / reports.total) * 100)}%</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="border-t border-border px-4 py-3 text-sm">
-                {reports.averageScore === null ? (
-                  <p className="text-muted-foreground">Chưa có báo cáo nào có điểm trong kỳ nên chưa tính điểm trung bình.</p>
-                ) : (
-                  <p>
-                    Điểm trung bình <span className="num font-medium">{reports.averageScore.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}</span>
-                    /100, tính trên <span className="num">{formatNumber(reports.scoredCount)}</span> báo cáo đã có điểm. Báo cáo thất bại không bị tính là 0 điểm.
-                  </p>
-                )}
-              </div>
-            </div>
-          )}
-        </section>
       </div>
+
+      <section className="panel" aria-labelledby="reports-title">
+        <h2 id="reports-title" className="px-4 pt-4 font-semibold">Báo cáo đánh giá</h2>
+        {isFailed(reports) ? (
+          <div className="p-4"><RegionError retryHref={retryHref} /></div>
+        ) : reports.total === 0 ? (
+          <div className="p-4"><NoData /></div>
+        ) : (
+          <div className="mt-2 grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <div className="overflow-x-auto">
+              <table className="data-table [&_td]:py-2 [&_th]:py-2">
+                <caption>Số báo cáo đánh giá tạo trong kỳ theo trạng thái</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col" className="text-right">Số báo cáo</th>
+                    <th scope="col" className="text-right">Tỷ lệ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(Object.keys(reportStatusLabels) as (keyof typeof reportStatusLabels)[]).map((key) => (
+                    <tr key={key}>
+                      <td>{reportStatusLabels[key]}</td>
+                      <td className="num text-right">{formatNumber(reports.byStatus[key])}</td>
+                      <td className="num text-right">{Math.round((reports.byStatus[key] / reports.total) * 100)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="flex flex-col justify-center gap-1 border-t border-border p-4 text-sm md:border-l md:border-t-0">
+              {reports.averageScore === null ? (
+                <p className="text-muted-foreground">Chưa có báo cáo nào có điểm trong kỳ nên chưa tính điểm trung bình.</p>
+              ) : (
+                <>
+                  <p className="text-muted-foreground">Điểm trung bình</p>
+                  <p className="num text-3xl font-semibold">
+                    {reports.averageScore.toLocaleString("vi-VN", { maximumFractionDigits: 1 })}
+                    <span className="text-base font-normal text-muted-foreground">/100</span>
+                  </p>
+                  <p className="text-muted-foreground">
+                    Tính trên <span className="num">{formatNumber(reports.scoredCount)}</span> báo cáo đã có điểm. Báo cáo thất bại không bị tính là 0 điểm.
+                  </p>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

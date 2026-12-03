@@ -18,12 +18,3 @@ export function RegionError({ retryHref }: { retryHref: string }) {
 export function NoData() {
   return <p className="text-sm text-muted-foreground">Chưa có dữ liệu trong kỳ</p>;
 }
-
-/** Heading of a dashboard section. */
-export function RegionHeading({ id, title }: { id: string; title: string }) {
-  return (
-    <h2 id={id} className="mb-3 text-lg font-semibold">
-      {title}
-    </h2>
-  );
-}
