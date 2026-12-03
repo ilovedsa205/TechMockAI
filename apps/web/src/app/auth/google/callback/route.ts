@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
       response.headers.set('Referrer-Policy', 'no-referrer');
       return response;
     }
-    const result = await api<{accessToken: string; expiresAt: string; user: {role: string}}>('/auth/google/login', { method: 'POST', body });
+    const result = await api<{accessToken: string; expiresAt: string; user: {role: string}}>(flow.mode === 'register' ? '/auth/google/register' : '/auth/google/login', { method: 'POST', body });
     await setSessionCookie(result.accessToken, new Date(result.expiresAt));
     const response = NextResponse.redirect(new URL(result.user.role === 'ADMIN' ? '/admin/dashboard' : '/interview', config.redirectUri.origin));
     response.headers.set('Cache-Control', 'no-store');

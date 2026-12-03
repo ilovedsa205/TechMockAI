@@ -1,6 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
-export type GoogleMode = "login" | "link" | "reset";
+export type GoogleMode = "login" | "register" | "link" | "reset";
 export type GoogleConfig = { clientId: string; redirectUri: URL };
 export const FLOW_MAX_AGE = 600; // seconds
 const TOKEN = /^[A-Za-z0-9_-]{43}$/;
@@ -57,7 +57,7 @@ export function readGoogleFlow(cookie: string | undefined) {
   if (!cookie || cookie.length > 200) return null;
   const fields = cookie.split(".");
   const [mode, issued, binding, nonce, codeVerifier] = fields;
-  if (fields.length !== 5 || (mode !== "login" && mode !== "link" && mode !== "reset") || !/^\d{13}$/.test(issued) ||
+  if (fields.length !== 5 || (mode !== "login" && mode !== "register" && mode !== "link" && mode !== "reset") || !/^\d{13}$/.test(issued) ||
       !(TOKEN.test(binding) || (mode !== "link" && binding === "-")) || !TOKEN.test(nonce) || !TOKEN.test(codeVerifier)) return null;
   return { mode, issuedAt: Number(issued), binding, nonce, codeVerifier, state: stateFor(cookie) } as const;
 }

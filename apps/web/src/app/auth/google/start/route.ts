@@ -12,8 +12,8 @@ export async function GET(request: NextRequest) {
   if (request.headers.get('host') !== config.redirectUri.host) return new NextResponse('Hãy mở ứng dụng bằng đúng địa chỉ đã cấu hình.', { status: 400 });
   const user = await getOptionalUser();
   const requested = request.nextUrl.searchParams.get('mode');
-  const mode = requested === 'link' || requested === 'reset' ? requested : 'login';
-  if (mode === 'login' && user) return NextResponse.redirect(new URL(homeFor(user.role), origin));
+  const mode = requested === 'link' || requested === 'reset' || requested === 'register' ? requested : 'login';
+  if ((mode === 'login' || mode === 'register') && user) return NextResponse.redirect(new URL(homeFor(user.role), origin));
   if (mode === 'link' && (!user || user.role !== 'USER')) return NextResponse.redirect(new URL('/login', origin));
   const session = (await cookies()).get(SESSION_COOKIE)?.value;
   const flow = createGoogleFlow(config, mode, session);

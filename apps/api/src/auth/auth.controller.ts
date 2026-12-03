@@ -73,6 +73,15 @@ export class AuthController {
     return this.auth.googleLogin(dto);
   }
 
+  /** The register page's Google button: signs an existing account in, or creates the account when the e-mail is new. */
+  @Public()
+  @AuthRateLimit('register')
+  @Post('google/register')
+  @HttpCode(HttpStatus.OK)
+  googleRegister(@Body() dto: GoogleDto) {
+    return this.auth.googleLogin(dto, true);
+  }
+
   @AuthRateLimit('login')
   @Post('google/link')
   @HttpCode(HttpStatus.NO_CONTENT)

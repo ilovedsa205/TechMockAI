@@ -32,8 +32,11 @@ afterAll(async () => {
 });
 const http = () => request(app.getHttpServer());
 
-it('creates a passwordless user and reuses the stable Google identity', async () => {
-  const first = await request(app.getHttpServer()).post('/auth/google/login').send(dto).expect(200);
+it('refuses Google sign-in for an e-mail that is not registered, creates it only through Google register, then signs in', async () => {
+  await request(app.getHttpServer()).post('/auth/google/login').send(dto).expect(404);
+  expect(await prisma.account.count({ where: { email } })).toBe(0);
+
+  const first = await request(app.getHttpServer()).post('/auth/google/register').send(dto).expect(200);
   const second = await request(app.getHttpServer()).post('/auth/google/login').send(dto).expect(200);
   expect(second.body.user.id).toBe(first.body.user.id);
   const account = await prisma.account.findUniqueOrThrow({ where: { email } });
@@ -41,6 +44,7 @@ it('creates a passwordless user and reuses the stable Google identity', async ()
   await request(app.getHttpServer()).get('/auth/me').set('Authorization', `Bearer ${first.body.accessToken}`).expect(200);
   await prisma.account.update({ where: { id: account.id }, data: { status: 'LOCKED' } });
   await request(app.getHttpServer()).post('/auth/google/login').send(dto).expect(403);
+  await request(app.getHttpServer()).post('/auth/google/register').send(dto).expect(403);
 });
 it('signs a registered account with a verified e-mail in through Google at once, links it and keeps its password', async () => {
   const localEmail = `local-${id}@example.com`;

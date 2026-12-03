@@ -2,13 +2,16 @@ import { connection } from "next/server";
 
 import { isGoogleAuthConfigured } from "@/lib/google-auth";
 
-export async function GoogleSignIn() {
+/** Login only admits an account that is already registered; the register page's button may create one. */
+export async function GoogleSignIn({ mode = "login" }: { mode?: "login" | "register" }) {
   await connection();
   if (!isGoogleAuthConfigured()) return null;
 
   return (
     <div className="mb-5">
-      <a href="/auth/google/start" className="btn btn-secondary h-11 w-full">Tiếp tục với Google</a>
+      <a href={mode === "register" ? "/auth/google/start?mode=register" : "/auth/google/start"} className="btn btn-secondary h-11 w-full">
+        {mode === "register" ? "Đăng ký bằng Google" : "Đăng nhập bằng Google"}
+      </a>
       <div className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
         <span className="h-px flex-1 bg-border" />hoặc dùng email<span className="h-px flex-1 bg-border" />
       </div>

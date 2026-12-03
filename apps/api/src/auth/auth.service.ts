@@ -363,7 +363,8 @@ export class AuthService {
     };
   }
 
-  async googleLogin(dto: GoogleDto) {
+  /** Sign in with Google. An e-mail that is not registered is refused unless `allowSignUp` (the register page) creates it. */
+  async googleLogin(dto: GoogleDto, allowSignUp = false) {
     const identity = await this.google.verify(dto.code, dto.codeVerifier, dto.nonce);
     const token = randomBytes(32).toString('base64url');
     const expiresAt = new Date(Date.now() + this.sessionTtlMs);
@@ -393,6 +394,10 @@ export class AuthService {
               include: { userProfile: true },
             });
           } else {
+            if (!allowSignUp) {
+              throw new NotFoundException('Email Google này chưa đăng ký tài khoản TechMock AI. Hãy đăng ký trước.');
+            }
+
             account = await tx.account.create({
               data: { email: identity.email, googleSub: identity.sub, role: 'USER', userProfile: { create: { fullName: identity.name } } },
               include: { userProfile: true },

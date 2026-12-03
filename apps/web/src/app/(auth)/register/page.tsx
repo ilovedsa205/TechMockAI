@@ -13,7 +13,7 @@ export default function RegisterPage() {
       <p className="mt-2 text-sm text-muted-foreground">Dùng để luyện phỏng vấn, lưu lịch sử và xem tiến bộ của bạn.</p>
 
       <div className="mt-8">
-        <Suspense><GoogleSignIn /></Suspense>
+        <Suspense><GoogleSignIn mode="register" /></Suspense>
         <RegisterForm />
       </div>
 
