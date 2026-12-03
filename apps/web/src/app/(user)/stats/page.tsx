@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { RadarChart, TrendChart } from "@/components/app/charts";
+import { ListDialog } from "@/components/app/list-dialog";
 import { PageHeader } from "@/components/app/page-header";
 import { EmptyState, ErrorState } from "@/components/app/states";
 import { api, ApiError } from "@/lib/api";
@@ -148,16 +149,8 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
             />
           </section>
 
-          <details className="group panel">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-              <span className="font-medium">Lịch sử các phiên <span className="num text-sm font-normal text-muted-foreground">({stats.sessions.length})</span></span>
-              <span className="btn btn-secondary btn-sm">
-                <span className="group-open:hidden">Xem danh sách</span>
-                <span className="hidden group-open:inline">Ẩn danh sách</span>
-              </span>
-            </summary>
-            <div className="overflow-x-auto border-t border-border">
-            <table className="data-table">
+          <ListDialog title="Lịch sử các phiên" count={stats.sessions.length}>
+            <table className="data-table [&_th]:sticky [&_th]:top-0">
               <caption>Điểm từng phiên đã chấm</caption>
               <thead>
                 <tr>
@@ -180,8 +173,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
                 ))}
               </tbody>
             </table>
-            </div>
-          </details>
+          </ListDialog>
         </div>
 
         <section className="panel p-4" aria-labelledby="criteria-heading">

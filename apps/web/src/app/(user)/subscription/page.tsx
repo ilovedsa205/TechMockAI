@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { EmptyState, ErrorState } from "@/components/app/states";
+import { ListDialog } from "@/components/app/list-dialog";
 import { PageHeader } from "@/components/app/page-header";
 import { BuyPlanForm } from "@/features/subscription/buy-plan-form";
 import { formatDateTime, formatMoney, limitText, orderStatusLabel, orderStatusPill } from "@/features/subscription/labels";
@@ -100,13 +101,12 @@ export default async function SubscriptionPage() {
           )}
         </section>
 
-        <section aria-labelledby="order-history">
-          <h2 id="order-history" className="mb-4 font-semibold">Lịch sử đơn mua</h2>
+        <section aria-label="Lịch sử đơn mua">
           {orders.length === 0 ? (
-            <EmptyState title="Bạn chưa mua gói nào" description="Chọn một gói ở trên để bắt đầu." />
+            <p className="panel px-4 py-3 text-sm text-muted-foreground"><span className="font-medium text-foreground">Lịch sử đơn mua</span> · Bạn chưa mua gói nào.</p>
           ) : (
-            <div className="panel overflow-x-auto">
-              <table className="data-table">
+            <ListDialog title="Lịch sử đơn mua" count={orders.length}>
+              <table className="data-table [&_th]:sticky [&_th]:top-0">
                 <caption>Lịch sử đơn mua gói</caption>
                 <thead>
                   <tr>
@@ -132,7 +132,7 @@ export default async function SubscriptionPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ListDialog>
           )}
         </section>
       </div>
