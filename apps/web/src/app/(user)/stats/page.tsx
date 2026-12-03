@@ -156,7 +156,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
                 <span className="hidden group-open:inline">Ẩn danh sách</span>
               </span>
             </summary>
-            <div className="max-h-80 overflow-auto border-t border-border">
+            <div className="overflow-x-auto border-t border-border">
             <table className="data-table">
               <caption>Điểm từng phiên đã chấm</caption>
               <thead>
