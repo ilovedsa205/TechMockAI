@@ -20,15 +20,18 @@ export default async function SubscriptionPage() {
   let plans: ServicePlan[];
   let orders: PlanOrder[];
   let current: EntitlementSummary | null;
+  let inUse: string[];
   try {
-    const [catalog, mine, entitlement] = await Promise.all([
+    const [catalog, mine, entitlement, active] = await Promise.all([
       api<ServicePlan[]>("/public/plans"),
       api<PlanOrder[]>("/orders", { auth: true }),
       api<{ current: EntitlementSummary | null }>("/interview/entitlement", { auth: true }),
+      api<{ planIds: string[] }>("/orders/active-plans", { auth: true }),
     ]);
     plans = catalog;
     orders = mine;
     current = entitlement.current;
+    inUse = active.planIds;
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) redirect("/login");
     return <ErrorState message="Không tải được danh sách gói. Vui lòng thử lại." />;
@@ -85,6 +88,8 @@ export default async function SubscriptionPage() {
                   <div className="mt-auto">
                     {plan.isDefault || Number(plan.publishedPrice) <= 0 ? (
                       <p className="mt-6 text-sm text-muted-foreground">Gói mặc định, được cấp khi đăng ký tài khoản.</p>
+                    ) : inUse.includes(plan.id) ? (
+                      <p role="status" className="mt-6 rounded-md bg-success-soft px-4 py-2.5 text-center text-sm font-medium text-success">Đang sử dụng. Mua lại khi hết hạn hoặc hết lượt.</p>
                     ) : (
                       <BuyPlanForm planId={plan.id} planName={plan.name} />
                     )}

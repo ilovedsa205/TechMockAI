@@ -8,16 +8,16 @@ import { PasswordInput } from "@/features/auth/password-input";
 
 const initialState: FormState = {};
 
-/** Shared by the user profile and the admin account page. The result slot has a fixed height so the page does not jump. */
+/** Shared by the user profile and the admin account page. The result sits under the button, so nothing above it moves. */
 export function ChangePasswordForm() {
   const [state, action, pending] = useActionState(changePasswordAction, initialState);
 
   return (
-    <form action={action} className="panel p-5" aria-labelledby="change-password-heading">
+    <form action={action} className="panel p-4" aria-labelledby="change-password-heading">
       <h2 id="change-password-heading" className="font-semibold">Đổi mật khẩu</h2>
       <p className="mt-1 text-sm text-muted-foreground">Nhập mật khẩu hiện tại để xác nhận. Sau khi đổi, các thiết bị khác sẽ bị đăng xuất.</p>
 
-      <fieldset disabled={pending} className="mt-4 space-y-4 disabled:opacity-70">
+      <fieldset disabled={pending} className="mt-3 space-y-3 disabled:opacity-70">
         <div>
           <label htmlFor="currentPassword" className="field-label">Mật khẩu hiện tại</label>
           <PasswordInput name="currentPassword" autoComplete="current-password" />
@@ -33,16 +33,16 @@ export function ChangePasswordForm() {
         </div>
       </fieldset>
 
-      <div className="mt-4 min-h-12" aria-live="polite">
+      <button type="submit" disabled={pending} className="btn btn-primary mt-4">
+        {pending ? "Đang lưu..." : "Đổi mật khẩu"}
+      </button>
+
+      <div className="mt-3 empty:hidden" aria-live="polite">
         <FormErrors errors={state.errors} />
         {state.notice && !state.errors && (
           <p role="status" className="rounded-md bg-success-soft px-4 py-3 text-sm text-success">{state.notice}</p>
         )}
       </div>
-
-      <button type="submit" disabled={pending} className="btn btn-primary">
-        {pending ? "Đang lưu..." : "Đổi mật khẩu"}
-      </button>
     </form>
   );
 }

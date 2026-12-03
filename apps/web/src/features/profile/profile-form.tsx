@@ -36,7 +36,7 @@ function ProfileFields({ state, profile, positions, action, pending }: {
   const currentPosition = profile.desiredPosition;
 
   return (
-    <form action={action} className="panel space-y-5 p-5">
+    <form action={action} className="panel space-y-4 p-4">
       <h2 className="font-semibold">Thông tin ứng tuyển</h2>
       {!cancelled && <FormErrors errors={state.errors} />}
       {state.saved && !cancelled && (
@@ -44,7 +44,7 @@ function ProfileFields({ state, profile, positions, action, pending }: {
           Đã lưu hồ sơ thành công.
         </p>
       )}
-      <fieldset disabled={pending} className="space-y-5 disabled:opacity-70">
+      <fieldset disabled={pending} className="grid gap-3 disabled:opacity-70 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className="field-label">Họ và tên</label>
           <input id="fullName" name="fullName" autoComplete="name" required maxLength={150} value={values.fullName} onChange={(event) => update("fullName", event.target.value)} className="field" />
@@ -53,7 +53,7 @@ function ProfileFields({ state, profile, positions, action, pending }: {
           <label htmlFor="phone" className="field-label">Số điện thoại</label>
           <input id="phone" name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={(event) => update("phone", event.target.value)} className="field" />
         </div>
-        <div>
+        <div className="sm:col-span-2">
           <label htmlFor="desiredPositionId" className="field-label">Vị trí mong muốn</label>
           <select id="desiredPositionId" name="desiredPositionId" value={values.desiredPositionId} onChange={(event) => update("desiredPositionId", event.target.value)} className="field">
             <option value="">Chưa chọn vị trí</option>
@@ -61,9 +61,9 @@ function ProfileFields({ state, profile, positions, action, pending }: {
             {positions.map((position) => <option key={position.id} value={position.id}>{position.name}</option>)}
           </select>
         </div>
-        <div>
+        <div className="sm:col-span-2">
           <label htmlFor="skills" className="field-label">Kỹ năng</label>
-          <textarea id="skills" name="skills" rows={5} maxLength={2000} value={values.skills} onChange={(event) => update("skills", event.target.value)} className="field" />
+          <textarea id="skills" name="skills" rows={3} maxLength={2000} value={values.skills} onChange={(event) => update("skills", event.target.value)} className="field" />
           <p className="field-hint">Để trống để xóa số điện thoại, kỹ năng hoặc vị trí mong muốn.</p>
         </div>
       </fieldset>

@@ -49,12 +49,12 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader title="Hồ sơ cá nhân" description="Cập nhật hồ sơ ứng tuyển, xem gói phỏng vấn và quản lý bảo mật tài khoản." />
+      <PageHeader title="Hồ sơ cá nhân" />
 
-      <section aria-label="Thông tin tài khoản" className="panel mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 px-5 py-4">
-        <span aria-hidden="true" className="avatar size-12 text-lg">{(name || profile.account.email).charAt(0).toUpperCase()}</span>
+      <section aria-label="Thông tin tài khoản" className="panel mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+        <span aria-hidden="true" className="avatar size-10 text-base">{(name || profile.account.email).charAt(0).toUpperCase()}</span>
         <div className="min-w-0 flex-1">
-          <p className="wrap-break-word text-lg font-semibold tracking-tight">{name || "Chưa có tên hiển thị"}</p>
+          <p className="wrap-break-word font-semibold tracking-tight">{name || "Chưa có tên hiển thị"}</p>
           <p className="wrap-break-word text-sm text-muted-foreground">{profile.account.email}</p>
         </div>
         <p className="text-sm text-muted-foreground">
@@ -62,7 +62,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         </p>
       </section>
 
-      <nav aria-label="Các mục hồ sơ" className="mb-6 overflow-x-auto border-b border-border">
+      <nav aria-label="Các mục hồ sơ" className="mb-4 overflow-x-auto border-b border-border">
         <ul className="flex min-w-max gap-1">
           {TABS.map((tab) => (
             <li key={tab.key}>
@@ -80,7 +80,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         </ul>
       </nav>
 
-      <div className="max-w-2xl space-y-5">
+      <div className={active === "bao-mat" ? "grid items-start gap-4 lg:grid-cols-2" : "max-w-2xl space-y-4"}>
         {active === "thong-tin" && <ProfileForm profile={profile} positions={positions} />}
 
         {active === "goi" && (
@@ -91,7 +91,9 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
 
         {active === "bao-mat" && (
           <>
-            <GoogleNotice result={params.google} linking />
+            <div className="empty:hidden lg:col-span-2"><GoogleNotice result={params.google} linking /></div>
+            <ChangePasswordForm />
+            <div className="space-y-4">
             {(profile.account.googleLinked || isGoogleAuthConfigured()) && (
               <section className="panel p-5" aria-labelledby="google-account-heading">
                 <h2 id="google-account-heading" className="font-semibold">Đăng nhập bằng Google</h2>
@@ -105,8 +107,8 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
                 )}
               </section>
             )}
-            <ChangePasswordForm />
-            <CloseAccountForm email={profile.account.email} hasPassword={profile.account.hasPassword} />
+              <CloseAccountForm email={profile.account.email} hasPassword={profile.account.hasPassword} />
+            </div>
           </>
         )}
       </div>

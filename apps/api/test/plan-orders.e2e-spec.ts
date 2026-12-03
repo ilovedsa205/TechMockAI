@@ -15,8 +15,10 @@ describe('Mua gói bằng QR (UC33) và danh sách đơn của quản trị viê
   let buyerId: string;
   let buyerToken: string;
   let otherToken: string;
+  let otherId: string;
   let paidPlanId: string;
   let secondPlanId: string;
+  let thirdPlanId: string;
   let freePlanId: string;
   let hiddenPlanId: string;
   const run = randomUUID();
@@ -82,8 +84,10 @@ describe('Mua gói bằng QR (UC33) và danh sách đơn của quản trị viê
     buyerId = buyer.id;
     buyerToken = buyer.token;
     otherToken = other.token;
+    otherId = other.id;
     paidPlanId = await plan('PRO', { price: '99000' });
     secondPlanId = await plan('PLUS', { price: '149000' });
+    thirdPlanId = await plan('MAX', { price: '199000' });
     freePlanId = (await db.servicePlan.findFirstOrThrow({ where: { isDefault: true }, select: { id: true } })).id;
     hiddenPlanId = await plan('HIDDEN', { price: '50000', isPublic: false });
   });
@@ -238,7 +242,7 @@ describe('Mua gói bằng QR (UC33) và danh sách đơn của quản trị viê
   });
 
   it('người khác không xem, tạo QR hay hủy được đơn của bạn', async () => {
-    const { orderId } = await openQr(paidPlanId);
+    const { orderId } = await openQr(thirdPlanId);
 
     await order(otherToken, orderId).expect(404);
     await startPayment(otherToken, orderId).expect(404);
@@ -248,7 +252,7 @@ describe('Mua gói bằng QR (UC33) và danh sách đơn của quản trị viê
   });
 
   it('mã QR quá hạn không thanh toán được, đơn vẫn chờ và có thể lấy mã mới', async () => {
-    const { orderId, paymentId } = await openQr(paidPlanId);
+    const { orderId, paymentId } = await openQr(thirdPlanId);
 
     await db.$executeRaw`UPDATE "giao_dich_thanh_toan" SET "het_han_at" = clock_timestamp() - interval '1 minute', "created_at" = clock_timestamp() - interval '11 minutes' WHERE id = ${paymentId}::uuid`;
 
@@ -261,7 +265,7 @@ describe('Mua gói bằng QR (UC33) và danh sách đơn của quản trị viê
   });
 
   it('đơn quá hạn giữ chỗ bị hủy và không tạo QR được', async () => {
-    const { orderId } = await openQr(paidPlanId);
+    const { orderId } = await openQr(thirdPlanId);
 
     await db.$executeRaw`UPDATE "don_mua_goi" SET "het_han_at" = clock_timestamp() - interval '1 minute', "created_at" = clock_timestamp() - interval '31 minutes' WHERE id = ${orderId}::uuid`;
     await startPayment(buyerToken, orderId).expect(409);
@@ -269,23 +273,23 @@ describe('Mua gói bằng QR (UC33) và danh sách đơn của quản trị viê
   });
 
   it('gói đổi giá hoặc ngừng bán sau khi tạo đơn thì đơn bị hủy, kể cả khi mã QR đã hiện', async () => {
-    const priced = (await create(buyerToken, paidPlanId).expect(201)).body;
+    const priced = (await create(buyerToken, thirdPlanId).expect(201)).body;
 
-    await db.servicePlan.update({ where: { id: paidPlanId }, data: { publishedPrice: '120000' } });
+    await db.servicePlan.update({ where: { id: thirdPlanId }, data: { publishedPrice: '120000' } });
     await startPayment(buyerToken, priced.id).expect(409);
     expect((await order(buyerToken, priced.id).expect(200)).body.status).toBe('CANCELLED');
 
-    const { orderId, paymentId } = await openQr(paidPlanId);
+    const { orderId, paymentId } = await openQr(thirdPlanId);
 
     expect(Number((await order(buyerToken, orderId).expect(200)).body.amount)).toBe(120000);
-    await db.servicePlan.update({ where: { id: paidPlanId }, data: { isActive: false } });
+    await db.servicePlan.update({ where: { id: thirdPlanId }, data: { isActive: false } });
 
     const result = (await bankApp(paymentId, 'APPROVE').expect(200)).body;
 
     expect(result.status).toBe('FAILED');
     expect((await order(buyerToken, orderId).expect(200)).body).toMatchObject({ status: 'CANCELLED', entitlement: null });
-    await create(buyerToken, paidPlanId).expect(409);
-    await db.servicePlan.update({ where: { id: paidPlanId }, data: { isActive: true, publishedPrice: '99000' } });
+    await create(buyerToken, thirdPlanId).expect(409);
+    await db.servicePlan.update({ where: { id: thirdPlanId }, data: { isActive: true, publishedPrice: '199000' } });
   });
 
   it('hai lần xác nhận đồng thời chỉ tạo một kỳ quyền', async () => {
@@ -329,11 +333,26 @@ describe('Mua gói bằng QR (UC33) và danh sách đơn của quản trị viê
     await expect(insertOrder('PAID')).rejects.toThrow();
     await expect(insertOrder('REFUNDED')).rejects.toThrow();
 
-    const { orderId } = await openQr(paidPlanId);
+    const { orderId } = await openQr(thirdPlanId);
     const insertPayment = () => db.$executeRaw`
       INSERT INTO "giao_dich_thanh_toan" ("don_id", "so_tien", "het_han_at") VALUES (${orderId}::uuid, 1000, clock_timestamp() + interval '1 hour')`;
 
     await expect(insertPayment()).rejects.toThrow();
     await cancel(buyerToken, orderId).expect(200);
+  });
+
+  it('không bán lại gói đang dùng còn lượt; gói hết hạn hoặc hết lượt thì mua lại được', async () => {
+    await create(buyerToken, paidPlanId).expect(409);
+    expect((await http().get('/orders/active-plans').set(as(buyerToken)).expect(200)).body.planIds).toContain(paidPlanId);
+
+    // `other` once had this plan: one period has ended and one has no turns left, so both are spent.
+    await db.userEntitlement.create({ data: { userProfileId: otherId, servicePlanId: paidPlanId, startsAt: new Date(Date.now() - 3 * day), endsAt: new Date(Date.now() - day), sessionLimit: 5, hintLimit: 1 } });
+    await db.userEntitlement.create({ data: { userProfileId: otherId, servicePlanId: paidPlanId, startsAt: new Date(Date.now() - day), endsAt: null, sessionLimit: 0, hintLimit: 1 } });
+    expect((await http().get('/orders/active-plans').set(as(otherToken)).expect(200)).body.planIds).toEqual([]);
+
+    const again = (await create(otherToken, paidPlanId).expect(201)).body;
+
+    await cancel(otherToken, again.id).expect(200);
+    await http().get('/orders/active-plans').expect(401);
   });
 });

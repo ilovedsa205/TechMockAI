@@ -21,6 +21,12 @@ export class OrdersController {
     return this.orders.list(user.accountId);
   }
 
+  /** Declared before `:id` so it is not read as an order id. */
+  @Get('active-plans')
+  activePlans(@CurrentUser() user: AuthenticatedUser) {
+    return this.orders.activePlans(user.accountId);
+  }
+
   @Get(':id')
   get(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {
     return this.orders.get(user.accountId, id);

@@ -56,6 +56,10 @@ export class OrdersService {
         throw new ConflictException('Gói này hiện không được bán. Hãy chọn gói khác.');
       }
 
+      if ((await this.inUsePlanIds(tx, userId)).includes(plan.id)) {
+        throw new ConflictException('Bạn đang dùng gói này và vẫn còn lượt. Hãy mua lại khi gói hết hạn hoặc hết lượt.');
+      }
+
       const now = new Date();
 
       await tx.planOrder.updateMany({
@@ -77,6 +81,21 @@ export class OrdersService {
     });
 
     return this.present(order);
+  }
+
+  /** Plans the user is using right now: a period that has started, has not ended and still has interview turns left. */
+  async activePlans(userId: string) {
+    return { planIds: await this.inUsePlanIds(this.prisma, userId) };
+  }
+
+  private async inUsePlanIds(db: PrismaService | Prisma.TransactionClient, userId: string) {
+    const now = new Date();
+    const periods = await db.userEntitlement.findMany({
+      where: { userProfileId: userId, startsAt: { lte: now }, OR: [{ endsAt: null }, { endsAt: { gt: now } }] },
+      select: { servicePlanId: true, sessionLimit: true, _count: { select: { interviewUsages: true } } },
+    });
+
+    return [...new Set(periods.filter((row) => row.sessionLimit === null || row._count.interviewUsages < row.sessionLimit).map((row) => row.servicePlanId))];
   }
 
   async list(userId: string) {

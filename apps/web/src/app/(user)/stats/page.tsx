@@ -50,18 +50,18 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   }
 
   const filterForm = (
-    <form method="get" action="/stats" className="panel flex flex-wrap items-end gap-4 p-4" aria-label="Bộ lọc thống kê">
+    <form method="get" action="/stats" className="panel flex flex-wrap items-end gap-3 p-3" aria-label="Bộ lọc thống kê">
       <label className="grid gap-1 text-sm">
         Từ ngày
-        <input type="date" name="from" defaultValue={filters.from} className="field" />
+        <input type="date" name="from" defaultValue={filters.from} className="field h-9" />
       </label>
       <label className="grid gap-1 text-sm">
         Đến ngày
-        <input type="date" name="to" defaultValue={filters.to} className="field" />
+        <input type="date" name="to" defaultValue={filters.to} className="field h-9" />
       </label>
       <label className="grid gap-1 text-sm">
         Chủ đề
-        <select name="topicId" defaultValue={filters.topicId} className="field">
+        <select name="topicId" defaultValue={filters.topicId} className="field h-9">
           <option value="">Tất cả chủ đề</option>
           {topics.map((topic) => (
             <option key={topic.id} value={topic.id}>{topic.name}</option>
@@ -70,7 +70,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
       </label>
       <label className="grid gap-1 text-sm">
         Độ khó
-        <select name="difficulty" defaultValue={filters.difficulty} className="field">
+        <select name="difficulty" defaultValue={filters.difficulty} className="field h-9">
           <option value="">Tất cả</option>
           <option value="EASY">Dễ</option>
           <option value="MEDIUM">Trung bình</option>
@@ -78,15 +78,15 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
         </select>
       </label>
       <div className="flex gap-2">
-        <button type="submit" className="btn btn-primary">Áp dụng</button>
-        {filtered && <Link href="/stats" className="btn btn-secondary">Xóa bộ lọc</Link>}
+        <button type="submit" className="btn btn-primary h-9">Áp dụng</button>
+        {filtered && <Link href="/stats" className="btn btn-secondary h-9">Xóa bộ lọc</Link>}
       </div>
     </form>
   );
 
   if (stats.count === 0) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-4">
         <PageHeader title="Thống kê năng lực" />
         {filterForm}
         {filtered ? (
@@ -109,10 +109,8 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
   const weakest = [...stats.criterionAverages].sort((a, b) => a.percent - b.percent)[0];
 
   return (
-    <div className="space-y-8">
-      <PageHeader title="Thống kê năng lực" description="Tính từ các phiên đã kết thúc và được chấm điểm thành công." />
-
-      {filterForm}
+    <div className="space-y-4">
+      <PageHeader title="Thống kê năng lực" actions={filterForm} />
 
       {stats.rubricVersions.length > 1 && (
         <p role="note" className="panel border-warning/40 p-4 text-sm">
@@ -121,35 +119,68 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
         </p>
       )}
 
-      <dl className="panel grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="p-5">
+      <dl className="panel grid divide-y divide-border sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div className="px-4 py-2.5">
           <dt className="text-sm text-muted-foreground">Số phiên đã chấm</dt>
-          <dd className="num mt-1 text-3xl font-semibold">{stats.count}</dd>
+          <dd className="num mt-0.5 text-2xl font-semibold">{stats.count}</dd>
         </div>
-        <div className="p-5">
+        <div className="px-4 py-2.5">
           <dt className="text-sm text-muted-foreground">Điểm trung bình</dt>
-          <dd className="num mt-1 text-3xl font-semibold">{stats.averageScore?.toFixed(1)}</dd>
+          <dd className="num mt-0.5 text-2xl font-semibold">{stats.averageScore?.toFixed(1)}</dd>
         </div>
-        <div className="p-5">
+        <div className="px-4 py-2.5">
           <dt className="text-sm text-muted-foreground">Điểm cao nhất</dt>
-          <dd className="num mt-1 text-3xl font-semibold">{stats.bestScore?.toFixed(1)}</dd>
+          <dd className="num mt-0.5 text-2xl font-semibold">{stats.bestScore?.toFixed(1)}</dd>
+        </div>
+        <div className="min-w-0 px-4 py-2.5">
+          <dt className="text-sm text-muted-foreground">Cần luyện nhiều nhất</dt>
+          <dd className="mt-1 truncate font-semibold" title={weakest?.name}>{weakest ? `${weakest.name} (${weakest.percent.toFixed(0)}%)` : "—"}</dd>
         </div>
       </dl>
 
-      <section className="grid items-start gap-6 lg:grid-cols-2">
-        <div className="panel p-5">
-          <h2 className="font-medium">Điểm qua từng phiên</h2>
-          <TrendChart
-            label="Biểu đồ điểm tổng theo thời gian"
-            points={stats.sessions.map((session) => ({ label: shortDate.format(new Date(session.completedAt)), value: session.totalScore }))}
-          />
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)]">
+        <div className="min-w-0 space-y-4">
+          <section className="panel p-4" aria-labelledby="trend-heading">
+            <h2 id="trend-heading" className="font-medium">Điểm qua từng phiên</h2>
+            <TrendChart
+              label="Biểu đồ điểm tổng theo thời gian"
+              points={stats.sessions.map((session) => ({ label: shortDate.format(new Date(session.completedAt)), value: session.totalScore }))}
+            />
+          </section>
+
+          <div className="panel max-h-80 overflow-auto">
+            <table className="data-table">
+              <caption>Điểm từng phiên đã chấm</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Ngày</th>
+                  <th scope="col">Chủ đề</th>
+                  <th scope="col">Vị trí</th>
+                  <th scope="col" className="text-right">Điểm</th>
+                  <th scope="col"><span className="sr-only">Báo cáo</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...stats.sessions].reverse().map((session) => (
+                  <tr key={session.sessionId}>
+                    <td className="num whitespace-nowrap">{longDate.format(new Date(session.completedAt))}</td>
+                    <td className="font-medium">{session.topic}</td>
+                    <td>{session.position}</td>
+                    <td className="num text-right">{session.totalScore.toFixed(1)}</td>
+                    <td className="text-right"><Link href={`/interview/${session.sessionId}/report`} className="link">Báo cáo</Link></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div className="panel p-5">
-          <h2 className="font-medium">Trung bình theo tiêu chí</h2>
+
+        <section className="panel p-4" aria-labelledby="criteria-heading">
+          <h2 id="criteria-heading" className="font-medium">Trung bình theo tiêu chí</h2>
           <div className="mt-2 flex justify-center">
             <RadarChart label="Biểu đồ radar điểm trung bình theo tiêu chí" axes={stats.criterionAverages.map((item) => ({ label: item.name, value: item.percent }))} />
           </div>
-          <table className="data-table mt-3">
+          <table className="data-table mt-2 [&_td]:py-1.5 [&_th]:py-2">
             <caption className="sr-only">Điểm trung bình theo từng tiêu chí</caption>
             <thead>
               <tr>
@@ -166,34 +197,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
               ))}
             </tbody>
           </table>
-          {weakest && <p className="mt-2 text-sm text-muted-foreground">Tiêu chí cần luyện nhiều nhất: {weakest.name} ({weakest.percent.toFixed(0)}%).</p>}
-        </div>
-      </section>
-
-      <div className="panel overflow-x-auto">
-        <table className="data-table">
-          <caption>Điểm từng phiên đã chấm</caption>
-          <thead>
-            <tr>
-              <th scope="col">Ngày</th>
-              <th scope="col">Chủ đề</th>
-              <th scope="col">Vị trí</th>
-              <th scope="col" className="text-right">Điểm</th>
-              <th scope="col"><span className="sr-only">Báo cáo</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {[...stats.sessions].reverse().map((session) => (
-              <tr key={session.sessionId}>
-                <td className="num whitespace-nowrap">{longDate.format(new Date(session.completedAt))}</td>
-                <td className="font-medium">{session.topic}</td>
-                <td>{session.position}</td>
-                <td className="num text-right">{session.totalScore.toFixed(1)}</td>
-                <td className="text-right"><Link href={`/interview/${session.sessionId}/report`} className="link">Báo cáo</Link></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        </section>
       </div>
     </div>
   );
