@@ -1,0 +1,220 @@
+import { entry as E, type KnowledgeEntry } from './types.js';
+
+export const knowledge: KnowledgeEntry[] = [
+  E('EASY', 'Bạn hãy giới thiệu ngắn gọn về bản thân trong khoảng hai phút.',
+    [
+      ['Mở đầu bằng vai trò hiện tại và số năm kinh nghiệm hoặc nền tảng học tập, nói gọn và đúng trọng tâm', ['hiện tại tôi', 'hiện đang', 'năm kinh nghiệm', 'vai trò', 'tốt nghiệp', 'đang làm']],
+      ['Nêu công nghệ và lĩnh vực chuyên môn chính, gắn với vị trí đang ứng tuyển', ['công nghệ chính', 'chuyên môn', 'tech stack', 'stack', 'phù hợp với vị trí', 'ngăn xếp']],
+      ['Đưa một hai thành tựu cụ thể, có kết quả đo được thay vì liệt kê trách nhiệm chung chung', ['thành tựu', 'đạt được', 'kết quả đo', 'giảm được', 'tăng được', 'cải thiện được']],
+      ['Giải thích vì sao quan tâm đến công ty hoặc vị trí và mong muốn học thêm điều gì', ['vì sao ứng tuyển', 'mong muốn', 'muốn phát triển', 'quan tâm đến công ty']],
+      ['Giữ đúng thời lượng, theo mạch hiện tại – quá khứ – tương lai và để ngỏ cho người phỏng vấn hỏi sâu', ['hiện tại', 'quá khứ', 'tương lai', 'ngắn gọn', 'mạch', 'present past future']],
+    ],
+    'Tôi bắt đầu bằng vai trò hiện tại và số năm kinh nghiệm, rồi nêu công nghệ chính và một hai thành tựu có số liệu, ví dụ một tính năng tôi phụ trách làm giảm thời gian tải trang. Sau đó tôi nói vì sao quan tâm đến vị trí này và muốn phát triển điều gì. Toàn bộ khoảng hai phút, theo mạch hiện tại, quá khứ, tương lai.',
+    ['Đọc lại nguyên CV từng dòng', 'Kể quá nhiều chuyện đời tư hoặc nói lan man quá năm phút', 'Không nhắc tới vị trí đang ứng tuyển']),
+
+  E('EASY', 'Phương pháp STAR là gì và bạn dùng nó thế nào khi trả lời câu hỏi hành vi?',
+    [
+      ['STAR là viết tắt của Situation, Task, Action, Result: tình huống, nhiệm vụ, hành động, kết quả', ['star', 'situation', 'action', 'result', 'tình huống', 'nhiệm vụ']],
+      ['Phần tình huống và nhiệm vụ chỉ nêu bối cảnh vừa đủ và vai trò, mục tiêu của chính mình', ['bối cảnh', 'vai trò của tôi', 'nhiệm vụ của tôi', 'trách nhiệm của tôi']],
+      ['Phần hành động là trọng tâm: nói "tôi đã làm gì" cụ thể, phân biệt với việc cả nhóm làm', ['hành động', 'tôi đã làm', 'cụ thể', 'đóng góp của tôi', 'phần việc của tôi']],
+      ['Kết thúc bằng kết quả, tốt nhất có số liệu, kèm bài học rút ra', ['kết quả', 'số liệu', 'bài học', 'rút ra']],
+      ['Chuẩn bị trước vài câu chuyện thật của mình để dùng linh hoạt cho nhiều câu hỏi', ['chuẩn bị trước', 'câu chuyện', 'ví dụ thực tế', 'trải nghiệm thật', 'linh hoạt']],
+    ],
+    'STAR chia câu trả lời thành Situation, Task, Action, Result. Tôi nêu bối cảnh và nhiệm vụ của mình thật gọn, dành phần lớn thời gian cho hành động cá nhân, rồi kết bằng kết quả có số liệu và bài học. Tôi chuẩn bị trước vài câu chuyện thật để dùng cho nhiều câu hỏi khác nhau.',
+    ['Kể dài về tình huống mà bỏ qua hành động', 'Dùng "chúng tôi" suốt nên không rõ đóng góp cá nhân', 'Kết thúc mà không nói kết quả hay bài học']),
+
+  E('EASY', 'Vì sao bạn chọn nghề lập trình và trong ba đến năm năm tới bạn muốn đi theo hướng nào?',
+    [
+      ['Nói lý do thật và cụ thể dẫn đến nghề, ví dụ một trải nghiệm hoặc điều khiến mình hứng thú', ['lý do', 'đam mê', 'hứng thú', 'bắt đầu từ', 'yêu thích', 'trải nghiệm đầu tiên']],
+      ['Có mục tiêu nghề nghiệp rõ ràng theo kỹ năng, ví dụ chiều sâu kỹ thuật, kiến trúc hay dẫn dắt nhóm', ['mục tiêu nghề nghiệp', 'định hướng', 'senior', 'tech lead', 'kiến trúc', 'chiều sâu']],
+      ['Có kế hoạch học tập và hành động cụ thể để tiến tới mục tiêu chứ không chỉ nói mong muốn', ['kế hoạch', 'lộ trình', 'học thêm', 'chứng chỉ', 'dự án cá nhân']],
+      ['Gắn mục tiêu với cơ hội mà công ty có thể mang lại và giá trị mình đóng góp lại', ['cơ hội', 'đóng góp', 'cùng phát triển']],
+    ],
+    'Tôi bắt đầu lập trình vì thích tự tay tạo ra sản phẩm chạy được và giải quyết vấn đề thực tế. Trong ba đến năm năm tới tôi muốn tăng chiều sâu kỹ thuật và dần đảm nhận thiết kế hệ thống, kèm hướng dẫn người khác; tôi đang học thêm và làm dự án để đạt điều đó. Môi trường ở công ty phù hợp vì tôi được làm việc với bài toán lớn hơn và đóng góp lại cho nhóm.',
+    ['Chỉ nói vì lương cao và dễ xin việc', 'Trả lời "chưa biết" hoặc mục tiêu quá mơ hồ', 'Nói mục tiêu không liên quan đến vị trí đang ứng tuyển']),
+
+  E('EASY', 'Khi nhận phản hồi tiêu cực về code hoặc cách làm việc của bạn, bạn phản ứng thế nào?',
+    [
+      ['Lắng nghe hết, không phòng thủ, xem phản hồi nhắm vào code hoặc hành vi chứ không phải con người mình', ['lắng nghe', 'không phòng thủ', 'bình tĩnh', 'không xem là công kích', 'cởi mở']],
+      ['Hỏi lại để hiểu rõ và xin ví dụ cụ thể nếu phản hồi còn chung chung', ['hỏi lại', 'làm rõ', 'ví dụ cụ thể', 'xin thêm ví dụ', 'hiểu rõ']],
+      ['Cảm ơn người góp ý và thừa nhận phần đúng, nếu không đồng ý thì trao đổi lịch sự kèm lý do', ['cảm ơn', 'thừa nhận', 'ghi nhận', 'trao đổi lịch sự', 'không đồng ý']],
+      ['Biến phản hồi thành hành động có thể kiểm chứng, rồi theo dõi lại xem đã cải thiện chưa', ['hành động', 'kế hoạch cải thiện', 'theo dõi lại', 'cải thiện']],
+      ['Nêu một ví dụ thật gồm phản hồi đã nhận, điều đã thay đổi và kết quả', ['ví dụ', 'một lần', 'lần đó', 'kết quả', 'code review']],
+    ],
+    'Tôi lắng nghe hết và không phòng thủ, hỏi lại để có ví dụ cụ thể rồi cảm ơn người góp ý. Tôi thừa nhận phần đúng, còn chỗ không đồng ý thì trao đổi kèm lý do. Sau đó tôi đặt hành động sửa rõ ràng; có lần được nhận xét code thiếu test, tôi bổ sung test và thói quen đó giảm hẳn lỗi ở các lần review sau.',
+    ['Nói "tôi không bao giờ bị phê bình"', 'Phản bác ngay hoặc đổ lỗi cho hoàn cảnh', 'Chỉ nói đã nghe mà không có hành động thay đổi']),
+
+  E('EASY', 'Bạn cập nhật kiến thức và học một công nghệ mới như thế nào?',
+    [
+      ['Có nguồn học đáng tin và đều đặn như tài liệu chính thức, khóa học, blog, sách, cộng đồng', ['tài liệu chính thức', 'documentation', 'docs', 'khóa học', 'blog', 'sách', 'cộng đồng']],
+      ['Học đi đôi với làm: dựng dự án nhỏ hoặc prototype để áp dụng ngay', ['dự án nhỏ', 'prototype', 'thực hành', 'làm thử', 'side project', 'áp dụng ngay']],
+      ['Biết ưu tiên, chọn công nghệ gắn với nhu cầu công việc thay vì chạy theo mọi xu hướng', ['ưu tiên', 'nhu cầu công việc', 'xu hướng', 'chọn lọc', 'phù hợp với dự án']],
+      ['Chia sẻ lại cho nhóm qua buổi chia sẻ hoặc tài liệu, vì dạy lại giúp hiểu sâu hơn', ['tech talk', 'viết lại', 'dạy lại', 'brown bag']],
+      ['Nêu một ví dụ cụ thể về công nghệ đã học và đã dùng được vào công việc', ['ví dụ', 'đã học', 'áp dụng vào', 'công việc thực tế', 'gần đây tôi']],
+    ],
+    'Tôi bắt đầu từ tài liệu chính thức rồi làm một dự án nhỏ để áp dụng ngay, vì chỉ đọc thì dễ quên. Tôi chọn học thứ gắn với nhu cầu công việc thay vì chạy theo mọi xu hướng, và chia sẻ lại cho nhóm để hiểu sâu hơn. Gần đây tôi tự học một thư viện mới qua prototype rồi đưa vào một tính năng thật.',
+    ['Chỉ nói "tôi đọc báo công nghệ" mà không có ví dụ', 'Liệt kê hàng chục công nghệ nhưng không biết dùng', 'Học hoàn toàn thụ động, không thực hành']),
+
+  E('EASY', 'Điểm mạnh và điểm yếu lớn nhất của bạn khi làm việc là gì?',
+    [
+      ['Chọn điểm mạnh thật sự liên quan đến công việc và chứng minh bằng một ví dụ cụ thể', ['điểm mạnh', 'ví dụ', 'chứng minh', 'liên quan đến công việc', 'thế mạnh']],
+      ['Chọn điểm yếu thật nhưng không phải thiếu sót chí mạng cho vị trí, thể hiện sự tự nhận thức', ['điểm yếu', 'tự nhận thức', 'thành thật', 'hạn chế của tôi', 'trung thực']],
+      ['Cho thấy đang chủ động khắc phục điểm yếu bằng hành động cụ thể', ['khắc phục', 'cải thiện', 'đang làm', 'công cụ hỗ trợ', 'chủ động']],
+      ['Đã có tiến bộ đo được hoặc quan sát được, và tránh câu trả lời sáo rỗng kiểu "tôi quá cầu toàn"', ['tiến bộ', 'cải thiện được', 'sáo rỗng', 'cầu toàn', 'đỡ hơn']],
+    ],
+    'Điểm mạnh của tôi là tìm nguyên nhân gốc của lỗi, ví dụ tôi từng truy ra một lỗi rò bộ nhớ khiến dịch vụ khởi động lại liên tục. Điểm yếu là hay ngại hỏi nên mất thời gian tự mò; tôi đã đặt quy tắc hỏi sau khoảng một tiếng bí và thấy tiến độ nhanh hơn. Tôi chọn điểm yếu thật nhưng không ảnh hưởng cốt lõi tới vị trí này.',
+    ['Nói "tôi không có điểm yếu"', 'Biến điểm yếu thành điểm mạnh trá hình như "tôi làm việc quá chăm chỉ"', 'Nêu điểm yếu chí mạng mà không có kế hoạch khắc phục']),
+
+  E('MEDIUM', 'Hãy kể về một lần bạn bất đồng quan điểm kỹ thuật với đồng đội và cách bạn xử lý.',
+    [
+      ['Nêu rõ bối cảnh và hai hướng giải pháp khác nhau, trình bày công bằng cả quan điểm của đối phương', ['bối cảnh', 'hai hướng', 'quan điểm của đồng nghiệp', 'công bằng', 'hai phương án']],
+      ['Tập trung vào vấn đề và dữ liệu chứ không vào con người, lắng nghe lý do phía bên kia', ['lắng nghe', 'dữ liệu', 'tôn trọng', 'không công kích', 'tập trung vào vấn đề']],
+      ['Dùng bằng chứng để quyết định, như benchmark, proof of concept, tiêu chí đánh giá hoặc ý kiến của người có thẩm quyền', ['benchmark', 'proof of concept', 'poc', 'bằng chứng', 'tiêu chí', 'so sánh ưu nhược']],
+      ['Đạt kết luận chung và cam kết thực hiện, kể cả khi hướng của mình không được chọn', ['thống nhất', 'đồng thuận', 'cam kết', 'chấp nhận quyết định', 'disagree and commit']],
+      ['Nêu kết quả và bài học về quan hệ làm việc và cách thảo luận kỹ thuật', ['kết quả', 'bài học', 'quan hệ', 'rút kinh nghiệm']],
+    ],
+    'Tôi và một đồng đội từng bất đồng về việc dùng hàng đợi hay gọi đồng bộ cho một luồng xử lý. Tôi nghe kỹ lý do của anh ấy, rồi hai bên thống nhất tiêu chí và chạy một proof of concept nhỏ để so sánh độ trễ và độ phức tạp. Kết quả nghiêng về phương án của anh ấy, tôi ủng hộ hết mình, và bài học là để dữ liệu quyết định thay vì tranh cãi cảm tính.',
+    ['Chỉ nói mình đúng và đồng đội sai', 'Né tránh xung đột, im lặng làm theo', 'Kể chuyện mà không có kết quả hay bài học']),
+
+  E('MEDIUM', 'Khi được giao nhiều việc cùng lúc và không thể làm hết, bạn ưu tiên thế nào?',
+    [
+      ['Liệt kê toàn bộ công việc và làm rõ mức độ khẩn cấp, tác động, deadline của từng việc', ['liệt kê', 'khẩn cấp', 'deadline', 'hạn chót', 'mức độ ưu tiên']],
+      ['Dùng khung ưu tiên như ma trận khẩn cấp – quan trọng hoặc giá trị mang lại so với công sức bỏ ra', ['eisenhower', 'ma trận', 'quan trọng', 'công sức', 'impact']],
+      ['Trao đổi sớm với quản lý hoặc các bên liên quan để thống nhất thứ tự, không tự quyết im lặng', ['trao đổi', 'quản lý', 'stakeholder', 'thống nhất', 'các bên liên quan', 'xác nhận']],
+      ['Báo rõ việc nào sẽ dời hoặc cắt giảm và hệ quả, thay vì cố nhận hết rồi trễ cả hai', ['dời', 'cắt giảm', 'hệ quả', 'trì hoãn', 'từ chối', 'đánh đổi', 'trade-off']],
+      ['Theo dõi bằng công cụ như bảng việc, cập nhật tiến độ đều đặn và đánh giá lại khi ưu tiên thay đổi', ['bảng việc', 'kanban', 'jira', 'trello', 'cập nhật tiến độ', 'đánh giá lại']],
+    ],
+    'Tôi liệt kê mọi việc, đánh giá tác động và deadline rồi xếp theo khung giá trị so với công sức. Sau đó tôi trao đổi với quản lý để thống nhất thứ tự, nói rõ việc nào sẽ phải dời và hệ quả của nó. Tôi theo dõi trên bảng công việc và đánh giá lại khi ưu tiên thay đổi.',
+    ['Nhận hết mọi việc rồi trễ tất cả', 'Tự quyết ưu tiên mà không báo ai', 'Làm việc dễ trước, việc quan trọng để sau']),
+
+  E('MEDIUM', 'Bạn ước lượng thời gian hoàn thành một task hoặc một tính năng như thế nào?',
+    [
+      ['Làm rõ yêu cầu và phạm vi trước, vì ước lượng trên yêu cầu mơ hồ sẽ sai', ['làm rõ yêu cầu', 'phạm vi', 'scope', 'acceptance criteria', 'tiêu chí chấp nhận']],
+      ['Chia nhỏ công việc thành các phần nhỏ dễ ước lượng rồi cộng lại', ['chia nhỏ', 'breakdown', 'task nhỏ', 'work breakdown', 'tách nhỏ']],
+      ['Dựa vào kinh nghiệm các task tương tự đã làm và dữ liệu thực tế của nhóm, không chỉ cảm tính', ['kinh nghiệm', 'task tương tự', 'velocity', 'dữ liệu lịch sử', 'so sánh với']],
+      ['Tính cả kiểm thử, review, triển khai và rủi ro chưa biết, thêm vùng đệm hợp lý', ['kiểm thử', 'review', 'rủi ro', 'vùng đệm', 'buffer', 'ẩn số']],
+      ['Trình bày ước lượng dưới dạng khoảng và giả định, cập nhật khi có thêm thông tin và báo sớm khi lệch', ['khoảng', 'giả định', 'cập nhật', 'báo sớm', 'bi quan và lạc quan', 'range']],
+    ],
+    'Tôi làm rõ yêu cầu và phạm vi trước, rồi chia việc thành các phần nhỏ và ước lượng từng phần dựa trên task tương tự đã làm. Tôi cộng thêm thời gian kiểm thử, review, triển khai và một vùng đệm cho rủi ro. Tôi đưa ra khoảng thời gian kèm giả định, và báo sớm nếu thực tế bắt đầu lệch.',
+    ['Đưa một con số duy nhất theo cảm tính', 'Quên tính test, review và triển khai', 'Không bao giờ cập nhật dù thực tế đã lệch']),
+
+  E('MEDIUM', 'Làm sao bạn giải thích một vấn đề kỹ thuật phức tạp cho người không chuyên như PM hay khách hàng?',
+    [
+      ['Xác định người nghe là ai, họ quan tâm điều gì và cần quyết định gì', ['người nghe', 'đối tượng', 'quan tâm', 'cần quyết định', 'audience']],
+      ['Bắt đầu từ kết luận hoặc tác động tới kinh doanh trước, rồi mới đến chi tiết nếu được hỏi', ['kết luận', 'kinh doanh', 'business', 'trước tiên', 'chi tiết sau']],
+      ['Tránh thuật ngữ chuyên môn, dùng ví von hoặc ví dụ đời thường dễ hình dung', ['tránh thuật ngữ', 'ví von', 'ẩn dụ', 'ví dụ đời thường', 'analogy', 'ngôn ngữ đơn giản']],
+      ['Dùng hình ảnh, sơ đồ hoặc minh họa đơn giản khi cần', ['sơ đồ', 'hình ảnh', 'minh họa', 'diagram', 'vẽ ra']],
+      ['Kiểm tra họ đã hiểu chưa bằng cách hỏi lại và đưa ra các lựa chọn kèm đánh đổi để họ quyết định', ['hỏi lại', 'đã hiểu chưa', 'lựa chọn', 'đánh đổi', 'trade-off', 'xác nhận']],
+    ],
+    'Tôi xác định người nghe cần quyết định gì, nói kết luận và tác động tới kinh doanh trước. Tôi dùng ví dụ đời thường thay cho thuật ngữ, như ví nợ kỹ thuật với việc vay nợ có lãi, và vẽ sơ đồ đơn giản nếu cần. Cuối cùng tôi hỏi lại để chắc họ hiểu và đưa các lựa chọn kèm đánh đổi.',
+    ['Dùng nhiều thuật ngữ rồi cho là họ phải hiểu', 'Nói quá chi tiết kỹ thuật mà không nêu tác động', 'Không kiểm tra xem người nghe đã hiểu chưa']),
+
+  E('MEDIUM', 'Làm việc nhóm từ xa, bạn làm gì để phối hợp hiệu quả với đồng đội ở nhiều múi giờ?',
+    [
+      ['Ưu tiên giao tiếp bằng văn bản rõ ràng và bất đồng bộ, ghi lại quyết định để người khác đọc sau', ['bất đồng bộ', 'async', 'văn bản', 'ghi lại', 'tài liệu hóa', 'quyết định']],
+      ['Thống nhất kênh và quy ước giao tiếp, thời gian phản hồi và khung giờ chồng lấp giữa các múi giờ', ['quy ước', 'kênh giao tiếp', 'múi giờ', 'khung giờ', 'thời gian phản hồi', 'slack']],
+      ['Cập nhật tiến độ chủ động và minh bạch, như daily ghi chú hoặc bảng công việc, để không ai phải đoán', ['cập nhật tiến độ', 'chủ động', 'minh bạch', 'daily', 'standup', 'bảng công việc']],
+      ['Báo sớm khi bị chặn và khi hiểu chưa chắc, dùng cuộc gọi ngắn cho vấn đề phức tạp thay vì tranh luận dài bằng chữ', ['bị chặn', 'blocker', 'hỏi sớm', 'cuộc gọi', 'huddle', 'họp ngắn']],
+      ['Xây dựng quan hệ và sự tin cậy bằng tương tác xã hội và giữ lời hứa về tiến độ', ['quan hệ', 'tin cậy', 'gắn kết', 'giữ lời', 'team building', 'tin tưởng']],
+    ],
+    'Tôi ưu tiên giao tiếp bằng văn bản rõ ràng và ghi lại quyết định để đồng đội ở múi giờ khác đọc sau. Nhóm thống nhất kênh, thời gian phản hồi và một khung giờ chồng lấp để họp. Tôi cập nhật tiến độ chủ động, báo sớm khi bị chặn và gọi nhanh khi vấn đề phức tạp, đồng thời giữ quan hệ bằng những buổi trò chuyện không về công việc.',
+    ['Chờ người khác hỏi rồi mới báo tiến độ', 'Tranh luận chuyện phức tạp bằng tin nhắn dài thay vì gọi', 'Không ghi lại quyết định nên bị lặp lại thảo luận']),
+
+  E('MEDIUM', 'Hãy kể về một lần bạn gây ra lỗi trên production. Bạn xử lý thế nào?',
+    [
+      ['Nhận trách nhiệm ngay, không đổ lỗi, và thông báo cho những người liên quan kịp thời', ['nhận trách nhiệm', 'không đổ lỗi', 'thông báo', 'báo ngay', 'ownership', 'chịu trách nhiệm']],
+      ['Ưu tiên giảm thiểu thiệt hại trước, ví dụ rollback hoặc tắt feature flag, rồi mới tìm nguyên nhân', ['rollback', 'feature flag', 'khôi phục', 'giảm thiểu', 'hotfix', 'khắc phục tạm']],
+      ['Tìm nguyên nhân gốc bằng log, metric và cách tái hiện, không chỉ vá triệu chứng', ['nguyên nhân gốc', 'root cause', 'log', 'metric', 'tái hiện', 'giám sát']],
+      ['Đề ra biện pháp phòng ngừa như test, review, alert hoặc quy trình triển khai an toàn hơn', ['phòng ngừa', 'alert', 'canary', 'ngăn lặp lại', 'cảnh báo']],
+      ['Chia sẻ bài học với nhóm và nêu rõ kết quả hoặc thay đổi đã thực hiện sau đó', ['bài học', 'post-mortem', 'postmortem', 'rút kinh nghiệm']],
+    ],
+    'Có lần một thay đổi truy vấn của tôi làm chậm trang thanh toán sau khi deploy. Tôi báo ngay cho nhóm, rollback để khôi phục dịch vụ rồi mới điều tra bằng log và metric, tìm ra thiếu index trên môi trường thật. Sau đó tôi bổ sung kiểm thử hiệu năng và cảnh báo độ trễ, và chia sẻ bài học trong buổi post-mortem.',
+    ['Giấu lỗi hoặc đổ cho người khác', 'Chỉ vá tạm mà không tìm nguyên nhân gốc', 'Nói chưa bao giờ mắc lỗi production']),
+
+  E('MEDIUM', 'Bạn hướng dẫn (mentor) một thành viên mới hoặc junior như thế nào?',
+    [
+      ['Tìm hiểu trình độ, mục tiêu và cách học của họ để đặt kỳ vọng phù hợp', ['trình độ', 'cách học', 'kỳ vọng']],
+      ['Giao việc vừa sức nhưng có thử thách, tăng dần độ khó và cho họ tự làm thay vì làm hộ', ['vừa sức', 'thử thách', 'tăng dần', 'tự làm']],
+      ['Hướng dẫn bằng câu hỏi gợi mở và cùng làm như pair programming, không đưa luôn đáp án', ['câu hỏi gợi mở', 'pair programming', 'pairing', 'gợi ý', 'cùng làm', 'không đưa luôn']],
+      ['Review code mang tính xây dựng, giải thích lý do chứ không chỉ sửa giúp', ['review code', 'xây dựng', 'giải thích lý do', 'góp ý', 'constructive']],
+      ['Có buổi trao đổi 1-1 đều đặn, cho phản hồi thường xuyên và tạo môi trường an toàn để họ dám hỏi', ['1-1', 'one on one', 'định kỳ', 'an toàn', 'dám hỏi']],
+    ],
+    'Tôi tìm hiểu trình độ và mục tiêu của người mới, rồi giao việc vừa sức và tăng dần độ khó. Tôi hướng dẫn bằng câu hỏi gợi mở và pair programming, review code kèm giải thích lý do. Tôi duy trì buổi 1-1 đều đặn và tạo môi trường để họ không ngại hỏi.',
+    ['Làm hộ toàn bộ để nhanh', 'Giao việc quá khó rồi bỏ mặc', 'Chỉ phê bình mà không giải thích']),
+
+  E('MEDIUM', 'Hãy kể về một dự án hoặc nhiệm vụ không đạt kết quả như mong đợi. Bạn rút ra điều gì?',
+    [
+      ['Mô tả trung thực tình huống và mục tiêu ban đầu, không tô vẽ hay bào chữa', ['trung thực', 'tình huống', 'mục tiêu ban đầu', 'thất bại', 'không như mong đợi']],
+      ['Nhận phần trách nhiệm của mình và phân tích nguyên nhân thật sự thay vì đổ cho hoàn cảnh', ['trách nhiệm của tôi', 'phân tích', 'sai lầm của tôi', 'ownership']],
+      ['Nêu rõ những gì đã làm để cứu vãn hoặc giảm thiệt hại khi nhận ra vấn đề', ['cứu vãn', 'giảm thiệt hại', 'thay đổi hướng']],
+      ['Rút ra bài học cụ thể và cho thấy đã áp dụng vào lần sau', ['bài học', 'thay đổi cách', 'rút kinh nghiệm']],
+    ],
+    'Tình huống: tôi dẫn một tính năng trễ gần gấp đôi dự kiến vì ước lượng thiếu và không chốt yêu cầu từ đầu. Đó là trách nhiệm của tôi, nên tôi phân tích nguyên nhân thay vì đổ cho yêu cầu thay đổi. Để cứu vãn, tôi báo sớm và cắt bớt phần không thiết yếu để ra bản đầu. Bài học là luôn làm rõ phạm vi, chia nhỏ và ước lượng theo khoảng, nên các dự án sau đã đúng hạn hơn.',
+    ['Chọn câu chuyện "thất bại" thực ra là thành công', 'Đổ lỗi hoàn toàn cho người khác hoặc cho yêu cầu thay đổi', 'Không nêu bài học hay thay đổi sau đó']),
+
+  E('HARD', 'Bạn tổ chức một buổi post-mortem sau sự cố production theo hướng không đổ lỗi (blameless) như thế nào và vì sao điều đó quan trọng?',
+    [
+      ['Mục tiêu là hiểu vì sao hệ thống và quy trình cho phép lỗi xảy ra, không tìm người để trách', ['blameless', 'không đổ lỗi', 'không tìm người', 'hệ thống và quy trình', 'không trách']],
+      ['Dựng dòng thời gian sự cố từ log, alert, chat để có dữ kiện chung, tách việc kể sự kiện khỏi đánh giá', ['dòng thời gian', 'timeline', 'dữ kiện', 'log', 'alert', 'sự kiện']],
+      ['Phân tích nguyên nhân gốc bằng kỹ thuật như 5 Whys, thừa nhận thường có nhiều yếu tố góp phần chứ không có một nguyên nhân duy nhất', ['5 whys', 'năm câu hỏi tại sao', 'nguyên nhân gốc', 'root cause', 'nhiều yếu tố', 'contributing']],
+      ['Rút ra action item cụ thể, có người phụ trách và hạn, ưu tiên cải tiến hệ thống như test, giám sát, tự động hóa', ['action item', 'người phụ trách', 'cải tiến', 'tự động hóa', 'owner']],
+      ['An toàn tâm lý khiến mọi người dám báo lỗi sớm và trung thực; tài liệu hóa và chia sẻ kết quả rộng rãi để cả tổ chức học', ['an toàn tâm lý', 'psychological safety', 'dám báo', 'tài liệu hóa', 'học hỏi']],
+    ],
+    'Post-mortem không đổ lỗi tập trung vào việc hệ thống và quy trình đã để lỗi lọt qua thế nào. Nhóm dựng timeline từ log và alert, phân tích nguyên nhân gốc bằng 5 Whys và thừa nhận thường có nhiều yếu tố góp phần. Kết quả là các action item có người phụ trách và hạn, được ghi lại và chia sẻ; cách làm này giữ an toàn tâm lý để mọi người báo lỗi sớm thay vì giấu.',
+    ['Biến buổi họp thành buổi truy tìm người có lỗi', 'Dừng ở "do con người sơ suất" mà không sửa quy trình', 'Không có action item hay người chịu trách nhiệm theo dõi']),
+
+  E('HARD', 'Còn hai tuần là đến deadline và bạn nhận ra dự án không thể hoàn thành đầy đủ phạm vi. Bạn làm gì?',
+    [
+      ['Báo sớm và minh bạch cho quản lý cùng các bên liên quan, không đợi đến sát hạn mới thông báo', ['báo sớm', 'minh bạch', 'thông báo', 'sớm nhất', 'không đợi', 'bất ngờ']],
+      ['Chuẩn bị dữ kiện: phần đã xong, phần còn lại, nguyên nhân chậm và mức độ chắc chắn của ước lượng mới', ['dữ kiện', 'phần đã xong', 'phần còn lại', 'nguyên nhân chậm', 'ước lượng mới', 'tiến độ thực tế']],
+      ['Đưa ra các phương án có đánh đổi: cắt giảm phạm vi, dời hạn, thêm nguồn lực hoặc giảm chất lượng có kiểm soát', ['cắt giảm phạm vi', 'dời hạn', 'thêm nguồn lực', 'phương án', 'đánh đổi', 'trade-off']],
+      ['Xác định phần cốt lõi mang giá trị nhất để giao trước (MVP), để phần còn lại ở các đợt sau', ['mvp', 'cốt lõi', 'giá trị nhất', 'giao trước', 'đợt sau', 'ưu tiên']],
+      ['Chú ý rằng thêm người vào dự án trễ thường không giúp nhanh hơn và không hy sinh chất lượng hay làm việc kiệt sức để giữ hạn', ['brooks', 'thêm người', 'kiệt sức', 'burnout', 'overtime', 'chất lượng']],
+    ],
+    'Tôi báo sớm cho quản lý kèm dữ kiện: phần đã xong, phần còn lại và ước lượng mới. Tôi đưa ra các phương án có đánh đổi như cắt giảm phạm vi, dời hạn hoặc thêm nguồn lực, và đề xuất giao phần cốt lõi mang giá trị nhất trước. Tôi tránh giải pháp bắt cả nhóm làm thêm giờ hay bỏ test, vì thêm người vào dự án đã trễ thường không giúp nhanh hơn.',
+    ['Giấu vấn đề cho đến sát hạn', 'Chỉ nói "không kịp" mà không đưa phương án', 'Cắt test và làm thêm giờ liên tục để giữ hạn']),
+
+  E('HARD', 'Quản lý yêu cầu bạn làm theo một hướng kỹ thuật mà bạn tin là sai. Bạn xử lý thế nào?',
+    [
+      ['Trước hết hiểu lý do và ràng buộc của quản lý, vì có thể họ có bối cảnh về kinh doanh hoặc thời hạn mà mình chưa biết', ['hiểu lý do', 'ràng buộc', 'bối cảnh', 'hỏi lý do', 'góc nhìn của quản lý']],
+      ['Trình bày lo ngại bằng dữ liệu và rủi ro cụ thể, riêng tư và tôn trọng, nêu tác động thay vì chỉ ý kiến cá nhân', ['dữ liệu', 'rủi ro', 'riêng tư', 'tôn trọng', 'bằng chứng']],
+      ['Đề xuất giải pháp thay thế hoặc cách giảm rủi ro, không chỉ phản đối', ['giải pháp thay thế', 'đề xuất', 'phương án khác', 'giảm rủi ro', 'thử nghiệm nhỏ']],
+      ['Nếu quyết định vẫn giữ nguyên thì cam kết thực hiện hết mình (disagree and commit) và ghi lại rủi ro đã trao đổi', ['disagree and commit', 'cam kết', 'ghi lại', 'chấp nhận quyết định', 'thực hiện hết mình']],
+      ['Theo dõi kết quả bằng chỉ số, nếu rủi ro xảy ra thì cùng điều chỉnh mà không nói "tôi đã bảo rồi", và chỉ leo thang khi liên quan an toàn, bảo mật hoặc đạo đức', ['theo dõi', 'chỉ số', 'leo thang', 'escalate', 'bảo mật', 'đạo đức']],
+    ],
+    'Tôi hỏi để hiểu lý do và ràng buộc của quản lý, rồi trao đổi riêng, nêu rủi ro cụ thể kèm dữ liệu và đưa giải pháp thay thế. Nếu họ vẫn chọn hướng cũ, tôi cam kết thực hiện hết mình và ghi lại rủi ro đã nói, rồi theo dõi chỉ số để điều chỉnh kịp thời. Tôi chỉ leo thang nếu vấn đề liên quan bảo mật, an toàn hoặc đạo đức.',
+    ['Làm theo mà không bày tỏ gì', 'Phản đối công khai trước cả nhóm', 'Làm theo kiểu chống đối hoặc nói "tôi đã bảo rồi" khi có sự cố']),
+
+  E('HARD', 'Product manager muốn thêm một tính năng lớn vào sát ngày phát hành. Bạn đàm phán phạm vi với họ như thế nào?',
+    [
+      ['Hiểu mục tiêu kinh doanh và độ quan trọng thật sự của tính năng trước khi trả lời có hoặc không', ['mục tiêu kinh doanh', 'hiểu mục tiêu', 'độ quan trọng', 'vấn đề cần giải quyết']],
+      ['Ước lượng công sức và rủi ro của thay đổi, nêu tác động tới tiến độ, chất lượng và các việc đang làm', ['ước lượng', 'công sức', 'rủi ro']],
+      ['Trình bày các lựa chọn: bản rút gọn, giao ở đợt sau, đổi lấy việc khác, dời ngày phát hành, thay vì chỉ từ chối', ['bản rút gọn', 'đợt sau', 'đổi lấy', 'dời ngày', 'lựa chọn', 'đánh đổi', 'trade-off']],
+      ['Thống nhất quyết định cùng các bên liên quan, ghi lại bằng văn bản và nêu rõ nợ kỹ thuật hoặc rủi ro nếu cố nhét thêm', ['thống nhất', 'văn bản', 'nợ kỹ thuật', 'technical debt', 'ghi lại', 'các bên liên quan']],
+      ['Giữ quan hệ hợp tác: coi nhau là đối tác cùng mục tiêu sản phẩm, đặt quy trình tiếp nhận yêu cầu thay đổi để tránh lặp lại scope creep', ['đối tác', 'hợp tác', 'scope creep', 'yêu cầu thay đổi', 'change request']],
+    ],
+    'Tôi bắt đầu bằng việc hỏi mục tiêu kinh doanh và mức độ cấp bách thật sự của tính năng. Sau đó tôi ước lượng công sức và rủi ro rồi đưa các lựa chọn như bản rút gọn, giao đợt sau hoặc đổi lấy một việc khác, kèm tác động tới chất lượng và nợ kỹ thuật. Hai bên thống nhất và ghi lại, và nhóm đặt quy trình cho các yêu cầu thay đổi để tránh scope creep.',
+    ['Nhận luôn mọi yêu cầu rồi trễ hạn', 'Từ chối thẳng mà không giải thích hay đưa lựa chọn', 'Coi product là đối thủ thay vì đối tác']),
+
+  E('HARD', 'Trong nhóm có một đồng nghiệp hiệu suất thấp hoặc hay xung đột với người khác và ảnh hưởng tiến độ chung. Bạn xử lý thế nào khi bạn không phải là quản lý của họ?',
+    [
+      ['Quan sát bằng sự việc cụ thể thay vì phán xét, và thử tìm hiểu nguyên nhân có thể như thiếu kiến thức, quá tải hay vấn đề cá nhân', ['sự việc cụ thể', 'tìm hiểu nguyên nhân', 'quá tải', 'thiếu kiến thức', 'không phán xét', 'đồng cảm']],
+      ['Trao đổi riêng, trực tiếp và tôn trọng với người đó trước, dùng "tôi thấy… ảnh hưởng…" chứ không buộc tội', ['trao đổi riêng', 'trực tiếp', 'tôn trọng', 'i statement', 'không buộc tội', 'nói chuyện riêng']],
+      ['Chủ động hỗ trợ như pair programming, chia sẻ tài liệu, điều chỉnh cách phối hợp để họ có điều kiện tiến bộ', ['pair programming', 'chia sẻ tài liệu', 'giúp đỡ']],
+      ['Nếu không cải thiện và ảnh hưởng nhóm thì báo cho quản lý bằng dữ kiện và tác động, tập trung vào giải pháp chứ không kể xấu', ['báo quản lý', 'leo thang', 'dữ kiện', 'không kể xấu']],
+      ['Giữ bảo mật, công bằng và không nói xấu sau lưng, đồng thời bảo vệ tiến độ chung của nhóm', ['bảo mật', 'công bằng', 'không nói xấu', 'sau lưng', 'tiến độ chung', 'riêng tư']],
+    ],
+    'Tôi bắt đầu bằng việc quan sát sự việc cụ thể và hỏi riêng đồng nghiệp để hiểu nguyên nhân, vì có thể họ đang quá tải hoặc thiếu kiến thức. Tôi nói chuyện trực tiếp và tôn trọng, nêu tác động tới công việc và đề nghị hỗ trợ như pair programming. Nếu vẫn không cải thiện, tôi báo quản lý bằng dữ kiện cụ thể và tập trung vào giải pháp, không nói xấu sau lưng.',
+    ['Phàn nàn với cả nhóm hoặc nói xấu sau lưng', 'Làm thay công việc của họ mãi mà không trao đổi', 'Báo quản lý ngay mà chưa hề nói chuyện với đồng nghiệp']),
+
+  E('HARD', 'Bạn muốn nhóm áp dụng một thay đổi lớn, ví dụ refactor lại module cốt lõi hoặc đổi công cụ, nhưng bạn không có quyền quyết định. Bạn thuyết phục mọi người thế nào?',
+    [
+      ['Xác định rõ vấn đề đang gây đau và bằng chứng cụ thể như bug lặp lại, thời gian mất, chi phí bảo trì, thay vì nói "code xấu"', ['bằng chứng', 'số liệu', 'bug lặp lại', 'chi phí bảo trì', 'thời gian mất']],
+      ['Gắn lợi ích với mục tiêu của nhóm và doanh nghiệp, hiểu mối quan tâm của từng bên liên quan', ['mục tiêu của nhóm', 'doanh nghiệp', 'mối quan tâm', 'stakeholder', 'roi']],
+      ['Giảm rủi ro bằng cách đề xuất làm thử nhỏ hoặc áp dụng dần, có tiêu chí thành công và cách quay lại', ['làm thử', 'proof of concept', 'pilot', 'từng bước', 'áp dụng dần', 'tiêu chí thành công', 'quay lại']],
+      ['Lắng nghe phản biện, sẵn sàng sửa đề xuất, tìm người ủng hộ và trình bày dưới dạng tài liệu hoặc RFC để mọi người góp ý', ['phản biện', 'rfc', 'tài liệu đề xuất', 'người ủng hộ', 'góp ý', 'lắng nghe']],
+      ['Sẵn sàng chấp nhận nếu nhóm quyết định khác, và đo kết quả sau thay đổi để chứng minh giá trị', ['chấp nhận', 'đo kết quả', 'chứng minh', 'sau khi áp dụng', 'đánh giá lại']],
+    ],
+    'Tôi bắt đầu bằng bằng chứng: module này gây bao nhiêu bug và làm chậm bao nhiêu thời gian của nhóm. Tôi gắn lợi ích với mục tiêu chung và đề xuất làm thử nhỏ, áp dụng dần, có tiêu chí thành công và đường lui, viết thành RFC để mọi người phản biện. Nếu nhóm chọn hướng khác tôi chấp nhận, còn nếu được duyệt tôi đo kết quả sau thay đổi để chứng minh giá trị.',
+    ['Tự ý refactor lớn mà không hỏi ai', 'Chỉ nói "code này xấu" mà không có dữ liệu', 'Phản ứng tiêu cực hoặc bỏ cuộc khi bị phản biện']),
+];
