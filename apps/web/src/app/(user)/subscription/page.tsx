@@ -110,18 +110,19 @@ export default async function SubscriptionPage() {
                     <th scope="col">Trạng thái</th>
                     <th scope="col">Ngày tạo</th>
                     <th scope="col">Hóa đơn</th>
-                    <th scope="col"><span className="sr-only">Chi tiết</span></th>
                   </tr>
                 </thead>
                 <tbody>
                   {orders.map((order) => (
                     <tr key={order.id}>
-                      <td>{order.servicePlan.name}</td>
+                      <td>
+                        <Link href={`/subscription/checkout/${order.id}`} className="link font-medium">{order.servicePlan.name}</Link>
+                        <p className="mt-0.5 text-xs text-muted-foreground">{order.status === "PENDING" ? "Bấm để thanh toán" : order.status === "PAID" ? "Bấm để xem biên lai" : "Bấm để xem chi tiết"}</p>
+                      </td>
                       <td className="num">{formatMoney(order.amount, order.currencyCode)}</td>
                       <td><span className={`pill ${orderStatusPill[order.status]}`}>{orderStatusLabel[order.status]}</span></td>
                       <td className="num"><time dateTime={order.createdAt}>{formatDateTime(order.createdAt)}</time></td>
                       <td className="num">{order.invoiceNumber ?? "—"}</td>
-                      <td><Link href={`/subscription/checkout/${order.id}`} className="link text-sm">{order.status === "PENDING" ? "Thanh toán" : "Xem"}</Link></td>
                     </tr>
                   ))}
                 </tbody>
