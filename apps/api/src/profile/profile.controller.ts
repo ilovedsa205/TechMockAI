@@ -16,6 +16,12 @@ export class ProfileController {
     return this.profile.get(user.accountId);
   }
 
+  /** Read-only: every plan period the user has held, with its source and status. */
+  @Get('entitlements')
+  entitlements(@CurrentUser() user: AuthenticatedUser) {
+    return this.profile.entitlements(user.accountId);
+  }
+
   @Patch()
   update(
     @CurrentUser() user: AuthenticatedUser,

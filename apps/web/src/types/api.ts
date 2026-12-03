@@ -161,3 +161,18 @@ export type AdminOrder = {
   userName: string;
   userEmail: string;
 };
+
+/** One plan period the user has held (profile "Gói phỏng vấn"). */
+export type HeldPlan = {
+  id: string;
+  planName: string;
+  source: "PURCHASED" | "GRANTED" | "REGISTRATION";
+  status: "ACTIVE" | "EXPIRED" | "EXHAUSTED";
+  startsAt: string;
+  endsAt: string | null;
+  sessionLimit: number | null;
+  hintLimit: number | null;
+  used: number;
+  remaining: number | null;
+  order: { id: string; invoiceNumber: string | null; amount: string; paidAt: string | null } | null;
+};

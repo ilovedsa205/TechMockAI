@@ -80,7 +80,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         </ul>
       </nav>
 
-      <div className={active === "bao-mat" ? "grid items-start gap-4 lg:grid-cols-2" : "max-w-2xl space-y-4"}>
+      <div className={active === "bao-mat" ? "grid items-start gap-4 lg:grid-cols-2" : active === "goi" ? "space-y-4" : "max-w-2xl space-y-4"}>
         {active === "thong-tin" && <ProfileForm profile={profile} positions={positions} />}
 
         {active === "goi" && (

@@ -355,4 +355,25 @@ describe('Mua gói bằng QR (UC33) và danh sách đơn của quản trị viê
     await cancel(otherToken, again.id).expect(200);
     await http().get('/orders/active-plans').expect(401);
   });
+
+  it('hồ sơ liệt kê đủ mọi gói đã có: gói mua (kèm hóa đơn), gói đăng ký, gói đã hết hạn hoặc hết lượt', async () => {
+    await http().get('/profile/entitlements').expect(401);
+    await http().get('/profile/entitlements').set(as(adminToken)).expect(403);
+
+    const mine = (await http().get('/profile/entitlements').set(as(buyerToken)).expect(200)).body as {
+      planName: string; source: string; status: string; sessionLimit: number | null; remaining: number | null; order: { invoiceNumber: string } | null;
+    }[];
+    const purchased = mine.filter((row) => row.source === 'PURCHASED');
+
+    expect(purchased.map((row) => row.planName).sort()).toEqual(['Gói PLUS', 'Gói PRO']);
+    expect(purchased.every((row) => row.status === 'ACTIVE' && /^HD-\d{8}-[0-9A-F]{8}$/.test(row.order?.invoiceNumber ?? ''))).toBe(true);
+    expect(purchased.find((row) => row.planName === 'Gói PRO')).toMatchObject({ sessionLimit: 20, remaining: 20 });
+    expect(mine.find((row) => row.source === 'REGISTRATION')).toMatchObject({ planName: 'Miễn phí', order: null });
+
+    // `other` holds two spent periods of the same plan: newest first, one out of turns and one ended.
+    const spent = (await http().get('/profile/entitlements').set(as(otherToken)).expect(200)).body as { status: string; source: string }[];
+
+    expect(spent.map((row) => row.status)).toEqual(['EXHAUSTED', 'EXPIRED']);
+    expect(spent.every((row) => row.source === 'REGISTRATION')).toBe(true);
+  });
 });
