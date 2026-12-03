@@ -148,7 +148,15 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
             />
           </section>
 
-          <div className="panel max-h-80 overflow-auto">
+          <details className="group panel">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+              <span className="font-medium">Lịch sử các phiên <span className="num text-sm font-normal text-muted-foreground">({stats.sessions.length})</span></span>
+              <span className="btn btn-secondary btn-sm">
+                <span className="group-open:hidden">Xem danh sách</span>
+                <span className="hidden group-open:inline">Ẩn danh sách</span>
+              </span>
+            </summary>
+            <div className="max-h-80 overflow-auto border-t border-border">
             <table className="data-table">
               <caption>Điểm từng phiên đã chấm</caption>
               <thead>
@@ -172,7 +180,8 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </details>
         </div>
 
         <section className="panel p-4" aria-labelledby="criteria-heading">
