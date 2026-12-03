@@ -41,7 +41,7 @@ export function GoogleNotice({ result, linking = false }: { result?: string | st
     case "cancelled": message = "Bạn đã hủy xác thực với Google. Tài khoản không thay đổi."; break;
     case "conflict": message = linking
       ? "Không thể liên kết. Hãy chọn tài khoản Google dùng đúng email trong hồ sơ và chưa liên kết với tài khoản khác."
-      : "Email này đã có tài khoản TechMock AI. Hãy đăng nhập bằng mật khẩu, rồi vào Hồ sơ để liên kết Google."; break;
+      : "Email này đã được liên kết với một tài khoản Google khác. Hãy chọn đúng tài khoản Google đã liên kết, hoặc đăng nhập bằng mật khẩu."; break;
     case "unavailable": message = "Đăng nhập bằng Google hiện không khả dụng. Vui lòng thử lại sau."; break;
     case "noaccount": message = "Email của tài khoản Google này chưa đăng ký TechMock AI. Hãy chọn đúng tài khoản Google hoặc đăng ký mới."; break;
     case "locked": message = "Tài khoản này đang bị khóa hoặc không khớp tài khoản Google đã liên kết. Hãy liên hệ quản trị viên."; break;

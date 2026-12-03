@@ -373,15 +373,23 @@ export class AuthService {
         let account = await tx.account.findUnique({ where: { googleSub: identity.sub }, include: { userProfile: true } });
         if (!account) {
           const existing = await tx.account.findUnique({ where: { email: identity.email }, include: { userProfile: true } });
-          if (existing && (existing.emailVerifiedAt !== null || existing.googleSub !== null || existing.role !== 'USER')) {
-            throw new ConflictException('Hãy đăng nhập bằng mật khẩu và liên kết Google trong Hồ sơ.');
+          if (existing && (existing.googleSub !== null || existing.role !== 'USER')) {
+            throw new ConflictException('Email này đã liên kết với một tài khoản Google khác.');
           }
-          if (existing) {
+          if (existing && existing.emailVerifiedAt === null) {
             // A never-verified self-registration: Google has just proven the address, so Google takes the account over
             // and the unconfirmed password (possibly set by someone else) is dropped.
             account = await tx.account.update({
               where: { id: existing.id },
               data: { googleSub: identity.sub, passwordHash: null, emailVerifiedAt: new Date() },
+              include: { userProfile: true },
+            });
+          } else if (existing) {
+            // A registered account with a verified e-mail: Google has just proven the same address, so the account is
+            // linked on the spot and keeps its password. A locked account fails the status check below and rolls this back.
+            account = await tx.account.update({
+              where: { id: existing.id },
+              data: { googleSub: identity.sub },
               include: { userProfile: true },
             });
           } else {

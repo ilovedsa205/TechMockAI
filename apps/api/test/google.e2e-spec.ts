@@ -42,14 +42,28 @@ it('creates a passwordless user and reuses the stable Google identity', async ()
   await prisma.account.update({ where: { id: account.id }, data: { status: 'LOCKED' } });
   await request(app.getHttpServer()).post('/auth/google/login').send(dto).expect(403);
 });
-it('requires explicit authenticated linking of the same email and preserves password login', async () => {
+it('signs a registered account with a verified e-mail in through Google at once, links it and keeps its password', async () => {
   const localEmail = `local-${id}@example.com`;
   const password = 'Passw0rd-local1';
   identity = { sub: `other-${id}`, email: localEmail, name: 'Collision' };
   const account = await prisma.account.create({ data: {
     email: localEmail, passwordHash: await hashPassword(password), userProfile: { create: { fullName: 'Local' } },
   } });
+  const first = await http().post('/auth/google/login').send(dto).expect(200);
+  expect(first.body.user.id).toBe(account.id);
+  const linked = await prisma.account.findUniqueOrThrow({ where: { id: account.id } });
+  expect(linked.googleSub).toBe(identity.sub);
+  expect(linked.passwordHash).not.toBeNull();
+  await http().post('/auth/login').send({ email: localEmail, password }).expect(200);
+  await http().post('/auth/google/login').send(dto).expect(200);
+
+  // Another Google account with the same e-mail cannot take over a linked account.
+  const sub = identity.sub;
+  identity.sub = `${sub}-different`;
   await http().post('/auth/google/login').send(dto).expect(409);
+  identity.sub = sub;
+
+  // Explicit linking still works for a signed-in user: same e-mail only, and idempotent.
   await http().post('/auth/google/link').send(dto).expect(401);
   const session = await http().post('/auth/login').send({ email: localEmail, password }).expect(200);
   const link = () => http().post('/auth/google/link').set('Authorization', `Bearer ${session.body.accessToken as string}`).send(dto);
@@ -57,14 +71,20 @@ it('requires explicit authenticated linking of the same email and preserves pass
   await link().expect(409);
   identity.email = localEmail;
   await link().expect(204);
-  const result = await http().post('/auth/google/login').send(dto).expect(200);
-  expect(result.body.user.id).toBe(account.id);
-  const profile = await http().get('/profile').set('Authorization', `Bearer ${result.body.accessToken as string}`).expect(200);
+  const profile = await http().get('/profile').set('Authorization', `Bearer ${first.body.accessToken as string}`).expect(200);
   expect(profile.body.account).toMatchObject({ email: localEmail, googleLinked: true });
   expect(profile.body.account).not.toHaveProperty('googleSub');
   identity.sub += '-different';
   await link().expect(409);
-  await http().post('/auth/login').send({ email: localEmail, password }).expect(200);
+});
+it('does not link a locked registered account through Google login', async () => {
+  const lockedEmail = `locked-${id}@example.com`;
+  identity = { sub: `locked-sub-${id}`, email: lockedEmail, name: 'Locked' };
+  const locked = await prisma.account.create({ data: {
+    email: lockedEmail, passwordHash: await hashPassword('Passw0rd-lock1'), status: 'LOCKED', userProfile: { create: { fullName: 'Locked' } },
+  } });
+  await http().post('/auth/google/login').send(dto).expect(403);
+  expect((await prisma.account.findUniqueOrThrow({ where: { id: locked.id } })).googleSub).toBeNull();
 });
 it('lets the Google-verified owner of an e-mail set a new password without any e-mail being sent', async () => {
   const owner = `reset-${id}@example.com`;
