@@ -37,7 +37,11 @@ export async function PlanList() {
             <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Gợi ý mỗi phiên</dt><dd className="num">{limit(plan.hintLimit, "gợi ý")}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Thời hạn</dt><dd className="num">{limit(plan.durationDays, "ngày")}</dd></div>
           </dl>
-          <EntryLink guestLabel="Đăng ký để dùng" className="btn btn-secondary mt-6" user={plan.isDefault ? undefined : { href: "/subscription", label: "Mua gói" }} />
+          {plan.isDefault ? (
+            <EntryLink guestLabel="Đăng ký để dùng" className="btn btn-secondary mt-6" />
+          ) : (
+            <EntryLink guestLabel="Mua gói" guestHref="/login?next=/subscription" className="btn btn-secondary mt-6" user={{ href: "/subscription", label: "Mua gói" }} />
+          )}
         </article>
       ))}
     </div>

@@ -19,6 +19,7 @@ export function LoginForm() {
 
   return (
     <form action={formAction} className="space-y-4">
+      <input type="hidden" name="next" value={params.get("next") ?? ""} />
       {(verified || reset || closed) && !state.errors && (
         <p role="status" className="rounded-md bg-success-soft px-4 py-3 text-sm text-success">
           {closed ? "Tài khoản đã được đóng. Cảm ơn bạn đã sử dụng TechMock AI." : reset ? "Đã đặt lại mật khẩu. Vui lòng đăng nhập bằng mật khẩu mới." : "Đã xác minh email. Vui lòng đăng nhập."}

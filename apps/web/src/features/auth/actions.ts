@@ -33,6 +33,11 @@ function failure(error: unknown, values: Record<string, string>): FormState {
   return { errors: ["Không thể kết nối tới máy chủ. Vui lòng thử lại sau."], values };
 }
 
+/** Only an address inside this site may be used after sign-in; anything else is ignored so the form cannot redirect elsewhere. */
+function safeNext(value: string): string | null {
+  return value.length <= 200 && /^\/(?![/\\])[\w\-./?=&%]*$/.test(value) ? value : null;
+}
+
 /** UC32 - sign in, then send the user to the area matching the role stored on the server. */
 export async function loginAction(_: FormState, formData: FormData): Promise<FormState> {
   const values = { email: text(formData, "email") };
@@ -56,7 +61,7 @@ export async function loginAction(_: FormState, formData: FormData): Promise<For
     return failure(error, values);
   }
 
-  redirect(role === "ADMIN" ? "/admin/dashboard" : "/interview");
+  redirect(role === "ADMIN" ? "/admin/dashboard" : (safeNext(text(formData, "next")) ?? "/interview"));
 }
 
 /** UC03 - register, then ask for the e-mailed 6-digit code before the first sign-in. */
