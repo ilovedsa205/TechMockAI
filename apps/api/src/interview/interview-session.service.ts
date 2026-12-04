@@ -447,6 +447,9 @@ export class InterviewSessionService {
       await tx.interviewUsage.create({ data: { sessionId, userEntitlementId: entitlement.id, createdAt: now } });
     });
 
+    // A local model is loaded while the candidate reads the first question, not at the first hint.
+    void this.ai.warmUp();
+
     // The first question is generated after commit: an AI failure must not undo the start.
     return this.advanceSafely(userId, sessionId);
   }
@@ -621,8 +624,9 @@ export class InterviewSessionService {
     const sections = feedbackSections(question.referenceSnapshot, answerText);
     let ai: { content: string; promptVersionId: string } | null = null;
 
-    // A question with a reference is graded by the server; the AI only adds a comment when AI_FEEDBACK_COMMENT=true (it needs a capable model).
-    if (!sections || this.config.get<string>('AI_FEEDBACK_COMMENT') === 'true') {
+    // A question with a reference is graded by the server; the AI only adds a comment when AI_FEEDBACK_COMMENT=true (it needs a capable model)
+    // and the FEEDBACK prompt is bound to one: the built-in engine has no comment to add.
+    if (!sections || (this.config.get<string>('AI_FEEDBACK_COMMENT') === 'true' && !(await this.ai.isBuiltin('FEEDBACK')))) {
       try {
         ai = await this.ai.run('FEEDBACK', {
           position: session.jobPositionNameSnapshot,
@@ -820,29 +824,40 @@ export class InterviewSessionService {
     this.hintsInFlight.add(sessionId);
 
     try {
-      let result: { content: string; promptVersionId: string };
+      let accepted: { text: string; promptVersionId: string } | null = null;
 
-      try {
-        result = await this.ai.run('HINT', {
-          position: session.jobPositionNameSnapshot,
-          topic: session.topicNameSnapshot,
-          question: pending.question.content,
-          answer: dto.draft ?? '',
-          history: buildHistory(session.entries),
-          hintNumber: String(used + 1),
-          reference: hintReference(pending.question.referenceSnapshot, dto.draft ?? ''),
-        });
-      } catch (error) {
-        this.ai.toHttp(error);
+      // A small model sometimes writes a hint that fails the checks below; one more try usually passes and costs the candidate no hint.
+      for (let attempt = 0; attempt < 2 && !accepted; attempt += 1) {
+        let result: { content: string; promptVersionId: string };
+
+        try {
+          result = await this.ai.run('HINT', {
+            position: session.jobPositionNameSnapshot,
+            topic: session.topicNameSnapshot,
+            question: pending.question.content,
+            answer: dto.draft ?? '',
+            history: buildHistory(session.entries),
+            hintNumber: String(used + 1),
+            reference: hintReference(pending.question.referenceSnapshot, dto.draft ?? ''),
+          });
+        } catch (error) {
+          this.ai.toHttp(error);
+        }
+
+        // A small model may write every level at once: only the level asked for is kept.
+        const text = withoutFalseClaims(singleHint(result.content, used + 1), dto.draft ?? '');
+
+        // Output that is empty, a refusal, a full solution, or a recital of the reference is dropped: nothing is stored and no hint is used up.
+        if (isUsableHint(text) && !hintGivesAway(pending.question.referenceSnapshot, text, used + 1, pending.question.content)) {
+          accepted = { text, promptVersionId: result.promptVersionId };
+        }
       }
 
-      // A small model may write every level at once: only the level asked for is kept.
-      const hintText = withoutFalseClaims(singleHint(result.content, used + 1), dto.draft ?? '');
-
-      // Output that is empty, a refusal, a full solution, or a recital of the reference is dropped: nothing is stored and no hint is used up.
-      if (!isUsableHint(hintText) || hintGivesAway(pending.question.referenceSnapshot, hintText, used + 1, pending.question.content)) {
+      if (!accepted) {
         throw new UnprocessableEntityException('Gợi ý chưa hợp lệ, hãy thử lại.');
       }
+      const hint = accepted;
+
       // The limit is re-checked under the lock, so two parallel requests cannot exceed it.
       const outcome = await this.prisma.$transaction(async (tx) => {
         await lockSession(tx, sessionId);
@@ -862,7 +877,7 @@ export class InterviewSessionService {
 
       const written = await this.writeEntry(sessionId, 'HINT', dto.requestKey, async (tx, entryId) => {
         await tx.interviewHint.create({
-          data: { id: entryId, questionId: pending.id, content: hintText.slice(0, 2000), promptVersionId: result.promptVersionId },
+          data: { id: entryId, questionId: pending.id, content: hint.text.slice(0, 2000), promptVersionId: hint.promptVersionId },
         });
       });
 

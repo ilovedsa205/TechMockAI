@@ -120,6 +120,21 @@ export function InterviewRoom({ initial }: { initial: InterviewState }) {
     }
   }, [active, remainingMs, state.session.expiresAt, apply, receive, state.session.id]);
 
+  // Another tab may have used a hint or ended the session: coming back to this tab shows the server's state, not a stale copy.
+  useEffect(() => {
+    if (!active || busy !== null) return;
+
+    const refresh = () => {
+      if (document.visibilityState === "visible") {
+        void loadStateAction(state.session.id).then((result) => apply(result, receive));
+      }
+    };
+
+    document.addEventListener("visibilitychange", refresh);
+
+    return () => document.removeEventListener("visibilitychange", refresh);
+  }, [active, busy, apply, receive, state.session.id]);
+
   // Last seconds: send the code being written with a submit, so it is stored while time remains (UC13) instead of being lost at the deadline.
   const autoSubmitted = useRef(false);
 

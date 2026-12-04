@@ -8,6 +8,9 @@ import { BuiltinEngine } from './builtin/builtin-engine.js';
 /** The provider name of the engine that runs inside the project, with no external model. */
 export const BUILTIN_PROVIDER = 'builtin';
 
+// A hint is read while the interview clock runs: past this wait, asking again costs less than waiting for the model.
+const HINT_TIMEOUT_MS = 40_000;
+
 // The API version the current Claude documentation uses; AI_ANTHROPIC_VERSION overrides it if Anthropic changes it again.
 const ANTHROPIC_VERSION = '2026-10-21';
 // Adaptive thinking on current models spends the same budget as the answer, so leave room for both.
@@ -70,6 +73,30 @@ export class AiService {
   }
 
   /**
+   * Loads a self-hosted model into memory before the first request that needs it: a cold model takes tens of seconds to
+   * answer, which would otherwise be spent inside the interview. Hosted providers and the built-in engine need no warm-up.
+   * Never throws: a failed warm-up only means the first real request pays for the loading.
+   */
+  async warmUp(): Promise<void> {
+    const baseUrl = this.config.get<string>('AI_BASE_URL')?.replace(/\/+$/, '');
+    const version = baseUrl ? await this.getPromptVersion('HINT').catch(() => null) : null;
+    const provider = version?.aiConfiguration.providerName.toLowerCase();
+
+    if (!baseUrl || !version || provider === BUILTIN_PROVIDER || provider === 'anthropic') {
+      return;
+    }
+
+    const apiKey = this.config.get<string>('AI_API_KEY');
+
+    await fetch(`${baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}) },
+      body: JSON.stringify({ model: version.aiConfiguration.modelName, max_tokens: 1, messages: [{ role: 'user', content: 'ok' }] }),
+      signal: AbortSignal.timeout(120_000),
+    }).catch(() => undefined);
+  }
+
+  /**
    * Latest prompt version of an active template for the purpose, bound to an active AI configuration.
    * A pinned id selects exactly that (immutable) version instead, so a stored result stays tied to the prompt it used.
    */
@@ -119,7 +146,8 @@ export class AiService {
       return UNTRUSTED[name] && value ? `<<<DU_LIEU\n${safe}\nDU_LIEU>>>` : value;
     });
     const parameters = (version.aiConfiguration.parameters ?? {}) as Record<string, unknown>;
-    const timeoutMs = Number(this.config.get<string>('AI_TIMEOUT_MS') ?? '60000');
+    const configuredTimeoutMs = Number(this.config.get<string>('AI_TIMEOUT_MS') ?? '60000');
+    const timeoutMs = purpose === 'HINT' ? Math.min(configuredTimeoutMs, HINT_TIMEOUT_MS) : configuredTimeoutMs;
     const task = 'Thực hiện nhiệm vụ theo hướng dẫn ở trên.';
 
     let response: Response;
@@ -155,13 +183,15 @@ export class AiService {
       const timedOut = error instanceof Error && error.name === 'TimeoutError';
       this.logger.warn(`AI request failed (${purpose}): ${String(error)}`);
 
-      throw new AiError(timedOut ? 'AI_TIMEOUT' : 'AI_ERROR', 'Không thể kết nối dịch vụ AI.');
+      throw new AiError(timedOut ? 'AI_TIMEOUT' : 'AI_ERROR', timedOut ? 'Dịch vụ AI phản hồi quá chậm. Hãy thử lại sau ít giây.' : 'Không thể kết nối dịch vụ AI.');
     }
 
     if (!response.ok) {
       this.logger.warn(`AI HTTP ${response.status} (${purpose})`);
 
-      throw new AiError('AI_ERROR', `Dịch vụ AI trả về lỗi ${response.status}.`);
+      const transient = response.status >= 500 || response.status === 429;
+
+      throw new AiError('AI_ERROR', transient ? `Dịch vụ AI chưa sẵn sàng (lỗi ${response.status}). Hãy thử lại sau ít giây.` : `Dịch vụ AI trả về lỗi ${response.status}.`);
     }
 
     const payload: unknown = await response.json().catch(() => null);

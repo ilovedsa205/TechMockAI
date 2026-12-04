@@ -83,7 +83,7 @@ AI phỏng vấn, chấm điểm, gợi ý, đề xuất tối ưu, phân tích 
 | `AI_API_KEY` | Khóa của dịch vụ AI (bắt buộc nếu dùng endpoint mặc định của OpenAI). |
 | `AI_BASE_URL` | Để trống: dùng `https://api.anthropic.com` với Claude, `https://api.openai.com/v1` với nhà cung cấp tương thích OpenAI; hoặc trỏ tới proxy hay mô hình cục bộ, ví dụ Ollama `http://127.0.0.1:11434/v1` (không cần khóa). Biến này áp dụng cho nhà cung cấp đang hiệu lực: dùng Claude thì để trống. |
 | `AI_MODEL` | Tên mô hình ghi vào cấu hình AI mặc định khi seed. Đổi mô hình sau này bằng `ai:use` (xem dưới) hoặc tạo cấu hình mới trong **Cấu hình, Prompt**. |
-| `AI_TIMEOUT_MS` | Thời gian chờ mỗi lần gọi AI, mặc định 60000. |
+| `AI_TIMEOUT_MS` | Thời gian chờ mỗi lần gọi AI, mặc định 60000. Riêng gợi ý chờ tối đa 40 giây (nhỏ hơn thì theo giá trị này) vì đồng hồ phiên vẫn chạy; hết hạn thì báo thử lại và không trừ gợi ý. |
 
 Chưa cấu hình AI thì hệ thống **không bịa** câu hỏi hay điểm: phiên vẫn bắt đầu, giao diện báo lỗi và cho thử lại; báo cáo ghi trạng thái lỗi và cho chấm lại; bản nháp AI của quản trị ghi `FAILED`.
 
@@ -97,7 +97,7 @@ Lấy khóa ở đâu: gói thuê bao chat (ChatGPT, Claude, Gemini dạng app) 
 
 Mỗi mẫu prompt gắn với một cấu hình AI riêng, và hệ thống lấy phiên bản mới nhất của mẫu có cấu hình còn hiệu lực. Vì vậy có thể để `builtin` cho phần cần ổn định (phản hồi theo ý chính, chấm điểm, CV, phiếu khảo sát, trợ lý) và chỉ gắn một số mẫu vào mô hình thật. Trên máy phát triển, mẫu Gợi ý (`HINT`) và Câu hỏi phỏng vấn (`INTERVIEW`) chạy trên Ollama `qwen2.5:7b` (`ollama pull qwen2.5:7b`, `AI_BASE_URL=http://127.0.0.1:11434/v1`, `AI_TIMEOUT_MS=180000`); các mẫu còn lại vẫn là `builtin`. Câu hỏi có đáp án chuẩn được hỏi nguyên văn nên mô hình chỉ viết lại câu hỏi khi phiên có CV hoặc phiếu khảo sát.
 
-Số đo trên máy 20 nhân, RTX 3050 Ti 4 GB, 15,7 GB RAM: một gợi ý mất khoảng 7 giây khi mô hình đã nạp (lần gọi đầu khoảng 13 giây vì phải nạp mô hình); khi 4 người xin gợi ý cùng lúc, Ollama xử lý lần lượt nên gợi ý cuối trả sau khoảng 43 giây. Cả phiên (3 câu, một gợi ý, chấm bằng `builtin`) xong sau khoảng 11 giây khi chạy một mình. Mô hình 7B đôi khi viết cả ba mức gợi ý trong một câu trả lời; máy chủ chỉ giữ mức được yêu cầu (`singleHint`). Chất lượng gợi ý mới được xem qua vài mẫu, chưa đánh giá có hệ thống. Chuyển lại toàn bộ sang bộ tích hợp: `pnpm --filter api ai:use builtin tech-mock-engine`.
+Số đo trên máy 20 nhân, RTX 3050 Ti 4 GB, 15,7 GB RAM: một gợi ý mất khoảng 7 giây khi mô hình đã nạp (lần gọi đầu khoảng 13 giây vì phải nạp mô hình; để lần đó không rơi vào gợi ý, API gửi một lệnh nạp trước tới mô hình tự lưu trữ ngay khi phiên bắt đầu); khi 4 người xin gợi ý cùng lúc, Ollama xử lý lần lượt nên gợi ý cuối trả sau khoảng 43 giây. Cả phiên (3 câu, một gợi ý, chấm bằng `builtin`) xong sau khoảng 11 giây khi chạy một mình. Mô hình 7B đôi khi viết cả ba mức gợi ý trong một câu trả lời; máy chủ chỉ giữ mức được yêu cầu (`singleHint`). Chất lượng gợi ý mới được xem qua vài mẫu, chưa đánh giá có hệ thống. Chuyển lại toàn bộ sang bộ tích hợp: `pnpm --filter api ai:use builtin tech-mock-engine`.
 
 ### "Huấn luyện" AI theo phong cách kỹ sư senior
 

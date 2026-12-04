@@ -52,7 +52,8 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
       message?: string | string[];
       code?: string;
     } | null;
-    const message = response.status >= 500 ? "Máy chủ gặp sự cố. Vui lòng thử lại sau." : payload?.message;
+    // The AI codes carry a message written for the user (retry soon); any other 5xx stays generic.
+    const message = response.status >= 500 && !payload?.code?.startsWith("AI_") ? "Máy chủ gặp sự cố. Vui lòng thử lại sau." : payload?.message;
 
     throw new ApiError(
       response.status,
