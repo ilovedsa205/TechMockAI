@@ -1,14 +1,36 @@
 import { ValidationPipe } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   // Load application configuration
   const configService = app.get(ConfigService);
+
+  // Behind a reverse proxy (TLS terminates there) the client address comes from X-Forwarded-For.
+  if (configService.get<string>('TRUST_PROXY') === 'true') {
+    app.set('trust proxy', 1);
+  }
+
+  // The API only returns JSON: headers that stop sniffing, framing and referrer leaks (NFR02).
+  app.use((_request: unknown, response: { setHeader(name: string, value: string): void }, next: () => void) => {
+    response.setHeader('X-Content-Type-Options', 'nosniff');
+    response.setHeader('X-Frame-Options', 'DENY');
+    response.setHeader('Referrer-Policy', 'no-referrer');
+    response.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+    response.setHeader('Cross-Origin-Resource-Policy', 'same-site');
+
+    // Only meaningful (and only sent) when the API is served over HTTPS.
+    if (configService.get<string>('HSTS') === 'true') {
+      response.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+
+    next();
+  });
 
   // API versioning by URL prefix
   app.setGlobalPrefix('api/v1');

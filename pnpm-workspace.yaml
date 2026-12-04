@@ -10,5 +10,8 @@ saveExact: true
 allowBuilds:
   '@prisma/engines': true
   prisma: true
+  esbuild: false
   sharp: false
   unrs-resolver: false
+minimumReleaseAgeExclude:
+  - jose@6.2.19

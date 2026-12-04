@@ -1,0 +1,1970 @@
+[
+ {
+  "question": "Scale dọc (vertical scaling) và scale ngang (horizontal scaling) khác nhau thế nào? Khi nào chọn cái nào?",
+  "moreTerms": [
+   [
+    "nâng cấp phần cứng một máy",
+    "máy mạnh hơn",
+    "tăng tài nguyên cho máy hiện tại",
+    "thêm tài nguyên cho một server",
+    "vertical scale",
+    "mua máy to hơn"
+   ],
+   [
+    "thêm nhiều server",
+    "chạy song song nhiều instance",
+    "chia tải giữa các máy",
+    "ứng dụng không giữ trạng thái",
+    "đưa session ra ngoài",
+    "trạng thái lưu ngoài ứng dụng",
+    "mở rộng chiều ngang"
+   ],
+   [
+    "không phải sửa kiến trúc",
+    "đơn giản nhưng có trần",
+    "điểm hỏng duy nhất",
+    "giá tăng nhanh theo cấu hình",
+    "giới hạn của một máy",
+    "downtime khi nâng cấp"
+   ],
+   [
+    "không có giới hạn cứng",
+    "chịu lỗi tốt hơn",
+    "một máy chết vẫn chạy",
+    "vận hành phức tạp",
+    "đồng bộ dữ liệu giữa các node",
+    "giám sát nhiều máy",
+    "triển khai phức tạp hơn"
+   ],
+   [
+    "khởi đầu bằng scale dọc",
+    "chuyển sang scale ngang khi cần",
+    "khi chạm giới hạn",
+    "yêu cầu độ sẵn sàng cao",
+    "kết hợp cả hai",
+    "tùy giai đoạn sản phẩm",
+    "chạm trần máy đơn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Scale ngang cần các thành phần hỗ trợ: load balancer, lưu session ở nơi dùng chung (Redis) hoặc dùng token không trạng thái, file lưu trên object storage thay vì đĩa cục bộ và cấu hình đồng bộ giữa các instance.",
+    "terms": [
+     "session dùng chung",
+     "lưu file trên object storage",
+     "không lưu file cục bộ",
+     "token stateless",
+     "cấu hình tập trung",
+     "object storage"
+    ]
+   },
+   {
+    "text": "Auto scaling dựa trên chỉ số như CPU hoặc số request cho phép tự thêm hoặc bớt instance theo tải, tiết kiệm chi phí, nhưng cần thời gian khởi động và nên đặt ngưỡng tối thiểu để chịu tải đỉnh đột ngột.",
+    "terms": [
+     "auto scaling",
+     "tự động co giãn",
+     "theo cpu",
+     "scale theo tải",
+     "khởi động chậm",
+     "ngưỡng tối thiểu",
+     "kubernetes hpa"
+    ]
+   },
+   {
+    "text": "Tầng cơ sở dữ liệu khó scale ngang hơn tầng ứng dụng vì có trạng thái; thường scale dọc trước, rồi thêm replica đọc, cache, sau cùng mới sharding; ứng dụng stateless dễ scale ngang hơn nhiều.",
+    "terms": [
+     "database khó scale ngang",
+     "replica đọc",
+     "cache trước khi sharding",
+     "tầng ứng dụng dễ scale",
+     "tầng dữ liệu có trạng thái",
+     "sharding sau cùng"
+    ]
+   },
+   {
+    "text": "Chọn theo ngữ cảnh: khối lượng công việc không chia nhỏ được (một tiến trình lớn, cần nhiều RAM trong một máy) hợp scale dọc; tải đọc nhiều nhiều request độc lập hợp scale ngang; còn phải tính chi phí, tuân thủ, đội vận hành.",
+    "terms": [
+     "không chia nhỏ được",
+     "cần nhiều ram trong một máy",
+     "request độc lập",
+     "chi phí và đội vận hành",
+     "công việc đơn luồng",
+     "tùy loại tải"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Load balancer là gì? Kể một vài thuật toán phân phối request.",
+  "moreTerms": [
+   [
+    "bộ cân bằng tải",
+    "phân phối lưu lượng đến nhiều server",
+    "đứng trước các server",
+    "điểm vào duy nhất",
+    "tránh một máy quá tải",
+    "reverse proxy",
+    "aws elb",
+    "alb"
+   ],
+   [
+    "xoay vòng",
+    "chia lần lượt",
+    "round robin có trọng số",
+    "máy mạnh nhận nhiều hơn",
+    "phân phối theo trọng số",
+    "luân phiên đều"
+   ],
+   [
+    "gửi tới máy ít kết nối",
+    "request thời gian xử lý khác nhau",
+    "đếm kết nối đang hoạt động",
+    "least response time",
+    "thuật toán theo tải hiện tại",
+    "máy rảnh nhất"
+   ],
+   [
+    "băm theo ip client",
+    "cùng client cùng server",
+    "phiên dính",
+    "session affinity",
+    "lệch tải",
+    "khó thay thế máy",
+    "mất phiên khi máy chết"
+   ],
+   [
+    "kiểm tra sống",
+    "loại bỏ máy lỗi khỏi pool",
+    "load balancer tầng 4",
+    "load balancer tầng 7",
+    "tcp hay http",
+    "định tuyến theo url",
+    "probe định kỳ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Bản thân load balancer cũng có thể thành SPOF nên cần chạy dự phòng (cặp active-passive hoặc active-active, DNS, Anycast hoặc dịch vụ cloud được quản lý) kèm health check cho chính nó.",
+    "terms": [
+     "load balancer là spof",
+     "active passive",
+     "active active",
+     "dự phòng load balancer",
+     "anycast",
+     "dns load balancing",
+     "cặp load balancer"
+    ]
+   },
+   {
+    "text": "Tầng 7 hiểu nội dung HTTP nên định tuyến theo đường dẫn hoặc host, kết thúc TLS (SSL termination), nén, cache, thêm header; tầng 4 chỉ chuyển gói TCP/UDP nên nhanh và nhẹ hơn nhưng không xem được nội dung.",
+    "terms": [
+     "ssl termination",
+     "định tuyến theo đường dẫn",
+     "định tuyến theo host",
+     "tầng 4 nhanh hơn",
+     "chấm dứt tls",
+     "chuyển gói tcp"
+    ]
+   },
+   {
+    "text": "Nên tránh sticky session bằng cách đưa session ra kho chung hoặc dùng token không trạng thái; khi cần phục vụ kết nối dài như WebSocket có thể dùng consistent hashing để giữ liên kết mà giảm xáo trộn.",
+    "terms": [
+     "tránh sticky session",
+     "session ra redis",
+     "websocket kết nối dài",
+     "consistent hashing",
+     "token không trạng thái",
+     "kết nối dài"
+    ]
+   },
+   {
+    "text": "Có thể cân bằng tải phía client (client-side, như trong service mesh hoặc thư viện), hoặc ở tầng DNS và toàn cầu (GSLB) theo vùng địa lý để đưa người dùng tới trung tâm dữ liệu gần nhất.",
+    "terms": [
+     "client side load balancing",
+     "service mesh",
+     "gslb",
+     "theo vùng địa lý",
+     "trung tâm dữ liệu gần nhất",
+     "geo dns"
+    ]
+   },
+   {
+    "text": "Cần cấu hình thêm thời gian chờ, giới hạn kết nối, draining kết nối khi gỡ server để triển khai không gây gián đoạn, và giám sát số lỗi 5xx cùng độ trễ ở load balancer.",
+    "terms": [
+     "connection draining",
+     "graceful shutdown",
+     "gỡ server không gián đoạn",
+     "giám sát 5xx",
+     "timeout idle",
+     "triển khai không downtime"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cache là gì và vì sao dùng cache? Cache hit, cache miss, TTL nghĩa là gì?",
+  "moreTerms": [
+   [
+    "bộ nhớ đệm",
+    "lưu bản sao dữ liệu hay đọc",
+    "tầng lưu trữ nhanh",
+    "dữ liệu nóng",
+    "bộ nhớ trong",
+    "bản sao tạm thời"
+   ],
+   [
+    "đỡ tải database",
+    "phản hồi nhanh hơn",
+    "tránh tính lại",
+    "giảm số lần đọc nguồn gốc",
+    "tiết kiệm chi phí truy vấn",
+    "giảm thời gian chờ"
+   ],
+   [
+    "trúng cache",
+    "trượt cache",
+    "không có trong cache thì đọc nguồn",
+    "tỷ lệ trúng cache",
+    "nạp lại sau khi miss"
+   ],
+   [
+    "thời gian tồn tại của mục cache",
+    "hết hạn tự xóa",
+    "đặt thời hạn cho khóa",
+    "expire sau n giây",
+    "tự dọn khi hết hạn",
+    "tránh dữ liệu cũ mãi"
+   ],
+   [
+    "dữ liệu ít thay đổi",
+    "đọc nhiều hơn ghi",
+    "dữ liệu có thể cũ",
+    "không đồng bộ với nguồn",
+    "không phù hợp dữ liệu cần chính xác",
+    "tính nhất quán yếu hơn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cache có thể đặt ở nhiều tầng: trình duyệt, CDN, reverse proxy, cache ứng dụng (trong tiến trình hoặc Redis), và cache của chính cơ sở dữ liệu; mỗi tầng có độ trễ và thời hạn riêng.",
+    "terms": [
+     "nhiều tầng cache",
+     "cache trình duyệt",
+     "cache cdn",
+     "reverse proxy cache",
+     "cache trong tiến trình",
+     "buffer pool"
+    ]
+   },
+   {
+    "text": "Dữ liệu phù hợp để cache gồm kết quả truy vấn nặng, dữ liệu cấu hình, trang hoặc đoạn render sẵn, phiên người dùng; không nên cache dữ liệu thay đổi liên tục hoặc nhạy cảm nếu chưa xử lý quyền và khóa cache theo người dùng.",
+    "terms": [
+     "truy vấn nặng",
+     "dữ liệu cấu hình",
+     "trang render sẵn",
+     "không cache dữ liệu nhạy cảm",
+     "khóa cache theo người dùng",
+     "dữ liệu thay đổi liên tục"
+    ]
+   },
+   {
+    "text": "Cần đo hit ratio, độ trễ và dung lượng; cache quá nhỏ gây thrashing, và cache phải được coi là có thể mất bất cứ lúc nào nên hệ thống vẫn phải chạy đúng khi cache lỗi hoặc nguội.",
+    "terms": [
+     "hit ratio",
+     "thrashing",
+     "cache có thể mất",
+     "chạy đúng khi cache lỗi",
+     "cache nguội",
+     "giám sát cache"
+    ]
+   },
+   {
+    "text": "Cache bộ nhớ trong tiến trình nhanh nhất nhưng mỗi instance một bản nên không nhất quán giữa các máy; cache phân tán như Redis hoặc Memcached dùng chung nhưng thêm một lần gọi mạng.",
+    "terms": [
+     "local cache mỗi instance",
+     "cache phân tán",
+     "không nhất quán giữa instance",
+     "thêm một lần gọi mạng",
+     "memcached",
+     "redis dùng chung"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "CDN là gì? CDN giúp ích gì cho một website?",
+  "moreTerms": [
+   [
+    "mạng phân phối nội dung",
+    "máy chủ gần người dùng",
+    "điểm hiện diện pop",
+    "lưu bản sao nội dung ở nhiều vùng",
+    "cloudfront",
+    "akamai",
+    "fastly"
+   ],
+   [
+    "phục vụ từ nơi gần nhất",
+    "giảm độ trễ địa lý",
+    "tải trang nhanh hơn",
+    "người dùng ở xa origin",
+    "giảm round trip",
+    "giảm thời gian tải"
+   ],
+   [
+    "tài nguyên tĩnh",
+    "hình ảnh video",
+    "tệp javascript css",
+    "font chữ",
+    "file tải xuống",
+    "streaming video",
+    "nội dung ít đổi"
+   ],
+   [
+    "tiết kiệm băng thông origin",
+    "chịu lưu lượng đột biến",
+    "chống ddos lớp biên",
+    "hấp thụ traffic spike",
+    "che origin phía sau"
+   ],
+   [
+    "thời hạn cache header",
+    "xóa cache cdn",
+    "purge cache",
+    "đổi tên file theo hash",
+    "cache busting",
+    "phiên bản trong tên file",
+    "ngăn bản cũ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ngoài nội dung tĩnh CDN còn cache được phản hồi API công khai theo Cache-Control, nén (gzip, brotli), tối ưu ảnh, kết thúc TLS ở biên, và chạy mã ở biên (edge functions) cho cá nhân hóa nhẹ.",
+    "terms": [
+     "edge functions",
+     "brotli",
+     "nén gzip",
+     "tối ưu ảnh",
+     "tls ở biên",
+     "cache api công khai",
+     "cloudflare workers"
+    ]
+   },
+   {
+    "text": "Với nội dung riêng tư cần URL có chữ ký và thời hạn (signed URL) hoặc không cache ở CDN (Cache-Control private, no-store) để dữ liệu của người này không bị phục vụ cho người khác.",
+    "terms": [
+     "signed url",
+     "cache-control private",
+     "no-store",
+     "nội dung riêng tư",
+     "không cache dữ liệu cá nhân",
+     "url có chữ ký"
+    ]
+   },
+   {
+    "text": "Mô hình pull CDN tự lấy từ origin khi miss lần đầu, còn push là ta chủ động đẩy nội dung lên CDN; cần cấu hình origin shield hoặc tầng cache trung gian để giảm số lần gọi về origin.",
+    "terms": [
+     "pull cdn",
+     "push cdn",
+     "origin shield",
+     "cache miss lần đầu",
+     "tầng cache trung gian",
+     "cache ở nhiều pop"
+    ]
+   },
+   {
+    "text": "Rủi ro và đánh đổi: nội dung có thể cũ nếu quên purge, chi phí băng thông ra, phụ thuộc nhà cung cấp, và cần theo dõi tỷ lệ trúng cache của CDN; phải tách URL tĩnh có hash khỏi HTML để cập nhật nhanh.",
+    "terms": [
+     "quên purge",
+     "chi phí băng thông ra",
+     "phụ thuộc nhà cung cấp",
+     "tỷ lệ cache hit cdn",
+     "html không cache lâu",
+     "vendor lock in"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Message queue là gì và dùng trong trường hợp nào?",
+  "moreTerms": [
+   [
+    "hàng đợi thông điệp",
+    "bên gửi bên nhận",
+    "trung gian giữa producer và consumer",
+    "xử lý sau",
+    "không cần cùng lúc",
+    "message broker",
+    "pub sub"
+   ],
+   [
+    "tách rời thành phần",
+    "giảm phụ thuộc giữa dịch vụ",
+    "xử lý nền",
+    "không bắt người dùng chờ",
+    "tác vụ nặng",
+    "gửi email xử lý ảnh",
+    "xử lý không đồng bộ"
+   ],
+   [
+    "làm đệm khi tải tăng",
+    "san bằng tải",
+    "xử lý theo tốc độ của mình",
+    "chịu tải đột biến",
+    "hàng đợi dài ra khi cao điểm",
+    "bộ đệm tải"
+   ],
+   [
+    "thêm worker",
+    "scale consumer",
+    "nhiều consumer cùng đọc",
+    "thử lại khi thất bại",
+    "retry job lỗi",
+    "chia việc cho nhiều worker",
+    "competing consumers"
+   ],
+   [
+    "nhất quán cuối cùng",
+    "tăng độ trễ",
+    "xử lý trùng thông điệp",
+    "đảm bảo thứ tự",
+    "giao ít nhất một lần",
+    "phức tạp vận hành",
+    "giám sát hàng đợi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Hai mô hình chính: point-to-point (mỗi thông điệp chỉ một consumer xử lý, như hàng đợi công việc) và publish-subscribe (một sự kiện được nhiều subscriber nhận, như Kafka topic hoặc SNS); chọn theo nhu cầu.",
+    "terms": [
+     "point to point",
+     "publish subscribe",
+     "nhiều subscriber",
+     "kafka topic",
+     "sns",
+     "một thông điệp một consumer",
+     "fan out"
+    ]
+   },
+   {
+    "text": "Cần quyết định đảm bảo giao (at-most-once, at-least-once, exactly-once) và xác nhận (ack); hầu hết hệ thống ở mức at-least-once nên consumer phải idempotent, còn exactly-once thực tế đòi hỏi thêm cơ chế khử trùng.",
+    "terms": [
+     "at most once",
+     "exactly once",
+     "ack xác nhận",
+     "consumer idempotent",
+     "khử trùng",
+     "giao đúng một lần"
+    ]
+   },
+   {
+    "text": "Thông điệp lỗi liên tục nên được chuyển sang dead-letter queue để điều tra thay vì chặn hàng đợi, và độ dài queue cùng độ trễ xử lý là chỉ số cần giám sát; có thể thêm backpressure khi consumer không theo kịp.",
+    "terms": [
+     "dead letter queue",
+     "chỉ số độ dài queue",
+     "poison message",
+     "backpressure",
+     "consumer không theo kịp",
+     "thông điệp độc"
+    ]
+   },
+   {
+    "text": "Không phải lúc nào cũng cần queue: nếu tác vụ nhanh, cần kết quả ngay hoặc cần nhất quán mạnh thì gọi đồng bộ đơn giản hơn; queue thêm hạ tầng và độ phức tạp.",
+    "terms": [
+     "gọi đồng bộ đơn giản hơn",
+     "cần kết quả ngay",
+     "không phải lúc nào cũng cần queue",
+     "thêm hạ tầng",
+     "tác vụ nhanh",
+     "độ phức tạp vận hành"
+    ]
+   },
+   {
+    "text": "Thứ tự thông điệp thường chỉ được giữ theo từng phân vùng hoặc khóa (ví dụ partition của Kafka theo id); muốn xử lý theo thứ tự cho cùng một đối tượng cần chọn khóa phân vùng phù hợp.",
+    "terms": [
+     "partition kafka",
+     "khóa phân vùng",
+     "thứ tự trong phân vùng",
+     "thứ tự theo đối tượng",
+     "message ordering",
+     "fifo queue"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Single point of failure là gì? Làm sao để tăng độ sẵn sàng (availability) của hệ thống?",
+  "moreTerms": [
+   [
+    "một thành phần hỏng làm sập cả hệ thống",
+    "điểm lỗi duy nhất",
+    "một điểm hỏng",
+    "thành phần không có dự phòng",
+    "nút thắt rủi ro"
+   ],
+   [
+    "loại bỏ điểm hỏng duy nhất",
+    "chạy nhiều bản sao",
+    "nhiều load balancer",
+    "nhiều instance database",
+    "nhân bản thành phần quan trọng",
+    "dư thừa",
+    "nhiều server ứng dụng"
+   ],
+   [
+    "chuyển đổi dự phòng tự động",
+    "bản dự phòng nóng",
+    "hot standby",
+    "kiểm tra sức khỏe để chuyển",
+    "tự chuyển sang node khác",
+    "thay thế khi lỗi",
+    "phát hiện lỗi tự động"
+   ],
+   [
+    "nhiều vùng sẵn sàng",
+    "az",
+    "triển khai đa vùng",
+    "chịu sự cố datacenter",
+    "chống mất cả trung tâm dữ liệu",
+    "multi region",
+    "đa trung tâm dữ liệu"
+   ],
+   [
+    "tính theo phần trăm thời gian hoạt động",
+    "hai số 9",
+    "ba số 9",
+    "bốn số 9",
+    "thời gian ngừng cho phép mỗi năm",
+    "8,76 giờ",
+    "chi phí tăng theo số 9"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Availability của hệ thống nối tiếp bằng tích các availability thành phần, nên nhiều thành phần phụ thuộc nhau làm giảm tổng thể; còn thành phần song song (dự phòng) làm tăng availability, vì cả hai cùng hỏng mới ngừng.",
+    "terms": [
+     "thành phần nối tiếp",
+     "tích availability",
+     "thành phần song song",
+     "tổng availability giảm",
+     "cả hai cùng hỏng",
+     "tính toán availability"
+    ]
+   },
+   {
+    "text": "Phân biệt RTO (thời gian khôi phục tối đa chấp nhận được) và RPO (lượng dữ liệu tối đa chấp nhận mất) để chọn mức sao lưu, replication và kế hoạch phục hồi thảm họa; cần kiểm thử định kỳ việc failover và khôi phục.",
+    "terms": [
+     "rto",
+     "rpo",
+     "phục hồi thảm họa",
+     "disaster recovery",
+     "kiểm thử failover",
+     "sao lưu và khôi phục",
+     "thời gian khôi phục"
+    ]
+   },
+   {
+    "text": "Cơ chế active-passive (một bản chạy, bản kia chờ) đơn giản hơn nhưng lãng phí và có thời gian chuyển; active-active (cả hai cùng phục vụ) tận dụng tài nguyên nhưng phức tạp về đồng bộ dữ liệu và xung đột.",
+    "terms": [
+     "active passive",
+     "active active",
+     "bản chờ",
+     "tận dụng tài nguyên",
+     "thời gian chuyển đổi",
+     "xung đột đồng bộ dữ liệu"
+    ]
+   },
+   {
+    "text": "Ngoài dự phòng còn cần giám sát, cảnh báo, triển khai an toàn (rolling, canary, blue-green), giới hạn phụ thuộc, graceful degradation và diễn tập sự cố để thật sự đạt availability mục tiêu; SPOF còn có thể là DNS, chứng chỉ, hay một dịch vụ bên thứ ba.",
+    "terms": [
+     "rolling deployment",
+     "canary",
+     "blue green",
+     "graceful degradation",
+     "diễn tập sự cố",
+     "spof ẩn như dns",
+     "giám sát cảnh báo"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Các chiến lược cache phổ biến: cache-aside, read-through, write-through, write-back khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "ứng dụng kiểm tra cache trước",
+    "trượt thì đọc db rồi ghi cache",
+    "ứng dụng điều phối cache",
+    "cache bên cạnh",
+    "cache chỉ chứa dữ liệu được yêu cầu"
+   ],
+   [
+    "cache tự nạp khi trượt",
+    "ứng dụng chỉ nói chuyện với cache",
+    "lớp cache đọc từ db",
+    "cache provider",
+    "cache là cổng đọc duy nhất",
+    "tách logic nạp khỏi ứng dụng"
+   ],
+   [
+    "ghi cả cache và db trước khi trả về",
+    "dữ liệu cache luôn mới",
+    "ghi chậm hơn",
+    "độ trễ ghi cao",
+    "nhất quán giữa cache và db"
+   ],
+   [
+    "ghi vào cache trước",
+    "ghi db bất đồng bộ sau",
+    "ghi nhanh",
+    "mất dữ liệu nếu cache hỏng",
+    "write behind",
+    "gộp nhiều lần ghi",
+    "ghi trễ"
+   ],
+   [
+    "cache-aside là mặc định",
+    "đơn giản và chịu lỗi cache",
+    "chọn theo tỷ lệ đọc ghi",
+    "đánh đổi giữa tốc độ và an toàn",
+    "tùy nghiệp vụ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cache-aside có thể tạo cache nguội ban đầu và dữ liệu cũ nếu ghi trực tiếp vào DB mà quên xóa hoặc cập nhật cache; thường xóa khóa khi ghi (invalidate) thay vì cập nhật để tránh ghi đè bằng giá trị cũ khi đồng thời.",
+    "terms": [
+     "cache nguội ban đầu",
+     "xóa khóa khi ghi",
+     "invalidate thay vì cập nhật",
+     "ghi đè giá trị cũ khi đồng thời",
+     "quên cập nhật cache",
+     "race condition cache"
+    ]
+   },
+   {
+    "text": "Write-through hợp khi dữ liệu đọc ngay sau khi ghi và cần cache luôn khớp, nhưng ghi những dữ liệu ít khi đọc vẫn tốn cache; thường kết hợp với read-through để hoàn chỉnh.",
+    "terms": [
+     "đọc ngay sau khi ghi",
+     "kết hợp read through",
+     "cache luôn khớp",
+     "ghi dữ liệu ít đọc tốn cache",
+     "write through và read through"
+    ]
+   },
+   {
+    "text": "Write-back hợp với tải ghi cao và chấp nhận rủi ro mất dữ liệu (ví dụ bộ đếm lượt xem), cần cơ chế bền như lưu log hoặc replica cache để giảm rủi ro; dữ liệu tài chính thường không nên dùng.",
+    "terms": [
+     "tải ghi cao",
+     "bộ đếm lượt xem",
+     "gộp ghi",
+     "dữ liệu tài chính không nên",
+     "giảm rủi ro mất dữ liệu",
+     "write back buffer"
+    ]
+   },
+   {
+    "text": "Ngoài ra còn write-around (ghi thẳng vào DB, bỏ qua cache và chỉ nạp khi đọc) phù hợp dữ liệu ghi một lần ít khi đọc lại để tránh làm đầy cache.",
+    "terms": [
+     "write around",
+     "ghi thẳng vào db",
+     "bỏ qua cache khi ghi",
+     "ghi một lần ít đọc",
+     "tránh làm đầy cache"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cache invalidation là gì và vì sao khó? Cache đầy thì loại dữ liệu theo chính sách nào (eviction)?",
+  "moreTerms": [
+   [
+    "xóa cache khi dữ liệu gốc đổi",
+    "cập nhật cache khi nguồn đổi",
+    "tránh trả dữ liệu cũ",
+    "vô hiệu hóa cache",
+    "làm mới dữ liệu cache",
+    "đồng bộ cache với nguồn"
+   ],
+   [
+    "đơn giản nhất là đặt ttl",
+    "chấp nhận sai lệch ngắn",
+    "dữ liệu tự hết hạn",
+    "tự làm mới sau hạn",
+    "ttl ngắn thì mới hơn",
+    "ttl dài thì hiệu quả hơn"
+   ],
+   [
+    "xóa khóa khi ghi db",
+    "khóa cache tương ứng",
+    "một dữ liệu nằm trong nhiều khóa",
+    "nhiều dịch vụ cùng cache",
+    "sót khóa",
+    "đua giữa đọc và ghi"
+   ],
+   [
+    "bỏ mục lâu không dùng",
+    "bỏ mục ít dùng nhất",
+    "bỏ mục cũ nhất vào trước",
+    "chính sách đẩy dữ liệu khi đầy",
+    "cache đầy",
+    "evict",
+    "allkeys-lru"
+   ],
+   [
+    "cân bằng giữa độ mới và hiệu năng",
+    "xóa quá nhiều mất lợi ích",
+    "giữ quá lâu thì sai",
+    "khó đạt đúng",
+    "hai việc khó trong khoa học máy tính",
+    "đánh đổi giữa nhất quán và tốc độ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cách xóa an toàn là cập nhật DB trước rồi xóa cache (cache-aside) và có thể xóa lần hai trễ (delayed double delete) hoặc dùng TTL ngắn như lưới an toàn; thứ tự ngược lại dễ để lại dữ liệu cũ trong cache.",
+    "terms": [
+     "cập nhật db rồi xóa cache",
+     "delayed double delete",
+     "xóa hai lần",
+     "ttl ngắn làm lưới an toàn",
+     "thứ tự ghi db và cache",
+     "xóa cache sau khi ghi"
+    ]
+   },
+   {
+    "text": "Dùng sự kiện để vô hiệu hóa: khi dữ liệu đổi, phát sự kiện (qua message queue hoặc change data capture) để các dịch vụ liên quan xóa hoặc cập nhật cache của mình, đổi lại thêm độ trễ và độ phức tạp.",
+    "terms": [
+     "vô hiệu bằng sự kiện",
+     "change data capture",
+     "phát sự kiện thay đổi",
+     "message queue để xóa cache",
+     "nhiều dịch vụ cùng xóa cache",
+     "pub sub invalidation"
+    ]
+   },
+   {
+    "text": "Khóa có phiên bản (versioned key, như thêm số phiên bản hay hash vào khóa) cho phép bỏ qua dữ liệu cũ mà không cần xóa; dữ liệu cũ sẽ tự bị đẩy ra theo eviction hoặc TTL.",
+    "terms": [
+     "versioned key",
+     "phiên bản trong khóa cache",
+     "namespace cache",
+     "bỏ qua dữ liệu cũ",
+     "không cần xóa tường minh",
+     "cache busting bằng version"
+    ]
+   },
+   {
+    "text": "LRU phổ biến vì tận dụng tính cục bộ thời gian, LFU tốt hơn khi có dữ liệu nóng ổn định nhưng chậm thích nghi, và Redis cho phép chọn chính sách theo maxmemory-policy; chọn theo mẫu truy cập thực tế.",
+    "terms": [
+     "maxmemory-policy",
+     "tính cục bộ thời gian",
+     "lfu thích nghi chậm",
+     "mẫu truy cập thực tế",
+     "lru phổ biến",
+     "chính sách eviction của redis"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Database replication là gì? Mô hình leader-follower hoạt động ra sao và có vấn đề gì?",
+  "moreTerms": [
+   [
+    "sao chép dữ liệu sang nhiều node",
+    "nhiều bản sao",
+    "tăng khả năng đọc",
+    "tăng độ sẵn sàng",
+    "giữ nhiều bản dữ liệu",
+    "dự phòng dữ liệu"
+   ],
+   [
+    "ghi vào primary",
+    "primary replica",
+    "master slave",
+    "leader gửi thay đổi cho follower",
+    "follower dùng để đọc",
+    "nhật ký thay đổi",
+    "binlog",
+    "wal shipping"
+   ],
+   [
+    "phân tán đọc ra replica",
+    "ghi vẫn tập trung ở leader",
+    "giới hạn ghi ở một node",
+    "đọc từ bản sao",
+    "tách đọc ghi"
+   ],
+   [
+    "đọc follower thấy dữ liệu cũ",
+    "ghi xong đọc không thấy",
+    "đọc chính dữ liệu vừa ghi",
+    "read after write",
+    "dữ liệu cũ trên replica"
+   ],
+   [
+    "leader hỏng",
+    "bầu leader mới",
+    "nâng follower lên làm leader",
+    "mất bản ghi chưa sao chép",
+    "hai leader cùng tồn tại",
+    "split-brain",
+    "chuyển đổi dự phòng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Replication đồng bộ chờ ít nhất một follower xác nhận nên an toàn hơn (không mất dữ liệu đã xác nhận) nhưng ghi chậm hơn và phụ thuộc follower; bán đồng bộ (semi-sync) là thỏa hiệp thông dụng.",
+    "terms": [
+     "replication đồng bộ",
+     "semi sync",
+     "bán đồng bộ",
+     "chờ follower xác nhận",
+     "đồng bộ hay bất đồng bộ",
+     "không mất dữ liệu đã xác nhận"
+    ]
+   },
+   {
+    "text": "Để xử lý replication lag có thể đọc dữ liệu của chính người vừa ghi từ leader trong một khoảng thời gian (read-your-writes), chỉ định đọc nhất quán cho các thao tác nhạy cảm, hoặc theo dõi lag và loại replica quá trễ khỏi nhóm đọc.",
+    "terms": [
+     "read your writes",
+     "đọc từ leader sau khi ghi",
+     "theo dõi lag",
+     "loại replica quá trễ",
+     "đọc nhất quán nhạy cảm",
+     "sticky đọc leader"
+    ]
+   },
+   {
+    "text": "Ngoài leader-follower còn có multi-leader (nhiều node cùng nhận ghi, cần giải quyết xung đột, hợp cho nhiều vùng) và leaderless (như Dynamo, Cassandra, dùng quorum đọc/ghi).",
+    "terms": [
+     "multi leader",
+     "leaderless",
+     "quorum",
+     "dynamo",
+     "cassandra",
+     "giải quyết xung đột ghi",
+     "nhiều node nhận ghi"
+    ]
+   },
+   {
+    "text": "Replication hỗ trợ sao lưu, báo cáo trên replica, nâng cấp không gián đoạn và phục hồi thảm họa, nhưng không thay thế sao lưu vì thao tác xóa nhầm cũng được sao chép sang follower.",
+    "terms": [
+     "báo cáo trên replica",
+     "nâng cấp không gián đoạn",
+     "phục hồi thảm họa",
+     "không thay thế sao lưu",
+     "xóa nhầm cũng bị sao chép",
+     "point in time recovery"
+    ]
+   },
+   {
+    "text": "Failover tự động cần cơ chế bầu chọn đáng tin (consensus như Raft, Patroni, Sentinel), cơ chế fencing để leader cũ không còn nhận ghi, và cần kiểm thử thường xuyên để tránh split brain.",
+    "terms": [
+     "raft",
+     "consensus",
+     "patroni",
+     "sentinel",
+     "fencing",
+     "leader cũ vẫn nhận ghi",
+     "bầu chọn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Sharding (partitioning) database là gì? Chọn shard key và cách chia ra sao, có rủi ro gì?",
+  "moreTerms": [
+   [
+    "chia dữ liệu thành nhiều phần",
+    "phân mảnh ngang",
+    "mỗi shard trên một máy",
+    "vượt giới hạn một máy",
+    "mở rộng dung lượng và ghi",
+    "horizontal partitioning",
+    "nhiều node dữ liệu"
+   ],
+   [
+    "chia theo khoảng giá trị",
+    "chia theo hàm băm",
+    "phân bố đều hơn",
+    "truy vấn theo khoảng khó khi dùng hash",
+    "range sharding lệch tải",
+    "hash sharding",
+    "chia theo thư mục tra cứu"
+   ],
+   [
+    "chọn khóa phân mảnh",
+    "khóa có nhiều giá trị khác nhau",
+    "khớp với truy vấn phổ biến",
+    "shard nóng",
+    "phân bố dữ liệu không đều",
+    "cardinality của shard key",
+    "khóa tăng dần gây dồn ghi"
+   ],
+   [
+    "thêm node chỉ di chuyển một phần",
+    "vòng băm",
+    "virtual node",
+    "giảm xáo trộn khi đổi số node",
+    "ring hash"
+   ],
+   [
+    "truy vấn qua nhiều shard",
+    "join xuyên shard khó",
+    "chia lại shard tốn công",
+    "rebalancing dữ liệu",
+    "độ phức tạp vận hành tăng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chọn shard key nên theo ngữ cảnh nghiệp vụ như user_id hoặc tenant_id để mọi dữ liệu của một người dùng nằm cùng shard, giúp truy vấn và transaction chủ yếu chỉ chạm một shard; tránh khóa như timestamp tăng dần gây dồn mọi ghi vào shard cuối.",
+    "terms": [
+     "user id làm shard key",
+     "tenant id",
+     "dữ liệu một người dùng cùng shard",
+     "timestamp tăng dần dồn ghi",
+     "truy vấn một shard",
+     "shard theo tenant"
+    ]
+   },
+   {
+    "text": "Nên thử các cách đơn giản hơn trước khi sharding: chỉ mục, cache, replica đọc, partitioning trong một máy, nâng cấp phần cứng; sharding làm tăng đáng kể độ phức tạp vận hành và khó đảo ngược.",
+    "terms": [
+     "thử trước khi sharding",
+     "replica đọc",
+     "nâng cấp phần cứng",
+     "khó đảo ngược",
+     "partitioning trong một máy",
+     "độ phức tạp vận hành"
+    ]
+   },
+   {
+    "text": "Cần một lớp định tuyến (router, proxy hoặc thư mục tra cứu) để biết shard nào chứa dữ liệu, và kế hoạch di chuyển dữ liệu khi thêm shard; các hệ như Vitess, Citus, MongoDB sharding, Cassandra hỗ trợ sẵn.",
+    "terms": [
+     "lớp định tuyến shard",
+     "vitess",
+     "citus",
+     "mongodb sharding",
+     "bảng tra cứu shard",
+     "router shard"
+    ]
+   },
+   {
+    "text": "Dữ liệu tham chiếu nhỏ thường sao chép sang mọi shard (bảng nhân bản) để join cục bộ; id duy nhất toàn cục cần cách sinh phân tán như Snowflake, UUID hoặc dải id theo shard vì auto increment riêng từng shard sẽ trùng.",
+    "terms": [
+     "snowflake id",
+     "id duy nhất toàn cục",
+     "sao chép bảng tham chiếu",
+     "auto increment trùng giữa shard",
+     "uuid",
+     "sinh id phân tán"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Định lý CAP nói gì? Strong consistency và eventual consistency khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "định lý cap",
+    "chọn hai trong ba",
+    "khi có phân vùng mạng",
+    "không đồng thời đủ c và a",
+    "nhất quán sẵn sàng chịu phân vùng",
+    "brewer"
+   ],
+   [
+    "lỗi mạng không tránh khỏi",
+    "chọn cp hoặc ap",
+    "từ chối yêu cầu để giữ nhất quán",
+    "vẫn trả lời nhưng có thể cũ",
+    "hy sinh nhất quán hay sẵn sàng",
+    "khi mạng bị chia cắt"
+   ],
+   [
+    "đọc luôn thấy ghi mới nhất",
+    "nhất quán tuyến tính",
+    "mọi node thấy cùng giá trị",
+    "độ trễ cao hơn",
+    "giảm tính sẵn sàng khi lỗi",
+    "đồng bộ giữa các bản sao"
+   ],
+   [
+    "bản sao tạm thời khác nhau",
+    "hội tụ sau một thời gian",
+    "không có ghi mới thì cuối cùng giống nhau",
+    "nhanh và sẵn sàng hơn",
+    "nhất quán yếu",
+    "đọc có thể cũ ngắn hạn"
+   ],
+   [
+    "số dư tài khoản cần nhất quán mạnh",
+    "tồn kho nhất quán",
+    "lượt thích chấp nhận eventual",
+    "bảng tin mạng xã hội",
+    "chọn theo nghiệp vụ",
+    "nghiệp vụ tài chính"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "CAP chỉ áp dụng khi có phân vùng mạng; khi mạng bình thường vẫn có đánh đổi giữa độ trễ và nhất quán, được mô tả bởi mô hình PACELC; nhất quán ở CAP (linearizability) khác với nhất quán ở ACID (ràng buộc dữ liệu).",
+    "terms": [
+     "pacelc",
+     "đánh đổi độ trễ và nhất quán",
+     "linearizability",
+     "khác consistency của acid",
+     "khi mạng bình thường",
+     "cap chỉ khi có phân vùng"
+    ]
+   },
+   {
+    "text": "Có các mức nhất quán trung gian như read-your-writes, monotonic reads, causal consistency và quorum đọc ghi (R + W > N) để tinh chỉnh giữa mạnh và yếu theo từng thao tác.",
+    "terms": [
+     "causal consistency",
+     "monotonic reads",
+     "read your writes",
+     "quorum",
+     "quorum đọc ghi lớn hơn n",
+     "nhất quán nhân quả"
+    ]
+   },
+   {
+    "text": "Ví dụ thực tế: hệ CP như ZooKeeper, etcd, HBase, MongoDB (cấu hình mặc định) ưu tiên nhất quán; hệ AP như Cassandra, DynamoDB (đọc mặc định), CouchDB ưu tiên sẵn sàng; nhiều hệ cho phép tinh chỉnh theo từng truy vấn.",
+    "terms": [
+     "zookeeper",
+     "etcd",
+     "cassandra",
+     "dynamodb",
+     "couchdb",
+     "hệ cp",
+     "hệ ap"
+    ]
+   },
+   {
+    "text": "Eventual consistency cần thiết kế để chịu được dữ liệu cũ và xung đột, như dùng giải quyết xung đột (last write wins, CRDT, vector clock), idempotency và giao diện hiển thị trạng thái đang xử lý.",
+    "terms": [
+     "last write wins",
+     "crdt",
+     "vector clock",
+     "giải quyết xung đột",
+     "trạng thái đang xử lý",
+     "chịu được dữ liệu cũ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh kiến trúc monolith và microservices. Khi nào nên chọn mỗi loại?",
+  "moreTerms": [
+   [
+    "một ứng dụng duy nhất",
+    "triển khai như một khối",
+    "đơn giản để phát triển",
+    "dễ gỡ lỗi",
+    "dễ kiểm thử",
+    "phù hợp giai đoạn đầu",
+    "một tiến trình"
+   ],
+   [
+    "chia thành dịch vụ nhỏ",
+    "mỗi dịch vụ có dữ liệu riêng",
+    "gắn với năng lực nghiệp vụ",
+    "dịch vụ theo miền nghiệp vụ"
+   ],
+   [
+    "nhiều đội làm song song",
+    "mỗi dịch vụ chọn công nghệ riêng",
+    "triển khai độc lập nhanh",
+    "tự chủ của đội"
+   ],
+   [
+    "gọi qua mạng có độ trễ",
+    "giao dịch xuyên dịch vụ khó",
+    "cần giám sát tập trung",
+    "truy vết phân tán",
+    "dữ liệu phân tán"
+   ],
+   [
+    "bắt đầu với modular monolith",
+    "tách dần khi cần",
+    "tách sớm gây phức tạp",
+    "khi đội và tải đủ lớn",
+    "chi phí vận hành lớn",
+    "ranh giới module rõ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Điều kiện tiên quyết cho microservices: tự động hóa triển khai (CI/CD), container và orchestration (Kubernetes), giám sát, logging tập trung, distributed tracing, quản lý cấu hình và đội đủ trình độ vận hành; nếu thiếu thì chi phí vượt lợi ích.",
+    "terms": [
+     "ci cd",
+     "kubernetes",
+     "logging tập trung",
+     "distributed tracing",
+     "điều kiện tiên quyết",
+     "tự động hóa triển khai",
+     "đội đủ trình độ"
+    ]
+   },
+   {
+    "text": "Monolith khó scale đội lớn vì cùng một codebase dễ xung đột, build và triển khai chậm, một lỗi có thể kéo sập cả ứng dụng, và khó đổi công nghệ; modular monolith giảm các vấn đề này bằng ranh giới module chặt và quy tắc phụ thuộc.",
+    "terms": [
+     "xung đột codebase",
+     "build chậm",
+     "một lỗi sập cả ứng dụng",
+     "khó đổi công nghệ",
+     "ranh giới module chặt",
+     "quy tắc phụ thuộc"
+    ]
+   },
+   {
+    "text": "Anti-pattern phổ biến là distributed monolith: các dịch vụ gắn chặt, chia sẻ cơ sở dữ liệu hoặc phải triển khai cùng nhau, nhận phần phức tạp của phân tán mà không được lợi ích tự chủ; ranh giới nên theo miền nghiệp vụ chứ không theo tầng kỹ thuật.",
+    "terms": [
+     "distributed monolith",
+     "chia sẻ database giữa dịch vụ",
+     "phải triển khai cùng nhau",
+     "ranh giới theo miền nghiệp vụ",
+     "domain driven design",
+     "gắn chặt giữa dịch vụ"
+    ]
+   },
+   {
+    "text": "Chiến lược di chuyển từ monolith sang microservices nên dần dần (strangler fig): tách từng chức năng ra dịch vụ riêng sau API gateway, bắt đầu ở phần có ranh giới rõ hoặc cần scale riêng, thay vì viết lại toàn bộ một lần.",
+    "terms": [
+     "strangler fig",
+     "api gateway",
+     "tách dần từng chức năng",
+     "không viết lại toàn bộ",
+     "phần cần scale riêng",
+     "di chuyển từ monolith"
+    ]
+   },
+   {
+    "text": "Giao tiếp giữa các dịch vụ có thể đồng bộ (REST, gRPC) hoặc bất đồng bộ (sự kiện qua message queue); bất đồng bộ giảm phụ thuộc thời gian chạy nhưng thêm eventual consistency.",
+    "terms": [
+     "rest hoặc grpc",
+     "giao tiếp bất đồng bộ",
+     "sự kiện qua message queue",
+     "giảm phụ thuộc thời gian chạy",
+     "giao tiếp giữa dịch vụ",
+     "event driven"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Idempotency là gì và vì sao quan trọng khi retry? Retry nên thiết kế thế nào để không làm sập hệ thống?",
+  "moreTerms": [
+   [
+    "gọi nhiều lần cùng kết quả",
+    "kết quả không đổi khi lặp lại",
+    "an toàn khi lặp",
+    "thao tác lặp được",
+    "idempotent operation",
+    "lặp không gây tác dụng phụ thêm"
+   ],
+   [
+    "không biết request đã xử lý chưa",
+    "mạng lỗi hoặc timeout",
+    "phải thử lại",
+    "tạo đơn trùng",
+    "tạo bản ghi trùng khi retry",
+    "thanh toán trùng"
+   ],
+   [
+    "khóa idempotency duy nhất",
+    "lưu kết quả theo khóa",
+    "trả lại kết quả cũ",
+    "server nhận ra yêu cầu trùng",
+    "client sinh khóa",
+    "ràng buộc unique chống trùng",
+    "uuid cho mỗi thao tác"
+   ],
+   [
+    "lùi tăng dần",
+    "backoff theo cấp số nhân",
+    "jitter ngẫu nhiên",
+    "tránh thử lại đồng loạt",
+    "thundering herd khi retry",
+    "giãn cách thử lại"
+   ],
+   [
+    "số lần thử tối đa",
+    "chỉ thử lại lỗi tạm thời",
+    "không thử lại lỗi 4xx",
+    "retry vô hạn nguy hiểm",
+    "retry storm làm sập",
+    "lỗi 5xx tạm thời",
+    "ngân sách retry"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các phương thức HTTP GET, PUT và DELETE vốn idempotent theo thiết kế còn POST thì không; để làm POST an toàn khi retry cần idempotency key, hoặc đổi thiết kế thành PUT với id do client sinh.",
+    "terms": [
+     "get put delete idempotent",
+     "post không idempotent",
+     "put với id do client sinh",
+     "phương thức http idempotent",
+     "post cần idempotency key",
+     "thiết kế api idempotent"
+    ]
+   },
+   {
+    "text": "Idempotency có thể đạt được bằng các thao tác tự nhiên như 'đặt giá trị' thay vì 'cộng thêm', upsert, ràng buộc duy nhất theo mã nghiệp vụ, hoặc lưu id các thông điệp đã xử lý để consumer bỏ qua bản trùng.",
+    "terms": [
+     "đặt giá trị thay vì cộng thêm",
+     "upsert",
+     "ràng buộc duy nhất theo mã nghiệp vụ",
+     "lưu id thông điệp đã xử lý",
+     "bỏ qua bản trùng",
+     "consumer idempotent"
+    ]
+   },
+   {
+    "text": "Retry không chỉ ở client: nhiều tầng cùng retry làm khuếch đại tải theo cấp số nhân; nên retry ở một tầng, có ngân sách retry, tôn trọng Retry-After, và kết hợp với circuit breaker để dừng khi dịch vụ đã hỏng.",
+    "terms": [
+     "retry nhiều tầng khuếch đại",
+     "retry budget",
+     "retry-after",
+     "circuit breaker",
+     "retry ở một tầng",
+     "khuếch đại theo cấp số nhân"
+    ]
+   },
+   {
+    "text": "Nên đặt timeout trước khi retry, và với thao tác dài hoặc khó, chuyển sang xử lý bất đồng bộ với trạng thái truy vấn được thay vì giữ client retry liên tục.",
+    "terms": [
+     "đặt timeout",
+     "timeout trước khi retry",
+     "xử lý bất đồng bộ cho thao tác dài",
+     "truy vấn trạng thái",
+     "không giữ client retry liên tục",
+     "polling trạng thái"
+    ]
+   },
+   {
+    "text": "Phía server cần hết hạn khóa idempotency sau một thời gian hợp lý, và xử lý trường hợp hai yêu cầu cùng khóa đến đồng thời bằng ràng buộc unique hoặc khóa, và phát hiện cùng khóa nhưng nội dung khác nhau.",
+    "terms": [
+     "hết hạn khóa idempotency",
+     "hai yêu cầu cùng khóa đồng thời",
+     "cùng khóa khác nội dung",
+     "ràng buộc unique",
+     "ttl khóa",
+     "bản ghi đang xử lý"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế một rate limiter. Các thuật toán token bucket, fixed window, sliding window khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "giới hạn số request mỗi client",
+    "trong một khoảng thời gian",
+    "bảo vệ dịch vụ",
+    "chia sẻ công bằng",
+    "trả http 429",
+    "theo ip user hoặc api key"
+   ],
+   [
+    "đếm theo từng cửa sổ",
+    "dồn gấp đôi ở ranh giới",
+    "burst ở ranh giới cửa sổ",
+    "đơn giản",
+    "reset bộ đếm mỗi phút"
+   ],
+   [
+    "tốn bộ nhớ hơn",
+    "sliding window log",
+    "sliding window counter",
+    "tính trong n giây gần nhất"
+   ],
+   [
+    "nạp token đều",
+    "mỗi request lấy một token",
+    "cho phép burst ngắn",
+    "tốc độ trung bình cố định",
+    "dung lượng xô"
+   ],
+   [
+    "bộ đếm dùng chung nhiều server",
+    "lưu ở redis",
+    "incr nguyên tử",
+    "lua script",
+    "tránh race condition",
+    "bộ đếm phân tán",
+    "đếm ở kho chung"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thiết kế gồm khóa giới hạn (IP, user, API key hoặc kết hợp), quy tắc theo endpoint (đăng nhập chặt hơn), nơi đặt (API gateway, middleware hoặc service riêng) và phản hồi kèm header Retry-After cùng số lần còn lại để client tự điều chỉnh.",
+    "terms": [
+     "api gateway",
+     "middleware rate limit",
+     "quy tắc theo endpoint",
+     "retry-after",
+     "x-ratelimit-remaining",
+     "khóa giới hạn theo user"
+    ]
+   },
+   {
+    "text": "Khi kho đếm (Redis) lỗi cần quyết định fail-open (cho qua, ưu tiên sẵn sàng) hay fail-closed (chặn, ưu tiên bảo vệ) tùy mức nhạy cảm; có thể giảm lệ thuộc bằng bộ đếm cục bộ xấp xỉ rồi đồng bộ định kỳ.",
+    "terms": [
+     "fail open",
+     "fail closed",
+     "redis lỗi thì sao",
+     "bộ đếm cục bộ xấp xỉ",
+     "đồng bộ định kỳ",
+     "ưu tiên sẵn sàng hay bảo vệ"
+    ]
+   },
+   {
+    "text": "Phân biệt rate limiting (giới hạn tần suất), throttling (làm chậm thay vì từ chối) và quota (hạn mức theo tháng); có thể giới hạn theo trọng số chi phí của yêu cầu và giới hạn số yêu cầu đồng thời.",
+    "terms": [
+     "throttling",
+     "quota theo tháng",
+     "trọng số chi phí",
+     "giới hạn đồng thời",
+     "làm chậm thay vì từ chối",
+     "rate limit khác quota"
+    ]
+   },
+   {
+    "text": "Đặt rate limiter ở biên (CDN, WAF, gateway) để chặn sớm trước khi tới ứng dụng; chú ý lấy đúng IP thật phía sau proxy (X-Forwarded-For) và xử lý nhiều người dùng chung một IP sau NAT.",
+    "terms": [
+     "chặn ở biên",
+     "x-forwarded-for",
+     "ip sau nat",
+     "waf",
+     "chặn sớm trước ứng dụng",
+     "ip thật của client"
+    ]
+   },
+   {
+    "text": "Token bucket và leaky bucket khác nhau: token bucket cho phép bùng nổ lên tới dung lượng xô, còn leaky bucket xử lý với tốc độ ra đều đặn (làm mượt lưu lượng như một hàng đợi).",
+    "terms": [
+     "leaky bucket làm mượt",
+     "tốc độ ra đều đặn",
+     "dung lượng xô cho burst",
+     "hàng đợi làm mượt lưu lượng",
+     "token bucket cho phép burst",
+     "so sánh hai bucket"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế dịch vụ rút gọn URL (URL shortener) ở mức khái niệm. Các thành phần chính và những quyết định đáng bàn?",
+  "moreTerms": [
+   [
+    "chuyển hướng tới url gốc",
+    "http redirect",
+    "301 hoặc 302",
+    "nhận url dài trả mã ngắn",
+    "truy cập mã ngắn thì chuyển hướng"
+   ],
+   [
+    "mã base62",
+    "id tăng dần",
+    "bộ sinh id phân tán",
+    "dải id cho từng server",
+    "hash cắt ngắn",
+    "xử lý đụng độ mã",
+    "snowflake",
+    "bộ đếm toàn cục"
+   ],
+   [
+    "lưu ánh xạ mã sang url",
+    "key value store",
+    "index theo mã",
+    "nosql như dynamodb",
+    "dễ shard theo mã",
+    "bảng ánh xạ đơn giản"
+   ],
+   [
+    "cache mã nóng",
+    "replica cho tầng đọc",
+    "tỷ lệ đọc ghi cao",
+    "redirect chiếm phần lớn tải",
+    "cdn cho redirect"
+   ],
+   [
+    "301 trình duyệt cache",
+    "302 đếm được lượt click",
+    "chuyển hướng vĩnh viễn",
+    "chuyển hướng tạm thời",
+    "đánh đổi tải và thống kê",
+    "301 không đếm lượt"
+   ],
+   [
+    "link hết hạn",
+    "alias tùy chỉnh",
+    "chống lạm dụng",
+    "kiểm tra url độc hại",
+    "mã khó đoán",
+    "rate limit tạo link",
+    "thống kê click"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ước lượng nhanh: ví dụ 100 triệu link mới mỗi tháng, mỗi bản ghi vài trăm byte thì lưu trữ nhiều năm vẫn trong khả năng của một vài node; độ dài mã 7 ký tự base62 cho khoảng 3,5 nghìn tỷ tổ hợp, đủ dùng lâu dài.",
+    "terms": [
+     "7 ký tự base62",
+     "ước lượng dung lượng",
+     "3,5 nghìn tỷ tổ hợp",
+     "độ dài mã",
+     "100 triệu link mỗi tháng",
+     "back of the envelope"
+    ]
+   },
+   {
+    "text": "Sinh mã bằng hash cắt ngắn có thể đụng độ nên cần kiểm tra và thử lại với salt; sinh bằng bộ đếm không đụng độ nhưng mã đoán được tuần tự, có thể xáo trộn bit hoặc dùng mã ngẫu nhiên kiểm tra duy nhất để khó đoán.",
+    "terms": [
+     "đụng độ hash",
+     "kiểm tra và thử lại",
+     "mã đoán được tuần tự",
+     "xáo trộn bit",
+     "mã ngẫu nhiên",
+     "md5 cắt ngắn",
+     "kiểm tra duy nhất"
+    ]
+   },
+   {
+    "text": "Phân tích lượt click nên ghi bất đồng bộ qua queue hoặc stream để không làm chậm đường chuyển hướng, rồi tổng hợp thành số liệu (theo thời gian, vùng, thiết bị) ở kho phân tích riêng.",
+    "terms": [
+     "ghi click bất đồng bộ",
+     "analytics qua queue",
+     "kafka stream",
+     "không làm chậm redirect",
+     "tổng hợp số liệu click",
+     "kho phân tích riêng"
+    ]
+   },
+   {
+    "text": "Xử lý một URL dài lặp lại: có thể trả về cùng mã (cần chỉ mục ngược theo URL) hoặc mỗi lần tạo mã mới; chọn theo nhu cầu (mã riêng cho từng người dùng thường cần mã mới).",
+    "terms": [
+     "cùng url trả cùng mã",
+     "chỉ mục ngược theo url",
+     "mỗi lần tạo mã mới",
+     "khử trùng url",
+     "url lặp lại",
+     "mã riêng cho từng người dùng"
+    ]
+   },
+   {
+    "text": "Tính sẵn sàng và mở rộng: nhiều instance sau load balancer, cơ sở dữ liệu có replica hoặc shard theo mã, cache ở nhiều tầng và CDN, kèm dọn dẹp link hết hạn bằng job nền hoặc TTL.",
+    "terms": [
+     "load balancer",
+     "replica",
+     "shard theo mã",
+     "job dọn link hết hạn",
+     "ttl của bản ghi",
+     "cache nhiều tầng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm thế nào để ước lượng tải (back-of-the-envelope estimation) cho một hệ thống và tìm ra điểm nghẽn (bottleneck)?",
+  "moreTerms": [
+   [
+    "giả định về người dùng",
+    "số người dùng hoạt động mỗi ngày",
+    "số hành động mỗi người",
+    "làm tròn số cho dễ tính",
+    "đưa ra giả định rõ ràng"
+   ],
+   [
+    "đổi ra qps",
+    "chia 86400",
+    "một triệu request mỗi ngày khoảng 12 qps",
+    "hệ số đỉnh",
+    "peak gấp 2 đến 10 lần",
+    "qps trung bình và qps đỉnh",
+    "lưu lượng không đều"
+   ],
+   [
+    "kích thước bản ghi nhân số bản ghi",
+    "thời gian lưu giữ",
+    "cộng index và bản sao",
+    "tăng trưởng theo năm",
+    "replication factor"
+   ],
+   [
+    "băng thông vào ra",
+    "đọc nhiều hay ghi nhiều",
+    "chọn cache replica sharding",
+    "kích thước phản hồi",
+    "mbps",
+    "gbps"
+   ],
+   [
+    "so với năng lực từng thành phần",
+    "cpu bộ nhớ đĩa mạng",
+    "kết nối database",
+    "đo thực tế",
+    "thành phần chạm giới hạn trước"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng các con số tham chiếu về độ trễ (RAM nhanh hơn SSD hàng trăm lần, SSD nhanh hơn mạng liên vùng) và lũy thừa của 2 và 10 (1 KB, 1 MB, 1 GB, 1 TB) để tính nhanh; làm tròn con số cho dễ tính và nói rõ giả định.",
+    "terms": [
+     "latency numbers",
+     "ram nhanh hơn ssd",
+     "kb mb gb tb",
+     "lũy thừa của 10",
+     "làm tròn con số",
+     "độ trễ ram ssd mạng"
+    ]
+   },
+   {
+    "text": "Ví dụ: 10 triệu người dùng hoạt động mỗi ngày, mỗi người 10 request thì khoảng 100 triệu request mỗi ngày, tương đương khoảng 1.160 QPS trung bình, đỉnh có thể gấp vài lần; từ đó biết một máy hay nhiều máy là đủ.",
+    "terms": [
+     "10 triệu người dùng",
+     "100 triệu request mỗi ngày",
+     "1.160 qps",
+     "ví dụ ước lượng",
+     "đỉnh gấp vài lần",
+     "một máy hay nhiều máy"
+    ]
+   },
+   {
+    "text": "Phải cộng thêm chi phí phụ như index, bản sao (replication factor), sao lưu, tăng trưởng dự kiến và nén; ước lượng đúng bậc độ lớn quan trọng hơn con số chính xác tuyệt đối.",
+    "terms": [
+     "bản sao replication factor",
+     "sao lưu",
+     "tăng trưởng dự kiến",
+     "đúng bậc độ lớn",
+     "order of magnitude",
+     "dung lượng cộng index"
+    ]
+   },
+   {
+    "text": "Kết quả ước lượng chỉ là giả thuyết: xác nhận bằng load test, theo dõi số liệu thật (độ trễ phần trăm cao như p95 p99, mức dùng CPU, hàng đợi), và tìm điểm nghẽn bằng các công cụ như profiling, tracing và EXPLAIN; sau khi giải điểm nghẽn này sẽ xuất hiện điểm tiếp theo.",
+    "terms": [
+     "p95 p99",
+     "distributed tracing",
+     "xác nhận bằng load test",
+     "giả thuyết cần kiểm chứng",
+     "điểm nghẽn tiếp theo",
+     "explain"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cache stampede (thundering herd) và hot key là gì? Cách giảm thiểu?",
+  "moreTerms": [
+   [
+    "khóa cache phổ biến hết hạn",
+    "hàng loạt request cùng miss",
+    "đồng loạt tính lại",
+    "quá tải db khi hết hạn"
+   ],
+   [
+    "khóa mutex theo khóa cache",
+    "chỉ một request tính lại",
+    "request coalescing",
+    "các request khác chờ",
+    "dùng chung kết quả",
+    "gộp các yêu cầu giống nhau"
+   ],
+   [
+    "thêm ngẫu nhiên vào ttl",
+    "tránh hết hạn đồng thời",
+    "rải thời điểm hết hạn",
+    "ttl lệch nhau",
+    "random ttl"
+   ],
+   [
+    "làm mới trước khi hết hạn",
+    "trả bản cũ khi đang nạp lại",
+    "stale if error",
+    "làm mới nền"
+   ],
+   [
+    "khóa quá nóng",
+    "một node cache quá tải",
+    "nhân bản khóa ra nhiều node",
+    "thêm cache cục bộ",
+    "cache trong tiến trình",
+    "tách khóa nóng thành nhiều khóa con"
+   ],
+   [
+    "cache penetration",
+    "khóa không tồn tại luôn miss",
+    "bloom filter chặn khóa không có",
+    "negative caching",
+    "ttl ngắn cho kết quả rỗng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cache avalanche là nhiều khóa hết hạn cùng lúc hoặc cả cụm cache chết, khiến database bị dồn tải; giảm thiểu bằng jitter TTL, nhiều node cache với replica, giới hạn tải và circuit breaker bảo vệ database.",
+    "terms": [
+     "cache avalanche",
+     "nhiều khóa hết hạn cùng lúc",
+     "cụm cache chết",
+     "circuit breaker bảo vệ database",
+     "giới hạn tải vào database",
+     "replica cache"
+    ]
+   },
+   {
+    "text": "Làm nóng cache (cache warming) trước khi mở lưu lượng sau triển khai hoặc khởi động lại, để tránh cache nguội làm DB chịu toàn bộ tải.",
+    "terms": [
+     "cache warming",
+     "làm nóng cache",
+     "cache nguội",
+     "sau khi triển khai",
+     "nạp trước dữ liệu nóng",
+     "khởi động lại cache"
+    ]
+   },
+   {
+    "text": "Khóa tính lại cần có thời hạn (lock TTL) để nếu tiến trình giữ khóa chết thì khóa tự nhả, và người chờ nên có timeout rồi tự tính hoặc trả dữ liệu cũ thay vì chờ vô hạn.",
+    "terms": [
+     "lock ttl",
+     "tiến trình giữ khóa chết",
+     "timeout chờ khóa",
+     "trả dữ liệu cũ thay vì chờ",
+     "nhả khóa tự động",
+     "khóa phân tán có hạn"
+    ]
+   },
+   {
+    "text": "Phát hiện hot key bằng giám sát tần suất truy cập theo khóa và dự đoán khóa nóng trước (ví dụ sự kiện giảm giá), có thể đặt riêng cache hoặc replica đọc cho khóa đó, hoặc đẩy ra CDN nếu là nội dung công khai.",
+    "terms": [
+     "giám sát tần suất theo khóa",
+     "dự đoán khóa nóng",
+     "sự kiện giảm giá",
+     "cdn cho nội dung công khai",
+     "replica đọc cho khóa nóng",
+     "phát hiện hot key"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế hệ thống thông báo (notification system) gửi push, email, SMS cho hàng triệu người dùng ở mức khái niệm.",
+  "moreTerms": [
+   [
+    "notification service chung",
+    "kiểm tra tùy chọn người dùng",
+    "chọn kênh nhận",
+    "tắt mở thông báo",
+    "dựng nội dung từ mẫu",
+    "quản lý template"
+   ],
+   [
+    "đưa vào hàng đợi",
+    "chịu tải đột biến",
+    "scale worker độc lập",
+    "kafka hoặc rabbitmq"
+   ],
+   [
+    "gọi nhà cung cấp bên ngoài",
+    "apns cho ios",
+    "fcm cho android",
+    "dịch vụ email sms",
+    "giới hạn tốc độ của nhà cung cấp",
+    "cô lập các kênh",
+    "sendgrid ses twilio"
+   ],
+   [
+    "giao ít nhất một lần",
+    "retry với backoff",
+    "khóa idempotency chống gửi lặp",
+    "loại trùng thông báo",
+    "hàng đợi thư chết",
+    "thông báo thất bại hẳn"
+   ],
+   [
+    "lưu trạng thái gửi",
+    "đã gửi thất bại đã đọc",
+    "theo dõi và phân tích",
+    "đường ưu tiên cho otp",
+    "tách thông báo gấp khỏi quảng bá",
+    "hàng đợi ưu tiên"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với thông báo hàng loạt (quảng bá cho hàng triệu người) cần chia nhỏ theo lô, giới hạn tốc độ gửi, lên lịch ngoài giờ cao điểm và phân tách khỏi luồng giao dịch như OTP, đơn hàng để thông báo quan trọng không bị chậm.",
+    "terms": [
+     "chia nhỏ theo lô",
+     "giới hạn tốc độ gửi",
+     "lên lịch gửi",
+     "tách luồng giao dịch",
+     "quảng bá hàng loạt",
+     "chiến dịch thông báo"
+    ]
+   },
+   {
+    "text": "Quản lý token thiết bị push: lưu token FCM hoặc APNs theo người dùng và thiết bị, xóa token không hợp lệ khi nhà cung cấp báo lỗi, và hỗ trợ nhiều thiết bị cho một người dùng.",
+    "terms": [
+     "token thiết bị",
+     "device token",
+     "xóa token không hợp lệ",
+     "nhiều thiết bị một người dùng",
+     "đăng ký thiết bị",
+     "token hết hạn"
+    ]
+   },
+   {
+    "text": "Tôn trọng quy định và trải nghiệm: cho phép hủy đăng ký (unsubscribe) dễ dàng, giới hạn tần suất gửi cho mỗi người dùng để tránh spam, gộp thông báo (batching, digest) và cá nhân hóa theo múi giờ.",
+    "terms": [
+     "unsubscribe",
+     "hủy đăng ký",
+     "giới hạn tần suất mỗi người dùng",
+     "gộp thông báo",
+     "digest",
+     "múi giờ",
+     "chống spam"
+    ]
+   },
+   {
+    "text": "Fallback giữa các kênh khi một kênh thất bại (ví dụ push lỗi thì gửi email), kèm nhiều nhà cung cấp dự phòng cho cùng một kênh như SMS để không phụ thuộc một nhà cung cấp duy nhất.",
+    "terms": [
+     "fallback giữa các kênh",
+     "nhiều nhà cung cấp dự phòng",
+     "push lỗi thì gửi email",
+     "không phụ thuộc một nhà cung cấp",
+     "chuyển nhà cung cấp",
+     "failover nhà cung cấp"
+    ]
+   },
+   {
+    "text": "Webhook hoặc sự kiện phản hồi từ nhà cung cấp (đã giao, bị trả lại, người dùng báo spam) cần được xử lý để cập nhật trạng thái và danh sách chặn gửi.",
+    "terms": [
+     "webhook từ nhà cung cấp",
+     "bounce",
+     "đã giao",
+     "báo spam",
+     "danh sách chặn gửi",
+     "cập nhật trạng thái giao"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao đảm bảo nhất quán khi một nghiệp vụ trải qua nhiều dịch vụ mà không dùng distributed transaction? Nói về saga và outbox pattern.",
+  "moreTerms": [
+   [
+    "mỗi dịch vụ một database",
+    "không có acid chung",
+    "two phase commit tốn kém",
+    "2pc khóa lâu",
+    "giảm availability",
+    "giao dịch phân tán ít dùng",
+    "xa transaction"
+   ],
+   [
+    "chuỗi giao dịch cục bộ",
+    "bước thất bại thì hoàn tác các bước trước",
+    "compensating transaction",
+    "hủy đơn hoàn tiền",
+    "rollback logic"
+   ],
+   [
+    "choreography các dịch vụ phản ứng sự kiện",
+    "orchestration bộ điều phối",
+    "orchestrator ra lệnh từng bước",
+    "điều phối tập trung",
+    "phản ứng theo sự kiện",
+    "state machine saga"
+   ],
+   [
+    "dual write hai thao tác riêng",
+    "ghi db rồi gửi sự kiện",
+    "sai lệch dữ liệu và sự kiện",
+    "một bước lỗi giữa chừng"
+   ],
+   [
+    "ghi sự kiện cùng transaction",
+    "relay đọc outbox",
+    "đẩy sang broker",
+    "debezium",
+    "polling publisher"
+   ],
+   [
+    "consumer idempotent",
+    "giao ít nhất một lần",
+    "nhất quán cuối cùng",
+    "trạng thái đang xử lý",
+    "chấp nhận tạm thời chưa nhất quán"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Giao dịch bù không phải lúc nào cũng hoàn tác hoàn hảo (không thể thu hồi email đã gửi), nên cần thiết kế bước có thể đảo ngược trước, bước khó đảo ngược (gửi hàng, thanh toán thật) đặt sau cùng, và thiết kế hành động bù cũng phải idempotent và có thể thử lại.",
+    "terms": [
+     "bước khó đảo ngược đặt sau cùng",
+     "không thu hồi được email",
+     "hành động bù idempotent",
+     "thiết kế bước đảo ngược được",
+     "pivot transaction",
+     "semantic lock"
+    ]
+   },
+   {
+    "text": "Ví dụ saga đặt hàng: tạo đơn (chờ xử lý), giữ hàng trong kho, thanh toán, rồi xác nhận đơn; nếu thanh toán thất bại thì nhả hàng đã giữ và hủy đơn.",
+    "terms": [
+     "saga đặt hàng",
+     "giữ hàng trong kho",
+     "thanh toán thất bại thì nhả hàng",
+     "tạo đơn chờ xử lý",
+     "xác nhận đơn",
+     "ví dụ saga"
+    ]
+   },
+   {
+    "text": "Orchestration dễ theo dõi và gỡ lỗi luồng nhưng bộ điều phối thành điểm tập trung cần được thiết kế chịu lỗi; choreography ít phụ thuộc nhưng khó nhìn toàn cảnh và dễ rối khi nhiều dịch vụ; công cụ như Temporal, Camunda, Step Functions hỗ trợ orchestration.",
+    "terms": [
+     "temporal",
+     "camunda",
+     "step functions",
+     "dễ gỡ lỗi luồng",
+     "khó nhìn toàn cảnh",
+     "điểm tập trung cần chịu lỗi"
+    ]
+   },
+   {
+    "text": "Cần ghi lại trạng thái saga bền vững, đặt timeout cho từng bước và xử lý trường hợp thông điệp đến trùng hoặc sai thứ tự; cần giám sát các saga bị kẹt để can thiệp thủ công.",
+    "terms": [
+     "trạng thái saga bền vững",
+     "timeout từng bước",
+     "thông điệp sai thứ tự",
+     "saga bị kẹt",
+     "can thiệp thủ công",
+     "giám sát saga"
+    ]
+   },
+   {
+    "text": "Nếu có thể, tránh phân tán bằng cách giữ dữ liệu cần nhất quán mạnh trong cùng một dịch vụ hoặc cùng một cơ sở dữ liệu; ranh giới dịch vụ hợp lý giảm nhu cầu giao dịch xuyên dịch vụ.",
+    "terms": [
+     "giữ dữ liệu nhất quán mạnh cùng một dịch vụ",
+     "ranh giới dịch vụ hợp lý",
+     "tránh giao dịch xuyên dịch vụ",
+     "gộp dịch vụ",
+     "cùng một cơ sở dữ liệu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Một dịch vụ phụ thuộc chậm làm cả hệ thống sập dây chuyền (cascading failure). Cách thiết kế để chịu lỗi và cô lập sự cố?",
+  "moreTerms": [
+   [
+    "lời gọi mạng phải có timeout",
+    "không timeout thì treo luồng",
+    "cạn tài nguyên bên gọi",
+    "lỗi lan sang dịch vụ gọi",
+    "dịch vụ chậm nguy hiểm hơn chết"
+   ],
+   [
+    "ngắt mạch khi lỗi vượt ngưỡng",
+    "half open thử lại",
+    "open closed",
+    "không gọi tiếp dịch vụ hỏng",
+    "resilience4j hystrix polly"
+   ],
+   [
+    "cô lập tài nguyên theo phụ thuộc",
+    "pool luồng riêng",
+    "pool kết nối riêng",
+    "dịch vụ chậm không ăn hết tài nguyên",
+    "vách ngăn",
+    "thread pool isolation"
+   ],
+   [
+    "retry có giới hạn",
+    "backoff và jitter",
+    "khuếch đại tải lên dịch vụ yếu",
+    "không retry vô hạn",
+    "retry có kiểm soát"
+   ],
+   [
+    "suy giảm có kiểm soát",
+    "trả dữ liệu cache",
+    "tắt tính năng phụ",
+    "không lỗi toàn trang",
+    "fallback cho phần không thiết yếu"
+   ],
+   [
+    "load shedding bỏ bớt tải",
+    "rate limit khi quá tải",
+    "giám sát cảnh báo",
+    "health check",
+    "chaos testing",
+    "chaos engineering",
+    "kiểm thử chịu lỗi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Backpressure giúp hệ thống từ chối hoặc làm chậm yêu cầu mới khi đã quá tải (hàng đợi có giới hạn, trả 503 kèm Retry-After) thay vì chấp nhận vô hạn rồi sụp đổ; hàng đợi không giới hạn chỉ che giấu vấn đề và làm tăng độ trễ.",
+    "terms": [
+     "backpressure",
+     "hàng đợi có giới hạn",
+     "trả 503",
+     "retry-after",
+     "từ chối khi quá tải",
+     "hàng đợi không giới hạn"
+    ]
+   },
+   {
+    "text": "Đặt timeout theo ngân sách thời gian (deadline propagation) từ ngoài vào trong để timeout của dịch vụ sâu nhỏ hơn timeout của dịch vụ gọi nó, tránh việc bên trong còn làm việc khi bên ngoài đã bỏ cuộc.",
+    "terms": [
+     "deadline propagation",
+     "ngân sách thời gian",
+     "timeout lồng nhau",
+     "timeout dịch vụ sâu nhỏ hơn",
+     "bên ngoài đã bỏ cuộc",
+     "hủy công việc thừa"
+    ]
+   },
+   {
+    "text": "Chuyển các lời gọi không cần kết quả ngay sang bất đồng bộ qua hàng đợi để dịch vụ phụ thuộc chậm không chặn luồng yêu cầu; kết hợp cache để vẫn trả kết quả khi phụ thuộc hỏng.",
+    "terms": [
+     "chuyển sang bất đồng bộ",
+     "hàng đợi tách phụ thuộc",
+     "không chặn luồng yêu cầu",
+     "cache khi phụ thuộc hỏng",
+     "tách lời gọi không thiết yếu",
+     "giảm phụ thuộc đồng bộ"
+    ]
+   },
+   {
+    "text": "Phát hiện sớm bằng chỉ số độ trễ phần trăm cao (p95, p99), tỷ lệ lỗi, độ bão hòa của pool, và distributed tracing để thấy dịch vụ nào chậm; kết hợp cảnh báo theo SLO và diễn tập sự cố (game day).",
+    "terms": [
+     "p99",
+     "tỷ lệ lỗi",
+     "độ bão hòa pool",
+     "distributed tracing",
+     "slo",
+     "game day",
+     "cảnh báo theo slo"
+    ]
+   },
+   {
+    "text": "Triển khai an toàn giảm nguy cơ sự cố lan rộng: canary, feature flag để tắt nhanh tính năng, rollback nhanh, và tự động hóa việc cách ly dịch vụ lỗi (outlier ejection) ở service mesh.",
+    "terms": [
+     "canary",
+     "feature flag",
+     "rollback nhanh",
+     "outlier ejection",
+     "service mesh",
+     "tắt nhanh tính năng"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,2905 @@
+[
+ {
+  "question": "So sánh stack và queue: nguyên tắc hoạt động, thao tác chính và một ví dụ thực tế cho mỗi loại.",
+  "moreTerms": [
+   [
+    "chồng đĩa",
+    "phần tử thêm sau cùng ra trước",
+    "thêm và lấy cùng một đầu",
+    "đỉnh ngăn xếp",
+    "lấy ra ở đỉnh",
+    "top của stack"
+   ],
+   [
+    "phần tử vào đầu tiên ra đầu tiên",
+    "thêm ở cuối lấy ở đầu",
+    "đầu hàng đợi",
+    "lấy ra ở đầu",
+    "front và rear"
+   ],
+   [
+    "thời gian hằng số",
+    "mỗi thao tác o(1)",
+    "thao tác nhanh",
+    "chi phí hằng số",
+    "cài bằng mảng hoặc danh sách liên kết",
+    "constant time"
+   ],
+   [
+    "stack gọi hàm",
+    "nút undo",
+    "ctrl z",
+    "lịch sử trình duyệt",
+    "ngoặc hợp lệ",
+    "duyệt dfs",
+    "đánh giá biểu thức"
+   ],
+   [
+    "xếp hàng chờ in",
+    "hàng đợi tin nhắn",
+    "kafka",
+    "rabbitmq",
+    "lập lịch tiến trình",
+    "round robin",
+    "duyệt theo tầng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Deque (hàng đợi hai đầu) thêm và lấy được ở cả hai đầu, có thể dùng làm cả stack lẫn queue.",
+    "terms": [
+     "deque",
+     "hàng đợi hai đầu",
+     "double-ended queue",
+     "cả hai đầu",
+     "thêm lấy hai đầu",
+     "dùng làm stack"
+    ]
+   },
+   {
+    "text": "Priority queue không theo FIFO: phần tử có độ ưu tiên cao nhất ra trước, thường cài bằng heap với thao tác O(log n).",
+    "terms": [
+     "hàng đợi ưu tiên",
+     "priority queue",
+     "độ ưu tiên",
+     "cài bằng heap",
+     "không theo fifo",
+     "o(log n)"
+    ]
+   },
+   {
+    "text": "Queue vòng (circular buffer) cài bằng mảng cố định với hai chỉ số đầu và cuối quay vòng, tránh dịch mảng khi dequeue.",
+    "terms": [
+     "queue vòng",
+     "circular queue",
+     "circular buffer",
+     "ring buffer",
+     "hàng đợi vòng",
+     "chỉ số quay vòng"
+    ]
+   },
+   {
+    "text": "Cài queue bằng mảng thuần rồi dịch phần tử khi dequeue là O(n), nên cần danh sách liên kết hoặc mảng vòng để giữ O(1).",
+    "terms": [
+     "dequeue o(n)",
+     "dịch phần tử",
+     "mảng thuần",
+     "danh sách liên kết",
+     "giữ o(1)",
+     "mảng vòng"
+    ]
+   },
+   {
+    "text": "Stack cài bằng mảng kích thước cố định có thể bị tràn (overflow) khi đầy hoặc cạn (underflow) khi lấy từ stack rỗng.",
+    "terms": [
+     "stack overflow",
+     "underflow",
+     "tràn stack",
+     "stack rỗng",
+     "stack đầy",
+     "kích thước cố định"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bảng băm (hash map) hoạt động thế nào? Độ phức tạp của tra cứu và điều gì xảy ra khi hai khóa có cùng chỉ số băm?",
+  "moreTerms": [
+   [
+    "băm khóa ra chỉ số",
+    "hash code mod kích thước",
+    "mảng các ô",
+    "ánh xạ khóa sang vị trí",
+    "tính chỉ số từ khóa"
+   ],
+   [
+    "tra cứu nhanh",
+    "truy cập trung bình hằng số",
+    "get put o(1)",
+    "amortized o(1)",
+    "expected o(1)",
+    "thao tác trung bình nhanh"
+   ],
+   [
+    "hai khóa trùng chỉ số",
+    "đụng độ",
+    "xung đột băm",
+    "nối vào danh sách",
+    "thăm dò ô khác",
+    "linear probing",
+    "separate chaining"
+   ],
+   [
+    "tất cả khóa cùng bucket",
+    "hàm băm kém",
+    "suy biến thành danh sách",
+    "o(n) khi va chạm nhiều",
+    "hash flooding"
+   ],
+   [
+    "khóa immutable",
+    "equals và hashcode nhất quán",
+    "hashcode phải ổn định",
+    "sửa khóa sau khi thêm",
+    "mutable key"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Hash map không giữ thứ tự sắp xếp theo khóa; muốn có thứ tự cần cây cân bằng (TreeMap) hoặc map giữ thứ tự chèn (LinkedHashMap).",
+    "terms": [
+     "không có thứ tự",
+     "treemap",
+     "linkedhashmap",
+     "thứ tự chèn",
+     "không giữ thứ tự",
+     "ordered map"
+    ]
+   },
+   {
+    "text": "Hàm băm tốt phân bố đều khóa, tính nhanh và cùng khóa luôn cho cùng giá trị băm; hai đối tượng bằng nhau phải có cùng mã băm.",
+    "terms": [
+     "phân bố đều",
+     "hàm băm tốt",
+     "hai đối tượng bằng nhau",
+     "cùng mã băm",
+     "equals hashcode",
+     "tính nhanh"
+    ]
+   },
+   {
+    "text": "Khi số phần tử vượt ngưỡng (load factor), bảng được mở rộng và băm lại, một lần tốn O(n) nhưng khấu hao O(1).",
+    "terms": [
+     "load factor",
+     "rehash",
+     "băm lại",
+     "mở rộng bảng",
+     "khấu hao",
+     "hệ số tải"
+    ]
+   },
+   {
+    "text": "Trong Java 8 trở lên, bucket có nhiều phần tử có thể chuyển từ danh sách liên kết sang cây đỏ đen để xấu nhất còn O(log n).",
+    "terms": [
+     "java 8",
+     "treeify",
+     "cây đỏ đen",
+     "hashmap java",
+     "o(log n) xấu nhất",
+     "chuyển bucket thành cây"
+    ]
+   },
+   {
+    "text": "Ứng dụng: bộ nhớ đệm, đếm tần suất, tìm phần tử trùng, bài two sum, đổi bộ nhớ lấy thời gian.",
+    "terms": [
+     "bộ nhớ đệm",
+     "đếm tần suất",
+     "two sum",
+     "phát hiện trùng",
+     "đổi bộ nhớ lấy thời gian"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh mảng và danh sách liên kết về truy cập, chèn xóa và bộ nhớ.",
+  "moreTerms": [
+   [
+    "mảng truy cập nhanh",
+    "chỉ số trực tiếp",
+    "chèn giữa phải dịch",
+    "truy cập a[i]",
+    "dịch phần tử khi chèn"
+   ],
+   [
+    "linked list phải duyệt từ đầu",
+    "tìm phần tử thứ k mất o(n)",
+    "chèn nhanh nếu biết nút",
+    "đổi con trỏ next",
+    "không phải dịch phần tử",
+    "nối lại con trỏ"
+   ],
+   [
+    "con trỏ phụ",
+    "tốn bộ nhớ cho next",
+    "cache miss",
+    "nút rải rác",
+    "không thân thiện cache",
+    "overhead mỗi nút"
+   ],
+   [
+    "bộ nhớ liền mạch",
+    "prefetch",
+    "duyệt tuần tự nhanh",
+    "spatial locality",
+    "cache hit"
+   ],
+   [
+    "cần random access thì mảng",
+    "chèn xóa nhiều thì danh sách",
+    "ít khi truy cập theo chỉ số",
+    "biết trước kích thước",
+    "kích thước thay đổi nhiều",
+    "tùy nhu cầu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Danh sách liên kết đôi có thêm con trỏ prev nên xóa một nút bất kỳ O(1) khi đã có nút đó, đổi lại tốn thêm bộ nhớ.",
+    "terms": [
+     "liên kết đôi",
+     "doubly linked",
+     "con trỏ prev",
+     "xóa nút bất kỳ",
+     "hai con trỏ",
+     "prev next"
+    ]
+   },
+   {
+    "text": "Mảng động (vector, ArrayList) kết hợp ưu điểm của mảng với khả năng tăng kích thước, thêm cuối O(1) khấu hao.",
+    "terms": [
+     "mảng động",
+     "vector",
+     "arraylist",
+     "khấu hao",
+     "dynamic array",
+     "tăng kích thước"
+    ]
+   },
+   {
+    "text": "Mảng cần vùng nhớ liên tục nên khó cấp phát khi rất lớn, còn danh sách liên kết cấp phát từng nút nhỏ.",
+    "terms": [
+     "vùng nhớ liên tục",
+     "cấp phát",
+     "mảng rất lớn",
+     "phân mảnh bộ nhớ",
+     "từng nút nhỏ",
+     "fragmentation"
+    ]
+   },
+   {
+    "text": "Trên thực tế do cache, mảng thường nhanh hơn danh sách liên kết, kể cả ở nhiều bài chèn xóa với n nhỏ hoặc trung bình.",
+    "terms": [
+     "thực tế mảng nhanh hơn",
+     "n nhỏ",
+     "thực nghiệm",
+     "benchmark",
+     "mảng thắng"
+    ]
+   },
+   {
+    "text": "Danh sách liên kết hữu ích khi cài stack, queue, LRU cache hoặc cần chia tách và nối danh sách trong O(1).",
+    "terms": [
+     "cài stack",
+     "cài queue",
+     "lru cache",
+     "nối danh sách",
+     "chia tách",
+     "cài đặt hàng đợi"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao kiểm tra một chuỗi ngoặc (), [], {} có hợp lệ bằng stack?",
+  "moreTerms": [
+   [
+    "gặp ( [ { thì cất vào stack",
+    "đẩy ngoặc mở",
+    "lưu ngoặc mở vào stack",
+    "mở ngoặc thì push",
+    "thêm ngoặc mở",
+    "ngoặc mở đưa vào"
+   ],
+   [
+    "gặp ) ] } thì pop",
+    "so khớp với đỉnh",
+    "đỉnh là ngoặc mở cùng loại",
+    "bảng ánh xạ ngoặc",
+    "map ngoặc đóng sang mở",
+    "lấy đỉnh so sánh"
+   ],
+   [
+    "đóng mà không có mở",
+    "stack trống",
+    "không còn ngoặc mở",
+    "thiếu ngoặc mở",
+    "ngoặc đóng thừa",
+    "rỗng thì sai"
+   ],
+   [
+    "còn ngoặc mở chưa đóng",
+    "duyệt xong stack phải trống",
+    "thừa ngoặc mở",
+    "cuối stack rỗng",
+    "ngoặc mở chưa được đóng",
+    "sau vòng lặp"
+   ],
+   [
+    "một lần duyệt o(n)",
+    "bộ nhớ phụ o(n)",
+    "stack tối đa n",
+    "không gian o(n)",
+    "thời gian o(n)"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu chỉ có một loại ngoặc thì chỉ cần một biến đếm (tăng khi mở, giảm khi đóng, không được âm), tốn O(1) bộ nhớ.",
+    "terms": [
+     "biến đếm",
+     "một loại ngoặc",
+     "đếm số ngoặc",
+     "counter",
+     "o(1) bộ nhớ",
+     "không âm"
+    ]
+   },
+   {
+    "text": "Có thể cài bằng đệ quy nhưng ngăn xếp gọi hàm cũng tốn O(n) và có thể tràn với chuỗi rất dài.",
+    "terms": [
+     "đệ quy",
+     "tràn ngăn xếp",
+     "chuỗi rất dài",
+     "call stack",
+     "stack overflow",
+     "recursive"
+    ]
+   },
+   {
+    "text": "Biến thể tìm dãy ngoặc hợp lệ dài nhất (longest valid parentheses) dùng stack lưu chỉ số hoặc quy hoạch động.",
+    "terms": [
+     "longest valid parentheses",
+     "dãy ngoặc dài nhất",
+     "lưu chỉ số",
+     "quy hoạch động",
+     "ngoặc hợp lệ dài nhất",
+     "stack chỉ số"
+    ]
+   },
+   {
+    "text": "Cùng cơ chế dùng để kiểm tra thẻ HTML/XML lồng nhau và phân tích biểu thức toán học (Shunting Yard).",
+    "terms": [
+     "thẻ html",
+     "xml",
+     "biểu thức",
+     "shunting yard",
+     "thẻ lồng nhau",
+     "parser"
+    ]
+   },
+   {
+    "text": "Cần xử lý chuỗi rỗng (hợp lệ) và chuỗi có ký tự khác ngoặc theo yêu cầu của đề.",
+    "terms": [
+     "chuỗi rỗng",
+     "hợp lệ",
+     "ký tự khác",
+     "bỏ qua ký tự",
+     "trường hợp biên",
+     "empty"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cây nhị phân tìm kiếm (BST) có tính chất gì? Độ phức tạp tìm kiếm trong trường hợp trung bình và xấu nhất?",
+  "moreTerms": [
+   [
+    "con trái nhỏ hơn cha",
+    "con phải lớn hơn cha",
+    "cây con trái chứa khóa nhỏ",
+    "cây con phải chứa khóa lớn",
+    "thứ tự nhị phân tìm kiếm",
+    "so sánh rồi đi trái hoặc phải"
+   ],
+   [
+    "duyệt trung thứ tự ra dãy sắp xếp",
+    "in order tăng dần",
+    "inorder cho dãy sorted",
+    "duyệt giữa",
+    "in-order ra thứ tự",
+    "trái gốc phải"
+   ],
+   [
+    "mỗi bước bỏ một nửa",
+    "chiều cao log n",
+    "cây cân bằng o(log n)",
+    "tìm kiếm nhanh khi cân bằng",
+    "độ sâu logarit",
+    "log n trung bình"
+   ],
+   [
+    "cây thành đường thẳng",
+    "chèn dãy tăng dần",
+    "lệch một phía",
+    "cây lệch",
+    "chiều cao n",
+    "giống linked list"
+   ],
+   [
+    "cây tự cân bằng",
+    "red black tree",
+    "treemap",
+    "đảm bảo log n",
+    "xoay để cân bằng",
+    "cây cân bằng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Xóa nút trong BST có ba trường hợp: nút lá, nút một con, nút hai con (thay bằng nút kế tiếp theo inorder hoặc nút tiền nhiệm).",
+    "terms": [
+     "xóa nút",
+     "nút lá",
+     "nút hai con",
+     "successor",
+     "inorder kế tiếp",
+     "tiền nhiệm"
+    ]
+   },
+   {
+    "text": "BST cho phép tìm min, max, kế tiếp, truy vấn khoảng theo thứ tự, điều mà bảng băm không làm được hiệu quả.",
+    "terms": [
+     "truy vấn khoảng",
+     "tìm min max",
+     "kế tiếp",
+     "range query",
+     "có thứ tự",
+     "bảng băm không"
+    ]
+   },
+   {
+    "text": "Quy ước với khóa trùng cần rõ: không cho phép, đưa sang trái hoặc phải, hoặc đếm số lần ở nút.",
+    "terms": [
+     "khóa trùng",
+     "giá trị trùng",
+     "duplicate",
+     "đếm số lần",
+     "quy ước trùng",
+     "đưa sang một phía"
+    ]
+   },
+   {
+    "text": "Cài đặt tìm kiếm có thể lặp (O(1) bộ nhớ) hoặc đệ quy (O(h) ngăn xếp).",
+    "terms": [
+     "vòng lặp thay đệ quy",
+     "đệ quy",
+     "o(h)",
+     "ngăn xếp",
+     "iterative",
+     "chiều cao cây"
+    ]
+   },
+   {
+    "text": "Kiểm tra BST hợp lệ cần truyền ràng buộc min, max xuống, không chỉ so với hai con trực tiếp.",
+    "terms": [
+     "valid bst",
+     "kiểm tra bst",
+     "min max",
+     "ràng buộc",
+     "truyền cận",
+     "không chỉ so hai con"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Các cách duyệt cây nhị phân: preorder, inorder, postorder và BFS. Khi nào dùng cách nào và cài đặt bằng gì?",
+  "moreTerms": [
+   [
+    "duyệt gốc trước",
+    "visit trước rồi trái phải",
+    "nút rồi con",
+    "root left right",
+    "ghi cây ra chuỗi"
+   ],
+   [
+    "left root right",
+    "trái rồi gốc rồi phải",
+    "duyệt giữa",
+    "bst ra dãy tăng",
+    "inorder bst sorted",
+    "thứ tự tăng dần"
+   ],
+   [
+    "left right root",
+    "con trước cha",
+    "duyệt gốc cuối",
+    "giải phóng cây",
+    "tính chiều cao",
+    "tính kích thước cây",
+    "xóa từ lá"
+   ],
+   [
+    "duyệt theo mức",
+    "duyệt theo từng tầng",
+    "bfs bằng queue",
+    "dfs dùng stack",
+    "dfs đệ quy",
+    "level by level"
+   ],
+   [
+    "mỗi nút thăm một lần",
+    "duyệt o(n)",
+    "bộ nhớ theo chiều cao",
+    "bộ nhớ theo chiều rộng",
+    "cây lệch bộ nhớ o(n)",
+    "không gian o(h)"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Morris traversal duyệt inorder với O(1) bộ nhớ bằng cách tạm sửa con trỏ (threaded tree).",
+    "terms": [
+     "morris",
+     "threaded",
+     "o(1) bộ nhớ",
+     "duyệt không dùng stack",
+     "tạm sửa con trỏ",
+     "cây có luồng"
+    ]
+   },
+   {
+    "text": "Từ hai kết quả duyệt (preorder với inorder, hoặc postorder với inorder) dựng lại được cây duy nhất, nhưng preorder với postorder thì không luôn duy nhất.",
+    "terms": [
+     "dựng lại cây",
+     "preorder và inorder",
+     "postorder và inorder",
+     "dựng cây",
+     "reconstruct",
+     "duy nhất"
+    ]
+   },
+   {
+    "text": "Cài đặt không đệ quy dùng stack tự quản lý, tránh tràn ngăn xếp với cây rất lệch.",
+    "terms": [
+     "stack tự quản lý",
+     "không đệ quy",
+     "tràn ngăn xếp",
+     "cây lệch",
+     "iterative",
+     "dùng stack"
+    ]
+   },
+   {
+    "text": "Level order cần một vòng lặp theo kích thước hàng đợi hiện tại để tách từng tầng.",
+    "terms": [
+     "kích thước hàng đợi",
+     "tách từng tầng",
+     "vòng lặp theo mức",
+     "level size",
+     "từng tầng",
+     "queue size"
+    ]
+   },
+   {
+    "text": "Cây tổng quát (nhiều con) cũng duyệt DFS/BFS tương tự; inorder chỉ có nghĩa với cây nhị phân.",
+    "terms": [
+     "cây tổng quát",
+     "nhiều con",
+     "n-ary",
+     "inorder chỉ cho nhị phân",
+     "n ary tree",
+     "cây nhiều nhánh"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Heap (hàng đợi ưu tiên) là gì? Các thao tác và độ phức tạp, và khi nào dùng?",
+  "moreTerms": [
+   [
+    "cây hoàn chỉnh",
+    "cha nhỏ hơn con",
+    "cha lớn hơn con",
+    "gốc là nhỏ nhất",
+    "gốc là lớn nhất",
+    "ưu tiên ở gốc"
+   ],
+   [
+    "lưu bằng mảng",
+    "con trái 2i 1",
+    "con phải 2i 2",
+    "cha là (i-1)/2",
+    "không cần con trỏ",
+    "index tính ra con"
+   ],
+   [
+    "thêm phần tử o(log n)",
+    "lấy phần tử đầu o(log n)",
+    "sift up",
+    "sift down",
+    "bubble up",
+    "nhìn đỉnh o(1)"
+   ],
+   [
+    "k phần tử lớn nhất",
+    "gộp k mảng sắp xếp",
+    "hàng đợi ưu tiên",
+    "tìm trung vị",
+    "k phần tử nhỏ nhất",
+    "task scheduler",
+    "ưu tiên công việc"
+   ],
+   [
+    "tìm phần tử bất kỳ o(n)",
+    "không sắp xếp toàn bộ",
+    "không tìm kiếm nhanh",
+    "chỉ đỉnh là có thứ tự",
+    "xóa phần tử bất kỳ khó",
+    "không duyệt có thứ tự"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Heap sort dùng max-heap sắp xếp mảng tại chỗ trong O(n log n) nhưng không ổn định.",
+    "terms": [
+     "heap sort",
+     "heapsort",
+     "sắp xếp vun đống",
+     "o(n log n)",
+     "tại chỗ",
+     "không ổn định"
+    ]
+   },
+   {
+    "text": "Tìm trung vị của luồng dữ liệu dùng hai heap: max-heap cho nửa nhỏ và min-heap cho nửa lớn.",
+    "terms": [
+     "hai heap",
+     "trung vị",
+     "median",
+     "luồng dữ liệu",
+     "max-heap nửa nhỏ",
+     "min-heap nửa lớn"
+    ]
+   },
+   {
+    "text": "Muốn cập nhật độ ưu tiên (decrease-key) thì cần lưu chỉ số vị trí hoặc dùng lazy deletion vì heap chuẩn không hỗ trợ.",
+    "terms": [
+     "decrease-key",
+     "decrease key",
+     "cập nhật độ ưu tiên",
+     "lazy deletion",
+     "xóa lười",
+     "giảm khóa"
+    ]
+   },
+   {
+    "text": "Python heapq là min-heap, muốn max-heap thì đổi dấu giá trị; Java PriorityQueue cũng là min-heap mặc định.",
+    "terms": [
+     "heapq",
+     "priorityqueue",
+     "đổi dấu",
+     "min-heap mặc định",
+     "thư viện heap",
+     "comparator"
+    ]
+   },
+   {
+    "text": "Heap nhị phân là cấu trúc dữ liệu, khác với vùng nhớ heap (cấp phát động) của chương trình dù cùng tên.",
+    "terms": [
+     "heap bộ nhớ",
+     "vùng cấp phát động",
+     "cùng tên",
+     "memory heap",
+     "khác heap bộ nhớ",
+     "heap và stack"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trong bảng băm, hệ số tải (load factor) là gì và vì sao cần thay đổi kích thước (rehash)? Trình bày chaining và open addressing.",
+  "moreTerms": [
+   [
+    "số phần tử chia số bucket",
+    "n chia m",
+    "tỉ lệ lấp đầy",
+    "bảng càng đầy càng đụng độ",
+    "alpha",
+    "mức độ đầy"
+   ],
+   [
+    "vượt 0.75 thì tăng gấp đôi",
+    "resize bảng",
+    "tạo bảng lớn hơn",
+    "băm lại mọi khóa",
+    "chuyển phần tử sang bảng mới",
+    "mở rộng bảng băm"
+   ],
+   [
+    "chi phí rehash o(n)",
+    "chia đều cho các lần chèn",
+    "trung bình mỗi chèn o(1)",
+    "hiếm khi xảy ra",
+    "nhân đôi nên khấu hao",
+    "chi phí rải đều"
+   ],
+   [
+    "mỗi bucket là linked list",
+    "nối thêm vào danh sách",
+    "danh sách trong bucket",
+    "xích",
+    "bucket chứa nhiều phần tử",
+    "hash chaining"
+   ],
+   [
+    "thăm dò",
+    "tìm ô trống kế tiếp",
+    "quadratic probing",
+    "double hash",
+    "đánh dấu đã xóa",
+    "ô bị xóa",
+    "dò ô kế tiếp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với chaining, load factor có thể lớn hơn 1; với open addressing luôn nhỏ hơn 1 và hiệu năng giảm mạnh khi gần 1.",
+    "terms": [
+     "lớn hơn 1",
+     "nhỏ hơn 1",
+     "gần 1",
+     "chaining chịu được",
+     "open addressing giảm hiệu năng",
+     "load factor 1"
+    ]
+   },
+   {
+    "text": "Load factor thấp tốn bộ nhớ nhưng nhanh; cao tiết kiệm bộ nhớ nhưng chậm, đó là sự đánh đổi giữa không gian và thời gian.",
+    "terms": [
+     "đánh đổi",
+     "không gian và thời gian",
+     "tốn bộ nhớ",
+     "space time",
+     "trade-off",
+     "tiết kiệm bộ nhớ"
+    ]
+   },
+   {
+    "text": "Có thể rehash dần từng phần (incremental rehashing) như Redis để tránh khựng một lần lớn.",
+    "terms": [
+     "incremental rehashing",
+     "rehash dần",
+     "redis",
+     "tránh khựng",
+     "rehash từng phần",
+     "không dừng lâu"
+    ]
+   },
+   {
+    "text": "Nếu biết trước số phần tử thì đặt dung lượng ban đầu đủ lớn để tránh rehash.",
+    "terms": [
+     "dung lượng ban đầu",
+     "initial capacity",
+     "biết trước số phần tử",
+     "reserve",
+     "tránh rehash",
+     "cấp phát trước"
+    ]
+   },
+   {
+    "text": "Kích thước bảng thường là số nguyên tố hoặc lũy thừa của 2 (dùng phép AND bit thay mod) tùy thiết kế.",
+    "terms": [
+     "số nguyên tố",
+     "lũy thừa của 2",
+     "and bit",
+     "thay mod",
+     "kích thước bảng",
+     "phép and"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh BFS và DFS trên đồ thị: cách cài đặt, độ phức tạp và khi nào dùng mỗi loại.",
+  "moreTerms": [
+   [
+    "bfs dùng hàng đợi",
+    "duyệt theo tầng",
+    "tìm đường ngắn nhất theo số cạnh",
+    "đường ngắn nhất không trọng số",
+    "lan theo vòng tròn",
+    "duyệt rộng"
+   ],
+   [
+    "dfs đi sâu",
+    "duyệt sâu",
+    "quay lui khi hết đường",
+    "phát hiện vòng",
+    "topological sort",
+    "thành phần liên thông"
+   ],
+   [
+    "tuyến tính theo đỉnh và cạnh",
+    "danh sách kề",
+    "mỗi đỉnh mỗi cạnh một lần",
+    "time v cộng e",
+    "v cộng e"
+   ],
+   [
+    "tập đã thăm",
+    "đánh dấu đỉnh",
+    "mảng visited",
+    "tránh lặp vô hạn",
+    "không thăm lại",
+    "set đã duyệt"
+   ],
+   [
+    "đồ thị dài",
+    "giới hạn đệ quy",
+    "dùng stack tường minh",
+    "chuyển sang lặp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "BFS tốn bộ nhớ theo độ rộng lớn nhất của đồ thị còn DFS tốn theo độ sâu; đồ thị rộng thì BFS tốn nhiều bộ nhớ hơn.",
+    "terms": [
+     "độ rộng",
+     "độ sâu",
+     "bộ nhớ bfs",
+     "bộ nhớ dfs",
+     "queue lớn",
+     "o(độ sâu)"
+    ]
+   },
+   {
+    "text": "BFS đa nguồn (multi-source) bắt đầu từ nhiều đỉnh cùng lúc, dùng cho bài lan truyền như quả thối rữa hoặc khoảng cách tới điểm gần nhất.",
+    "terms": [
+     "đa nguồn",
+     "multi-source",
+     "nhiều đỉnh nguồn",
+     "lan truyền",
+     "rotting oranges",
+     "khoảng cách gần nhất"
+    ]
+   },
+   {
+    "text": "Trên đồ thị có trọng số thì BFS không còn đúng cho đường ngắn nhất; cần Dijkstra hoặc 0-1 BFS.",
+    "terms": [
+     "dijkstra",
+     "0-1 bfs",
+     "có trọng số",
+     "không đúng",
+     "đường ngắn nhất có trọng số",
+     "trọng số"
+    ]
+   },
+   {
+    "text": "DFS hữu ích khi cần khám phá mọi khả năng (mê cung, hoán vị, quay lui) hoặc kiểm tra đường đi có tồn tại.",
+    "terms": [
+     "quay lui",
+     "mê cung",
+     "backtracking",
+     "mọi khả năng",
+     "đường đi tồn tại",
+     "hoán vị"
+    ]
+   },
+   {
+    "text": "Trên đồ thị có hướng, DFS phân loại cạnh thành cạnh cây, cạnh ngược, cạnh xuôi, cạnh chéo; cạnh ngược cho biết có chu trình.",
+    "terms": [
+     "cạnh ngược",
+     "back edge",
+     "cạnh cây",
+     "cạnh chéo",
+     "phân loại cạnh",
+     "có chu trình"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế bộ nhớ đệm LRU (Least Recently Used) với get và put đều O(1). Bạn dùng cấu trúc dữ liệu nào?",
+  "moreTerms": [
+   [
+    "hash map cộng doubly linked list",
+    "bảng băm trỏ tới nút",
+    "linkedhashmap",
+    "ordereddict",
+    "map khóa sang node",
+    "danh sách đôi theo thứ tự dùng"
+   ],
+   [
+    "truy cập thì đưa lên đầu",
+    "đẩy nút lên đầu",
+    "cập nhật thứ tự dùng gần nhất",
+    "move to head",
+    "đầu là mới nhất",
+    "đưa lên trước"
+   ],
+   [
+    "xóa phần tử ít dùng nhất",
+    "đuôi danh sách",
+    "loại nút cuối",
+    "đầy thì xóa đuôi",
+    "xóa khỏi map",
+    "evict tail"
+   ],
+   [
+    "xóa nút trong o(1)",
+    "có con trỏ prev và next",
+    "không cần duyệt tìm nút",
+    "liên kết đôi để xóa nhanh",
+    "prev next",
+    "tháo nút"
+   ],
+   [
+    "hai cấu trúc phải đồng bộ",
+    "cập nhật cả map và list",
+    "thread safe",
+    "mutex",
+    "khóa đọc ghi",
+    "race condition"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng nút giả (sentinel head và tail) giúp thêm xóa nút không cần xét trường hợp rỗng hoặc biên.",
+    "terms": [
+     "nút giả",
+     "sentinel",
+     "dummy head",
+     "dummy tail",
+     "không cần xét biên",
+     "head tail giả"
+    ]
+   },
+   {
+    "text": "Python có OrderedDict.move_to_end, Java có LinkedHashMap với accessOrder và removeEldestEntry để cài LRU nhanh.",
+    "terms": [
+     "ordereddict",
+     "move_to_end",
+     "linkedhashmap",
+     "accessorder",
+     "removeeldestentry",
+     "cài sẵn"
+    ]
+   },
+   {
+    "text": "Put với khóa đã tồn tại phải cập nhật giá trị và đưa lên đầu, không tăng kích thước.",
+    "terms": [
+     "put khóa đã tồn tại",
+     "cập nhật giá trị",
+     "không tăng kích thước",
+     "khóa cũ",
+     "ghi đè",
+     "update"
+    ]
+   },
+   {
+    "text": "Các chính sách khác: LFU (ít dùng nhất theo tần suất), FIFO, TTL; LRU hợp khi dữ liệu truy cập gần đây có khả năng được dùng lại.",
+    "terms": [
+     "lfu",
+     "fifo",
+     "ttl",
+     "chính sách thay thế",
+     "tần suất",
+     "eviction policy"
+    ]
+   },
+   {
+    "text": "Dung lượng bằng 0 hoặc 1 là các trường hợp biên cần kiểm tra.",
+    "terms": [
+     "dung lượng 0",
+     "capacity 0",
+     "dung lượng 1",
+     "trường hợp biên",
+     "capacity bằng 1",
+     "capacity nhỏ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao cần cây tự cân bằng như AVL hoặc cây đỏ đen? Phép xoay làm gì và chúng khác BST thường thế nào?",
+  "moreTerms": [
+   [
+    "chèn dãy tăng dần",
+    "cây lệch",
+    "cây thành danh sách",
+    "tìm kiếm chậm thành o(n)",
+    "bst xấu",
+    "chiều cao n"
+   ],
+   [
+    "chiều cao luôn log n",
+    "đảm bảo o(log n)",
+    "không lo xấu nhất",
+    "chiều cao bị chặn",
+    "hiệu năng ổn định",
+    "đảm bảo cân bằng"
+   ],
+   [
+    "quay trái",
+    "quay phải",
+    "rotate left",
+    "rotate right",
+    "đổi quan hệ cha con",
+    "vẫn là bst sau xoay",
+    "duyệt inorder không đổi"
+   ],
+   [
+    "hệ số cân bằng",
+    "balance factor",
+    "chênh lệch chiều cao không quá 1",
+    "avl tra cứu nhanh hơn",
+    "nhiều xoay hơn",
+    "cân bằng chặt"
+   ],
+   [
+    "rb tree",
+    "màu đỏ màu đen",
+    "cân bằng lỏng hơn",
+    "ít xoay khi chèn xóa",
+    "map set trong thư viện",
+    "std::set",
+    "linux kernel"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "AVL chèn cần tối đa hai phép xoay nhưng xóa có thể cần O(log n) phép xoay; cây đỏ đen xóa tối đa ba phép xoay.",
+    "terms": [
+     "tối đa hai phép xoay",
+     "xóa o(log n) xoay",
+     "tối đa ba phép xoay",
+     "số phép xoay",
+     "xoay khi xóa",
+     "xoay khi chèn"
+    ]
+   },
+   {
+    "text": "Các cấu trúc cân bằng khác: Treap (ngẫu nhiên), Splay tree, B-tree cho đĩa; skip list là cấu trúc xác suất thay thế.",
+    "terms": [
+     "treap",
+     "splay",
+     "b-tree",
+     "skip list",
+     "cây ngẫu nhiên",
+     "cân bằng khác"
+    ]
+   },
+   {
+    "text": "Cây đỏ đen có các tính chất: gốc đen, nút đỏ không có con đỏ, mọi đường từ gốc tới lá có cùng số nút đen.",
+    "terms": [
+     "gốc đen",
+     "nút đỏ không có con đỏ",
+     "cùng số nút đen",
+     "tính chất đỏ đen",
+     "đường đi đen",
+     "black height"
+    ]
+   },
+   {
+    "text": "Chọn cây cân bằng khi cần dữ liệu có thứ tự, truy vấn khoảng, kế tiếp; chỉ cần tra cứu thì bảng băm nhanh hơn.",
+    "terms": [
+     "dữ liệu có thứ tự",
+     "truy vấn khoảng",
+     "kế tiếp",
+     "bảng băm nhanh hơn",
+     "chỉ cần tra cứu",
+     "range query"
+    ]
+   },
+   {
+    "text": "Cài đặt cây cân bằng phức tạp nên thường dùng thư viện có sẵn thay vì tự viết.",
+    "terms": [
+     "dùng thư viện",
+     "không tự viết",
+     "cài đặt phức tạp",
+     "thư viện có sẵn",
+     "tự cài đặt phức tạp",
+     "treemap"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trie (cây tiền tố) là gì? Độ phức tạp, ứng dụng và so sánh với bảng băm khi lưu tập chuỗi.",
+  "moreTerms": [
+   [
+    "mỗi nút một ký tự",
+    "cây tiền tố",
+    "từ gốc đi xuống tạo chuỗi",
+    "con trỏ tới 26 con",
+    "nút con theo ký tự",
+    "đường đi là tiền tố"
+   ],
+   [
+    "thời gian theo độ dài từ",
+    "không phụ thuộc số từ",
+    "chèn o(l)",
+    "tìm kiếm o(l)",
+    "chiều dài khóa",
+    "o(m) với m là độ dài"
+   ],
+   [
+    "gợi ý từ",
+    "tìm tất cả từ bắt đầu bằng",
+    "startswith",
+    "spell checker",
+    "bảng định tuyến ip",
+    "longest prefix match"
+   ],
+   [
+    "nhiều con trỏ rỗng",
+    "26 con trỏ mỗi nút",
+    "nén trie",
+    "radix tree",
+    "ít tiền tố chung",
+    "bảng chữ cái lớn"
+   ],
+   [
+    "hash map tìm chính xác",
+    "trie tìm tiền tố",
+    "duyệt theo thứ tự từ điển",
+    "sắp xếp từ điển",
+    "không so sánh toàn chuỗi",
+    "không va chạm băm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Mỗi nút cần cờ đánh dấu kết thúc từ (isEnd) để phân biệt tiền tố với từ đầy đủ.",
+    "terms": [
+     "cờ kết thúc",
+     "isend",
+     "end of word",
+     "đánh dấu kết thúc từ",
+     "phân biệt tiền tố",
+     "nút kết thúc"
+    ]
+   },
+   {
+    "text": "Con của nút có thể lưu bằng mảng kích thước bảng chữ cái (nhanh, tốn bộ nhớ) hoặc bảng băm (tiết kiệm khi thưa).",
+    "terms": [
+     "mảng con",
+     "hash map con",
+     "bảng chữ cái",
+     "thưa",
+     "tiết kiệm bộ nhớ",
+     "map con"
+    ]
+   },
+   {
+    "text": "Xóa trong trie cần bỏ cờ kết thúc và cắt các nút không còn được dùng từ dưới lên.",
+    "terms": [
+     "xóa từ",
+     "bỏ cờ kết thúc",
+     "cắt nút",
+     "dọn nút",
+     "xóa trie",
+     "dưới lên"
+    ]
+   },
+   {
+    "text": "Trie nén (radix tree, patricia) gộp các nút chỉ có một con để tiết kiệm bộ nhớ.",
+    "terms": [
+     "radix tree",
+     "patricia",
+     "trie nén",
+     "compressed trie",
+     "gộp nút",
+     "một con"
+    ]
+   },
+   {
+    "text": "Ứng dụng khác: tìm từ trên bảng chữ (word search), XOR lớn nhất bằng trie nhị phân, định tuyến IP.",
+    "terms": [
+     "word search",
+     "xor lớn nhất",
+     "trie nhị phân",
+     "định tuyến ip",
+     "binary trie",
+     "boggle"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Union-Find (Disjoint Set Union) là gì? Hai tối ưu hóa chính và ứng dụng.",
+  "moreTerms": [
+   [
+    "các nhóm không giao nhau",
+    "hai thao tác find và union",
+    "tìm đại diện",
+    "gộp hai nhóm",
+    "cấu trúc tập rời",
+    "biểu diễn cây cha"
+   ],
+   [
+    "find nén đường",
+    "path halving",
+    "cập nhật cha về gốc",
+    "làm phẳng cây",
+    "trỏ cha thẳng về gốc",
+    "đường đi ngắn lại"
+   ],
+   [
+    "gắn cây nhỏ vào cây lớn",
+    "union theo kích thước",
+    "union theo rank",
+    "cây thấp dưới cây cao",
+    "giữ cây thấp",
+    "cây cân bằng"
+   ],
+   [
+    "alpha n",
+    "ackermann ngược",
+    "gần như hằng số",
+    "rất chậm tăng",
+    "thực tế o(1)",
+    "khấu hao gần hằng"
+   ],
+   [
+    "đếm số vùng liên thông",
+    "số đảo",
+    "phát hiện vòng",
+    "cây khung nhỏ nhất",
+    "mạng bạn bè",
+    "nhóm tương đương",
+    "kết nối động"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khởi tạo mỗi phần tử là một tập riêng (parent[i] = i); find trả về gốc là phần tử có parent[x] = x.",
+    "terms": [
+     "parent[i] = i",
+     "mỗi phần tử một tập",
+     "khởi tạo",
+     "gốc tự trỏ vào chính nó",
+     "tự là cha",
+     "parent của chính nó"
+    ]
+   },
+   {
+    "text": "Union-Find chỉ hỗ trợ hợp nhất, không hỗ trợ tách tập (xóa cạnh) hiệu quả; xóa cạnh cần xử lý offline hoặc cấu trúc khác như link-cut tree.",
+    "terms": [
+     "không tách tập",
+     "xóa cạnh",
+     "offline",
+     "link-cut",
+     "rollback",
+     "không hỗ trợ tách"
+    ]
+   },
+   {
+    "text": "Có thể lưu thêm kích thước hoặc tổng cho mỗi tập ở gốc để trả lời truy vấn về nhóm.",
+    "terms": [
+     "kích thước nhóm",
+     "lưu thêm",
+     "tổng mỗi tập",
+     "truy vấn nhóm",
+     "size ở gốc",
+     "dữ liệu ở gốc"
+    ]
+   },
+   {
+    "text": "Chỉ dùng nén đường hoặc chỉ dùng hợp theo hạng cũng cho O(log n) khấu hao; kết hợp cả hai mới gần hằng số.",
+    "terms": [
+     "chỉ nén đường",
+     "chỉ hợp theo hạng",
+     "o(log n) khấu hao",
+     "kết hợp cả hai",
+     "một trong hai",
+     "log n"
+    ]
+   },
+   {
+    "text": "So với DFS/BFS để đếm thành phần liên thông, Union-Find tiện khi cạnh được thêm dần (kết nối động).",
+    "terms": [
+     "thêm cạnh dần",
+     "kết nối động",
+     "dfs bfs",
+     "incremental",
+     "đếm thành phần"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thuật toán Dijkstra: điều kiện áp dụng, cách cài đặt với priority queue, độ phức tạp và so sánh với Bellman-Ford.",
+  "moreTerms": [
+   [
+    "không có cạnh âm",
+    "đường ngắn nhất từ một đỉnh",
+    "khoảng cách tới mọi đỉnh",
+    "nguồn duy nhất"
+   ],
+   [
+    "chọn đỉnh khoảng cách nhỏ nhất",
+    "cập nhật khoảng cách",
+    "dist v cộng w",
+    "binary heap"
+   ],
+   [
+    "o(e log v)",
+    "o(v log v e)",
+    "dùng fibonacci heap",
+    "mỗi cạnh một lần relax",
+    "độ phức tạp với heap"
+   ],
+   [
+    "cạnh âm thì sai",
+    "v nhân e",
+    "chậm hơn nhưng đúng",
+    "spfa",
+    "bellman ford"
+   ],
+   [
+    "mục trùng trong heap",
+    "bỏ qua khoảng cách cũ",
+    "đẩy nhiều lần",
+    "không decrease key",
+    "trì hoãn xóa",
+    "lazy deletion"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Truy vết đường đi bằng mảng cha (parent hoặc prev) cập nhật mỗi khi relax thành công.",
+    "terms": [
+     "mảng cha",
+     "parent",
+     "prev",
+     "truy vết",
+     "reconstruct path",
+     "lưu đường đi"
+    ]
+   },
+   {
+    "text": "Có thể dừng sớm khi lấy ra đỉnh đích nếu chỉ cần đường tới một đích.",
+    "terms": [
+     "dừng sớm",
+     "đỉnh đích",
+     "một đích",
+     "early exit",
+     "dừng khi tới đích",
+     "chỉ cần một đích"
+    ]
+   },
+   {
+    "text": "Dijkstra là thuật toán tham lam: đỉnh được lấy ra có khoảng cách tối ưu vì không cạnh nào về sau rút ngắn được khi trọng số không âm.",
+    "terms": [
+     "tham lam",
+     "greedy",
+     "khoảng cách tối ưu",
+     "chứng minh",
+     "đỉnh đã chốt",
+     "không rút ngắn thêm"
+    ]
+   },
+   {
+    "text": "A* là Dijkstra thêm hàm heuristic để hướng tìm kiếm tới đích, nhanh hơn khi heuristic tốt.",
+    "terms": [
+     "thuật toán a sao",
+     "a star",
+     "heuristic",
+     "hướng tới đích",
+     "tìm kiếm có hướng",
+     "ước lượng"
+    ]
+   },
+   {
+    "text": "Đồ thị dày (E gần V bình phương) có thể dùng cài đặt mảng O(V^2) không cần heap.",
+    "terms": [
+     "đồ thị dày",
+     "o(v^2)",
+     "không cần heap",
+     "mảng thay heap",
+     "ma trận kề",
+     "quét mảng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế cấu trúc dữ liệu hỗ trợ insert, delete và getRandom đều trung bình O(1). Xử lý việc xóa ra sao?",
+  "moreTerms": [
+   [
+    "mảng cộng hash map",
+    "list lưu giá trị map giá trị sang vị trí",
+    "dictionary chỉ số",
+    "hashmap vị trí trong list",
+    "hai cấu trúc kết hợp",
+    "array và map"
+   ],
+   [
+    "thêm vào cuối list",
+    "ghi vị trí vào map",
+    "append rồi lưu index",
+    "push cuối",
+    "map[val] = len - 1",
+    "thêm o(1)"
+   ],
+   [
+    "đổi chỗ với phần tử cuối",
+    "swap với cuối rồi pop",
+    "ghi đè bằng phần tử cuối",
+    "cập nhật vị trí của phần tử cuối",
+    "xóa mà không dịch mảng",
+    "pop cuối"
+   ],
+   [
+    "random index",
+    "chọn chỉ số ngẫu nhiên",
+    "random.choice",
+    "math.random",
+    "xác suất như nhau",
+    "đồng đều"
+   ],
+   [
+    "xóa phần tử cuối",
+    "phần tử đã tồn tại",
+    "val chưa có",
+    "kiểm tra trùng",
+    "trả về boolean",
+    "trường hợp xóa chính nó"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Không dùng chỉ mảng vì xóa giữa mảng là O(n); không dùng chỉ bảng băm vì không chọn ngẫu nhiên đều trong O(1).",
+    "terms": [
+     "chỉ mảng",
+     "chỉ bảng băm",
+     "xóa giữa o(n)",
+     "không chọn ngẫu nhiên",
+     "vì sao cần cả hai",
+     "hạn chế từng cấu trúc"
+    ]
+   },
+   {
+    "text": "Biến thể cho phép phần tử trùng (RandomizedCollection) dùng map từ giá trị tới tập các chỉ số.",
+    "terms": [
+     "randomizedcollection",
+     "cho phép trùng",
+     "map tới tập chỉ số",
+     "duplicates",
+     "insert delete getrandom ii",
+     "tập chỉ số"
+    ]
+   },
+   {
+    "text": "Khi xóa chính phần tử cuối cần chú ý thứ tự cập nhật để không để lại chỉ số cũ trong bảng băm.",
+    "terms": [
+     "xóa chính phần tử cuối",
+     "thứ tự cập nhật",
+     "chỉ số cũ",
+     "cập nhật trước khi xóa",
+     "xóa khỏi map sau",
+     "swap với chính nó"
+    ]
+   },
+   {
+    "text": "Chi phí insert và delete là O(1) trung bình do bảng băm và O(1) khấu hao do mảng động.",
+    "terms": [
+     "o(1) trung bình",
+     "khấu hao",
+     "mảng động",
+     "bảng băm",
+     "mỗi thao tác o(1)",
+     "trung bình"
+    ]
+   },
+   {
+    "text": "Khi cần getRandom có trọng số khác nhau thì dùng tổng tiền tố kết hợp tìm nhị phân.",
+    "terms": [
+     "trọng số",
+     "weighted",
+     "tổng tiền tố",
+     "tìm nhị phân",
+     "random pick with weight",
+     "xác suất theo trọng số"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Đảo ngược một danh sách liên kết đơn: trình bày cách làm và độ phức tạp.",
+  "moreTerms": [
+   [
+    "đảo chiều next",
+    "trỏ ngược lại",
+    "đổi hướng liên kết",
+    "node.next = prev",
+    "lật các liên kết",
+    "duyệt rồi đảo"
+   ],
+   [
+    "prev curr next",
+    "lưu next trước khi đổi",
+    "tạm giữ nút kế",
+    "biến tạm next",
+    "nếu không sẽ mất danh sách"
+   ],
+   [
+    "head mới là prev",
+    "curr trỏ null thì dừng",
+    "phần tử cuối thành đầu",
+    "kết thúc prev",
+    "cập nhật head"
+   ],
+   [
+    "o(n) thời gian",
+    "o(1) bộ nhớ",
+    "đệ quy tốn stack",
+    "stack gọi hàm",
+    "không gian o(n) đệ quy",
+    "một lượt duyệt"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cách đệ quy: đảo phần sau rồi nối nút hiện tại vào cuối, nhớ gán next của nút hiện tại là null; tốn O(n) ngăn xếp.",
+    "terms": [
+     "đệ quy",
+     "đảo phần sau",
+     "next của nút hiện tại là null",
+     "o(n) ngăn xếp",
+     "recursive",
+     "đệ quy đảo"
+    ]
+   },
+   {
+    "text": "Dùng stack để đảo cũng được nhưng tốn O(n) bộ nhớ phụ.",
+    "terms": [
+     "dùng stack",
+     "đẩy hết vào stack",
+     "o(n) bộ nhớ phụ",
+     "pop ra nối lại",
+     "ngăn xếp phụ",
+     "stack phụ"
+    ]
+   },
+   {
+    "text": "Danh sách rỗng hoặc chỉ một nút thì trả về chính nó.",
+    "terms": [
+     "danh sách rỗng",
+     "một nút",
+     "trả về head",
+     "trường hợp biên",
+     "head null"
+    ]
+   },
+   {
+    "text": "Biến thể: đảo một đoạn từ vị trí m đến n, hoặc đảo từng nhóm k nút (reverse nodes in k-group).",
+    "terms": [
+     "đảo một đoạn",
+     "reverse linked list ii",
+     "nhóm k nút",
+     "reverse nodes in k-group",
+     "đảo từng nhóm",
+     "vị trí m đến n"
+    ]
+   },
+   {
+    "text": "Với danh sách liên kết đôi cần hoán đổi cả prev và next của mỗi nút.",
+    "terms": [
+     "danh sách đôi",
+     "hoán đổi prev next",
+     "doubly linked",
+     "đổi cả hai con trỏ",
+     "liên kết đôi",
+     "swap prev next"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi nào nên dùng Set, Map hay mảng? Cho ví dụ cho từng loại.",
+  "moreTerms": [
+   [
+    "danh sách có thứ tự",
+    "truy cập theo vị trí",
+    "chứa phần tử trùng",
+    "duyệt theo thứ tự",
+    "array",
+    "danh sách phần tử"
+   ],
+   [
+    "không trùng",
+    "loại trùng",
+    "kiểm tra có mặt",
+    "membership",
+    "tập hợp",
+    "chỉ chứa giá trị duy nhất"
+   ],
+   [
+    "cặp khóa giá trị",
+    "dictionary",
+    "tra cứu theo khóa",
+    "đếm số lần xuất hiện",
+    "từ điển",
+    "ánh xạ",
+    "lookup"
+   ],
+   [
+    "includes o(n)",
+    "indexof o(n)",
+    "tìm trong mảng chậm",
+    "tối ưu tra cứu",
+    "has o(1)"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Map trong JavaScript giữ thứ tự chèn và cho phép khóa là bất kỳ kiểu nào, khác object chỉ có khóa chuỗi hoặc symbol.",
+    "terms": [
+     "khóa bất kỳ kiểu",
+     "object",
+     "thứ tự chèn",
+     "map javascript",
+     "khóa là object",
+     "symbol"
+    ]
+   },
+   {
+    "text": "Set và Map tốn bộ nhớ nhiều hơn mảng cho cùng số phần tử vì phải lưu bảng băm.",
+    "terms": [
+     "tốn bộ nhớ hơn",
+     "bảng băm",
+     "overhead",
+     "nhiều bộ nhớ hơn mảng",
+     "bộ nhớ phụ",
+     "đổi bộ nhớ lấy tốc độ"
+    ]
+   },
+   {
+    "text": "Dùng Set để khử trùng mảng, tìm giao hoặc hợp của hai tập; dùng Map để nhóm dữ liệu hoặc cache kết quả.",
+    "terms": [
+     "khử trùng mảng",
+     "giao hai tập",
+     "hợp hai tập",
+     "nhóm dữ liệu",
+     "memoization"
+    ]
+   },
+   {
+    "text": "Khi cần dữ liệu sắp xếp theo khóa thì dùng TreeMap hoặc TreeSet (cây cân bằng) thay vì hash.",
+    "terms": [
+     "treemap",
+     "treeset",
+     "sắp xếp theo khóa",
+     "cây cân bằng",
+     "ordered set",
+     "sorted map"
+    ]
+   },
+   {
+    "text": "WeakMap và WeakSet nhận khóa là object và không ngăn việc thu gom rác.",
+    "terms": [
+     "weakmap",
+     "weakset",
+     "thu gom rác",
+     "garbage collection",
+     "tham chiếu yếu",
+     "không ngăn gc"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Độ phức tạp của các thao tác thường gặp trên mảng, danh sách liên kết, bảng băm và cây tìm kiếm cân bằng?",
+  "moreTerms": [
+   [
+    "mảng tìm kiếm tuyến tính",
+    "chèn giữa mảng mất n",
+    "truy cập chỉ số hằng số",
+    "chèn xóa cuối hằng số",
+    "array o(1) o(n)",
+    "tìm kiếm mảng o(n)"
+   ],
+   [
+    "linked list tìm mất n",
+    "chèn đầu hằng số",
+    "chèn xóa tại nút o(1)",
+    "truy cập theo chỉ số o(n)",
+    "list o(n)",
+    "duyệt từ đầu"
+   ],
+   [
+    "hash trung bình hằng số",
+    "hash map xấu nhất tuyến tính",
+    "tra cứu hằng số",
+    "chèn xóa trung bình o(1)",
+    "va chạm xấu nhất",
+    "không có thứ tự"
+   ],
+   [
+    "cây cân bằng log n",
+    "avl red black o(log n)",
+    "tìm min max o(log n)",
+    "duyệt có thứ tự",
+    "tìm kế tiếp",
+    "bst cân bằng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Heap: chèn và lấy đỉnh O(log n), xem đỉnh O(1), tìm phần tử bất kỳ O(n).",
+    "terms": [
+     "chèn o(log n)",
+     "xem đỉnh o(1)",
+     "tìm bất kỳ o(n)",
+     "priority queue",
+     "lấy đỉnh",
+     "heap thao tác"
+    ]
+   },
+   {
+    "text": "Stack và queue: các thao tác chính đều O(1).",
+    "terms": [
+     "push pop o(1)",
+     "enqueue dequeue o(1)",
+     "thao tác chính o(1)",
+     "stack queue o(1)",
+     "hằng số",
+     "stack và queue"
+    ]
+   },
+   {
+    "text": "Độ phức tạp khấu hao của mảng động khi thêm cuối là O(1) dù thỉnh thoảng có lần O(n) khi cấp phát lại.",
+    "terms": [
+     "mảng động",
+     "khấu hao",
+     "thêm cuối",
+     "cấp phát lại",
+     "amortized",
+     "vector"
+    ]
+   },
+   {
+    "text": "Độ phức tạp bộ nhớ: mảng O(n) gọn nhất, danh sách liên kết thêm con trỏ, bảng băm cần dư chỗ theo load factor.",
+    "terms": [
+     "bộ nhớ o(n)",
+     "con trỏ thêm",
+     "load factor",
+     "gọn nhất",
+     "không gian phụ",
+     "overhead"
+    ]
+   },
+   {
+    "text": "Chọn cấu trúc theo thao tác chiếm đa số trong bài toán, không có cấu trúc nào tốt nhất cho mọi trường hợp.",
+    "terms": [
+     "chọn theo thao tác",
+     "không có cấu trúc tốt nhất",
+     "tùy bài toán",
+     "trade-off",
+     "đánh đổi",
+     "thao tác chủ yếu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cài hàng đợi bằng hai ngăn xếp: trình bày cách làm và độ phức tạp khấu hao.",
+  "moreTerms": [
+   [
+    "một stack để thêm một stack để lấy",
+    "stack đầu vào",
+    "stack đầu ra",
+    "input stack output stack",
+    "stack in stack out"
+   ],
+   [
+    "khi stack ra trống thì đổ sang",
+    "chuyển phần tử từ stack này sang stack kia",
+    "đảo thứ tự bằng đổ",
+    "pop hết push sang",
+    "đổ toàn bộ",
+    "phần tử cũ nhất lên đỉnh"
+   ],
+   [
+    "thêm vào o(1)",
+    "enqueue chỉ push",
+    "push vào stack vào",
+    "thêm phần tử hằng số",
+    "push o(1)",
+    "không động đến stack ra"
+   ],
+   [
+    "amortized o(1)",
+    "mỗi phần tử đổi chỗ một lần",
+    "khấu hao hằng số",
+    "trung bình hằng số",
+    "chi phí rải đều",
+    "tổng n thao tác o(n)"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Peek (xem phần tử đầu) làm giống dequeue nhưng không pop: nếu stack ra rỗng thì đổ rồi xem đỉnh.",
+    "terms": [
+     "peek",
+     "xem phần tử đầu",
+     "front",
+     "đổ rồi xem đỉnh",
+     "không lấy ra",
+     "top của stack ra"
+    ]
+   },
+   {
+    "text": "Chỉ được đổ khi stack ra hoàn toàn trống; nếu đổ khi còn phần tử sẽ sai thứ tự.",
+    "terms": [
+     "chỉ đổ khi trống",
+     "đổ khi còn phần tử",
+     "sai thứ tự",
+     "stack ra phải rỗng",
+     "điều kiện đổ",
+     "phá thứ tự"
+    ]
+   },
+   {
+    "text": "Cách đối xứng: cài stack bằng hai queue hoặc một queue, nhưng một thao tác phải tốn O(n).",
+    "terms": [
+     "stack bằng hai queue",
+     "stack bằng một queue",
+     "implement stack using queues",
+     "đối xứng",
+     "một thao tác o(n)",
+     "xoay queue"
+    ]
+   },
+   {
+    "text": "Phân tích khấu hao: một dequeue đơn lẻ có thể O(n) trong trường hợp xấu, nhưng n thao tác liên tiếp tổng cộng O(n).",
+    "terms": [
+     "một dequeue o(n)",
+     "trường hợp xấu đơn lẻ",
+     "n thao tác",
+     "tổng o(n)",
+     "phân tích khấu hao",
+     "aggregate"
+    ]
+   },
+   {
+    "text": "Trong thực tế dùng deque hoặc mảng vòng thay vì hai stack, nhưng bài này kiểm tra hiểu biết về LIFO và FIFO.",
+    "terms": [
+     "deque",
+     "mảng vòng",
+     "lifo",
+     "fifo",
+     "trong thực tế",
+     "kiểm tra hiểu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Đệ quy dùng ngăn xếp gọi hàm thế nào? Khi nào gây tràn ngăn xếp và cách tránh?",
+  "moreTerms": [
+   [
+    "mỗi lần gọi một khung",
+    "tham số biến cục bộ địa chỉ trả về",
+    "lời gọi hàm xếp chồng",
+    "địa chỉ trả về"
+   ],
+   [
+    "thiếu điều kiện dừng",
+    "gọi mãi không dừng",
+    "stackoverflowerror",
+    "thiếu base case",
+    "không có điều kiện thoát",
+    "tràn ngăn xếp gọi hàm",
+    "đệ quy không dừng"
+   ],
+   [
+    "độ sâu lớn",
+    "n lớn",
+    "đệ quy sâu",
+    "giới hạn stack",
+    "recursion limit"
+   ],
+   [
+    "khử đệ quy",
+    "dùng vòng lặp",
+    "tự quản lý stack",
+    "tail call optimization",
+    "tối ưu đệ quy đuôi",
+    "memo",
+    "quy hoạch động",
+    "tăng kích thước stack"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Đệ quy đuôi chỉ hiệu quả nếu ngôn ngữ hoặc trình biên dịch tối ưu (Scheme, một số trình biên dịch C++); Python và Java thường không tối ưu.",
+    "terms": [
+     "tail call",
+     "đệ quy đuôi",
+     "python không tối ưu",
+     "java không tối ưu",
+     "trình biên dịch",
+     "tco"
+    ]
+   },
+   {
+    "text": "Đệ quy lặp lại bài toán con (như Fibonacci ngây thơ) có thể bùng nổ theo cấp số mũ; cần ghi nhớ kết quả (memoization).",
+    "terms": [
+     "fibonacci",
+     "cấp số mũ",
+     "bài toán con lặp lại",
+     "memoization",
+     "ghi nhớ kết quả",
+     "bùng nổ"
+    ]
+   },
+   {
+    "text": "Có thể tăng kích thước stack của tiến trình hoặc luồng, nhưng đó chỉ là giải pháp tạm thời.",
+    "terms": [
+     "tăng kích thước stack",
+     "setrecursionlimit",
+     "ulimit -s",
+     "luồng mới",
+     "giải pháp tạm",
+     "-xss"
+    ]
+   },
+   {
+    "text": "Mọi đệ quy đều chuyển được thành vòng lặp với stack tường minh vì bản chất cơ chế là ngăn xếp.",
+    "terms": [
+     "stack tường minh",
+     "chuyển thành vòng lặp",
+     "khử đệ quy",
+     "dùng stack tự tạo",
+     "tương đương",
+     "duyệt cây không đệ quy"
+    ]
+   },
+   {
+    "text": "Đệ quy làm code ngắn gọn cho cây, đồ thị, chia để trị, quay lui, nhưng tốn bộ nhớ ngăn xếp.",
+    "terms": [
+     "code ngắn gọn",
+     "duyệt cây",
+     "chia để trị",
+     "quay lui",
+     "tốn bộ nhớ ngăn xếp",
+     "dễ đọc"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phát hiện chu trình trong danh sách liên kết bằng thuật toán Floyd (rùa và thỏ). Vì sao đúng?",
+  "moreTerms": [
+   [
+    "slow fast",
+    "con trỏ chậm đi một",
+    "con trỏ nhanh đi hai",
+    "tortoise hare",
+    "rùa thỏ",
+    "hai tốc độ"
+   ],
+   [
+    "gặp nhau trong vòng",
+    "khoảng cách thu hẹp mỗi bước",
+    "nhanh đuổi kịp chậm",
+    "trùng nhau nghĩa là có vòng",
+    "slow bằng fast",
+    "vòng tròn"
+   ],
+   [
+    "chạm null",
+    "fast.next null",
+    "đến cuối danh sách",
+    "kết thúc",
+    "hết danh sách"
+   ],
+   [
+    "o(1) bộ nhớ",
+    "hash set lưu nút đã đi",
+    "không cần set",
+    "thời gian tuyến tính",
+    "o(n) set",
+    "tiết kiệm bộ nhớ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tìm điểm bắt đầu chu trình: sau khi hai con trỏ gặp nhau, đặt một con trỏ về head rồi cho cả hai đi một bước mỗi lần, chỗ gặp lại là đầu chu trình.",
+    "terms": [
+     "điểm bắt đầu chu trình",
+     "đầu chu trình",
+     "cycle start",
+     "linked list cycle ii",
+     "đặt về head",
+     "gặp lại"
+    ]
+   },
+   {
+    "text": "Tính độ dài chu trình: sau khi gặp nhau, cho một con trỏ đi hết một vòng và đếm số bước.",
+    "terms": [
+     "độ dài chu trình",
+     "đếm số bước",
+     "một vòng",
+     "cycle length",
+     "đi hết vòng",
+     "đếm vòng"
+    ]
+   },
+   {
+    "text": "Floyd cũng áp dụng cho bài tìm số trùng trong mảng (Find the Duplicate Number) bằng cách coi mảng như danh sách liên kết.",
+    "terms": [
+     "find the duplicate number",
+     "số trùng",
+     "coi mảng như danh sách",
+     "mảng như linked list",
+     "duplicate",
+     "hàm f(i)"
+    ]
+   },
+   {
+    "text": "Nhanh đi hai bước vì khoảng cách giảm đúng một mỗi vòng nên hai con trỏ không thể nhảy qua nhau.",
+    "terms": [
+     "không nhảy qua nhau",
+     "khoảng cách giảm một",
+     "đi hai bước",
+     "đảm bảo gặp",
+     "tốc độ khác nhau",
+     "bước nhảy"
+    ]
+   },
+   {
+    "text": "Cách đánh dấu nút (sửa dữ liệu) tiện nhưng phá cấu trúc nên thường không được phép.",
+    "terms": [
+     "đánh dấu nút",
+     "sửa dữ liệu",
+     "phá cấu trúc",
+     "visited flag",
+     "không được phép",
+     "đảo ngược link"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Kiểm tra một cây nhị phân có phải là cây tìm kiếm hợp lệ (valid BST). Lỗi thường gặp là gì?",
+  "moreTerms": [
+   [
+    "chỉ so với con trực tiếp",
+    "bỏ qua tổ tiên",
+    "node trái nhỏ hơn node cha là chưa đủ",
+    "cháu phải thỏa với ông",
+    "lỗi hay gặp",
+    "so cha con"
+   ],
+   [
+    "truyền min max",
+    "low high",
+    "khoảng hợp lệ",
+    "đệ quy với cận",
+    "mỗi nút nằm trong khoảng",
+    "cận trên cận dưới"
+   ],
+   [
+    "inorder tăng dần",
+    "giá trị trước nhỏ hơn giá trị sau",
+    "lưu prev",
+    "so sánh với nút trước",
+    "tăng nghiêm ngặt"
+   ],
+   [
+    "o(n) thời gian",
+    "o(h) bộ nhớ",
+    "chiều cao cây",
+    "giá trị bằng nhau",
+    "không cho trùng",
+    "trùng khóa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cận ban đầu là âm vô cực và dương vô cực; dùng null hoặc kiểu Long để tránh sai khi nút có giá trị Integer.MIN_VALUE hoặc MAX_VALUE.",
+    "terms": [
+     "âm vô cực",
+     "dương vô cực",
+     "null làm cận",
+     "integer.min_value",
+     "integer.max_value",
+     "dùng long"
+    ]
+   },
+   {
+    "text": "Với cách inorder cần so sánh nghiêm ngặt (lớn hơn chặt) nếu không cho phép khóa trùng.",
+    "terms": [
+     "so sánh nghiêm ngặt",
+     "không cho phép trùng",
+     "lớn hơn chặt",
+     "khóa trùng",
+     "tăng chặt",
+     "nghiêm ngặt"
+    ]
+   },
+   {
+    "text": "Cài đặt không đệ quy bằng stack duyệt inorder, dừng sớm ngay khi phát hiện vi phạm.",
+    "terms": [
+     "không đệ quy",
+     "dùng stack",
+     "dừng sớm",
+     "iterative inorder",
+     "phát hiện vi phạm",
+     "trả về false ngay"
+    ]
+   },
+   {
+    "text": "Cây rỗng và cây chỉ có một nút luôn hợp lệ.",
+    "terms": [
+     "cây rỗng",
+     "một nút",
+     "luôn hợp lệ",
+     "trường hợp biên",
+     "null hợp lệ",
+     "chỉ có gốc"
+    ]
+   },
+   {
+    "text": "Ví dụ lỗi: gốc 10, con phải 15, con trái của 15 là 6 vẫn thỏa quan hệ cha con (6 nhỏ hơn 15) nhưng sai vì 6 nhỏ hơn 10 ở cây con phải.",
+    "terms": [
+     "ví dụ phản chứng",
+     "10 15 6",
+     "6 nhỏ hơn 10",
+     "cây con phải chứa số nhỏ hơn gốc",
+     "phản ví dụ",
+     "sai ở mức sâu hơn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Sắp xếp topo (topological sort) là gì? Cài đặt thế nào và dùng để phát hiện chu trình ra sao?",
+  "moreTerms": [
+   [
+    "thứ tự phụ thuộc",
+    "u trước v",
+    "đồ thị có hướng không chu trình",
+    "sắp xếp theo phụ thuộc",
+    "tiên quyết",
+    "dependency order"
+   ],
+   [
+    "bậc vào bằng 0",
+    "đưa vào queue",
+    "giảm bậc vào",
+    "in degree",
+    "gỡ đỉnh bậc 0"
+   ],
+   [
+    "dfs hậu thứ tự",
+    "thêm vào sau khi duyệt xong",
+    "đảo ngược danh sách",
+    "post order reversed",
+    "thời điểm kết thúc",
+    "đỉnh kết thúc muộn nhất đứng trước"
+   ],
+   [
+    "số đỉnh ít hơn n thì có vòng",
+    "không sắp được hết",
+    "còn đỉnh bậc vào khác 0",
+    "phát hiện chu trình",
+    "thứ tự build",
+    "khóa học"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thứ tự tô pô thường không duy nhất; muốn thứ tự từ điển nhỏ nhất thì dùng min-heap thay queue trong thuật toán Kahn.",
+    "terms": [
+     "không duy nhất",
+     "nhiều thứ tự hợp lệ",
+     "từ điển nhỏ nhất",
+     "min-heap",
+     "priority queue",
+     "lexicographically smallest"
+    ]
+   },
+   {
+    "text": "Độ phức tạp là O(V + E) cho cả hai cách.",
+    "terms": [
+     "o(v e)",
+     "tuyến tính",
+     "v cộng e",
+     "đỉnh cộng cạnh",
+     "time v e",
+     "danh sách kề"
+    ]
+   },
+   {
+    "text": "Ứng dụng: thứ tự biên dịch module, giải quyết phụ thuộc gói (npm, Maven), lập lịch công việc trong pipeline, bài Course Schedule.",
+    "terms": [
+     "course schedule",
+     "biên dịch",
+     "phụ thuộc gói",
+     "npm",
+     "maven",
+     "pipeline"
+    ]
+   },
+   {
+    "text": "DFS phát hiện chu trình bằng ba trạng thái (chưa thăm, đang thăm, đã xong); gặp đỉnh đang thăm là có chu trình.",
+    "terms": [
+     "ba trạng thái",
+     "ba màu",
+     "đang thăm",
+     "chưa thăm đã xong",
+     "cạnh ngược",
+     "dfs phát hiện chu trình"
+    ]
+   },
+   {
+    "text": "Đồ thị vô hướng hoặc đồ thị có chu trình thì không có thứ tự tô pô.",
+    "terms": [
+     "đồ thị vô hướng",
+     "có chu trình",
+     "không tồn tại",
+     "không có thứ tự tô pô",
+     "có vòng",
+     "không dag"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tìm k phần tử xuất hiện nhiều nhất trong mảng (top K frequent). So sánh các cách làm.",
+  "moreTerms": [
+   [
+    "đếm tần suất bằng hash map",
+    "counter",
+    "map giá trị sang số lần",
+    "duyệt một lần",
+    "most_common",
+    "frequency map"
+   ],
+   [
+    "sort theo tần suất giảm dần",
+    "sắp xếp các cặp",
+    "lấy k đầu",
+    "sorted by count",
+    "đơn giản",
+    "nlogn"
+   ],
+   [
+    "heap k phần tử",
+    "priority queue",
+    "đẩy rồi pop khi quá k",
+    "min heap theo tần suất",
+    "nlargest",
+    "giữ k phần tử"
+   ],
+   [
+    "bucket theo tần suất",
+    "mảng bucket",
+    "tần suất tối đa n",
+    "chỉ số là số lần",
+    "không cần so sánh",
+    "đọc bucket từ cao xuống"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Quickselect trên các cặp (giá trị, tần suất) cho O(n) trung bình mà không cần heap.",
+    "terms": [
+     "quickselect",
+     "chọn nhanh",
+     "o(n) trung bình",
+     "phân hoạch",
+     "partition",
+     "không cần heap"
+    ]
+   },
+   {
+    "text": "Cần xử lý hòa tần suất theo yêu cầu đề (thứ tự bất kỳ hay theo giá trị) và trường hợp k lớn hơn số phần tử phân biệt.",
+    "terms": [
+     "hòa tần suất",
+     "bằng tần suất",
+     "thứ tự bất kỳ",
+     "k lớn hơn số phần tử",
+     "tie",
+     "phá hòa"
+    ]
+   },
+   {
+    "text": "Heap tốt khi k nhỏ so với số phần tử phân biệt; bucket tốt khi tần suất bị chặn bởi n; sort đơn giản nhất.",
+    "terms": [
+     "k nhỏ",
+     "khi nào dùng heap",
+     "khi nào dùng bucket",
+     "đánh đổi",
+     "chọn theo k",
+     "so sánh các cách"
+    ]
+   },
+   {
+    "text": "Với luồng dữ liệu rất lớn có thể dùng Count-Min Sketch hoặc Misra-Gries để ước lượng phần tử phổ biến.",
+    "terms": [
+     "count-min sketch",
+     "misra-gries",
+     "ước lượng",
+     "luồng dữ liệu",
+     "heavy hitters",
+     "xấp xỉ"
+    ]
+   },
+   {
+    "text": "Biến thể: top k từ thường gặp nhất, hoặc k điểm gần gốc nhất cũng dùng heap kích thước k.",
+    "terms": [
+     "top k từ",
+     "k điểm gần gốc",
+     "k closest points",
+     "top k frequent words",
+     "biến thể",
+     "heap kích thước k"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Xử lý va chạm trong bảng băm: so sánh chaining và open addressing.",
+  "moreTerms": [
+   [
+    "mỗi bucket một danh sách",
+    "nối vào danh sách trong bucket",
+    "separate chaining",
+    "linked list trong ô",
+    "cùng chỉ số thì nối đuôi",
+    "bucket chứa nhiều khóa"
+   ],
+   [
+    "tìm ô trống khác",
+    "dò tuyến tính",
+    "dò bậc hai",
+    "băm kép",
+    "không dùng danh sách",
+    "mọi phần tử nằm trong mảng"
+   ],
+   [
+    "bộ nhớ liền kề thân thiện cache",
+    "clustering",
+    "tụm lại",
+    "load factor cao chậm",
+    "xóa cần đánh dấu",
+    "ô đã xóa"
+   ],
+   [
+    "chaining load factor trên 1",
+    "ít nhạy hàm băm",
+    "con trỏ thêm",
+    "tốn bộ nhớ cho nút",
+    "danh sách dài tăng chi phí",
+    "java hashmap dùng chaining"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Python dict dùng open addressing (dò có xáo trộn), Java HashMap dùng chaining và chuyển bucket dài thành cây.",
+    "terms": [
+     "python dict",
+     "java hashmap",
+     "ngôn ngữ nào dùng",
+     "cpython",
+     "treeify",
+     "hashmap của java"
+    ]
+   },
+   {
+    "text": "Robin Hood hashing và cuckoo hashing là các biến thể của open addressing giúp giảm độ dài dò tìm xấu nhất.",
+    "terms": [
+     "robin hood",
+     "cuckoo",
+     "hopscotch",
+     "biến thể open addressing",
+     "độ dài dò",
+     "cuckoo hashing"
+    ]
+   },
+   {
+    "text": "Chaining có thể thay danh sách bằng cây cân bằng để xấu nhất còn O(log n).",
+    "terms": [
+     "cây cân bằng",
+     "thay danh sách bằng cây",
+     "o(log n)",
+     "xấu nhất",
+     "treeify",
+     "bucket dạng cây"
+    ]
+   },
+   {
+    "text": "Hàm băm tốt giảm va chạm bất kể chiến lược; hàm băm xấu làm cả hai chiến lược suy biến thành O(n).",
+    "terms": [
+     "hàm băm tốt",
+     "hàm băm xấu",
+     "suy biến",
+     "phân bố đều",
+     "o(n)",
+     "giảm va chạm"
+    ]
+   },
+   {
+    "text": "Chọn: bộ nhớ chặt và truy cập tuần tự thì open addressing; xóa nhiều hoặc load factor biến động thì chaining.",
+    "terms": [
+     "chọn chiến lược",
+     "bộ nhớ chặt",
+     "xóa nhiều",
+     "biến động",
+     "khi nào dùng",
+     "so sánh lựa chọn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cây phân đoạn (segment tree) và cây Fenwick (BIT) dùng để làm gì? So sánh với mảng tổng tiền tố.",
+  "moreTerms": [
+   [
+    "prefix sum truy vấn o(1)",
+    "cập nhật phải dựng lại o(n)",
+    "mảng tĩnh",
+    "không hỗ trợ cập nhật",
+    "dựng lại mảng",
+    "tổng tiền tố cố định"
+   ],
+   [
+    "truy vấn đoạn và cập nhật điểm o(log n)",
+    "min max gcd",
+    "cây nhị phân các đoạn",
+    "mỗi nút quản lý một đoạn",
+    "range query",
+    "cập nhật điểm"
+   ],
+   [
+    "binary indexed tree",
+    "i & -i",
+    "fenwick ngắn gọn",
+    "tổng tiền tố có cập nhật",
+    "code ngắn",
+    "mảng bit"
+   ],
+   [
+    "lazy propagation",
+    "cập nhật theo đoạn",
+    "trì hoãn cập nhật",
+    "nhiều truy vấn ít cập nhật",
+    "chọn cấu trúc phù hợp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng prefix sum khi dữ liệu không đổi; Fenwick khi chỉ cần tổng và có cập nhật; segment tree khi cần phép toán khác tổng hoặc cập nhật theo đoạn.",
+    "terms": [
+     "dữ liệu không đổi",
+     "chỉ cần tổng",
+     "phép toán khác tổng",
+     "cập nhật đoạn",
+     "khi nào dùng",
+     "chọn cấu trúc"
+    ]
+   },
+   {
+    "text": "Segment tree cần khoảng 4n ô nhớ với cài đặt bằng mảng; Fenwick chỉ cần n ô.",
+    "terms": [
+     "4n",
+     "bộ nhớ segment tree",
+     "mảng 4n",
+     "bộ nhớ fenwick",
+     "dung lượng"
+    ]
+   },
+   {
+    "text": "Fenwick chỉ hỗ trợ phép toán có nghịch đảo như tổng; min hoặc max đoạn có cập nhật cần segment tree.",
+    "terms": [
+     "phép toán nghịch đảo",
+     "min max",
+     "chỉ tổng",
+     "không hỗ trợ min",
+     "nghịch đảo",
+     "min max cần segment tree"
+    ]
+   },
+   {
+    "text": "Sparse table trả lời truy vấn min/max đoạn trong O(1) cho dữ liệu tĩnh, dựng O(n log n).",
+    "terms": [
+     "sparse table",
+     "rmq",
+     "dữ liệu tĩnh",
+     "truy vấn o(1)",
+     "dựng o(n log n)",
+     "range minimum query"
+    ]
+   },
+   {
+    "text": "Ứng dụng: đếm nghịch thế (inversion), truy vấn khoảng trong bài thi lập trình, bảng xếp hạng cập nhật liên tục.",
+    "terms": [
+     "đếm nghịch thế",
+     "inversion",
+     "truy vấn khoảng",
+     "bảng xếp hạng",
+     "cập nhật liên tục",
+     "đếm số phần tử nhỏ hơn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bloom filter là gì? Ưu nhược điểm và khi nào dùng?",
+  "moreTerms": [
+   [
+    "k hàm băm",
+    "kiểm tra tập hợp",
+    "đặt bit",
+    "probabilistic",
+    "membership"
+   ],
+   [
+    "nói không thì chắc chắn không",
+    "không bỏ sót",
+    "không false negative",
+    "không sai âm",
+    "đảm bảo âm tính"
+   ],
+   [
+    "nói có thì có thể sai",
+    "dương tính giả",
+    "tỷ lệ phụ thuộc m n k",
+    "có thể có"
+   ],
+   [
+    "không xóa được",
+    "counting bloom filter",
+    "chặn truy vấn db",
+    "kiểm tra trước cache",
+    "tránh cache penetration"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Bloom filter không lưu phần tử gốc nên không liệt kê hay lấy lại được dữ liệu.",
+    "terms": [
+     "không lưu phần tử",
+     "không liệt kê",
+     "không lấy lại",
+     "chỉ lưu bit",
+     "không trả giá trị",
+     "không duyệt được"
+    ]
+   },
+   {
+    "text": "Tỷ lệ false positive giảm khi tăng kích thước mảng bit và chọn số hàm băm tối ưu k = (m/n) ln 2.",
+    "terms": [
+     "tăng kích thước",
+     "số hàm băm tối ưu",
+     "m/n ln 2",
+     "giảm false positive",
+     "công thức",
+     "tham số"
+    ]
+   },
+   {
+    "text": "Ứng dụng: kiểm tra URL độc hại, tránh truy vấn DB cho khóa không tồn tại, Cassandra, HBase hoặc Chrome dùng để lọc.",
+    "terms": [
+     "url độc hại",
+     "cassandra",
+     "hbase",
+     "chrome",
+     "cache penetration",
+     "lọc truy vấn"
+    ]
+   },
+   {
+    "text": "Cuckoo filter và counting Bloom filter hỗ trợ xóa phần tử; so với set thật thì Bloom tiết kiệm bộ nhớ hơn rất nhiều.",
+    "terms": [
+     "cuckoo filter",
+     "counting bloom",
+     "hỗ trợ xóa",
+     "so với set",
+     "tiết kiệm hơn",
+     "biến thể bloom"
+    ]
+   },
+   {
+    "text": "Chỉ dùng khi chấp nhận được sai dương; nếu cần chính xác tuyệt đối thì phải kiểm tra lại ở nguồn dữ liệu thật.",
+    "terms": [
+     "chấp nhận sai dương",
+     "kiểm tra lại",
+     "nguồn thật",
+     "chính xác tuyệt đối",
+     "xác nhận lại",
+     "nguồn dữ liệu chính"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Consistent hashing là gì và giải quyết vấn đề gì khi phân phối dữ liệu qua nhiều máy?",
+  "moreTerms": [
+   [
+    "hash mod n",
+    "thêm máy phải băm lại",
+    "di chuyển gần hết dữ liệu",
+    "đổi chỗ nhiều khóa",
+    "mod số máy",
+    "cache miss hàng loạt"
+   ],
+   [
+    "đi theo chiều kim đồng hồ",
+    "máy đầu tiên gặp",
+    "đặt máy và khóa lên vòng",
+    "0 đến 2^32"
+   ],
+   [
+    "chỉ di chuyển k chia n",
+    "khóa của máy lân cận",
+    "ảnh hưởng nhỏ",
+    "thêm bớt node ít xáo trộn",
+    "khoảng 1 chia n khóa",
+    "migration nhỏ"
+   ],
+   [
+    "vnode",
+    "nhiều điểm trên vòng",
+    "tránh lệch tải",
+    "node ảo",
+    "lệch tải giữa các máy"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tra cứu máy chịu trách nhiệm cho khóa dùng tìm nhị phân trên danh sách vị trí đã sắp xếp: O(log N).",
+    "terms": [
+     "tìm nhị phân",
+     "danh sách đã sắp xếp",
+     "o(log n)",
+     "tra cứu node",
+     "lower bound",
+     "cây cân bằng các vị trí"
+    ]
+   },
+   {
+    "text": "Sao chép dữ liệu sang N máy kế tiếp trên vòng để chịu lỗi (replication).",
+    "terms": [
+     "replication",
+     "sao chép",
+     "máy kế tiếp",
+     "chịu lỗi",
+     "n máy liên tiếp",
+     "nhân bản"
+    ]
+   },
+   {
+    "text": "Dùng trong Cassandra, DynamoDB, client Memcached, CDN và load balancer.",
+    "terms": [
+     "cassandra",
+     "dynamodb",
+     "memcached",
+     "cdn",
+     "load balancer",
+     "ứng dụng thực tế"
+    ]
+   },
+   {
+    "text": "Một node chết thì khóa của nó chuyển sang node kế tiếp, không ảnh hưởng các node khác.",
+    "terms": [
+     "node chết",
+     "chuyển sang node kế tiếp",
+     "chịu lỗi",
+     "node hỏng",
+     "failover",
+     "không ảnh hưởng khác"
+    ]
+   },
+   {
+    "text": "Có phương án khác như rendezvous hashing (highest random weight) hoặc jump consistent hash.",
+    "terms": [
+     "rendezvous hashing",
+     "highest random weight",
+     "jump consistent hash",
+     "maglev",
+     "phương án khác",
+     "hrw"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cây khung nhỏ nhất (minimum spanning tree): so sánh Kruskal và Prim.",
+  "moreTerms": [
+   [
+    "nối mọi đỉnh",
+    "v - 1 cạnh",
+    "không chu trình",
+    "đồ thị liên thông vô hướng"
+   ],
+   [
+    "sắp xếp cạnh tăng dần",
+    "thêm cạnh nếu không tạo vòng",
+    "dsu kiểm tra",
+    "union find",
+    "chọn cạnh nhẹ nhất toàn cục"
+   ],
+   [
+    "bắt đầu từ một đỉnh",
+    "mở rộng cây",
+    "cạnh nhẹ nhất ra khỏi cây",
+    "min heap"
+   ],
+   [
+    "đồ thị thưa chọn kruskal",
+    "đồ thị dày chọn prim",
+    "v bình phương",
+    "prim với ma trận kề",
+    "so sánh độ phức tạp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tính đúng đắn dựa trên cut property: cạnh nhẹ nhất băng qua một lát cắt luôn thuộc một MST nào đó.",
+    "terms": [
+     "cut property",
+     "lát cắt",
+     "cạnh nhẹ nhất băng qua",
+     "chứng minh tham lam",
+     "tính chất cắt",
+     "cycle property"
+    ]
+   },
+   {
+    "text": "Nếu mọi trọng số khác nhau thì MST duy nhất; nếu có trọng số trùng có thể có nhiều MST cùng tổng trọng số.",
+    "terms": [
+     "mst duy nhất",
+     "trọng số khác nhau",
+     "trọng số trùng",
+     "nhiều mst",
+     "cùng tổng",
+     "không duy nhất"
+    ]
+   },
+   {
+    "text": "Đồ thị không liên thông cho rừng khung nhỏ nhất (minimum spanning forest); Kruskal xử lý tự nhiên.",
+    "terms": [
+     "rừng khung",
+     "minimum spanning forest",
+     "không liên thông",
+     "nhiều thành phần",
+     "forest",
+     "không có mst"
+    ]
+   },
+   {
+    "text": "Ứng dụng: thiết kế mạng điện, mạng cáp, phân cụm (bỏ k-1 cạnh nặng nhất), xấp xỉ bài toán người bán hàng.",
+    "terms": [
+     "mạng điện",
+     "mạng cáp",
+     "phân cụm",
+     "xấp xỉ tsp",
+     "thiết kế mạng",
+     "clustering"
+    ]
+   },
+   {
+    "text": "Borůvka là thuật toán MST thứ ba, phù hợp để song song hóa.",
+    "terms": [
+     "borůvka",
+     "boruvka",
+     "song song",
+     "thuật toán thứ ba",
+     "parallel mst",
+     "gộp thành phần"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Ngăn xếp đơn điệu (monotonic stack) là gì? Giải bài phần tử lớn hơn kế tiếp (next greater element).",
+  "moreTerms": [
+   [
+    "stack tăng hoặc giảm",
+    "giữ thứ tự đơn điệu",
+    "bỏ phần tử phá thứ tự",
+    "pop khi vi phạm",
+    "đơn điệu giảm"
+   ],
+   [
+    "while đỉnh nhỏ hơn x thì pop",
+    "gán đáp án cho phần tử bị pop",
+    "x là next greater",
+    "duyệt mảng một lượt",
+    "lưu chỉ số trong stack",
+    "ans[idx]"
+   ],
+   [
+    "đẩy x vào",
+    "còn lại trong stack không có next greater",
+    "gán -1",
+    "đặt mặc định",
+    "trả về -1"
+   ],
+   [
+    "mỗi phần tử push và pop một lần",
+    "o(n) tổng",
+    "ngày nhiệt độ cao hơn",
+    "daily temperatures",
+    "hình chữ nhật lớn nhất trong histogram",
+    "trapping rain water"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể duyệt từ phải sang trái và dùng stack giữ ứng viên, kết quả giống nhau.",
+    "terms": [
+     "duyệt từ phải sang trái",
+     "từ cuối",
+     "stack ứng viên",
+     "duyệt ngược",
+     "right to left",
+     "ngược lại"
+    ]
+   },
+   {
+    "text": "Mảng vòng (circular) cần duyệt 2n phần tử hoặc dùng chỉ số mod n.",
+    "terms": [
+     "mảng vòng",
+     "circular",
+     "2n",
+     "mod n",
+     "next greater element ii",
+     "duyệt hai lần"
+    ]
+   },
+   {
+    "text": "Biến thể: phần tử nhỏ hơn kế tiếp, hoặc phần tử lớn hơn trước đó dùng cùng khuôn.",
+    "terms": [
+     "nhỏ hơn kế tiếp",
+     "next smaller",
+     "previous greater",
+     "trước đó",
+     "cùng khuôn",
+     "biến thể"
+    ]
+   },
+   {
+    "text": "Cách vét cạn dùng hai vòng lặp O(n^2), mỗi phần tử tìm phần tử lớn hơn ở bên phải.",
+    "terms": [
+     "vét cạn",
+     "o(n^2)",
+     "hai vòng lặp",
+     "brute force",
+     "tìm bên phải",
+     "ngây thơ"
+    ]
+   },
+   {
+    "text": "Monotonic deque (hàng đợi đơn điệu) giải bài sliding window maximum trong O(n).",
+    "terms": [
+     "monotonic deque",
+     "sliding window maximum",
+     "hàng đợi đơn điệu",
+     "cửa sổ trượt",
+     "deque",
+     "max cửa sổ"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,998 @@
+[
+ {
+  "question": "Có những cách nào để biểu diễn một đồ thị trong bộ nhớ? So sánh danh sách kề và ma trận kề, khi nào chọn cách nào?",
+  "moreTerms": [
+   [
+    "mỗi đỉnh một list",
+    "danh sách các đỉnh lân cận",
+    "map đỉnh sang danh sách",
+    "vector<vector<int>>",
+    "bộ nhớ tỉ lệ với v và e",
+    "chỉ lưu cạnh có thật"
+   ],
+   [
+    "ma trận vuông",
+    "mảng 2 chiều v nhân v",
+    "bảng 0 1",
+    "matrix[u][v]",
+    "ma trận trọng số",
+    "bộ nhớ v bình phương"
+   ],
+   [
+    "tra cạnh hằng số",
+    "biết ngay có cạnh u v",
+    "duyệt cả hàng để tìm hàng xóm",
+    "dùng hash set hàng xóm",
+    "has edge o(1)",
+    "kiểm tra u v kề nhau"
+   ],
+   [
+    "ít cạnh",
+    "e nhỏ hơn nhiều v bình phương",
+    "duyệt láng giềng theo bậc",
+    "bậc của đỉnh",
+    "mạng xã hội",
+    "bản đồ đường"
+   ],
+   [
+    "nhiều cạnh",
+    "e gần v bình phương",
+    "floyd warshall",
+    "tập cạnh",
+    "danh sách các cạnh"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ma trận kề tốn O(V^2) bộ nhớ kể cả khi đồ thị rất thưa, nên không dùng được với V hàng triệu.",
+    "terms": [
+     "v hàng triệu",
+     "tốn o(v^2)",
+     "đồ thị rất thưa",
+     "không đủ bộ nhớ",
+     "lãng phí bộ nhớ",
+     "đồ thị lớn"
+    ]
+   },
+   {
+    "text": "Đồ thị vô hướng thì mỗi cạnh lưu hai chiều (u sang v và v sang u); đồ thị có hướng chỉ lưu một chiều.",
+    "terms": [
+     "vô hướng lưu hai chiều",
+     "mỗi cạnh hai lần",
+     "có hướng một chiều",
+     "ma trận đối xứng",
+     "đối xứng",
+     "u sang v và v sang u"
+    ]
+   },
+   {
+    "text": "Với đồ thị có trọng số, danh sách kề lưu cặp (đỉnh kề, trọng số), ma trận kề lưu trọng số và cần giá trị đặc biệt cho trường hợp không có cạnh.",
+    "terms": [
+     "cặp đỉnh kề và trọng số",
+     "lưu trọng số",
+     "vô cực cho không có cạnh",
+     "pair",
+     "weighted",
+     "trọng số cạnh"
+    ]
+   },
+   {
+    "text": "Đồ thị dạng lưới (grid) thường không cần dựng danh sách kề mà duyệt bốn hướng trực tiếp trên mảng.",
+    "terms": [
+     "lưới",
+     "grid",
+     "bốn hướng",
+     "duyệt trực tiếp trên mảng",
+     "ma trận ô",
+     "di chuyển 4 hướng"
+    ]
+   },
+   {
+    "text": "Ma trận kề còn cho phép dùng lũy thừa ma trận để đếm số đường đi có độ dài k.",
+    "terms": [
+     "nhân ma trận",
+     "đếm đường đi",
+     "độ dài k",
+     "lũy thừa ma trận",
+     "số đường đi",
+     "bậc k"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh BFS và DFS: chúng hoạt động thế nào, dùng cấu trúc dữ liệu gì, độ phức tạp ra sao và khi nào dùng cái nào?",
+  "moreTerms": [
+   [
+    "bfs lan theo vòng",
+    "duyệt rộng",
+    "đi từng lớp",
+    "dfs đi sâu rồi lùi",
+    "duyệt sâu",
+    "queue cho bfs",
+    "stack cho dfs"
+   ],
+   [
+    "o(v e)",
+    "tuyến tính theo kích thước đồ thị",
+    "danh sách kề thì v cộng e",
+    "mỗi đỉnh mỗi cạnh một lần",
+    "độ phức tạp bằng nhau"
+   ],
+   [
+    "đường đi ngắn nhất theo số cạnh",
+    "khoảng cách theo số bước",
+    "mê cung ngắn nhất",
+    "bfs cho đường ngắn",
+    "số bước tối thiểu",
+    "ít bước nhất"
+   ],
+   [
+    "đếm vùng liên thông",
+    "tìm chu trình",
+    "sắp xếp tô pô",
+    "khám phá mọi đường",
+    "tìm đường đi bất kỳ",
+    "đếm số đảo",
+    "duyệt toàn bộ nhánh"
+   ],
+   [
+    "bfs queue lớn",
+    "độ rộng lớn",
+    "dfs độ sâu",
+    "đệ quy quá sâu",
+    "stack tường minh",
+    "bộ nhớ o(w)"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "BFS đảm bảo tìm đường ngắn nhất theo số cạnh vì thăm các đỉnh theo thứ tự khoảng cách tăng dần.",
+    "terms": [
+     "thứ tự khoảng cách tăng dần",
+     "đảm bảo ngắn nhất",
+     "tính chất bfs",
+     "khoảng cách tăng",
+     "thăm theo lớp",
+     "chứng minh bfs"
+    ]
+   },
+   {
+    "text": "Đánh dấu visited ngay khi đưa vào hàng đợi (BFS) để tránh đưa một đỉnh vào nhiều lần.",
+    "terms": [
+     "đánh dấu khi đưa vào queue",
+     "đánh dấu sớm",
+     "tránh đưa nhiều lần",
+     "visited khi push",
+     "không đánh dấu khi pop",
+     "mark on enqueue"
+    ]
+   },
+   {
+    "text": "BFS hai chiều (bidirectional) từ cả nguồn và đích giảm số đỉnh phải duyệt khi biết cả hai đầu.",
+    "terms": [
+     "bfs hai chiều",
+     "bidirectional",
+     "từ cả nguồn và đích",
+     "gặp nhau giữa đường",
+     "hai đầu",
+     "meet in the middle"
+    ]
+   },
+   {
+    "text": "Đồ thị không liên thông cần chạy BFS hoặc DFS từ mỗi đỉnh chưa thăm để phủ mọi thành phần.",
+    "terms": [
+     "không liên thông",
+     "mỗi đỉnh chưa thăm",
+     "phủ mọi thành phần",
+     "lặp qua mọi đỉnh",
+     "nhiều thành phần",
+     "vòng lặp ngoài"
+    ]
+   },
+   {
+    "text": "Với cây (không có chu trình) có thể bỏ mảng visited, chỉ cần theo dõi đỉnh cha.",
+    "terms": [
+     "cây không có chu trình",
+     "theo dõi đỉnh cha",
+     "bỏ visited",
+     "parent",
+     "không cần visited",
+     "chỉ cần cha"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cây nhị phân có những cách duyệt nào (preorder, inorder, postorder, level order)? Cây nhị phân tìm kiếm có tính chất gì liên quan đến inorder?",
+  "moreTerms": [
+   [
+    "gốc trái phải",
+    "trái gốc phải",
+    "trái phải gốc",
+    "duyệt trước",
+    "duyệt giữa",
+    "duyệt sau",
+    "root left right"
+   ],
+   [
+    "duyệt theo tầng",
+    "từng mức",
+    "bfs trên cây",
+    "dùng hàng đợi",
+    "level by level",
+    "duyệt rộng"
+   ],
+   [
+    "cây con trái nhỏ",
+    "cây con phải lớn",
+    "khóa bên trái nhỏ hơn gốc",
+    "khóa bên phải lớn hơn gốc",
+    "thứ tự tìm kiếm",
+    "quy tắc bst"
+   ],
+   [
+    "inorder ra dãy tăng",
+    "dãy sắp xếp",
+    "kiểm tra tính hợp lệ của bst",
+    "in theo thứ tự",
+    "trung thứ tự tăng dần",
+    "sorted order"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Preorder và postorder cùng với inorder xác định duy nhất một cây nhị phân, nên dựng lại được cây từ hai dãy duyệt.",
+    "terms": [
+     "dựng lại cây",
+     "xác định duy nhất",
+     "preorder và inorder",
+     "hai dãy duyệt",
+     "reconstruct tree",
+     "postorder và inorder"
+    ]
+   },
+   {
+    "text": "Preorder phù hợp để sao chép hoặc tuần tự hóa cây; postorder phù hợp khi cần kết quả của con trước (tính chiều cao, xóa cây).",
+    "terms": [
+     "sao chép cây",
+     "tuần tự hóa",
+     "serialize",
+     "tính chiều cao",
+     "xóa cây",
+     "kết quả của con trước"
+    ]
+   },
+   {
+    "text": "Duyệt DFS cài bằng đệ quy tốn O(h) ngăn xếp; cây lệch có h = n có thể tràn, khi đó dùng stack tự quản lý hoặc Morris.",
+    "terms": [
+     "o(h) ngăn xếp",
+     "cây lệch",
+     "tràn ngăn xếp",
+     "stack tự quản lý",
+     "morris",
+     "chiều cao h"
+    ]
+   },
+   {
+    "text": "Với BST, duyệt inorder dùng để tìm phần tử nhỏ thứ k, phần tử kế tiếp, hoặc chuyển cây thành mảng đã sắp xếp.",
+    "terms": [
+     "phần tử nhỏ thứ k",
+     "kth smallest",
+     "kế tiếp",
+     "mảng đã sắp xếp",
+     "chuyển bst thành mảng",
+     "inorder successor"
+    ]
+   },
+   {
+    "text": "Mỗi cách duyệt đều O(n) thời gian vì thăm mỗi nút đúng một lần.",
+    "terms": [
+     "thăm mỗi nút một lần",
+     "thời gian o(n)",
+     "tuyến tính",
+     "một lần mỗi nút",
+     "đi qua mọi nút",
+     "độ phức tạp o(n)"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Sắp xếp tô-pô (topological sort) là gì? Khi nào tồn tại, thuật toán Kahn và DFS làm thế nào, và nó phát hiện chu trình ra sao?",
+  "moreTerms": [
+   [
+    "thứ tự công việc",
+    "xếp theo phụ thuộc",
+    "u trước v mọi cạnh",
+    "đồ thị phụ thuộc",
+    "môn học tiên quyết",
+    "thứ tự biên dịch"
+   ],
+   [
+    "đồ thị có hướng không vòng",
+    "nếu có chu trình thì không tồn tại",
+    "điều kiện dag",
+    "directed acyclic",
+    "không chu trình",
+    "không vòng"
+   ],
+   [
+    "đếm bậc vào",
+    "queue các đỉnh bậc 0",
+    "lấy đỉnh bậc 0 ra",
+    "trừ bậc vào của đỉnh kề",
+    "bốc đỉnh không phụ thuộc",
+    "gỡ dần"
+   ],
+   [
+    "dfs rồi đảo",
+    "đảo ngược thứ tự hoàn thành",
+    "đưa vào stack sau khi duyệt xong",
+    "post order rồi reverse",
+    "đỉnh xong sau cùng đứng trước",
+    "thêm vào cuối rồi đảo"
+   ],
+   [
+    "không đủ v đỉnh",
+    "ít hơn tổng số đỉnh",
+    "còn đỉnh chưa xuất",
+    "thứ tự từ điển nhỏ nhất",
+    "o(v e)",
+    "độ phức tạp tuyến tính"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thứ tự tô pô thường không duy nhất; có nhiều thứ tự hợp lệ nếu có nhiều đỉnh độc lập.",
+    "terms": [
+     "không duy nhất",
+     "nhiều thứ tự hợp lệ",
+     "đỉnh độc lập",
+     "nhiều đáp án",
+     "không có thứ tự duy nhất",
+     "nhiều cách sắp"
+    ]
+   },
+   {
+    "text": "Nếu tại mỗi bước hàng đợi có đúng một đỉnh thì thứ tự là duy nhất; nếu có nhiều hơn một thì có nhiều thứ tự.",
+    "terms": [
+     "đúng một đỉnh",
+     "duy nhất khi",
+     "nhiều hơn một đỉnh",
+     "kiểm tra duy nhất",
+     "hàng đợi một phần tử",
+     "unique topological order"
+    ]
+   },
+   {
+    "text": "Ứng dụng: hệ thống build (Make, Gradle), thứ tự cài gói, bài Course Schedule, lập lịch tác vụ.",
+    "terms": [
+     "course schedule",
+     "make",
+     "gradle",
+     "cài gói",
+     "lập lịch tác vụ",
+     "build system"
+    ]
+   },
+   {
+    "text": "Có thể quy hoạch động trên DAG theo thứ tự tô pô, ví dụ tìm đường đi dài nhất (đường găng).",
+    "terms": [
+     "đường đi dài nhất",
+     "quy hoạch động trên dag",
+     "longest path",
+     "critical path",
+     "đường găng",
+     "dp theo thứ tự tô pô"
+    ]
+   },
+   {
+    "text": "Đồ thị không có cạnh thì mọi hoán vị đỉnh đều là thứ tự hợp lệ.",
+    "terms": [
+     "không có cạnh",
+     "đồ thị rỗng",
+     "mọi hoán vị",
+     "trường hợp biên",
+     "không phụ thuộc",
+     "đỉnh cô lập"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm thế nào để phát hiện chu trình trong đồ thị vô hướng và trong đồ thị có hướng? Hai trường hợp khác nhau ở điểm nào?",
+  "moreTerms": [
+   [
+    "vô hướng gặp đỉnh đã thăm khác cha",
+    "cạnh nối tới đỉnh đã thăm không phải cha",
+    "không tính cạnh quay lại cha",
+    "đi ngược lại cha không tính",
+    "đỉnh đã thăm không phải cha",
+    "gặp lại đỉnh đã thăm"
+   ],
+   [
+    "hai đỉnh cùng tập",
+    "find giống nhau thì có vòng",
+    "dsu union trả false",
+    "gộp tập khi thêm cạnh",
+    "nối hai đỉnh cùng nhóm",
+    "cùng gốc thì có chu trình"
+   ],
+   [
+    "đỉnh đang trong đường đi hiện tại",
+    "color 0 1 2",
+    "trạng thái đang thăm",
+    "ba trạng thái",
+    "gặp lại đỉnh đang thăm"
+   ],
+   [
+    "đã thăm ở nhánh khác",
+    "không phải vòng",
+    "visited đơn giản không đủ",
+    "thăm xong rồi gặp lại",
+    "đã xong không tạo vòng",
+    "cạnh đi tới đỉnh đen"
+   ],
+   [
+    "kahn phát hiện vòng",
+    "đếm số đỉnh được xử lý",
+    "bậc vào bằng 0",
+    "xử lý ít hơn v",
+    "loại dần đỉnh bậc 0",
+    "còn đỉnh dư là có vòng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Trong đồ thị vô hướng, một thành phần liên thông có số cạnh từ số đỉnh trở lên thì chắc chắn có chu trình (cây có đúng V - 1 cạnh).",
+    "terms": [
+     "v - 1 cạnh",
+     "số cạnh",
+     "cây có v-1 cạnh",
+     "thành phần liên thông",
+     "e lớn hơn hoặc bằng v",
+     "đếm cạnh"
+    ]
+   },
+   {
+    "text": "Với đa đồ thị (cạnh song song), hai cạnh giữa cùng cặp đỉnh đã tạo chu trình; khi đó kiểm tra cha theo cạnh chứ không theo đỉnh.",
+    "terms": [
+     "cạnh song song",
+     "đa đồ thị",
+     "multigraph",
+     "cha theo cạnh",
+     "id cạnh",
+     "hai cạnh cùng cặp"
+    ]
+   },
+   {
+    "text": "Đồ thị rất sâu nên dùng DFS lặp hoặc BFS để tránh tràn ngăn xếp khi phát hiện chu trình.",
+    "terms": [
+     "dfs lặp",
+     "tránh tràn ngăn xếp",
+     "rất sâu",
+     "stack tường minh",
+     "đồ thị sâu",
+     "bfs"
+    ]
+   },
+   {
+    "text": "Tự cạnh (self-loop) là chu trình độ dài 1 và cần được xử lý riêng.",
+    "terms": [
+     "self-loop",
+     "khuyên",
+     "tự cạnh",
+     "chu trình độ dài 1",
+     "cạnh u u",
+     "vòng lặp tự thân"
+    ]
+   },
+   {
+    "text": "Muốn in ra chu trình thì lưu mảng cha và truy ngược khi phát hiện cạnh ngược.",
+    "terms": [
+     "in ra chu trình",
+     "truy vết chu trình",
+     "mảng cha",
+     "truy ngược",
+     "tìm chu trình cụ thể",
+     "reconstruct cycle"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Union-Find (Disjoint Set Union) là gì? Hai tối ưu hóa quan trọng là gì, độ phức tạp ra sao, và dùng vào những bài toán nào?",
+  "moreTerms": [
+   [
+    "các nhóm không giao nhau",
+    "find tìm gốc",
+    "union gộp nhóm",
+    "đại diện cho nhóm",
+    "tập hợp rời rạc",
+    "disjoint set union"
+   ],
+   [
+    "find nén đường",
+    "cập nhật cha trực tiếp lên gốc",
+    "làm phẳng cây",
+    "giảm chiều cao cây khi find",
+    "compression",
+    "đường tìm ngắn dần"
+   ],
+   [
+    "gắn cây thấp vào cây cao",
+    "theo rank",
+    "theo size",
+    "cây nhỏ dưới cây lớn",
+    "giữ cây thấp"
+   ],
+   [
+    "o(alpha n)",
+    "ackermann nghịch đảo",
+    "hằng số thực tế",
+    "rất gần hằng số",
+    "khấu hao cực nhỏ",
+    "alpha ackermann"
+   ],
+   [
+    "đếm số thành phần liên thông",
+    "phát hiện chu trình trong đồ thị vô hướng",
+    "kruskal dùng dsu",
+    "số đảo",
+    "kết nối bạn bè",
+    "nhóm tài khoản"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khởi tạo mỗi phần tử là một nhóm riêng với cha là chính nó; tổng chi phí khởi tạo cho n phần tử là O(n).",
+    "terms": [
+     "cha là chính nó",
+     "mỗi phần tử một nhóm",
+     "khởi tạo parent",
+     "o(n) khởi tạo",
+     "nhóm riêng",
+     "parent[i] bằng i"
+    ]
+   },
+   {
+    "text": "Chỉ nén đường hoặc chỉ hợp theo hạng đã cho O(log n) khấu hao; dùng cả hai mới gần hằng số.",
+    "terms": [
+     "chỉ nén đường",
+     "chỉ hợp theo hạng",
+     "o(log n) khấu hao",
+     "kết hợp cả hai",
+     "một trong hai",
+     "log n khấu hao"
+    ]
+   },
+   {
+    "text": "Union-Find không hỗ trợ xóa cạnh hay tách nhóm hiệu quả; cần cấu trúc khác khi có thao tác xóa.",
+    "terms": [
+     "không hỗ trợ xóa",
+     "tách nhóm",
+     "xóa cạnh",
+     "offline",
+     "link-cut",
+     "rollback"
+    ]
+   },
+   {
+    "text": "Có thể lưu thêm kích thước hoặc dữ liệu tổng hợp ở gốc mỗi nhóm để trả lời truy vấn nhanh.",
+    "terms": [
+     "lưu kích thước",
+     "dữ liệu tổng hợp",
+     "ở gốc mỗi nhóm",
+     "size của nhóm",
+     "truy vấn nhanh",
+     "thông tin nhóm"
+    ]
+   },
+   {
+    "text": "So với DFS/BFS, Union-Find tiện khi các cạnh đến dần theo thời gian (kết nối động) và chỉ cần biết có liên thông hay không.",
+    "terms": [
+     "cạnh đến dần",
+     "kết nối động",
+     "chỉ cần biết liên thông",
+     "incremental connectivity",
+     "thêm cạnh theo thời gian"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thuật toán Dijkstra hoạt động thế nào? Vì sao nó không chạy đúng với cạnh có trọng số âm và độ phức tạp là bao nhiêu khi dùng hàng đợi ưu tiên?",
+  "moreTerms": [
+   [
+    "chọn đỉnh gần nhất chưa chốt",
+    "thư giãn cạnh",
+    "cập nhật dist",
+    "heap theo khoảng cách",
+    "đường ngắn nhất từ nguồn"
+   ],
+   [
+    "chốt khoảng cách khi lấy ra",
+    "giả định cạnh không âm",
+    "không có cạnh âm",
+    "tham lam không quay lại",
+    "không cải thiện thêm",
+    "đỉnh đã xử lý"
+   ],
+   [
+    "cạnh âm làm sai",
+    "đỉnh đã chốt bị cải thiện",
+    "dùng bellman ford",
+    "v nhân e",
+    "sai kết quả khi có cạnh âm"
+   ],
+   [
+    "o((v e) log v)",
+    "o(e log v)",
+    "danh sách kề",
+    "mảng quét o(v^2)",
+    "độ phức tạp heap"
+   ],
+   [
+    "không trọng số dùng bfs",
+    "trọng số 0 hoặc 1",
+    "0-1 bfs",
+    "bfs hai đầu",
+    "chỉ cần bfs"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dijkstra truy vết đường đi bằng mảng cha cập nhật mỗi khi relax thành công.",
+    "terms": [
+     "mảng cha",
+     "truy vết",
+     "prev",
+     "parent",
+     "reconstruct path",
+     "lưu đường đi"
+    ]
+   },
+   {
+    "text": "Khi hàng đợi ưu tiên không hỗ trợ giảm khóa, đẩy thêm mục mới và bỏ qua mục cũ khi lấy ra (lazy deletion).",
+    "terms": [
+     "lazy deletion",
+     "bỏ qua mục cũ",
+     "không decrease key",
+     "đẩy mục mới",
+     "trì hoãn xóa",
+     "bỏ qua nếu khoảng cách lớn hơn"
+    ]
+   },
+   {
+    "text": "Có thể dừng sớm khi lấy ra đỉnh đích nếu chỉ cần đường tới một đích.",
+    "terms": [
+     "dừng sớm",
+     "đỉnh đích",
+     "một đích",
+     "early exit",
+     "dừng khi tới đích",
+     "chỉ cần một đích"
+    ]
+   },
+   {
+    "text": "A* mở rộng Dijkstra bằng hàm heuristic để hướng về đích; Floyd-Warshall tìm đường ngắn nhất giữa mọi cặp đỉnh.",
+    "terms": [
+     "thuật toán a sao",
+     "heuristic",
+     "floyd-warshall",
+     "mọi cặp đỉnh",
+     "all pairs",
+     "hướng về đích"
+    ]
+   },
+   {
+    "text": "Cần dùng kiểu số đủ lớn cho khoảng cách và giá trị vô cực, cẩn thận tràn số khi cộng với vô cực.",
+    "terms": [
+     "tràn số",
+     "giá trị vô cực",
+     "kiểu long",
+     "cẩn thận cộng vô cực",
+     "infinity",
+     "khoảng cách lớn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cây khung nhỏ nhất (MST) là gì? So sánh thuật toán Kruskal và Prim, độ phức tạp của từng thuật toán và vì sao các thuật toán tham lam này đúng?",
+  "moreTerms": [
+   [
+    "nối tất cả đỉnh",
+    "v - 1 cạnh",
+    "không có vòng",
+    "đồ thị vô hướng liên thông",
+    "cây bao trùm"
+   ],
+   [
+    "thêm cạnh nhẹ nhất nếu không tạo vòng",
+    "kiểm tra vòng bằng union find",
+    "duyệt cạnh tăng dần",
+    "o(e log e)"
+   ],
+   [
+    "bắt đầu từ một đỉnh",
+    "cạnh nhẹ nhất nối cây với ngoài",
+    "priority queue",
+    "chọn cạnh rẻ nhất",
+    "o(e log v)"
+   ],
+   [
+    "cạnh nhẹ nhất qua lát cắt",
+    "tính đúng đắn tham lam",
+    "chứng minh bằng lát cắt",
+    "lát cắt đồ thị"
+   ],
+   [
+    "đồ thị thưa chọn kruskal",
+    "đồ thị dày chọn prim",
+    "mst duy nhất khi trọng số khác nhau",
+    "danh sách cạnh"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "MST là cây nối mọi đỉnh nên có đúng V - 1 cạnh; thêm bất kỳ cạnh nào vào MST tạo ra đúng một chu trình.",
+    "terms": [
+     "thêm cạnh tạo chu trình",
+     "v - 1 cạnh",
+     "đúng một chu trình",
+     "cây nối mọi đỉnh",
+     "tính chất cây",
+     "không thể thêm cạnh"
+    ]
+   },
+   {
+    "text": "Cạnh nhẹ nhất của đồ thị luôn thuộc một MST nào đó; cạnh nặng nhất trên một chu trình (duy nhất) không thuộc MST.",
+    "terms": [
+     "cạnh nhẹ nhất",
+     "cạnh nặng nhất trên chu trình",
+     "cycle property",
+     "luôn thuộc mst",
+     "không thuộc mst",
+     "chu trình duy nhất"
+    ]
+   },
+   {
+    "text": "MST không bảo đảm đường đi ngắn nhất giữa hai đỉnh; đó là việc của Dijkstra.",
+    "terms": [
+     "không phải đường ngắn nhất",
+     "khác đường ngắn nhất",
+     "dijkstra",
+     "đường đi trên mst",
+     "không bảo đảm",
+     "khác shortest path"
+    ]
+   },
+   {
+    "text": "Có biến thể tìm cây khung lớn nhất bằng cách sắp xếp giảm dần hoặc đổi dấu trọng số.",
+    "terms": [
+     "cây khung lớn nhất",
+     "maximum spanning tree",
+     "sắp xếp giảm dần",
+     "đổi dấu trọng số",
+     "max spanning",
+     "đảo dấu"
+    ]
+   },
+   {
+    "text": "Ứng dụng: thiết kế mạng cáp, mạng điện, phân cụm, xấp xỉ bài toán người bán hàng.",
+    "terms": [
+     "mạng cáp",
+     "mạng điện",
+     "phân cụm",
+     "người bán hàng",
+     "xấp xỉ tsp",
+     "thiết kế mạng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao cây nhị phân tìm kiếm cần được cân bằng? So sánh AVL và cây đỏ-đen, và khi nào dùng cây cân bằng thay vì bảng băm hoặc B-tree?",
+  "moreTerms": [
+   [
+    "dãy đã sắp xếp",
+    "cây lệch",
+    "thành linked list",
+    "o(n) khi xấu",
+    "chèn tăng dần",
+    "chiều cao n"
+   ],
+   [
+    "chiều cao log n",
+    "đảm bảo log n",
+    "hiệu năng ổn định",
+    "không xấu nhất",
+    "chặn chiều cao",
+    "mọi thao tác o(log n)"
+   ],
+   [
+    "xoay cây",
+    "quay trái quay phải",
+    "sau mỗi lần chèn xóa",
+    "giữ tính bst",
+    "rebalance",
+    "tái cân bằng"
+   ],
+   [
+    "avl cân bằng chặt",
+    "chênh lệch chiều cao 1",
+    "đỏ đen cân bằng lỏng",
+    "ít xoay hơn",
+    "avl tra cứu nhanh hơn",
+    "rb chèn xóa nhanh hơn"
+   ],
+   [
+    "cần thứ tự",
+    "range query",
+    "std::map",
+    "bảng băm không có thứ tự",
+    "b-tree cho đĩa",
+    "btree cơ sở dữ liệu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cây đỏ đen đảm bảo chiều cao tối đa khoảng 2·log(n+1), còn AVL khoảng 1.44·log n.",
+    "terms": [
+     "2 log n",
+     "1.44 log n",
+     "chiều cao tối đa",
+     "cận chiều cao",
+     "height bound",
+     "chặn chiều cao"
+    ]
+   },
+   {
+    "text": "Treap, skip list hoặc splay tree là các lựa chọn khác; skip list dễ cài và được Redis dùng cho sorted set.",
+    "terms": [
+     "treap",
+     "skip list",
+     "splay tree",
+     "redis sorted set",
+     "lựa chọn khác",
+     "cấu trúc ngẫu nhiên"
+    ]
+   },
+   {
+    "text": "Bảng băm tra cứu trung bình O(1) nhanh hơn nhưng không có thứ tự; chỉ cần tra cứu khóa chính xác thì nên dùng bảng băm.",
+    "terms": [
+     "tra cứu chính xác",
+     "trung bình o(1)",
+     "không có thứ tự",
+     "chỉ cần tra cứu",
+     "nhanh hơn cây",
+     "chọn bảng băm"
+    ]
+   },
+   {
+    "text": "B-tree gom nhiều khóa trong một nút để giảm số lần đọc đĩa, dùng trong cơ sở dữ liệu và hệ thống tệp.",
+    "terms": [
+     "giảm số lần đọc đĩa",
+     "nhiều khóa một nút",
+     "cơ sở dữ liệu",
+     "hệ thống tệp",
+     "btree",
+     "index database"
+    ]
+   },
+   {
+    "text": "Trong phỏng vấn thường chỉ cần nêu ý tưởng và dùng thư viện (TreeMap, std::map) thay vì tự cài cây cân bằng.",
+    "terms": [
+     "phỏng vấn",
+     "nêu ý tưởng",
+     "dùng thư viện",
+     "treemap",
+     "std::map",
+     "không cần tự cài"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thành phần liên thông mạnh (SCC) trong đồ thị có hướng là gì? Mô tả thuật toán Kosaraju hoặc Tarjan, độ phức tạp, và dùng đồ thị rút gọn các SCC để làm gì?",
+  "moreTerms": [
+   [
+    "nhóm đỉnh đi lại được cho nhau",
+    "mỗi cặp đỉnh có đường hai chiều",
+    "thành phần liên thông mạnh",
+    "cực đại",
+    "đi từ u tới v và ngược lại",
+    "vòng khép kín"
+   ],
+   [
+    "dfs lần một ghi thứ tự xong",
+    "dfs trên đồ thị đảo",
+    "thứ tự giảm dần",
+    "hai lượt dfs",
+    "đồ thị chuyển vị"
+   ],
+   [
+    "low[v]",
+    "tin[v]",
+    "đánh số thời điểm thăm",
+    "lấy ra khỏi stack khi low bằng tin",
+    "một lượt dfs",
+    "mỗi lần pop ra một scc"
+   ],
+   [
+    "thời gian o(v e)",
+    "mỗi đỉnh mỗi cạnh một lần",
+    "độ phức tạp tuyến tính",
+    "không gian o(v)",
+    "hai thuật toán đều tuyến tính"
+   ],
+   [
+    "đồ thị thu gọn",
+    "mỗi scc một đỉnh",
+    "thành dag",
+    "dp trên dag",
+    "sắp tô pô các scc",
+    "phân tích phụ thuộc vòng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với đồ thị vô hướng, thành phần liên thông mạnh trùng với thành phần liên thông thường, chỉ cần BFS, DFS hoặc Union-Find.",
+    "terms": [
+     "đồ thị vô hướng",
+     "trùng thành phần liên thông",
+     "union-find",
+     "chỉ cần dfs",
+     "liên thông thường",
+     "vô hướng thì đơn giản"
+    ]
+   },
+   {
+    "text": "Kosaraju dễ hiểu và dễ chứng minh; Tarjan chỉ cần một lượt DFS nên thường nhanh hơn trong thực tế.",
+    "terms": [
+     "kosaraju dễ hiểu",
+     "tarjan một lượt",
+     "nhanh hơn thực tế",
+     "so sánh hai thuật toán",
+     "chọn tarjan",
+     "chọn kosaraju"
+    ]
+   },
+   {
+    "text": "Ứng dụng: phát hiện nhóm phụ thuộc vòng giữa các module, phân tích cộng đồng mạng xã hội, giải 2-SAT, tối ưu biên dịch.",
+    "terms": [
+     "phụ thuộc vòng",
+     "module",
+     "cộng đồng",
+     "mạng xã hội",
+     "2-sat",
+     "tối ưu biên dịch"
+    ]
+   },
+   {
+    "text": "Một đỉnh đơn lẻ vẫn là một SCC có kích thước 1, mỗi đỉnh thuộc đúng một SCC.",
+    "terms": [
+     "đỉnh đơn lẻ",
+     "scc kích thước 1",
+     "một đỉnh là scc",
+     "đỉnh cô lập",
+     "scc một phần tử",
+     "mỗi đỉnh thuộc đúng một scc"
+    ]
+   },
+   {
+    "text": "Với đồ thị rất sâu cần cài DFS lặp để tránh tràn ngăn xếp khi chạy Tarjan hoặc Kosaraju.",
+    "terms": [
+     "dfs lặp",
+     "tránh tràn ngăn xếp",
+     "đồ thị rất sâu",
+     "stack tường minh",
+     "tràn đệ quy",
+     "iterative tarjan"
+    ]
+   }
+  ]
+ }
+]

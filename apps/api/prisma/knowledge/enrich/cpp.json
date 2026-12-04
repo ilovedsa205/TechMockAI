@@ -1,0 +1,1742 @@
+[
+ {
+  "question": "Con trỏ (pointer) và tham chiếu (reference) trong C++ khác nhau thế nào? Khi nào dùng cái nào?",
+  "moreTerms": [
+   [
+    "con trỏ lưu địa chỉ ô nhớ",
+    "con trỏ có thể null",
+    "trỏ sang đối tượng khác",
+    "con trỏ trỏ tới",
+    "cộng trừ con trỏ"
+   ],
+   [
+    "tham chiếu là tên khác",
+    "tham chiếu luôn hợp lệ",
+    "khởi tạo ngay khi khai báo",
+    "không reseat",
+    "gắn cố định vào một đối tượng"
+   ],
+   [
+    "toán tử sao",
+    "dùng dấu mũi tên",
+    "truy cập thành viên bằng",
+    "không cần dereference",
+    "dùng trực tiếp như biến"
+   ],
+   [
+    "const ref",
+    "tham số truyền vào không sao chép",
+    "đối tượng lớn",
+    "truyền theo tham chiếu",
+    "tham số có thể không có",
+    "optional pointer"
+   ],
+   [
+    "con trỏ sau khi delete",
+    "trả về tham chiếu tới biến cục bộ",
+    "trỏ tới vùng nhớ đã giải phóng",
+    "dangling reference",
+    "dangling pointer",
+    "đối tượng không còn tồn tại"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Con trỏ có thể trỏ tới con trỏ hoặc tới mảng nên biểu diễn được cấu trúc như danh sách liên kết, cây, còn tham chiếu không có tham chiếu tới tham chiếu và không có mảng các tham chiếu.",
+    "terms": [
+     "con trỏ tới con trỏ",
+     "danh sách liên kết",
+     "cấu trúc cây",
+     "mảng các tham chiếu",
+     "mảng con trỏ"
+    ]
+   },
+   {
+    "text": "Tham chiếu thường được cài đặt như con trỏ ẩn nhưng chuẩn không bắt buộc, nên về mặt ngôn ngữ nó không có địa chỉ riêng và lấy địa chỉ của tham chiếu cho ra địa chỉ của đối tượng được tham chiếu.",
+    "terms": [
+     "địa chỉ của tham chiếu",
+     "cài đặt bằng con trỏ",
+     "con trỏ ngầm",
+     "lấy địa chỉ đối tượng được tham chiếu"
+    ]
+   },
+   {
+    "text": "Với tham số đầu ra (out parameter) có thể dùng tham chiếu non-const, nhưng C++ hiện đại thường ưu tiên trả về giá trị, struct hoặc tuple thay vì sửa tham số.",
+    "terms": [
+     "tham số đầu ra",
+     "out parameter",
+     "tham chiếu non const",
+     "trả về struct",
+     "trả về tuple",
+     "structured binding"
+    ]
+   },
+   {
+    "text": "Trong C++ hiện đại nên dùng smart pointer cho quyền sở hữu, còn con trỏ thô hoặc tham chiếu chỉ để quan sát (non-owning); tham chiếu cũng cần để có đa hình qua lớp cơ sở mà không bị slicing.",
+    "terms": [
+     "con trỏ thô để quan sát",
+     "non owning",
+     "smart pointer thay con trỏ thô",
+     "đa hình qua tham chiếu",
+     "không bị slicing",
+     "quyền sở hữu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Stack và heap trong C++ khác nhau thế nào? Khi nào đối tượng nằm ở đâu?",
+  "moreTerms": [
+   [
+    "biến cục bộ nằm trên stack",
+    "cấp phát tự động",
+    "giải phóng khi hàm kết thúc",
+    "stack nhanh",
+    "vùng nhớ ngăn xếp",
+    "tham số hàm"
+   ],
+   [
+    "cấp phát bằng new",
+    "phải delete",
+    "vùng nhớ heap",
+    "sống đến khi giải phóng",
+    "phân mảnh bộ nhớ",
+    "chậm hơn stack"
+   ],
+   [
+    "stack nhỏ",
+    "vài megabyte",
+    "đệ quy vô hạn",
+    "mảng lớn trên stack",
+    "tràn ngăn xếp",
+    "stack bị tràn"
+   ],
+   [
+    "kích thước động",
+    "chỉ biết khi chạy",
+    "dữ liệu rất lớn",
+    "trả về đối tượng ra khỏi hàm",
+    "vòng đời dài",
+    "đối tượng nhỏ trên stack"
+   ],
+   [
+    "unique_ptr",
+    "vector tự quản lý heap",
+    "không cần delete",
+    "giải phóng tự động",
+    "stack unwinding"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cấp phát stack chỉ là dịch chuyển stack pointer và truy cập có tính cục bộ cao nên thân thiện với cache, còn cấp phát heap phải tìm khối trống trong allocator và có thể phải khóa khi đa luồng.",
+    "terms": [
+     "dịch chuyển stack pointer",
+     "thân thiện với cache",
+     "locality",
+     "allocator",
+     "khóa khi đa luồng",
+     "tìm khối trống"
+    ]
+   },
+   {
+    "text": "Mỗi thread có stack riêng còn heap được chia sẻ giữa các thread, nên đối tượng trên heap truy cập từ nhiều thread cần đồng bộ hóa còn biến trên stack mặc định là riêng của thread.",
+    "terms": [
+     "mỗi thread một stack",
+     "heap dùng chung",
+     "chia sẻ giữa các thread",
+     "stack riêng của thread",
+     "đồng bộ hóa"
+    ]
+   },
+   {
+    "text": "Có thể tạo đối tượng trên heap bằng placement new hoặc dùng allocator tùy biến/memory pool để giảm chi phí cấp phát khi tạo rất nhiều đối tượng nhỏ.",
+    "terms": [
+     "placement new",
+     "memory pool",
+     "pool allocator",
+     "allocator tùy biến",
+     "arena",
+     "cấp phát nhiều đối tượng nhỏ"
+    ]
+   },
+   {
+    "text": "Trả tham chiếu hoặc địa chỉ tới biến trên stack ra ngoài hàm là lỗi vì vùng nhớ đó bị thu hồi khi hàm kết thúc; cần trả theo giá trị (có RVO) hoặc cấp phát trên heap.",
+    "terms": [
+     "trả về địa chỉ biến cục bộ",
+     "stack frame bị thu hồi",
+     "trả theo giá trị",
+     "dangling",
+     "hàm kết thúc là vùng nhớ mất"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "new và delete trong C++ làm gì? Rò rỉ bộ nhớ (memory leak) xảy ra khi nào và phát hiện ra sao?",
+  "moreTerms": [
+   [
+    "new cấp phát rồi khởi tạo",
+    "delete hủy đối tượng",
+    "new gọi constructor",
+    "delete gọi destructor",
+    "mỗi lần new phải có delete",
+    "operator new"
+   ],
+   [
+    "new mảng dùng delete mảng",
+    "delete có ngoặc vuông",
+    "trộn new và free",
+    "không dùng delete cho mảng",
+    "malloc với delete",
+    "new[] và delete[]"
+   ],
+   [
+    "không giải phóng bộ nhớ",
+    "mất địa chỉ vùng nhớ",
+    "ngoại lệ trước khi delete",
+    "thoát hàm sớm",
+    "ghi đè con trỏ",
+    "bộ nhớ tăng dần",
+    "chương trình ngốn RAM"
+   ],
+   [
+    "xóa hai lần",
+    "dùng sau khi free",
+    "truy cập vùng nhớ đã giải phóng",
+    "gán con trỏ nullptr sau khi delete",
+    "con trỏ treo"
+   ],
+   [
+    "công cụ phát hiện rò rỉ",
+    "valgrind memcheck",
+    "fsanitize=address",
+    "unique_ptr tự giải phóng",
+    "không dùng new thủ công"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu new thất bại sẽ ném std::bad_alloc, còn new(std::nothrow) trả về nullptr; trên hệ điều hành overcommit, bộ nhớ có thể được cấp nhưng tiến trình bị kill khi dùng thật.",
+    "terms": [
+     "bad_alloc",
+     "nothrow",
+     "hết bộ nhớ",
+     "overcommit",
+     "new thất bại",
+     "oom"
+    ]
+   },
+   {
+    "text": "Leak do ngoại lệ là bẫy kinh điển: nếu constructor của một thành viên ném sau khi một new khác đã chạy trong cùng biểu thức hoặc danh sách khởi tạo, bộ nhớ có thể rò rỉ trừ khi dùng make_unique/RAII.",
+    "terms": [
+     "leak do ngoại lệ",
+     "exception safety",
+     "biểu thức new",
+     "danh sách khởi tạo",
+     "make_unique",
+     "an toàn ngoại lệ"
+    ]
+   },
+   {
+    "text": "Leak không chỉ là bộ nhớ: file handle, socket, mutex không được trả lại cũng là rò rỉ tài nguyên, và với chương trình chạy lâu như server thì leak nhỏ tích lũy thành sự cố.",
+    "terms": [
+     "rò rỉ file handle",
+     "rò rỉ socket",
+     "rò rỉ tài nguyên",
+     "server chạy lâu",
+     "leak tích lũy",
+     "handle leak"
+    ]
+   },
+   {
+    "text": "Có thể viết bài kiểm thử và chạy trong CI với sanitizer hoặc theo dõi bộ nhớ tiến trình qua thời gian (heap profiler) để phát hiện leak sớm.",
+    "terms": [
+     "heap profiler",
+     "chạy trong ci",
+     "theo dõi bộ nhớ",
+     "tcmalloc",
+     "massif",
+     "tích lũy theo thời gian"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "const correctness trong C++ là gì? Phân biệt const int*, int* const và hàm thành viên const.",
+  "moreTerms": [
+   [
+    "khai báo const mọi thứ không đổi",
+    "bắt lỗi lúc biên dịch",
+    "ý định rõ ràng",
+    "không cho sửa nhầm",
+    "an toàn hơn",
+    "immutable by default"
+   ],
+   [
+    "const int sao",
+    "con trỏ tới giá trị const",
+    "int sao const",
+    "không đổi địa chỉ",
+    "const bên trái dấu sao",
+    "const bên phải dấu sao",
+    "đọc từ phải sang trái"
+   ],
+   [
+    "const t và",
+    "tham chiếu const bind được temporary",
+    "không sao chép",
+    "gán đối tượng tạm",
+    "tham chiếu hằng",
+    "truyền đối tượng lớn"
+   ],
+   [
+    "gọi được trên đối tượng const",
+    "không thay đổi thành viên",
+    "this là con trỏ tới const",
+    "getter const",
+    "hứa không sửa"
+   ],
+   [
+    "từ khóa mutable",
+    "thành viên mutable",
+    "bỏ const bằng const_cast",
+    "cache trong hàm const",
+    "mutex trong hàm const",
+    "ub khi sửa đối tượng const gốc"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể overload hàm thành viên theo const và non-const (ví dụ operator[] trả về tham chiếu const hoặc non-const), để đối tượng const chỉ nhận được bản chỉ đọc.",
+    "terms": [
+     "overload theo const",
+     "operator[] const",
+     "phiên bản const và non const",
+     "trả về tham chiếu const",
+     "hai phiên bản getter"
+    ]
+   },
+   {
+    "text": "constexpr khác const: const chỉ cam kết không sửa sau khi khởi tạo (có thể giá trị lúc chạy), còn constexpr yêu cầu giá trị tính được ở compile time.",
+    "terms": [
+     "constexpr",
+     "khác const",
+     "compile time",
+     "giá trị hằng lúc biên dịch",
+     "hằng số biên dịch"
+    ]
+   },
+   {
+    "text": "Const ở kiểu trả về hoặc tham số theo giá trị (void f(const int x)) hầu như không ảnh hưởng chữ ký hàm với người gọi; top-level const bị bỏ qua khi xác định chữ ký.",
+    "terms": [
+     "top level const",
+     "const trong tham số theo giá trị",
+     "chữ ký hàm",
+     "không ảnh hưởng người gọi",
+     "low level const"
+    ]
+   },
+   {
+    "text": "Const là bắc cầu nông (shallow): đối tượng const chứa con trỏ chỉ làm con trỏ bất biến chứ dữ liệu được trỏ tới vẫn sửa được; ví dụ này là nguồn của nhiều lỗi logic.",
+    "terms": [
+     "const nông",
+     "shallow const",
+     "logical constness",
+     "bitwise constness",
+     "dữ liệu được trỏ tới vẫn sửa được",
+     "thành viên con trỏ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Header guard là gì và vì sao cần? #pragma once khác #ifndef thế nào? Nên đặt gì trong header?",
+  "moreTerms": [
+   [
+    "include trùng lặp",
+    "lỗi định nghĩa lại",
+    "redefinition error",
+    "một header bị include nhiều lần",
+    "include chéo",
+    "ngăn nội dung bị nạp hai lần"
+   ],
+   [
+    "ifndef define endif",
+    "pragma once ngắn gọn",
+    "trình biên dịch hỗ trợ pragma once",
+    "macro bảo vệ",
+    "không thuộc chuẩn ngôn ngữ",
+    "include guard macro"
+   ],
+   [
+    "#include chép nội dung",
+    "tiền xử lý văn bản",
+    "mỗi file cpp biên dịch độc lập",
+    "đơn vị biên dịch",
+    "liên kết object file",
+    "bước link"
+   ],
+   [
+    "lỗi multiple definition khi link",
+    "định nghĩa hàm trong header",
+    "khác đơn vị biên dịch",
+    "guard không chống trùng giữa các file cpp",
+    "vi phạm odr"
+   ],
+   [
+    "khai báo trong h định nghĩa trong cpp",
+    "khai báo trước lớp",
+    "giảm phụ thuộc include",
+    "giảm thời gian biên dịch",
+    "giao diện của module"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tên macro của include guard phải duy nhất toàn dự án (thường dựa trên đường dẫn file), nếu hai header trùng tên guard thì một header sẽ bị bỏ qua âm thầm gây lỗi khó hiểu.",
+    "terms": [
+     "tên macro duy nhất",
+     "trùng tên guard",
+     "guard trùng",
+     "bỏ qua header",
+     "đặt tên theo đường dẫn"
+    ]
+   },
+   {
+    "text": "#pragma once có thể gặp vấn đề nếu cùng một file xuất hiện qua nhiều đường dẫn như symlink hoặc bản sao, dù thực tế mọi compiler phổ biến xử lý tốt.",
+    "terms": [
+     "symlink",
+     "bản sao file",
+     "pragma once nhận diện file",
+     "đường dẫn khác nhau",
+     "không thuộc chuẩn nhưng phổ biến"
+    ]
+   },
+   {
+    "text": "Từ C++20 có modules (import) thay thế mô hình include, giải quyết vấn đề include lặp, thứ tự include và giảm thời gian biên dịch.",
+    "terms": [
+     "c 20 modules",
+     "modules",
+     "import thay include",
+     "header unit",
+     "giảm thời gian biên dịch"
+    ]
+   },
+   {
+    "text": "Không nên using namespace trong header vì nó lan ra mọi file include header đó, gây xung đột tên; và nên include đúng thứ tự, mỗi header tự đủ (self-contained).",
+    "terms": [
+     "using namespace trong header",
+     "xung đột tên",
+     "header tự đủ",
+     "self contained",
+     "ô nhiễm namespace",
+     "include what you use"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Từ khóa static trong C++ có những ý nghĩa nào? Phạm vi (scope) khác thời gian sống (storage duration) ra sao?",
+  "moreTerms": [
+   [
+    "biến static trong hàm",
+    "khởi tạo một lần duy nhất",
+    "giá trị được giữ lại giữa các lần gọi",
+    "sống đến hết chương trình",
+    "magic static",
+    "an toàn luồng khi khởi tạo"
+   ],
+   [
+    "static toàn cục",
+    "chỉ thấy trong file nguồn",
+    "namespace không tên",
+    "không export ra ngoài",
+    "hàm static ở phạm vi file",
+    "linkage nội bộ"
+   ],
+   [
+    "static member của class",
+    "chia sẻ giữa mọi instance",
+    "hàm static không có this",
+    "gọi không cần tạo đối tượng",
+    "thành viên của lớp chứ không của đối tượng",
+    "class level"
+   ],
+   [
+    "khai báo trong class định nghĩa ngoài class",
+    "định nghĩa static member trong cpp",
+    "inline static trong class",
+    "định nghĩa trong file cpp",
+    "lỗi undefined reference static member"
+   ],
+   [
+    "phạm vi và thời gian sống khác nhau",
+    "automatic static dynamic thread",
+    "thread_local",
+    "scope là nơi thấy tên",
+    "thứ tự khởi tạo biến toàn cục",
+    "static init order"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Singleton kiểu Meyers dùng biến static cục bộ trong hàm (static T& instance()) để có khởi tạo lười (lazy) và an toàn thread từ C++11, tránh được static initialization order fiasco.",
+    "terms": [
+     "singleton meyers",
+     "meyers singleton",
+     "khởi tạo lười",
+     "lazy initialization",
+     "instance static",
+     "tránh order fiasco"
+    ]
+   },
+   {
+    "text": "Biến static có thể gây khó kiểm thử và trạng thái toàn cục ẩn giữa các lần gọi, đồng thời thứ tự hủy biến static cuối chương trình có thể gây lỗi khi chúng phụ thuộc lẫn nhau.",
+    "terms": [
+     "trạng thái toàn cục",
+     "khó kiểm thử",
+     "thứ tự hủy biến static",
+     "global state",
+     "phụ thuộc ẩn",
+     "destruction order"
+    ]
+   },
+   {
+    "text": "static_cast, static_assert không liên quan tới static storage: cùng từ khóa nhưng ý nghĩa khác nhau; ngoài ra static trong C cho hàm cũng là internal linkage.",
+    "terms": [
+     "static_cast",
+     "static_assert",
+     "cùng từ khóa khác ý nghĩa",
+     "static trong c",
+     "từ khóa tái sử dụng"
+    ]
+   },
+   {
+    "text": "Hằng static const kiểu nguyên có thể khởi tạo ngay trong class, còn constexpr static member từ C++17 ngầm là inline nên không cần định nghĩa ngoài class.",
+    "terms": [
+     "static const nguyên",
+     "constexpr static",
+     "ngầm là inline",
+     "khởi tạo trong class",
+     "hằng của lớp"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "RAII là gì? Vì sao nó là nền tảng của quản lý tài nguyên trong C++?",
+  "moreTerms": [
+   [
+    "lấy tài nguyên khi khởi tạo đối tượng",
+    "giải phóng trong hàm hủy",
+    "vòng đời đối tượng gắn tài nguyên",
+    "acquire in constructor",
+    "release in destructor",
+    "scope bound resource"
+   ],
+   [
+    "thoát phạm vi gọi destructor",
+    "tự dọn dẹp khi có exception",
+    "thoát sớm vẫn giải phóng",
+    "hủy theo thứ tự ngược",
+    "dọn dẹp tự động",
+    "không bị rò rỉ khi throw"
+   ],
+   [
+    "smart pointer",
+    "lock_guard khóa mutex",
+    "unique_lock",
+    "ifstream ofstream tự đóng",
+    "vector string",
+    "socket handle",
+    "bộ nhớ file mutex"
+   ],
+   [
+    "java finally",
+    "python with",
+    "c# using",
+    "raii thay thế finally",
+    "không cần giải phóng thủ công mọi nhánh"
+   ],
+   [
+    "bọc file pointer",
+    "mở file trong constructor",
+    "đóng file trong destructor",
+    "non copyable",
+    "xóa copy constructor",
+    "move only",
+    "deleter tùy chỉnh"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng scope guard hoặc defer-like (ví dụ gsl::finally, std::experimental::scope_exit) để chạy dọn dẹp tùy ý khi thoát phạm vi mà không cần viết một lớp riêng.",
+    "terms": [
+     "scope guard",
+     "scope_exit",
+     "gsl finally",
+     "defer",
+     "dọn dẹp tùy ý",
+     "lambda trong destructor"
+    ]
+   },
+   {
+    "text": "Destructor RAII không nên ném ngoại lệ; nếu việc đóng tài nguyên có thể thất bại thì phải xử lý lỗi bên trong (ghi log, nuốt lỗi) hoặc cung cấp hàm close() tường minh cho người dùng.",
+    "terms": [
+     "destructor không ném",
+     "hàm close tường minh",
+     "xử lý lỗi trong destructor",
+     "noexcept destructor",
+     "ghi log lỗi khi đóng"
+    ]
+   },
+   {
+    "text": "RAII giúp an toàn ngoại lệ và an toàn đa luồng (lock_guard không quên unlock), nhưng cần cẩn thận để biến RAII không bị tạo tạm rồi hủy ngay (ví dụ lock_guard<mutex>(m) không đặt tên).",
+    "terms": [
+     "lock_guard không đặt tên",
+     "đối tượng tạm bị hủy ngay",
+     "an toàn đa luồng",
+     "quên unlock",
+     "biến tạm raii"
+    ]
+   },
+   {
+    "text": "Với dữ liệu thành viên của lớp, RAII dẫn tới rule of zero: giữ tài nguyên bằng thành viên là đối tượng RAII sẵn có để không phải tự viết destructor.",
+    "terms": [
+     "rule of zero",
+     "thành viên là đối tượng raii",
+     "không cần tự viết destructor",
+     "đóng gói tài nguyên"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh unique_ptr, shared_ptr và weak_ptr. Khi nào dùng cái nào?",
+  "moreTerms": [
+   [
+    "sở hữu duy nhất",
+    "không sao chép chỉ chuyển quyền sở hữu",
+    "std move unique_ptr",
+    "nhẹ như con trỏ thô",
+    "tự hủy khi hết phạm vi"
+   ],
+   [
+    "đếm số tham chiếu",
+    "nhiều chủ sở hữu",
+    "hủy khi đếm về 0",
+    "chia sẻ quyền sở hữu",
+    "bộ đếm atomic"
+   ],
+   [
+    "tham chiếu yếu",
+    "không giữ đối tượng sống",
+    "lock trả về shared_ptr",
+    "kiểm tra đối tượng còn sống",
+    "quan sát không sở hữu"
+   ],
+   [
+    "cha con trỏ lẫn nhau",
+    "bộ đếm không về 0",
+    "rò rỉ do vòng",
+    "con trỏ ngược về cha dùng weak_ptr",
+    "cycle"
+   ],
+   [
+    "dùng unique_ptr mặc định",
+    "shared_ptr khi thật sự chia sẻ",
+    "truyền con trỏ thô hoặc tham chiếu vào hàm",
+    "không dùng auto_ptr",
+    "tránh shared_ptr tràn lan",
+    "chuyển unique_ptr thành shared_ptr"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "unique_ptr hỗ trợ custom deleter để quản lý tài nguyên không phải bộ nhớ (FILE*, handle) và có thể giữ mảng (unique_ptr<T[]>); kích thước chỉ tăng nếu deleter có trạng thái.",
+    "terms": [
+     "custom deleter",
+     "deleter tùy chỉnh",
+     "unique_ptr mảng",
+     "quản lý file handle",
+     "deleter có trạng thái",
+     "unique_ptr<t[]>"
+    ]
+   },
+   {
+    "text": "Trả unique_ptr từ hàm factory là cách chuyển quyền sở hữu rõ ràng cho người gọi, và người gọi có thể gán vào shared_ptr nếu cần mà không phải thay đổi factory.",
+    "terms": [
+     "hàm factory",
+     "trả về unique_ptr",
+     "chuyển quyền sở hữu ra khỏi hàm",
+     "factory trả unique_ptr",
+     "gán vào shared_ptr"
+    ]
+   },
+   {
+    "text": "Sử dụng weak_ptr cho cache hoặc observer để không kéo dài vòng đời đối tượng; trước khi dùng phải lock() và kiểm tra khác rỗng vì đối tượng có thể đã bị hủy.",
+    "terms": [
+     "cache",
+     "observer",
+     "kiểm tra lock khác rỗng",
+     "không kéo dài vòng đời",
+     "listener",
+     "đối tượng có thể đã bị hủy"
+    ]
+   },
+   {
+    "text": "shared_ptr không giải quyết được an toàn thread của đối tượng bên trong và gây khó lý luận về vòng đời; nó là chia sẻ quyền sở hữu chứ không phải biến toàn cục miễn phí.",
+    "terms": [
+     "đối tượng bên trong không thread safe",
+     "khó lý luận vòng đời",
+     "lạm dụng shared_ptr",
+     "shared_ptr không phải toàn cục",
+     "thread safety của đối tượng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh vector, list, map và unordered_map trong STL về cấu trúc và độ phức tạp. Chọn cái nào khi nào?",
+  "moreTerms": [
+   [
+    "bộ nhớ liên tục",
+    "truy cập ngẫu nhiên o(1)",
+    "push_back chi phí khấu hao o(1)",
+    "chèn giữa o(n)",
+    "cache locality tốt"
+   ],
+   [
+    "cây cân bằng",
+    "key được sắp xếp",
+    "tìm kiếm o(log n)",
+    "duyệt theo thứ tự",
+    "lower_bound upper_bound"
+   ],
+   [
+    "tìm trung bình o(1)",
+    "không có thứ tự",
+    "va chạm băm",
+    "hàm băm tùy chỉnh",
+    "trường hợp xấu nhất o(n)",
+    "rehash"
+   ],
+   [
+    "danh sách liên kết đôi",
+    "chèn xóa o(1) với iterator",
+    "cache kém",
+    "hàng đợi hai đầu",
+    "truy cập ngẫu nhiên o(1) deque",
+    "chèn đầu cuối deque"
+   ],
+   [
+    "reserve trước",
+    "map khi cần thứ tự",
+    "unordered_map khi chỉ tra cứu",
+    "dấu ngoặc vuông chèn khóa mới",
+    "find thay vì operator[]",
+    "tìm theo khoảng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "unordered_map cần hàm băm và toán tử so sánh bằng cho key; với key tùy biến phải cung cấp std::hash hoặc hàm băm riêng, và hàm băm kém làm hiệu năng suy giảm về O(n).",
+    "terms": [
+     "hàm băm cho key tùy biến",
+     "specialize std hash",
+     "operator== cho key",
+     "hàm băm kém",
+     "key là struct",
+     "hash tùy biến"
+    ]
+   },
+   {
+    "text": "set và unordered_set tương tự map nhưng chỉ lưu key; flat_map (C++23) hoặc vector đã sắp xếp kết hợp binary_search là lựa chọn thân thiện cache cho tập dữ liệu nhỏ, ít thay đổi.",
+    "terms": [
+     "flat_map",
+     "vector đã sắp xếp",
+     "binary_search",
+     "set",
+     "unordered_set",
+     "tập dữ liệu nhỏ"
+    ]
+   },
+   {
+    "text": "Với dữ liệu nhỏ vector thường nhanh hơn map hay list nhờ cache locality, dù độ phức tạp lý thuyết tệ hơn; nên đo (benchmark) trước khi tối ưu.",
+    "terms": [
+     "dữ liệu nhỏ vector nhanh hơn",
+     "benchmark",
+     "đo hiệu năng",
+     "hằng số ẩn",
+     "độ phức tạp lý thuyết chưa đủ",
+     "cache miss"
+    ]
+   },
+   {
+    "text": "vector<bool> là chuyên biệt hóa đặc biệt (đóng gói bit) có proxy reference nên không hoạt động hoàn toàn như vector thường, và push_back có thể làm vô hiệu iterator khi tăng capacity.",
+    "terms": [
+     "vector<bool>",
+     "vector bool",
+     "proxy reference",
+     "đóng gói bit",
+     "bitset",
+     "vô hiệu iterator"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Iterator invalidation là gì? Cho ví dụ với vector và cách xóa phần tử đúng khi đang duyệt.",
+  "moreTerms": [
+   [
+    "con trỏ hoặc tham chiếu tới phần tử bị hỏng",
+    "container thay đổi",
+    "dùng iterator cũ là ub",
+    "iterator trỏ vào vùng nhớ cũ",
+    "invalid iterator"
+   ],
+   [
+    "vector cấp phát lại bộ nhớ",
+    "vượt dung lượng",
+    "push_back làm mất hiệu lực",
+    "insert giữa vector",
+    "phần tử sau vị trí xóa bị dịch",
+    "tăng capacity"
+   ],
+   [
+    "gán lại iterator bằng giá trị trả về của erase",
+    "vòng for không tăng it khi xóa",
+    "erase trả về phần tử kế",
+    "erase remove idiom",
+    "std erase if",
+    "xóa trong lúc duyệt"
+   ],
+   [
+    "map set list",
+    "chèn không làm mất iterator khác",
+    "chỉ phần tử bị xóa mất hiệu lực",
+    "cấu trúc node",
+    "unordered_map rehash làm mất iterator",
+    "con trỏ vẫn hợp lệ"
+   ],
+   [
+    "gọi reserve trước",
+    "dùng chỉ số thay iterator",
+    "bật chế độ debug",
+    "checked iterators",
+    "asan phát hiện"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với range-based for, thay đổi kích thước container trong thân vòng lặp (push_back hoặc erase) làm vô hiệu iterator ngầm của vòng for và là hành vi không xác định.",
+    "terms": [
+     "range based for",
+     "vòng for theo phạm vi",
+     "sửa container trong vòng for",
+     "push_back trong vòng lặp",
+     "iterator ngầm"
+    ]
+   },
+   {
+    "text": "Có thể duyệt ngược chỉ số khi xóa phần tử trong vector, hoặc xây vector mới chứa phần tử cần giữ thay vì xóa tại chỗ; hai cách này tránh lỗi iterator nhưng đổi bộ nhớ hoặc thứ tự.",
+    "terms": [
+     "duyệt ngược",
+     "tạo vector mới",
+     "copy_if",
+     "lọc sang container khác",
+     "xóa từ cuối",
+     "đổi bộ nhớ lấy an toàn"
+    ]
+   },
+   {
+    "text": "Erase từng phần tử giữa vector là O(n) mỗi lần nên xóa nhiều phần tử nên dùng erase-remove (một lần O(n)); với deque thao tác ở giữa cũng vô hiệu mọi iterator.",
+    "terms": [
+     "erase từng phần tử o(n)",
+     "erase remove một lần",
+     "hiệu năng xóa",
+     "deque vô hiệu iterator",
+     "xóa nhiều phần tử"
+    ]
+   },
+   {
+    "text": "Phần tử bị vô hiệu cũng gồm cả con trỏ và tham chiếu tới phần tử (ví dụ giữ &v[0] rồi push_back), nên lỗi không chỉ xuất hiện với iterator mà với mọi handle trực tiếp tới phần tử.",
+    "terms": [
+     "giữ địa chỉ phần tử",
+     "&v[0]",
+     "tham chiếu tới phần tử vector",
+     "con trỏ tới phần tử",
+     "front back reference"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hàm virtual và vtable hoạt động thế nào? override, final và pure virtual dùng để làm gì?",
+  "moreTerms": [
+   [
+    "đa hình lúc chạy",
+    "gọi hàm theo kiểu thật của đối tượng",
+    "kiểu động quyết định hàm chạy",
+    "hàm ảo",
+    "override trong lớp con",
+    "gọi qua con trỏ cơ sở"
+   ],
+   [
+    "bảng con trỏ hàm của lớp",
+    "mỗi đối tượng có vptr",
+    "vptr trỏ tới vtable",
+    "constructor gán vptr",
+    "chi phí bộ nhớ của hàm ảo",
+    "bảng ảo"
+   ],
+   [
+    "tra bảng ảo lúc chạy",
+    "ràng buộc muộn",
+    "ràng buộc tĩnh lúc biên dịch",
+    "gọi gián tiếp",
+    "không inline được",
+    "chi phí gọi hàm ảo"
+   ],
+   [
+    "từ khóa override",
+    "từ khóa final",
+    "= 0",
+    "lớp cơ sở trừu tượng",
+    "không tạo được đối tượng",
+    "giao diện interface",
+    "bắt lỗi sai chữ ký"
+   ],
+   [
+    "gọi hàm ảo trong constructor",
+    "gọi hàm ảo trong destructor",
+    "cắt lát đối tượng",
+    "truyền lớp con theo giá trị",
+    "mất tính đa hình",
+    "truyền tham chiếu hoặc con trỏ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Đa hình lúc biên dịch bằng template hoặc CRTP tránh được chi phí vtable và cho phép inline, đổi lại không có kiểu đồng nhất lúc chạy và mã nhị phân lớn hơn.",
+    "terms": [
+     "crtp",
+     "đa hình tĩnh",
+     "template thay virtual",
+     "tránh chi phí vtable",
+     "static polymorphism",
+     "đa hình lúc biên dịch"
+    ]
+   },
+   {
+    "text": "Đa kế thừa có nhiều vtable/vptr và vấn đề kim cương (diamond problem), giải quyết bằng virtual inheritance với chi phí thêm; thường nên dùng đa kế thừa chỉ cho interface thuần.",
+    "terms": [
+     "đa kế thừa",
+     "diamond problem",
+     "kế thừa kim cương",
+     "virtual inheritance",
+     "kế thừa ảo",
+     "interface thuần"
+    ]
+   },
+   {
+    "text": "Tham số mặc định của hàm virtual được quyết định theo kiểu tĩnh chứ không theo kiểu động, nên đừng đặt giá trị mặc định khác nhau ở hàm override.",
+    "terms": [
+     "tham số mặc định",
+     "default argument",
+     "kiểu tĩnh",
+     "giá trị mặc định hàm ảo",
+     "không đa hình"
+    ]
+   },
+   {
+    "text": "dynamic_cast và typeid dùng RTTI (thông tin kiểu lúc chạy) cần hàm ảo trong lớp để hoạt động và có chi phí; thiết kế tốt hạn chế downcast bằng cách dùng hàm ảo.",
+    "terms": [
+     "dynamic_cast",
+     "rtti",
+     "typeid",
+     "downcast",
+     "ép kiểu xuống",
+     "thông tin kiểu lúc chạy"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao destructor của lớp cơ sở đa hình phải là virtual? Chuyện gì xảy ra nếu không?",
+  "moreTerms": [
+   [
+    "xóa đối tượng con qua con trỏ cha",
+    "destructor cha không ảo",
+    "hành vi không xác định theo chuẩn",
+    "delete trên con trỏ lớp cơ sở",
+    "base class pointer delete",
+    "không tuân chuẩn"
+   ],
+   [
+    "chỉ destructor lớp cơ sở chạy",
+    "phần lớp con không được dọn dẹp",
+    "rò rỉ tài nguyên lớp con",
+    "thành viên lớp con không hủy",
+    "bộ nhớ lớp con bị rò"
+   ],
+   [
+    "hủy từ lớp con đến lớp cha",
+    "hủy theo thứ tự ngược",
+    "gọi đúng destructor",
+    "virtual ~base",
+    "kiểu thật của đối tượng"
+   ],
+   [
+    "destructor public virtual",
+    "protected non virtual",
+    "lớp không dùng làm cơ sở",
+    "tăng kích thước đối tượng",
+    "thêm vptr",
+    "không có hàm ảo thì không cần"
+   ],
+   [
+    "shared_ptr tự nhớ deleter",
+    "make_shared đúng kiểu",
+    "shared_ptr khởi tạo từ lớp con",
+    "type erasure deleter"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Mọi lớp có ít nhất một hàm virtual và dự định xóa qua con trỏ cơ sở thì nên có destructor virtual; compiler thường cảnh báo bằng -Wnon-virtual-dtor hoặc -Wdelete-non-virtual-dtor.",
+    "terms": [
+     "wnon-virtual-dtor",
+     "wdelete non virtual dtor",
+     "cảnh báo compiler",
+     "có hàm ảo nên có destructor ảo",
+     "clang tidy cảnh báo"
+    ]
+   },
+   {
+    "text": "Destructor thuần ảo (virtual ~Base() = 0) vẫn phải có định nghĩa vì destructor của lớp dẫn xuất sẽ gọi nó; kỹ thuật này dùng để biến lớp thành trừu tượng khi không có hàm ảo nào khác.",
+    "terms": [
+     "destructor thuần ảo",
+     "pure virtual destructor",
+     "phải có định nghĩa",
+     "lớp trừu tượng không có hàm ảo khác",
+     "virtual ~base() = 0"
+    ]
+   },
+   {
+    "text": "Gán = default cho destructor ảo vẫn giữ nó là virtual, nhưng khai báo destructor ảo ngăn compiler sinh move ngầm định, nên cần = default các hàm move/copy khi cần (rule of five).",
+    "terms": [
+     "= default",
+     "rule of five",
+     "mặc định hóa destructor",
+     "không sinh move ngầm",
+     "khai báo lại các hàm đặc biệt"
+    ]
+   },
+   {
+    "text": "Biến final class hoặc dùng composition thay cho kế thừa khi không cần đa hình; lớp final không cần destructor ảo vì không ai kế thừa từ nó.",
+    "terms": [
+     "lớp final",
+     "composition thay kế thừa",
+     "không dùng làm lớp cơ sở",
+     "tránh kế thừa không cần thiết",
+     "final class"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Template trong C++ hoạt động thế nào? Vì sao template thường được định nghĩa trong header?",
+  "moreTerms": [
+   [
+    "viết một lần dùng cho nhiều kiểu",
+    "sinh mã lúc biên dịch",
+    "khởi tạo template",
+    "template instantiation",
+    "mã được sinh theo từng kiểu"
+   ],
+   [
+    "không tốn chi phí lúc chạy",
+    "phình mã nhị phân",
+    "tốn thời gian biên dịch",
+    "zero overhead",
+    "mỗi kiểu một bản sao"
+   ],
+   [
+    "định nghĩa phải nhìn thấy khi khởi tạo",
+    "để template trong header",
+    "lỗi undefined reference khi tách cpp",
+    "khởi tạo tường minh",
+    "extern template",
+    "không tách khai báo định nghĩa"
+   ],
+   [
+    "suy luận đối số template",
+    "tự suy ra kiểu",
+    "deduction guide",
+    "không cần ghi kiểu",
+    "suy luận kiểu lớp template"
+   ],
+   [
+    "chuyên biệt hóa toàn phần",
+    "chuyên biệt hóa từng phần",
+    "concept",
+    "requires",
+    "ràng buộc kiểu template",
+    "thông báo lỗi dài",
+    "enable_if"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Template có thể nhận tham số không phải kiểu (non-type template parameter, như kích thước mảng của std::array) và variadic template (parameter pack) để nhận số lượng tham số bất kỳ.",
+    "terms": [
+     "non type template parameter",
+     "tham số không phải kiểu",
+     "variadic template",
+     "parameter pack",
+     "std array kích thước",
+     "fold expression"
+    ]
+   },
+   {
+    "text": "Template metaprogramming và constexpr/if constexpr cho phép tính toán và chọn nhánh lúc biên dịch, thay thế kỹ thuật SFINAE phức tạp bằng mã dễ đọc hơn.",
+    "terms": [
+     "metaprogramming",
+     "if constexpr",
+     "constexpr",
+     "sfinae",
+     "tính toán lúc biên dịch",
+     "type traits"
+    ]
+   },
+   {
+    "text": "Template khác virtual: template là đa hình tĩnh phải biết kiểu lúc biên dịch, còn virtual cho đa hình động; hàm template không thể là virtual.",
+    "terms": [
+     "hàm template không thể virtual",
+     "đa hình tĩnh và động",
+     "template khác virtual",
+     "member template virtual",
+     "biết kiểu lúc biên dịch"
+    ]
+   },
+   {
+    "text": "Thông báo lỗi template khó đọc vì lỗi chỉ xuất hiện khi instantiate; có thể dùng static_assert hoặc concepts để báo lỗi sớm và rõ ràng hơn.",
+    "terms": [
+     "static_assert",
+     "báo lỗi sớm",
+     "lỗi khi instantiate",
+     "thông báo lỗi rõ ràng",
+     "concepts"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Từ khóa inline ngày nay thực sự có ý nghĩa gì? Liên quan thế nào đến One Definition Rule?",
+  "moreTerms": [
+   [
+    "gợi ý cho compiler",
+    "khai triển hàm tại chỗ gọi",
+    "compiler có thể bỏ qua inline",
+    "tránh chi phí gọi hàm",
+    "compiler tự quyết định inline",
+    "inlining"
+   ],
+   [
+    "cho phép nhiều định nghĩa giống nhau",
+    "nhiều file cpp cùng định nghĩa",
+    "khỏi lỗi multiple definition",
+    "quy tắc một định nghĩa",
+    "hàm inline trong nhiều translation unit"
+   ],
+   [
+    "hàm trong header cần inline",
+    "hàm định nghĩa trong class ngầm inline",
+    "hàm template",
+    "hàm constexpr ngầm inline",
+    "lỗi link khi thiếu inline",
+    "định nghĩa hàm trong header"
+   ],
+   [
+    "inline static member",
+    "định nghĩa biến trong header",
+    "inline variable c 17",
+    "hằng toàn cục trong header",
+    "một thực thể duy nhất"
+   ],
+   [
+    "phình mã nhị phân",
+    "inline hàm nhỏ",
+    "macro không kiểm tra kiểu",
+    "hàm lớn không nên inline",
+    "đánh đổi tốc độ và kích thước"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể ép hoặc cấm inline bằng thuộc tính của compiler (__attribute__((always_inline)), __forceinline, noinline) nhưng nên đo bằng profiler trước khi dùng vì compiler thường quyết định tốt hơn.",
+    "terms": [
+     "always_inline",
+     "forceinline",
+     "noinline",
+     "profiler",
+     "ép inline",
+     "thuộc tính compiler"
+    ]
+   },
+   {
+    "text": "Hàm inline vẫn có địa chỉ và con trỏ hàm tới nó vẫn hợp lệ; compiler sinh thêm bản không inline nếu cần, và mọi định nghĩa phải giống hệt nhau, nếu không là vi phạm ODR không cần chẩn đoán.",
+    "terms": [
+     "địa chỉ hàm inline",
+     "con trỏ hàm tới hàm inline",
+     "định nghĩa phải giống nhau",
+     "odr không cần chẩn đoán",
+     "ill-formed ndr"
+    ]
+   },
+   {
+    "text": "Link-time optimization (LTO) cho phép inline xuyên qua các translation unit mà không cần đặt định nghĩa trong header.",
+    "terms": [
+     "lto",
+     "link time optimization",
+     "inline xuyên file",
+     "tối ưu lúc link",
+     "whole program optimization"
+    ]
+   },
+   {
+    "text": "Hàm inline trong thư viện header-only tiện phân phối nhưng làm mọi người dùng biên dịch lại khi header đổi, tăng thời gian build.",
+    "terms": [
+     "header only",
+     "thư viện chỉ có header",
+     "biên dịch lại",
+     "thời gian build",
+     "phụ thuộc biên dịch"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Copy và move semantics trong C++11 khác nhau thế nào? std::move thực sự làm gì?",
+  "moreTerms": [
+   [
+    "sao chép sâu tốn kém",
+    "chuyển quyền sở hữu tài nguyên",
+    "lấy tài nguyên của đối tượng nguồn",
+    "đối tượng nguồn ở trạng thái hợp lệ",
+    "đánh cắp tài nguyên",
+    "move rẻ hơn copy"
+   ],
+   [
+    "giá trị tạm thời",
+    "giá trị có tên là lvalue",
+    "hàm khởi tạo di chuyển",
+    "toán tử gán di chuyển",
+    "kiểu t&&"
+   ],
+   [
+    "ép kiểu sang rvalue",
+    "std move chỉ là cast",
+    "không tự di chuyển gì",
+    "cho phép chọn move overload",
+    "không dùng lại đối tượng sau move",
+    "đánh dấu có thể di chuyển"
+   ],
+   [
+    "move constructor noexcept",
+    "vector cấp phát lại dùng move",
+    "dùng copy nếu move có thể ném",
+    "bảo đảm ngoại lệ mạnh",
+    "noexcept để vector chọn move"
+   ],
+   [
+    "tối ưu giá trị trả về",
+    "bỏ qua copy",
+    "return trực tiếp biến cục bộ",
+    "không return std move",
+    "bắt buộc bỏ copy từ phiên bản 17",
+    "prvalue"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Kiểu chỉ move được như unique_ptr, thread, fstream giữ quyền sở hữu duy nhất; chúng phải bị xóa copy và truyền vào hàm bằng std::move khi muốn chuyển quyền sở hữu.",
+    "terms": [
+     "move only",
+     "unique_ptr thread fstream",
+     "kiểu chỉ di chuyển",
+     "xóa copy",
+     "chuyển quyền sở hữu qua std move"
+    ]
+   },
+   {
+    "text": "Với kiểu nhỏ như int, double hoặc POD, move chỉ là copy nên không có lợi; lợi ích chính khi đối tượng giữ tài nguyên ngoài (heap, handle) như vector, string, map.",
+    "terms": [
+     "kiểu nhỏ",
+     "pod",
+     "int double",
+     "move không có lợi",
+     "vector string map",
+     "chỉ có lợi khi có tài nguyên ngoài"
+    ]
+   },
+   {
+    "text": "Self-move assignment phải an toàn: x = std::move(x) không được làm hỏng đối tượng, nên move assignment thường kiểm tra this != &other hoặc dùng swap.",
+    "terms": [
+     "self move",
+     "tự gán move",
+     "kiểm tra tự gán",
+     "swap trong move assignment",
+     "an toàn khi gán chính nó"
+    ]
+   },
+   {
+    "text": "Truyền tham số theo giá trị rồi move (sink parameter) là cách đơn giản để nhận cả lvalue lẫn rvalue; hoặc cung cấp hai overload const T& và T&& để tối ưu hơn.",
+    "terms": [
+     "sink parameter",
+     "tham số nhận theo giá trị rồi move",
+     "overload const ref và rvalue ref",
+     "truyền theo giá trị và move",
+     "pass by value and move"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Rule of three, rule of five và rule of zero là gì? Khi nào cần tự viết các hàm đặc biệt này?",
+  "moreTerms": [
+   [
+    "tự định nghĩa destructor thì cần copy",
+    "tự viết copy constructor",
+    "tự viết copy assignment",
+    "lớp quản lý tài nguyên",
+    "ba hàm đặc biệt"
+   ],
+   [
+    "hai đối tượng trỏ cùng một vùng nhớ",
+    "hủy hai lần",
+    "compiler sinh copy từng thành viên",
+    "shallow copy gây double free",
+    "copy mặc định không đủ"
+   ],
+   [
+    "thêm move constructor và move assignment",
+    "khai báo destructor làm mất move ngầm",
+    "move rơi về copy",
+    "năm hàm đặc biệt",
+    "sinh ngầm move"
+   ],
+   [
+    "dùng thành viên raii",
+    "không tự viết hàm đặc biệt",
+    "để compiler tự sinh",
+    "ưu tiên vector string unique_ptr",
+    "không quản lý tài nguyên thủ công"
+   ],
+   [
+    "an toàn ngoại lệ khi gán",
+    "copy và swap",
+    "= delete cấm copy",
+    "= default giữ mặc định",
+    "chặn sao chép",
+    "kiểm tra this"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Copy-and-swap idiom: nhận tham số theo giá trị (đã được copy) rồi swap với *this; nhờ vậy gán vừa an toàn ngoại lệ mạnh, vừa xử lý tự gán, và một toán tử gán thống nhất phục vụ cả copy và move.",
+    "terms": [
+     "nhận tham số theo giá trị",
+     "swap với this",
+     "toán tử gán thống nhất",
+     "an toàn ngoại lệ mạnh",
+     "unified assignment operator"
+    ]
+   },
+   {
+    "text": "Khi chỉ cần chặn sao chép (ví dụ lớp giữ mutex hay socket) dùng = delete cho copy constructor và copy assignment, nếu cho chuyển quyền thì bổ sung move; điều này làm lỗi hiện ra lúc biên dịch.",
+    "terms": [
+     "= delete",
+     "lớp giữ mutex",
+     "không cho sao chép",
+     "non copyable",
+     "lỗi lúc biên dịch",
+     "chỉ cho phép move"
+    ]
+   },
+   {
+    "text": "Destructor ảo cho lớp cơ sở đa hình là trường hợp phải khai báo destructor nhưng vẫn nên = default các hàm đặc biệt còn lại, vì khai báo destructor tắt sinh ngầm move.",
+    "terms": [
+     "destructor ảo",
+     "virtual destructor = default",
+     "khai báo lại default",
+     "lớp cơ sở đa hình",
+     "tắt sinh move"
+    ]
+   },
+   {
+    "text": "Shallow copy chấp nhận được khi con trỏ chỉ để quan sát (không sở hữu), nên quyết định copy sâu hay nông phụ thuộc ngữ nghĩa sở hữu của thành viên.",
+    "terms": [
+     "con trỏ không sở hữu",
+     "ngữ nghĩa sở hữu",
+     "copy sâu hay nông",
+     "deep copy",
+     "quan sát con trỏ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Undefined behavior (UB) là gì? Cho ví dụ và cho biết vì sao nó nguy hiểm hơn một lỗi crash thông thường.",
+  "moreTerms": [
+   [
+    "vi phạm quy tắc ngôn ngữ",
+    "chuẩn không quy định kết quả",
+    "có thể crash hoặc chạy sai",
+    "tình cờ chạy đúng",
+    "kết quả bất kỳ"
+   ],
+   [
+    "truy cập mảng ngoài biên",
+    "đọc biến chưa khởi tạo",
+    "dereference con trỏ null",
+    "tràn số nguyên có dấu",
+    "dùng sau khi giải phóng",
+    "data race không đồng bộ",
+    "chia cho 0"
+   ],
+   [
+    "unspecified behavior",
+    "thứ tự tính đối số hàm",
+    "kích thước kiểu int",
+    "khác undefined behavior",
+    "tài liệu hóa bởi compiler"
+   ],
+   [
+    "trình tối ưu giả định không có ub",
+    "compiler xóa kiểm tra",
+    "chỉ lỗi ở bản release",
+    "khác nhau giữa debug và release",
+    "lỗi lan sang chỗ khác",
+    "nguy hiểm hơn crash"
+   ],
+   [
+    "asan",
+    "tsan",
+    "cảnh báo wall wextra",
+    "std span và at() kiểm tra biên",
+    "thư viện an toàn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khác với crash rõ ràng, UB có thể âm thầm sai: chương trình chạy đúng khi test nhưng hỏng khi đổi compiler, phiên bản, cờ tối ưu hay môi trường, và còn là lỗ hổng bảo mật như buffer overflow.",
+    "terms": [
+     "lỗ hổng bảo mật",
+     "buffer overflow",
+     "đổi compiler lỗi mới xuất hiện",
+     "lỗi âm thầm",
+     "không tái hiện được",
+     "khai thác bảo mật"
+    ]
+   },
+   {
+    "text": "Ví dụ minh họa về hệ quả: vòng lặp có tràn số có dấu có thể bị compiler coi là vô hạn hoặc xóa điều kiện kiểm tra, vì giả định tràn không xảy ra.",
+    "terms": [
+     "vòng lặp vô hạn do tràn số",
+     "xóa điều kiện kiểm tra",
+     "signed overflow tối ưu",
+     "compiler giả định",
+     "loại bỏ nhánh"
+    ]
+   },
+   {
+    "text": "Số nguyên không dấu tràn thì được định nghĩa rõ (modulo 2^n), còn số có dấu tràn là UB; ép kiểu hay dịch bit quá độ rộng cũng là UB.",
+    "terms": [
+     "unsigned tràn modulo",
+     "tràn số không dấu",
+     "dịch bit quá độ rộng",
+     "shift quá độ rộng",
+     "có dấu và không dấu"
+    ]
+   },
+   {
+    "text": "Thực hành an toàn: khởi tạo mọi biến, dùng container và smart pointer thay mảng/con trỏ thô, dùng at() hoặc span khi cần kiểm tra biên, bật -fsanitize trong CI và đọc cảnh báo compiler.",
+    "terms": [
+     "khởi tạo mọi biến",
+     "dùng at thay operator[]",
+     "fsanitize trong ci",
+     "container thay mảng thô",
+     "coding guideline",
+     "core guidelines"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "shared_ptr hoạt động bên trong thế nào? Control block, thread-safety và make_shared có gì cần chú ý?",
+  "moreTerms": [
+   [
+    "hai con trỏ nội bộ",
+    "bộ đếm mạnh và yếu",
+    "chứa deleter và allocator",
+    "lớn gấp đôi con trỏ thô",
+    "control block được cấp phát riêng"
+   ],
+   [
+    "bộ đếm dùng atomic",
+    "an toàn khi copy từ nhiều luồng",
+    "đối tượng bên trong không an toàn thread",
+    "sửa cùng shared_ptr cần đồng bộ",
+    "atomic shared_ptr"
+   ],
+   [
+    "make_shared một lần cấp phát",
+    "object và control block liền kề",
+    "tối ưu cache",
+    "bộ nhớ chỉ được trả khi weak_ptr hết",
+    "exception safe",
+    "custom deleter không dùng make_shared"
+   ],
+   [
+    "hai shared_ptr từ cùng con trỏ thô",
+    "hai khối điều khiển",
+    "copy shared_ptr đã có",
+    "hủy hai lần"
+   ],
+   [
+    "nhận tham chiếu thay vì shared_ptr",
+    "chỉ dùng khi cần chia sẻ",
+    "unique_ptr đủ dùng",
+    "weak_ptr phá vòng",
+    "tránh copy shared_ptr không cần thiết"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Aliasing constructor cho phép shared_ptr trỏ tới một thành viên của đối tượng mà vẫn chia sẻ control block của đối tượng cha, giữ cha sống chừng nào còn tham chiếu tới thành viên.",
+    "terms": [
+     "aliasing constructor",
+     "trỏ tới thành viên",
+     "giữ đối tượng cha sống",
+     "chia sẻ control block",
+     "con trỏ alias"
+    ]
+   },
+   {
+    "text": "Truyền shared_ptr theo giá trị vào hàm tăng và giảm bộ đếm atomic mỗi lần gọi; nên truyền const shared_ptr& chỉ khi hàm có thể lưu lại hoặc chia sẻ quyền sở hữu, còn không thì truyền T& hoặc T*.",
+    "terms": [
+     "truyền shared_ptr theo giá trị",
+     "const shared_ptr&",
+     "tăng giảm bộ đếm",
+     "chia sẻ quyền sở hữu khi lưu",
+     "truyền t& hoặc t*"
+    ]
+   },
+   {
+    "text": "Deleter của shared_ptr không là một phần của kiểu (type erasure), nên các shared_ptr có deleter khác nhau vẫn cùng kiểu; unique_ptr thì deleter nằm trong kiểu.",
+    "terms": [
+     "deleter không thuộc kiểu",
+     "type erasure",
+     "unique_ptr deleter thuộc kiểu",
+     "cùng kiểu khác deleter",
+     "xóa kiểu"
+    ]
+   },
+   {
+    "text": "use_count chỉ là gợi ý trong môi trường đa luồng vì có thể đổi ngay sau khi đọc, nên không nên dựa vào nó để ra quyết định logic.",
+    "terms": [
+     "use_count",
+     "đọc bộ đếm không đáng tin",
+     "gợi ý trong đa luồng",
+     "race khi đọc use_count",
+     "không dựa vào use_count"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Forwarding reference và perfect forwarding (std::forward) là gì? Khác gì std::move?",
+  "moreTerms": [
+   [
+    "t&& trong template",
+    "bind được cả lvalue và rvalue",
+    "t được suy luận",
+    "auto&&"
+   ],
+   [
+    "tham chiếu tới tham chiếu",
+    "luật collapsing",
+    "lvalue ref thắng",
+    "khi truyền lvalue t là kiểu tham chiếu"
+   ],
+   [
+    "giữ nguyên lvalue hay rvalue",
+    "tham số có tên là lvalue",
+    "forward giữ nguyên loại giá trị",
+    "std forward<t>",
+    "chuyển đối số nguyên vẹn"
+   ],
+   [
+    "forward cast có điều kiện",
+    "move luôn cast sang rvalue",
+    "khác nhau forward và move",
+    "chỉ cast khi gốc là rvalue",
+    "move vô điều kiện"
+   ],
+   [
+    "make_unique make_shared",
+    "chuyển tham số tới constructor",
+    "hàm bao bọc wrapper",
+    "pack expansion"
+   ],
+   [
+    "braced init list không forward được",
+    "overload hút mọi kiểu",
+    "che mất copy constructor",
+    "hạn chế perfect forwarding",
+    "concepts để giới hạn",
+    "bit field và 0 là null"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu không dùng forward mà chỉ truyền tên tham số, mọi đối số đều bị coi là lvalue nên constructor move không bao giờ được chọn và ta mất lợi ích tránh copy.",
+    "terms": [
+     "không dùng forward",
+     "luôn là lvalue",
+     "constructor move không được chọn",
+     "mất tối ưu",
+     "copy thay vì move"
+    ]
+   },
+   {
+    "text": "Chỉ dùng std::forward với forwarding reference và nên forward mỗi tham số đúng một lần, không dùng lại sau khi forward vì đối tượng có thể đã bị move.",
+    "terms": [
+     "forward một lần",
+     "không dùng lại sau forward",
+     "đã bị move",
+     "chỉ dùng với forwarding reference",
+     "use after forward"
+    ]
+   },
+   {
+    "text": "auto&& trong lambda generic hoặc vòng for range cũng là forwarding reference, và decltype(auto) kết hợp std::forward giúp chuyển kiểu trả về hoàn hảo.",
+    "terms": [
+     "auto&& trong lambda",
+     "lambda generic",
+     "vòng for range",
+     "decltype(auto)",
+     "kiểu trả về chuyển tiếp"
+    ]
+   },
+   {
+    "text": "Perfect forwarding có thể làm lỗi biên dịch khó đọc và làm tăng thời gian biên dịch; chỉ nên dùng ở thư viện generic, còn hàm thường nhận tham số theo giá trị hoặc const T&.",
+    "terms": [
+     "lỗi biên dịch khó đọc",
+     "chỉ dùng ở thư viện generic",
+     "tăng thời gian biên dịch",
+     "đơn giản hơn dùng const ref",
+     "code generic"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Xử lý ngoại lệ trong C++: các mức đảm bảo an toàn ngoại lệ, noexcept và những bẫy khi ném ngoại lệ là gì?",
+  "moreTerms": [
+   [
+    "ném đối tượng kế thừa std exception",
+    "bắt bằng tham chiếu const",
+    "tránh cắt lát",
+    "không ném con trỏ",
+    "không ném kiểu nguyên thủy",
+    "catch bằng tham chiếu"
+   ],
+   [
+    "dọn dẹp khi ném",
+    "hủy theo thứ tự ngược",
+    "raii giúp an toàn ngoại lệ",
+    "tài nguyên thô bị rò",
+    "unwinding",
+    "hủy cục bộ"
+   ],
+   [
+    "đảm bảo không ném",
+    "commit hoặc rollback",
+    "giữ bất biến",
+    "trạng thái không đổi khi lỗi",
+    "exception safety guarantee"
+   ],
+   [
+    "noexcept gọi terminate",
+    "ném khi unwinding thì terminate",
+    "swap và move noexcept",
+    "std terminate",
+    "hứa không ném"
+   ],
+   [
+    "chi phí bằng không khi không ném",
+    "exception rất chậm khi ném",
+    "tránh dùng exception cho luồng thường",
+    "không dùng ngoại lệ điều khiển luồng",
+    "mã lỗi hoặc expected"
+   ],
+   [
+    "constructor ném ngoại lệ",
+    "thành viên đã dựng được hủy",
+    "destructor chính nó không chạy",
+    "tài nguyên thô trong constructor dễ rò",
+    "two phase init"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng ngoại lệ cho tình huống bất thường thực sự (lỗi tài nguyên, vi phạm hợp đồng) còn lỗi dự kiến (không tìm thấy, nhập sai) nên dùng giá trị trả về như optional hoặc expected.",
+    "terms": [
+     "tình huống bất thường",
+     "lỗi dự kiến",
+     "optional",
+     "expected",
+     "giá trị trả về lỗi",
+     "ngoại lệ cho lỗi hiếm"
+    ]
+   },
+   {
+    "text": "catch (...) bắt mọi ngoại lệ nhưng không biết kiểu; ném lại bằng throw; (không phải throw e;) để giữ nguyên kiểu động và tránh slicing.",
+    "terms": [
+     "catch(...)",
+     "bắt tất cả",
+     "throw không đối số",
+     "rethrow",
+     "throw e gây slicing",
+     "ném lại ngoại lệ"
+    ]
+   },
+   {
+    "text": "Ngoại lệ trong thread khác không tự lan về thread chính: ngoại lệ chưa bắt thoát khỏi hàm thread gây terminate, nên dùng std::exception_ptr hoặc std::future/promise để chuyển ngoại lệ.",
+    "terms": [
+     "exception_ptr",
+     "future promise",
+     "ngoại lệ trong thread",
+     "thread ném ngoại lệ",
+     "terminate khi thoát thread",
+     "async chuyển ngoại lệ"
+    ]
+   },
+   {
+    "text": "Danh sách đặc tả ngoại lệ throw(...) đã bị loại bỏ; ngày nay dùng noexcept, và hàm noexcept(false) hoặc noexcept(expr) có điều kiện dùng với template.",
+    "terms": [
+     "throw() đã bỏ",
+     "dynamic exception specification",
+     "noexcept có điều kiện",
+     "noexcept(expr)",
+     "noexcept toán tử",
+     "loại bỏ khỏi chuẩn"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1190 @@
+[
+ {
+  "question": "Phân biệt git fetch và git pull. Vùng staging (index) dùng để làm gì?",
+  "moreTerms": [
+   [
+    "chỉ tải về",
+    "tải dữ liệu mới từ remote",
+    "không thay đổi code đang làm",
+    "không tự gộp",
+    "cập nhật nhánh remote tracking",
+    "origin main chỉ cập nhật tham chiếu"
+   ],
+   [
+    "fetch kèm merge",
+    "fetch cộng rebase",
+    "pull rebase",
+    "kéo về và gộp",
+    "tự động gộp vào nhánh hiện tại",
+    "git pull gộp luôn"
+   ],
+   [
+    "vùng chuẩn bị commit",
+    "chọn file đưa vào commit",
+    "vùng index",
+    "stage từng phần",
+    "add patch",
+    "chọn thay đổi cho commit sau"
+   ],
+   [
+    "sửa file add commit push",
+    "commit cục bộ trước rồi đẩy",
+    "lịch sử local",
+    "đẩy lên origin",
+    "thư mục làm việc staging repository",
+    "ba vùng của git"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nên fetch trước để xem remote có gì mới (git log HEAD..origin/main, git diff origin/main) rồi mới quyết định merge hay rebase, an toàn hơn pull mù quáng khi nhánh có nhiều thay đổi.",
+    "terms": [
+     "xem trước khi gộp",
+     "log head origin",
+     "diff origin main",
+     "fetch rồi mới merge",
+     "kiểm tra trước khi pull"
+    ]
+   },
+   {
+    "text": "git pull --rebase giữ lịch sử tuyến tính và tránh các merge commit thừa khi chỉ cập nhật nhánh cục bộ; có thể đặt mặc định bằng cấu hình pull.rebase.",
+    "terms": [
+     "pull rebase",
+     "lịch sử tuyến tính",
+     "tránh merge commit thừa",
+     "cấu hình mặc định pull"
+    ]
+   },
+   {
+    "text": "git add -p cho phép chọn từng đoạn (hunk) thay đổi để đưa vào commit, giúp tách một lượng sửa đổi lớn thành nhiều commit nhỏ, rõ ràng thay vì add toàn bộ.",
+    "terms": [
+     "add patch",
+     "chọn từng hunk",
+     "tách commit nhỏ",
+     "git add -p",
+     "stage một phần file"
+    ]
+   },
+   {
+    "text": "git status cho biết file nào ở vùng làm việc hay staging, git diff xem thay đổi chưa stage còn git diff --staged xem thay đổi đã stage; dùng thường xuyên trước khi commit để tránh commit nhầm.",
+    "terms": [
+     "git status",
+     "git diff staged",
+     "xem trước khi commit",
+     "kiểm tra thay đổi đã stage",
+     "tránh commit nhầm"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Nhánh (branch) trong Git là gì và vì sao nên làm việc trên nhánh riêng cho mỗi tính năng?",
+  "moreTerms": [
+   [
+    "con trỏ tới commit",
+    "nhánh chỉ là tham chiếu",
+    "tạo nhánh rất nhanh",
+    "chuyển nhánh nhanh",
+    "tệp nhỏ chứa mã băm commit",
+    "không sao chép dữ liệu"
+   ],
+   [
+    "tách biệt công việc",
+    "không ảnh hưởng nhánh chính",
+    "mỗi tính năng một nhánh",
+    "nhánh cho bug fix",
+    "thử nghiệm an toàn",
+    "cách ly thay đổi chưa hoàn thiện"
+   ],
+   [
+    "nhiều người làm cùng lúc",
+    "dễ review theo từng tính năng",
+    "giảm xung đột",
+    "làm việc độc lập",
+    "phân chia công việc"
+   ],
+   [
+    "mở pull request",
+    "gộp vào main sau review",
+    "ci chạy trước khi gộp",
+    "kiểm thử rồi mới merge",
+    "xóa nhánh sau khi gộp",
+    "review code trước khi gộp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nhánh nên ngắn hạn và đặt tên có quy ước (feature/..., fix/..., chore/... kèm mã công việc) để dễ tìm; nhánh sống quá lâu càng khác xa nhánh chính, gộp càng đau.",
+    "terms": [
+     "đặt tên nhánh",
+     "feature fix chore",
+     "quy ước tên nhánh",
+     "nhánh sống lâu",
+     "mã công việc trong tên nhánh"
+    ]
+   },
+   {
+    "text": "Bảo vệ nhánh chính (branch protection): bắt buộc pull request, ít nhất một review, CI xanh, và cấm push trực tiếp hay force push để giữ nhánh chính luôn ổn định.",
+    "terms": [
+     "branch protection",
+     "bảo vệ nhánh chính",
+     "cấm push trực tiếp",
+     "bắt buộc review",
+     "status check bắt buộc"
+    ]
+   },
+   {
+    "text": "HEAD là con trỏ tới nhánh/commit hiện tại; detached HEAD xảy ra khi checkout một commit hay tag thay vì nhánh, commit mới tạo ra có thể bị mất nếu không tạo nhánh để giữ.",
+    "terms": [
+     "head",
+     "detached head",
+     "checkout commit",
+     "tạo nhánh giữ commit",
+     "con trỏ hiện tại"
+    ]
+   },
+   {
+    "text": "Có thể dùng git worktree để làm việc trên nhiều nhánh cùng lúc ở các thư mục khác nhau mà không phải stash hay chuyển nhánh liên tục.",
+    "terms": [
+     "git worktree",
+     "nhiều thư mục làm việc",
+     "làm nhiều nhánh cùng lúc",
+     "không cần stash",
+     "thư mục riêng cho nhánh"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "File .gitignore dùng để làm gì? Những thứ nào không nên commit?",
+  "moreTerms": [
+   [
+    "tệp cấu hình ignore",
+    "danh sách mẫu file bỏ qua",
+    "git không theo dõi",
+    "tránh commit nhầm",
+    "pattern bỏ qua",
+    "khai báo mẫu tên file"
+   ],
+   [
+    "thư mục sinh ra khi cài hoặc build",
+    "artifact build",
+    "file biên dịch",
+    "thư mục cache",
+    "nhật ký log",
+    "thư mục ide",
+    "dist build node_modules"
+   ],
+   [
+    "file môi trường",
+    "biến môi trường chứa khóa",
+    "tệp cấu hình riêng tư",
+    "chứng chỉ khóa riêng",
+    "không đưa bí mật lên repository",
+    "file credentials"
+   ],
+   [
+    "xóa commit chưa đủ",
+    "vẫn nằm trong lịch sử",
+    "đổi khóa ngay",
+    "thu hồi token",
+    "vô hiệu hóa khóa bị lộ",
+    "làm sạch lịch sử bằng filter repo",
+    "bfg"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu file đã được Git theo dõi thì thêm vào .gitignore không có tác dụng; cần git rm --cached tên_file để ngừng theo dõi mà vẫn giữ file trên đĩa.",
+    "terms": [
+     "git rm cached",
+     "đã được theo dõi",
+     "gitignore không có tác dụng",
+     "ngừng theo dõi file",
+     "untrack"
+    ]
+   },
+   {
+    "text": "Có thể dùng .gitignore toàn cục (core.excludesFile) hoặc .git/info/exclude cho file cá nhân như cấu hình editor, và dùng mẫu từ gitignore.io hay github/gitignore cho từng ngôn ngữ.",
+    "terms": [
+     "gitignore toàn cục",
+     "excludesfile",
+     "info exclude",
+     "mẫu gitignore",
+     "github gitignore"
+    ]
+   },
+   {
+    "text": "Lockfile (package-lock.json, pnpm-lock.yaml, yarn.lock) thì nên commit để build lặp lại được, còn node_modules thì không; phân biệt file sinh ra khác với file khai báo phụ thuộc.",
+    "terms": [
+     "lockfile",
+     "package lock",
+     "commit lockfile",
+     "build lặp lại được",
+     "pnpm lock"
+    ]
+   },
+   {
+    "text": "Có thể dùng công cụ quét bí mật (gitleaks, trufflehog, pre-commit hook, push protection của GitHub) để chặn bí mật trước khi vào lịch sử.",
+    "terms": [
+     "gitleaks",
+     "trufflehog",
+     "pre commit hook",
+     "push protection",
+     "quét bí mật"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "git stash dùng khi nào?",
+  "moreTerms": [
+   [
+    "lưu tạm thay đổi chưa commit",
+    "thư mục làm việc sạch",
+    "cất thay đổi sang một bên",
+    "ngăn xếp các thay đổi tạm",
+    "git stash push"
+   ],
+   [
+    "chuyển sang nhánh khác gấp",
+    "sửa lỗi khẩn cấp",
+    "chưa muốn commit nửa vời",
+    "pull khi đang sửa dở",
+    "đổi ngữ cảnh làm việc"
+   ],
+   [
+    "lấy lại thay đổi",
+    "git stash pop",
+    "git stash apply",
+    "danh sách stash",
+    "stash@{0}",
+    "drop stash"
+   ],
+   [
+    "áp dụng lại bị xung đột",
+    "dễ quên stash",
+    "stash lâu bị lỗi thời",
+    "không có lịch sử rõ ràng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Mặc định stash không lưu file chưa theo dõi (untracked); dùng git stash -u (include untracked) hoặc -a (cả file bị ignore); có thể đặt tên bằng git stash push -m để dễ nhận ra.",
+    "terms": [
+     "stash -u",
+     "include untracked",
+     "stash push -m",
+     "đặt tên stash",
+     "file chưa theo dõi"
+    ]
+   },
+   {
+    "text": "pop áp dụng rồi xóa stash khỏi danh sách, còn apply giữ lại stash để dùng lại ở nhánh khác; nếu có xung đột khi pop thì stash vẫn được giữ để không mất dữ liệu.",
+    "terms": [
+     "pop xóa stash",
+     "apply giữ lại stash",
+     "dùng lại nhiều nhánh",
+     "stash không mất khi xung đột",
+     "khác pop và apply"
+    ]
+   },
+   {
+    "text": "Với công việc dở dang kéo dài, nên commit tạm vào nhánh riêng (WIP) rồi sửa lại sau bằng amend hoặc rebase tương tác thay vì để stash lâu; có thể tạo nhánh từ stash bằng git stash branch.",
+    "terms": [
+     "commit tạm wip",
+     "stash branch",
+     "tạo nhánh từ stash",
+     "rebase tương tác sau",
+     "tránh để stash lâu"
+    ]
+   },
+   {
+    "text": "Khôi phục stash lỡ xóa là khó nhưng vẫn có thể qua git fsck --unreachable hoặc reflog; do đó đừng xem stash là nơi lưu trữ lâu dài.",
+    "terms": [
+     "stash đã xóa",
+     "fsck unreachable",
+     "khôi phục stash",
+     "reflog stash",
+     "không lưu lâu dài"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Một commit message tốt trông như thế nào?",
+  "moreTerms": [
+   [
+    "dòng tiêu đề ngắn",
+    "khoảng năm mươi ký tự",
+    "thể mệnh lệnh",
+    "tiêu đề rõ thay đổi gì",
+    "không kết thúc bằng dấu chấm",
+    "viết hoa chữ đầu",
+    "add fix update"
+   ],
+   [
+    "giải thích lý do",
+    "vì sao thay đổi",
+    "bối cảnh và đánh đổi",
+    "thân commit",
+    "dòng trống sau tiêu đề",
+    "không chỉ mô tả code đổi gì",
+    "tại sao chọn cách này"
+   ],
+   [
+    "commit nguyên tử",
+    "mỗi commit một mục đích",
+    "thay đổi nhỏ và độc lập",
+    "dễ revert",
+    "dễ review",
+    "build vẫn chạy ở mỗi commit",
+    "không trộn nhiều việc"
+   ],
+   [
+    "tiền tố feat fix chore",
+    "gắn mã ticket",
+    "tham chiếu issue",
+    "closes",
+    "quy ước nhóm",
+    "tự động tạo changelog"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tránh các message vô nghĩa như 'update', 'fix', 'wip', 'asdf' vì lịch sử không còn giá trị khi truy vết bằng git log, git blame hay git bisect.",
+    "terms": [
+     "message vô nghĩa",
+     "fix lung tung",
+     "git blame",
+     "git bisect",
+     "truy vết lịch sử",
+     "wip"
+    ]
+   },
+   {
+    "text": "Tiêu đề viết theo kiểu hoàn thành câu 'If applied, this commit will ...'; ví dụ 'Add retry to payment client' hợp hơn 'added retry' hay 'retries'.",
+    "terms": [
+     "if applied this commit will",
+     "thể mệnh lệnh",
+     "add retry",
+     "viết ở thì hiện tại",
+     "ví dụ message tốt"
+    ]
+   },
+   {
+    "text": "Dùng Conventional Commits cho phép công cụ tự sinh changelog và xác định số phiên bản semver (feat -> minor, fix -> patch, BREAKING CHANGE -> major).",
+    "terms": [
+     "semantic release",
+     "changelog tự động",
+     "breaking change",
+     "feat minor fix patch",
+     "tự tính phiên bản"
+    ]
+   },
+   {
+    "text": "Có thể dùng commitlint và hook commit-msg (husky) để kiểm tra định dạng message tự động, và template commit (commit.template) để nhắc cấu trúc.",
+    "terms": [
+     "commitlint",
+     "husky",
+     "commit msg hook",
+     "commit template",
+     "kiểm tra định dạng message"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh git merge và git rebase. Khi nào dùng loại nào?",
+  "moreTerms": [
+   [
+    "tạo commit gộp",
+    "giữ lịch sử đúng như đã xảy ra",
+    "gộp hai nhánh lại",
+    "lịch sử phân nhánh",
+    "không viết lại commit",
+    "merge no ff"
+   ],
+   [
+    "phát lại commit lên đỉnh nhánh",
+    "lịch sử thẳng",
+    "viết lại commit",
+    "đổi nền nhánh",
+    "làm sạch lịch sử",
+    "rebase onto"
+   ],
+   [
+    "không rebase nhánh dùng chung",
+    "commit mới có hash khác",
+    "phải force push",
+    "làm hỏng lịch sử người khác",
+    "quy tắc vàng của rebase",
+    "force with lease"
+   ],
+   [
+    "rebase nhánh feature cá nhân",
+    "làm gọn trước khi merge",
+    "merge cho nhánh chung",
+    "squash commit",
+    "giữ bối cảnh gộp",
+    "cập nhật nhánh theo main"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Fast-forward merge xảy ra khi nhánh đích không có commit mới, Git chỉ dịch chuyển con trỏ không tạo merge commit; có thể bắt buộc tạo merge commit bằng --no-ff để giữ dấu vết nhánh tính năng.",
+    "terms": [
+     "fast forward",
+     "no ff",
+     "dịch chuyển con trỏ",
+     "không tạo merge commit",
+     "giữ dấu vết nhánh"
+    ]
+   },
+   {
+    "text": "Squash merge gộp mọi commit của nhánh thành một commit trên nhánh chính, lịch sử gọn nhưng mất chi tiết từng commit nhỏ và quan hệ nhánh; mỗi đội nên chọn một chiến lược gộp thống nhất.",
+    "terms": [
+     "squash merge",
+     "gộp thành một commit",
+     "mất commit chi tiết",
+     "chiến lược merge của nhóm",
+     "rebase and merge"
+    ]
+   },
+   {
+    "text": "Rebase tương tác (git rebase -i) cho phép sửa, gộp (squash/fixup), đổi thứ tự hay xóa commit trước khi mở pull request, giúp lịch sử dễ review.",
+    "terms": [
+     "rebase -i",
+     "rebase tương tác",
+     "fixup",
+     "squash commit trước khi pr",
+     "sắp xếp lại commit"
+    ]
+   },
+   {
+    "text": "Khi rebase xung đột phải giải quyết lần lượt từng commit, nên dùng --force-with-lease thay vì --force để không ghi đè thay đổi của người khác; có thể hủy bằng rebase --abort hay quay lại bằng reflog.",
+    "terms": [
+     "force with lease",
+     "rebase abort",
+     "giải quyết xung đột từng commit",
+     "reflog quay lại",
+     "tránh force thuần"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi gặp xung đột merge (merge conflict) bạn xử lý thế nào?",
+  "moreTerms": [
+   [
+    "dấu hiệu xung đột trong file",
+    "hai phía của thay đổi",
+    "phần head và phần nhánh kia",
+    "git đánh dấu đoạn trùng",
+    "file chứa đoạn xung đột",
+    "unmerged paths"
+   ],
+   [
+    "đọc hiểu cả hai thay đổi",
+    "giữ phiên bản đúng hoặc trộn",
+    "xóa các dấu marker",
+    "quyết định theo ý nghĩa",
+    "không chọn bừa",
+    "chỉnh sửa thủ công"
+   ],
+   [
+    "đánh dấu đã giải quyết bằng add",
+    "tiếp tục rebase",
+    "hoàn tất merge commit",
+    "git rebase continue",
+    "git merge continue",
+    "git status xem file xung đột"
+   ],
+   [
+    "chạy test sau khi giải quyết",
+    "hỏi tác giả đoạn code kia",
+    "dùng mergetool",
+    "vscode merge editor",
+    "hủy và làm lại bằng abort",
+    "kiểm tra build"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể chọn nhanh một phía bằng git checkout --ours/--theirs (lưu ý ours và theirs đảo nghĩa khi rebase), hoặc dùng git merge -X ours; chỉ nên dùng khi chắc chắn một bên đúng.",
+    "terms": [
+     "checkout ours theirs",
+     "ours theirs đảo nghĩa",
+     "merge -x",
+     "chọn một phía",
+     "tùy chọn chiến lược merge"
+    ]
+   },
+   {
+    "text": "Giảm xung đột từ gốc: nhánh ngắn hạn, thường xuyên cập nhật từ nhánh chính, commit nhỏ, chia module rõ ràng và phối hợp khi nhiều người cùng sửa một file.",
+    "terms": [
+     "nhánh ngắn hạn",
+     "cập nhật thường xuyên từ main",
+     "chia nhỏ commit",
+     "phối hợp trong nhóm",
+     "tránh sửa cùng file"
+    ]
+   },
+   {
+    "text": "git rerere ghi nhớ cách đã giải quyết xung đột để tự áp dụng lại khi gặp cùng xung đột (hữu ích khi rebase nhiều lần); git mergetool/diff3 conflictstyle hiển thị thêm bản gốc để hiểu rõ hơn.",
+    "terms": [
+     "rerere",
+     "diff3",
+     "conflictstyle",
+     "bản gốc chung",
+     "ghi nhớ cách giải quyết"
+    ]
+   },
+   {
+    "text": "Xung đột logic không bị Git phát hiện: hai thay đổi merge sạch nhưng cùng nhau làm hỏng hành vi, vì vậy phải chạy test/CI sau khi merge chứ không chỉ tin vào việc không có xung đột văn bản.",
+    "terms": [
+     "xung đột logic",
+     "merge sạch nhưng lỗi",
+     "semantic conflict",
+     "ci sau khi merge",
+     "không chỉ dựa vào git"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Code review nhằm mục đích gì và người review hay người viết nên làm gì để review hiệu quả?",
+  "moreTerms": [
+   [
+    "bắt lỗi sớm",
+    "đảm bảo chất lượng mã",
+    "đồng nhất phong cách",
+    "chia sẻ hiểu biết",
+    "học hỏi lẫn nhau",
+    "bus factor thấp hơn"
+   ],
+   [
+    "pull request nhỏ",
+    "mô tả mục đích",
+    "hướng dẫn cách kiểm thử",
+    "kèm ảnh chụp",
+    "liên kết ticket",
+    "dễ review hơn"
+   ],
+   [
+    "kiểm tra đúng đắn",
+    "đánh giá thiết kế",
+    "soi bảo mật",
+    "dễ đọc dễ bảo trì",
+    "có test chưa",
+    "nhận xét cụ thể",
+    "góp ý tôn trọng",
+    "nhận xét về code không về người"
+   ],
+   [
+    "linter",
+    "ci tự động",
+    "prettier eslint",
+    "máy lo định dạng người lo logic",
+    "pre commit hook"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Người review nên phản hồi kịp thời (SLA review), phân biệt góp ý bắt buộc với gợi ý (nit/optional), nêu lý do và đề xuất giải pháp thay vì chỉ phê phán; nên khen cả điểm tốt.",
+    "terms": [
+     "nit",
+     "góp ý bắt buộc và gợi ý",
+     "phản hồi kịp thời",
+     "đề xuất giải pháp",
+     "khen điểm tốt",
+     "blocking"
+    ]
+   },
+   {
+    "text": "Người viết nên tự review diff trước, chạy test và lint trước khi gửi, trả lời mọi góp ý, không phòng thủ và coi review là cơ hội học; tranh luận kéo dài thì chuyển sang trao đổi trực tiếp.",
+    "terms": [
+     "tự review trước",
+     "không phòng thủ",
+     "trả lời mọi góp ý",
+     "trao đổi trực tiếp",
+     "self review"
+    ]
+   },
+   {
+    "text": "Pull request quá lớn làm chất lượng review giảm (reviewer duyệt qua loa); nên tách thành chuỗi PR nhỏ (stacked PR) mỗi PR một mục đích và độ dài khoảng vài trăm dòng.",
+    "terms": [
+     "pr quá lớn",
+     "stacked pr",
+     "vài trăm dòng",
+     "tách pull request",
+     "reviewer duyệt qua loa"
+    ]
+   },
+   {
+    "text": "Review không thay thế test: người review không thể bắt hết lỗi, nên cần kết hợp CI, kiểm thử tự động, phân tích tĩnh; với thay đổi rủi ro cao có thể cần hai người duyệt (CODEOWNERS).",
+    "terms": [
+     "codeowners",
+     "hai người duyệt",
+     "review không thay thế test",
+     "phân tích tĩnh",
+     "thay đổi rủi ro cao"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "CI/CD là gì? Một pipeline điển hình gồm những bước nào?",
+  "moreTerms": [
+   [
+    "tích hợp mã thường xuyên",
+    "tự động build mỗi lần push",
+    "tự động chạy test",
+    "phát hiện lỗi tích hợp sớm",
+    "nhánh nhỏ gộp liên tục",
+    "build xanh"
+   ],
+   [
+    "luôn sẵn sàng phát hành",
+    "phát hành thủ công một cú bấm",
+    "tự động triển khai lên production",
+    "qua kiểm thử là deploy",
+    "continuous delivery khác deployment",
+    "duyệt thủ công trước production"
+   ],
+   [
+    "checkout mã nguồn",
+    "cài dependencies",
+    "phân tích tĩnh",
+    "build artifact",
+    "docker image",
+    "quét lỗ hổng",
+    "triển khai staging rồi production",
+    "smoke test sau deploy"
+   ],
+   [
+    "phản hồi nhanh cho nhà phát triển",
+    "giảm rủi ro mỗi lần phát hành",
+    "quy trình lặp lại được",
+    "chặn merge khi pipeline đỏ",
+    "tự động hóa quy trình",
+    "giảm lỗi thủ công"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Pipeline nên nhanh (vài phút đến chục phút): chạy song song các job, cache dependencies, chạy test nhanh trước, test chậm sau, và chỉ build những phần thay đổi để giữ phản hồi nhanh.",
+    "terms": [
+     "pipeline nhanh",
+     "chạy song song job",
+     "cache dependencies",
+     "fail fast",
+     "chạy test nhanh trước"
+    ]
+   },
+   {
+    "text": "Build một lần, triển khai artifact đó qua nhiều môi trường (build once, deploy many) thay vì build lại ở mỗi môi trường để bảo đảm thứ được test chính là thứ lên production.",
+    "terms": [
+     "build once deploy many",
+     "artifact bất biến",
+     "cùng artifact qua các môi trường",
+     "không build lại mỗi môi trường",
+     "artifact registry"
+    ]
+   },
+   {
+    "text": "Bí mật của pipeline lưu trong secret của CI (không in ra log), runner dùng quyền tối thiểu và có quét phụ thuộc, SAST/DAST để pipeline cũng là một phần của bảo mật chuỗi cung ứng.",
+    "terms": [
+     "secret của ci",
+     "sast dast",
+     "quyền tối thiểu cho runner",
+     "quét phụ thuộc",
+     "bảo mật chuỗi cung ứng",
+     "dependabot"
+    ]
+   },
+   {
+    "text": "Công cụ phổ biến: GitHub Actions, GitLab CI, Jenkins, CircleCI, Azure DevOps, kết hợp với hạ tầng dưới dạng mã (Terraform) và GitOps (Argo CD, Flux) để triển khai khai báo, có thể kiểm soát lịch sử.",
+    "terms": [
+     "github actions",
+     "gitlab ci",
+     "jenkins",
+     "terraform",
+     "gitops",
+     "argo cd"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tháp kiểm thử (testing pyramid) là gì? Phân biệt unit test, integration test và end-to-end test.",
+  "moreTerms": [
+   [
+    "kiểm thử đơn vị",
+    "test một hàm riêng",
+    "chạy rất nhanh",
+    "nhiều nhất ở đáy",
+    "cô lập phụ thuộc",
+    "giả lập phụ thuộc"
+   ],
+   [
+    "kiểm thử tích hợp",
+    "nhiều module phối hợp",
+    "service với database",
+    "api và cơ sở dữ liệu thật",
+    "kiểm tra giao tiếp giữa thành phần",
+    "chậm hơn unit"
+   ],
+   [
+    "kiểm thử đầu cuối",
+    "luồng người dùng thật",
+    "qua giao diện đến database",
+    "chậm và dễ vỡ",
+    "selenium cypress playwright",
+    "ít nhất ở đỉnh"
+   ],
+   [
+    "hình kim tự tháp",
+    "nhiều unit ít e2e",
+    "cân bằng tốc độ và độ tin cậy",
+    "chi phí và độ tin cậy",
+    "phản hồi nhanh",
+    "tránh hình nón kem"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các biến thể: testing trophy (nhấn mạnh integration test), testing diamond hay honeycomb cho microservice; chọn tỷ lệ theo kiến trúc và rủi ro, không có con số cố định.",
+    "terms": [
+     "testing trophy",
+     "honeycomb",
+     "diamond",
+     "tỷ lệ theo rủi ro",
+     "microservice testing"
+    ]
+   },
+   {
+    "text": "Ngoài ba loại chính còn có contract test, smoke test, regression test, performance/load test, kiểm thử bảo mật và kiểm thử chấp nhận (UAT) cho các mục tiêu khác nhau.",
+    "terms": [
+     "contract test",
+     "smoke test",
+     "regression test",
+     "load test",
+     "uat",
+     "kiểm thử chấp nhận"
+    ]
+   },
+   {
+    "text": "Test càng ở trên cao càng chậm, càng dễ flaky và khó chỉ ra nguyên nhân lỗi, nên dồn kiểm tra logic vào unit test và chỉ dùng e2e cho vài luồng quan trọng nhất (đăng nhập, thanh toán).",
+    "terms": [
+     "flaky",
+     "luồng quan trọng",
+     "khó chỉ ra nguyên nhân",
+     "dồn logic vào unit test",
+     "e2e vài kịch bản chính"
+    ]
+   },
+   {
+    "text": "Cần chống hình nón kem (ice cream cone) khi toàn là test thủ công và e2e: bộ test chậm, chi phí duy trì cao; nên chuyển dần sang kiểm thử thấp hơn và tự động hóa.",
+    "terms": [
+     "ice cream cone",
+     "hình nón kem",
+     "test thủ công nhiều",
+     "chuyển dần xuống unit",
+     "chi phí duy trì cao"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh trunk-based development và GitFlow.",
+  "moreTerms": [
+   [
+    "nhánh chính duy nhất",
+    "nhánh ngắn hạn vài giờ",
+    "gộp vào main hằng ngày",
+    "commit trực tiếp vào trunk",
+    "tích hợp liên tục thật sự"
+   ],
+   [
+    "nhánh dài hạn",
+    "nhánh develop",
+    "nhánh release",
+    "nhánh hotfix",
+    "nhiều nhánh cố định",
+    "quy trình nặng nề"
+   ],
+   [
+    "feature flag ẩn tính năng chưa xong",
+    "phù hợp ci cd",
+    "phát hành thường xuyên",
+    "deploy liên tục",
+    "nhánh sống ngắn"
+   ],
+   [
+    "sản phẩm có phiên bản",
+    "hỗ trợ nhiều phiên bản song song",
+    "chi phí gộp lớn",
+    "xung đột nhiều",
+    "phát hành theo chu kỳ",
+    "phần mềm cài đặt đóng gói"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Trunk-based đòi hỏi kỷ luật: test tự động tốt, CI nhanh, review nhỏ và feature flag; nếu thiếu thì mỗi lần merge vào trunk có nguy cơ làm hỏng nhánh chính.",
+    "terms": [
+     "kỷ luật",
+     "test tự động tốt",
+     "ci nhanh",
+     "nguy cơ làm hỏng trunk",
+     "điều kiện cần của trunk based"
+    ]
+   },
+   {
+    "text": "GitFlow bị chính tác giả khuyến nghị không dùng cho ứng dụng web phát hành liên tục; các mô hình đơn giản hơn như GitHub Flow (main + feature branch + PR) hoặc GitLab Flow thường hợp hơn.",
+    "terms": [
+     "github flow",
+     "gitlab flow",
+     "ứng dụng web",
+     "phát hành liên tục",
+     "mô hình đơn giản hơn"
+    ]
+   },
+   {
+    "text": "Chi phí merge tăng theo thời gian sống của nhánh ('merge hell'); nhánh càng lâu càng lệch nhánh chính, nên trunk-based rút ngắn khoảng này để giảm rủi ro.",
+    "terms": [
+     "merge hell",
+     "nhánh sống lâu",
+     "lệch nhánh chính",
+     "chi phí merge tăng",
+     "rút ngắn vòng đời nhánh"
+    ]
+   },
+   {
+    "text": "Chiến lược nhánh nên chọn theo nhu cầu phát hành: SaaS triển khai liên tục hợp trunk-based; phần mềm đóng gói, thư viện nhiều phiên bản hỗ trợ cùng lúc, hoặc quy định kiểm soát chặt có thể cần nhánh release.",
+    "terms": [
+     "saas",
+     "thư viện nhiều phiên bản",
+     "nhánh release",
+     "quy định kiểm soát",
+     "chọn theo nhu cầu phát hành"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "git revert, git reset và git checkout/restore khác nhau thế nào? Làm sao hoàn tác một commit đã push?",
+  "moreTerms": [
+   [
+    "đưa nhánh về commit cũ",
+    "chế độ soft mixed hard",
+    "di chuyển head",
+    "viết lại lịch sử cục bộ",
+    "hard xóa thay đổi",
+    "git reset hard"
+   ],
+   [
+    "tạo commit đảo ngược",
+    "hoàn tác bằng commit mới",
+    "giữ nguyên lịch sử",
+    "an toàn cho nhánh chung",
+    "revert một commit",
+    "revert merge commit"
+   ],
+   [
+    "đã push thì dùng revert",
+    "không force push lên nhánh chung",
+    "không viết lại lịch sử đã chia sẻ",
+    "ảnh hưởng đồng nghiệp",
+    "cảnh báo force push"
+   ],
+   [
+    "git restore",
+    "git checkout file",
+    "tìm commit đã mất",
+    "git reflog",
+    "quay về trạng thái đã commit"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ba chế độ reset: --soft giữ thay đổi trong staging, --mixed (mặc định) giữ trong thư mục làm việc nhưng bỏ khỏi staging, --hard xóa cả thay đổi chưa commit nên cần rất thận trọng.",
+    "terms": [
+     "reset soft",
+     "reset mixed",
+     "reset hard",
+     "giữ thay đổi trong staging",
+     "mất thay đổi chưa commit"
+    ]
+   },
+   {
+    "text": "Revert một merge commit cần chỉ định cha chính bằng -m 1; sau đó muốn merge lại nhánh đó phải revert cái revert, nếu không Git coi các thay đổi đã được gộp.",
+    "terms": [
+     "revert -m 1",
+     "revert merge commit",
+     "chỉ định cha",
+     "revert cái revert",
+     "merge lại nhánh đã revert"
+    ]
+   },
+   {
+    "text": "Reflog ghi lại mọi di chuyển của HEAD cục bộ nên có thể tìm lại commit sau reset --hard hay rebase hỏng (git reflog rồi git reset/branch về hash cũ), nhưng chỉ cục bộ và hết hạn sau một thời gian.",
+    "terms": [
+     "reflog",
+     "khôi phục sau reset hard",
+     "tìm lại commit mất",
+     "hết hạn reflog",
+     "git branch từ hash cũ"
+    ]
+   },
+   {
+    "text": "git commit --amend sửa commit gần nhất (nội dung hoặc message) nhưng cũng viết lại lịch sử nên chỉ dùng khi chưa push; còn bí mật đã push cần thu hồi chứ không chỉ revert.",
+    "terms": [
+     "commit amend",
+     "sửa commit gần nhất",
+     "chỉ khi chưa push",
+     "bí mật đã push",
+     "viết lại lịch sử"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Semantic Versioning là gì? Hotfix và quy trình phát hành an toàn gồm những gì?",
+  "moreTerms": [
+   [
+    "phiên bản ba số",
+    "major minor patch",
+    "major khi phá vỡ tương thích",
+    "minor thêm tính năng tương thích ngược",
+    "patch sửa lỗi",
+    "quy ước đánh phiên bản"
+   ],
+   [
+    "gắn tag phát hành",
+    "ghi changelog",
+    "release notes",
+    "truy vết bản phát hành",
+    "tag annotated"
+   ],
+   [
+    "sửa gấp lỗi production",
+    "nhánh từ bản đang chạy",
+    "tăng patch",
+    "gộp ngược vào main",
+    "gộp vào nhánh phát triển",
+    "kiểm thử tối thiểu nhưng đủ"
+   ],
+   [
+    "kế hoạch quay lui",
+    "giám sát sau phát hành",
+    "phát hiện sớm sự cố",
+    "rollback nhanh",
+    "theo dõi chỉ số sau deploy",
+    "checklist phát hành"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với phiên bản 0.y.z (trước 1.0) API được coi là chưa ổn định; tiền tố pre-release (1.2.0-beta.1) và build metadata (+build) biểu diễn bản thử nghiệm; thứ tự ưu tiên phiên bản có quy tắc trong spec semver.",
+    "terms": [
+     "pre release",
+     "beta rc",
+     "0.y.z",
+     "phiên bản chưa ổn định",
+     "build metadata",
+     "thứ tự ưu tiên phiên bản"
+    ]
+   },
+   {
+    "text": "Dependency nên khai báo khoảng phiên bản hợp lý (^ hoặc ~) và có lockfile; semver chỉ là cam kết của người duy trì, vẫn cần test khi nâng cấp vì thay đổi 'nhỏ' vẫn có thể phá vỡ.",
+    "terms": [
+     "caret tilde",
+     "khoảng phiên bản",
+     "lockfile",
+     "cam kết semver",
+     "nâng cấp dependency"
+    ]
+   },
+   {
+    "text": "Hotfix cần theo quy trình rút gọn nhưng vẫn có review và test tối thiểu, và phải gộp ngược về mọi nhánh còn sống để lỗi không quay lại ở bản sau (cherry-pick hoặc merge).",
+    "terms": [
+     "cherry pick",
+     "gộp ngược mọi nhánh",
+     "lỗi tái xuất hiện",
+     "quy trình rút gọn",
+     "review nhanh"
+    ]
+   },
+   {
+    "text": "Phát hành an toàn kết hợp CI/CD, deploy từng bước (canary, blue/green), feature flag, migration tương thích ngược và tài liệu rollback để việc quay lui không phụ thuộc vào trí nhớ của một người.",
+    "terms": [
+     "canary",
+     "blue green",
+     "feature flag",
+     "migration tương thích ngược",
+     "tài liệu rollback"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Feature flag là gì? Và các chiến lược triển khai blue/green, canary khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "công tắc bật tắt tính năng",
+    "bật tắt lúc chạy",
+    "không cần deploy lại",
+    "tách deploy khỏi release",
+    "kill switch",
+    "bật cho một nhóm người dùng"
+   ],
+   [
+    "hai môi trường blue và green",
+    "chuyển traffic sang môi trường mới",
+    "đổi lại ngay khi lỗi",
+    "rollback tức thì",
+    "switch lưu lượng",
+    "tốn gấp đôi tài nguyên"
+   ],
+   [
+    "thả cho vài phần trăm người dùng",
+    "tăng dần lưu lượng",
+    "theo dõi metric rồi mở rộng",
+    "giới hạn ảnh hưởng",
+    "canary release",
+    "phát hành dần"
+   ],
+   [
+    "dọn flag cũ",
+    "nợ kỹ thuật từ flag",
+    "test cả bật và tắt",
+    "flag tồn đọng",
+    "đặt hạn xóa flag",
+    "tổ hợp flag phức tạp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có nhiều loại flag: release flag (ẩn tính năng chưa xong), experiment flag (A/B test), ops flag (kill switch, giảm tải), permission flag (tính năng theo gói); loại khác nhau có vòng đời khác nhau.",
+    "terms": [
+     "release flag",
+     "experiment flag",
+     "ops flag",
+     "kill switch",
+     "ab test",
+     "permission flag"
+    ]
+   },
+   {
+    "text": "Công cụ quản lý flag: LaunchDarkly, Unleash, Flagsmith hay tự xây bằng cấu hình; cần kiểm soát quyền thay đổi flag và ghi audit vì bật flag trên production là thay đổi rủi ro.",
+    "terms": [
+     "launchdarkly",
+     "unleash",
+     "audit thay đổi flag",
+     "quyền bật flag",
+     "tự xây flag bằng cấu hình"
+    ]
+   },
+   {
+    "text": "Blue/green cần xử lý trạng thái chung: cơ sở dữ liệu dùng chung nên schema phải tương thích với cả hai phiên bản, và các phiên làm việc, hàng đợi đang chạy cần được xử lý khi chuyển lưu lượng.",
+    "terms": [
+     "schema tương thích hai phiên bản",
+     "database dùng chung",
+     "phiên đang chạy",
+     "hàng đợi đang xử lý",
+     "trạng thái chung"
+    ]
+   },
+   {
+    "text": "Canary cần chỉ số rõ ràng (tỷ lệ lỗi, độ trễ, chỉ số nghiệp vụ) và tự động dừng/rollback khi vượt ngưỡng; thường dùng cùng service mesh, ingress hoặc load balancer có trọng số để chia lưu lượng.",
+    "terms": [
+     "tự động rollback canary",
+     "tỷ lệ lỗi và độ trễ",
+     "load balancer có trọng số",
+     "service mesh",
+     "ingress trọng số",
+     "argo rollouts"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Nợ kỹ thuật (technical debt) là gì? Làm sao refactor an toàn?",
+  "moreTerms": [
+   [
+    "đánh đổi tốc độ lấy chất lượng",
+    "chi phí trả lãi về sau",
+    "code tạm bợ",
+    "làm nhanh để kịp hạn",
+    "sửa đổi sau này chậm hơn",
+    "lãi suất của nợ"
+   ],
+   [
+    "tái cấu trúc",
+    "đổi cấu trúc không đổi hành vi",
+    "dọn dẹp code",
+    "cải thiện thiết kế",
+    "đổi tên tách hàm",
+    "không thêm tính năng khi refactor"
+   ],
+   [
+    "bộ test tự động trước",
+    "phát hiện hồi quy",
+    "đảm bảo hành vi giữ nguyên",
+    "characterization test",
+    "test bảo vệ trước khi sửa",
+    "lưới an toàn"
+   ],
+   [
+    "tách commit refactor khỏi tính năng",
+    "ưu tiên khu vực hay sửa",
+    "quy tắc hướng đạo sinh",
+    "dễ revert nếu lỗi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nợ kỹ thuật có thể cố ý (đánh đổi có chủ đích để kịp thị trường) hoặc vô ý (do thiếu kinh nghiệm); phân loại theo bốn góc phần tư của Martin Fowler; nợ có chủ đích cần được ghi lại và có kế hoạch trả.",
+    "terms": [
+     "martin fowler",
+     "nợ có chủ đích",
+     "nợ vô ý",
+     "bốn góc phần tư",
+     "ghi lại nợ kỹ thuật"
+    ]
+   },
+   {
+    "text": "Quản lý nợ: ghi vào backlog, đo bằng chỉ số (độ phức tạp, độ phủ, thời gian build, tần suất lỗi), dành một tỷ lệ thời gian mỗi sprint để trả nợ và thuyết phục quản lý bằng tác động tới tốc độ và rủi ro.",
+    "terms": [
+     "backlog nợ kỹ thuật",
+     "dành thời gian mỗi sprint",
+     "đo độ phức tạp",
+     "thuyết phục quản lý",
+     "ưu tiên trả nợ"
+    ]
+   },
+   {
+    "text": "Refactor lớn nên dùng chiến lược dần dần như Strangler Fig (bao bọc rồi thay thế từng phần) hoặc branch by abstraction, thay vì viết lại toàn bộ (big bang rewrite) vốn rủi ro cao.",
+    "terms": [
+     "strangler fig",
+     "branch by abstraction",
+     "viết lại toàn bộ",
+     "big bang rewrite",
+     "thay thế dần từng phần"
+    ]
+   },
+   {
+    "text": "Refactor đừng trộn với thay đổi hành vi trong cùng một commit/PR để reviewer dễ kiểm tra; công cụ IDE refactor tự động và phân tích tĩnh (SonarQube) giúp phát hiện code smell cần xử lý.",
+    "terms": [
+     "code smell",
+     "sonarqube",
+     "ide refactor",
+     "tách pr refactor",
+     "phân tích tĩnh"
+    ]
+   }
+  ]
+ }
+]

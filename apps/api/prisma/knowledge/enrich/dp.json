@@ -1,0 +1,856 @@
+[
+ {
+  "question": "Quy hoạch động là gì? Làm sao nhận biết một bài toán có thể giải bằng quy hoạch động?",
+  "moreTerms": [
+   [
+    "chia thành bài toán nhỏ hơn",
+    "ghi nhớ kết quả",
+    "không tính lại",
+    "dynamic programming",
+    "lưu trữ lời giải con",
+    "tận dụng kết quả đã tính"
+   ],
+   [
+    "bài toán con trùng nhau",
+    "tính đi tính lại",
+    "cùng một trạng thái xuất hiện nhiều lần",
+    "overlapping subproblems",
+    "trùng lặp bài toán con"
+   ],
+   [
+    "tính tối ưu từ lời giải con",
+    "lời giải tối ưu chứa lời giải tối ưu của phần con",
+    "tính chất con tối ưu",
+    "tối ưu từ các phần nhỏ"
+   ],
+   [
+    "định nghĩa trạng thái",
+    "viết công thức chuyển",
+    "hệ thức truy hồi",
+    "điều kiện ban đầu",
+    "chọn thứ tự duyệt",
+    "dp state"
+   ],
+   [
+    "đếm tổng số phương án",
+    "tìm giá trị tối đa",
+    "tìm giá trị tối thiểu",
+    "có thể hay không",
+    "bài toán tối ưu",
+    "tổng số phương án"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khi gặp bài toán mới, một cách tiếp cận tốt là bắt đầu từ lời giải đệ quy vét cạn, xác định các tham số thay đổi (trạng thái), rồi thêm memo để loại bỏ tính toán lặp trước khi nghĩ đến bảng bottom-up.",
+    "terms": [
+     "bắt đầu từ đệ quy vét cạn",
+     "thêm memo vào đệ quy",
+     "từ đệ quy sang quy hoạch động",
+     "tham số thay đổi",
+     "brute force trước"
+    ]
+   },
+   {
+    "text": "Số trạng thái nhân với chi phí chuyển trạng thái cho ra độ phức tạp thời gian; nếu số trạng thái quá lớn (hàm mũ) thì quy hoạch động không khả thi trừ khi có kỹ thuật nén như bitmask.",
+    "terms": [
+     "số trạng thái nhân chi phí chuyển",
+     "độ phức tạp bằng số trạng thái",
+     "quá nhiều trạng thái",
+     "nén trạng thái",
+     "state space"
+    ]
+   },
+   {
+    "text": "Các dạng bài kinh điển giúp nhận ra mẫu: Fibonacci và leo cầu thang, cái túi, đổi tiền, dãy con tăng dài nhất, LCS, edit distance, đường đi trên lưới, chia tập con.",
+    "terms": [
+     "leo cầu thang",
+     "đường đi trên lưới",
+     "chia tập con",
+     "bài toán kinh điển",
+     "climbing stairs",
+     "knapsack"
+    ]
+   },
+   {
+    "text": "Không phải bài nào tối ưu cũng dùng quy hoạch động: nếu có tính chất tham lam chứng minh được thì tham lam nhanh hơn, và nếu thiếu cấu trúc con tối ưu thì quy hoạch động cho kết quả sai.",
+    "terms": [
+     "không phải bài nào cũng dùng",
+     "có thể dùng tham lam",
+     "thiếu cấu trúc con tối ưu",
+     "longest simple path",
+     "greedy nhanh hơn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân biệt top-down có nhớ (memoization) và bottom-up (tabulation) trong quy hoạch động. Ưu nhược điểm của từng cách?",
+  "moreTerms": [
+   [
+    "đệ quy có lưu kết quả",
+    "hashmap lưu kết quả",
+    "kiểm tra đã tính chưa",
+    "từ trên xuống",
+    "lru cache",
+    "decorator cache"
+   ],
+   [
+    "từ dưới lên",
+    "lặp từ trạng thái nhỏ",
+    "dựng bảng dp",
+    "duyệt theo thứ tự tăng dần",
+    "điền bảng từ cơ sở"
+   ],
+   [
+    "chỉ tính phần cần thiết",
+    "lazy evaluation",
+    "đệ quy quá sâu gây lỗi",
+    "recursion limit",
+    "giới hạn độ sâu đệ quy",
+    "code gần với công thức"
+   ],
+   [
+    "không tốn call stack",
+    "nén bảng còn vài hàng",
+    "xác định thứ tự phụ thuộc",
+    "hiệu năng cao hơn",
+    "ít overhead",
+    "vòng lặp nhanh hơn đệ quy"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Top-down hữu ích khi nhiều trạng thái không bao giờ được truy cập (trạng thái thưa), vì bottom-up sẽ tính cả những trạng thái dư thừa.",
+    "terms": [
+     "trạng thái thưa",
+     "nhiều trạng thái không dùng tới",
+     "tính dư trạng thái",
+     "sparse state",
+     "bỏ qua trạng thái không cần"
+    ]
+   },
+   {
+    "text": "Cả hai cùng độ phức tạp theo số trạng thái, nhưng khác hằng số: bottom-up thường nhanh hơn và dùng ít bộ nhớ hơn, còn top-down tốn thêm bộ nhớ cho memo và stack gọi hàm.",
+    "terms": [
+     "cùng độ phức tạp",
+     "khác hằng số",
+     "bottom up nhanh hơn",
+     "memo tốn thêm bộ nhớ",
+     "chi phí gọi hàm"
+    ]
+   },
+   {
+    "text": "Có thể chuyển top-down sang bottom-up bằng cách sắp xếp các trạng thái theo thứ tự phụ thuộc (topological order) của đồ thị trạng thái, hoặc chuyển đệ quy thành vòng lặp với stack tự quản để tránh tràn.",
+    "terms": [
+     "thứ tự topo",
+     "topological order",
+     "đồ thị phụ thuộc trạng thái",
+     "stack tự quản",
+     "chuyển đệ quy thành vòng lặp"
+    ]
+   },
+   {
+    "text": "Với memo cần chọn cấu trúc khóa phù hợp: mảng nhiều chiều khi trạng thái là số nguyên nhỏ, hash map khi trạng thái thưa hoặc là tuple, chú ý khóa phải bất biến và giá trị mặc định dễ phân biệt chưa tính.",
+    "terms": [
+     "khóa bất biến",
+     "tuple làm khóa",
+     "mảng nhiều chiều làm memo",
+     "giá trị mặc định chưa tính",
+     "dùng hash map cho memo"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tính số Fibonacci thứ n: vì sao đệ quy thuần túy chậm, quy hoạch động cải thiện thế nào và có thể tối ưu bộ nhớ ra sao?",
+  "moreTerms": [
+   [
+    "độ phức tạp mũ",
+    "cây đệ quy phình to",
+    "tính lặp f(n-2) nhiều lần",
+    "độ phức tạp hàm mũ",
+    "số lời gọi tăng rất nhanh",
+    "xấp xỉ 1.618 mũ n"
+   ],
+   [
+    "tính mỗi giá trị một lần",
+    "độ phức tạp tuyến tính",
+    "n phép cộng",
+    "chỉ có n bước",
+    "thời gian là o n"
+   ],
+   [
+    "lưu kết quả của f",
+    "mảng dp",
+    "dp[i-2]",
+    "bảng fibonacci",
+    "f(n) bằng tổng hai số liền trước"
+   ],
+   [
+    "chỉ nhớ hai giá trị cuối",
+    "biến prev và curr",
+    "cập nhật trượt",
+    "rolling variable",
+    "không lưu cả mảng",
+    "hai biến tạm"
+   ],
+   [
+    "nhân ma trận nhanh",
+    "fast doubling",
+    "độ phức tạp logarit",
+    "công thức ma trận 2x2",
+    "nhân ma trận hai nhân hai",
+    "tính trong log n"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cần lưu ý tràn số: Fibonacci tăng theo hàm mũ nên với n khoảng 90 đã vượt số nguyên 64 bit; khi đề yêu cầu modulo hoặc n lớn thì dùng modulo ở mỗi phép cộng hoặc số lớn (BigInteger).",
+    "terms": [
+     "tràn số nguyên",
+     "int64 tràn",
+     "lấy modulo mỗi phép cộng",
+     "biginteger",
+     "n khoảng 90",
+     "modulo 1000000007"
+    ]
+   },
+   {
+    "text": "Có công thức đóng Binet dùng tỉ lệ vàng, nhưng sai số dấu phẩy động làm nó không chính xác với n lớn nên ít dùng trong thi đấu hay phỏng vấn.",
+    "terms": [
+     "công thức binet",
+     "tỉ lệ vàng",
+     "golden ratio",
+     "sai số dấu phẩy động",
+     "căn 5",
+     "công thức đóng"
+    ]
+   },
+   {
+    "text": "Ý tưởng tối ưu bộ nhớ theo phụ thuộc trạng thái này áp dụng cho các bài tương tự như leo cầu thang, tribonacci và house robber, khi trạng thái chỉ phụ thuộc một số bước ngay trước.",
+    "terms": [
+     "leo cầu thang",
+     "tribonacci",
+     "house robber",
+     "chỉ phụ thuộc vài bước trước",
+     "bài tương tự fibonacci",
+     "climbing stairs"
+    ]
+   },
+   {
+    "text": "Fibonacci là ví dụ minh họa chuẩn cho overlapping subproblems nhưng không có yếu tố tối ưu hóa, nên là bài nhập môn để hiểu memoization hơn là bài tối ưu thật sự.",
+    "terms": [
+     "ví dụ nhập môn",
+     "không có yếu tố tối ưu hóa",
+     "minh họa memoization",
+     "bài khởi động",
+     "chỉ có bài toán con chồng lấn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi nào thuật toán tham lam (greedy) đủ, khi nào phải dùng quy hoạch động? Lấy ví dụ bài đổi tiền.",
+  "moreTerms": [
+   [
+    "chọn cái tốt nhất lúc này",
+    "không xét lại lựa chọn",
+    "tối ưu cục bộ dẫn tới toàn cục",
+    "chứng minh bằng exchange argument",
+    "lựa chọn không rút lại",
+    "chiến lược tham lam"
+   ],
+   [
+    "thử mọi khả năng có nhớ",
+    "xét hết các phương án con",
+    "so sánh mọi lựa chọn",
+    "luôn cho kết quả tối ưu",
+    "đúng cho mọi hệ mệnh giá"
+   ],
+   [
+    "mệnh giá 1 3 4",
+    "đổi 6 đồng",
+    "tham lam ra 3 đồng",
+    "đáp án đúng là 2 đồng",
+    "hệ tiền không chuẩn",
+    "ví dụ làm sai tham lam"
+   ],
+   [
+    "tiền việt nam",
+    "đồng xu mỹ",
+    "hệ mệnh giá chuẩn thì tham lam đúng",
+    "mỗi mệnh giá gấp mấy lần mệnh giá nhỏ hơn",
+    "mệnh giá là bội của nhau"
+   ],
+   [
+    "chạy nhanh hơn",
+    "độ phức tạp thấp hơn",
+    "cần chứng minh tính đúng",
+    "cài đặt đơn giản",
+    "tốn ít bộ nhớ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các bài tham lam kinh điển đúng: chọn hoạt động (interval scheduling), mã Huffman, cây khung nhỏ nhất (Kruskal, Prim), cái túi phân số; ngược lại cái túi 0/1 không thể tham lam theo tỉ lệ giá trị trên khối lượng.",
+    "terms": [
+     "interval scheduling",
+     "mã huffman",
+     "kruskal",
+     "cái túi phân số",
+     "fractional knapsack",
+     "túi 0/1 không tham lam được"
+    ]
+   },
+   {
+    "text": "Cách chứng minh tham lam đúng thường dùng lập luận đổi chỗ (exchange argument) hoặc quy nạp rằng lời giải tham lam luôn nằm trong một lời giải tối ưu nào đó.",
+    "terms": [
+     "exchange argument",
+     "lập luận đổi chỗ",
+     "quy nạp",
+     "stays ahead",
+     "greedy stays ahead",
+     "chứng minh tính đúng của tham lam"
+    ]
+   },
+   {
+    "text": "Khi nghi ngờ, có thể viết thử lời giải tham lam rồi đối chiếu với quy hoạch động hoặc vét cạn trên dữ liệu nhỏ ngẫu nhiên để tìm phản ví dụ.",
+    "terms": [
+     "đối chiếu với vét cạn",
+     "stress test",
+     "dữ liệu nhỏ ngẫu nhiên",
+     "tìm phản ví dụ",
+     "so sánh với brute force"
+    ]
+   },
+   {
+    "text": "Có bài kết hợp cả hai: quy hoạch động để tính các trạng thái, trong khi tham lam dùng để sắp xếp hoặc loại bớt lựa chọn trước (ví dụ sắp xếp theo thời gian kết thúc rồi quy hoạch động trên lịch có trọng số).",
+    "terms": [
+     "lịch có trọng số",
+     "weighted interval scheduling",
+     "sắp xếp rồi quy hoạch động",
+     "kết hợp tham lam và quy hoạch động",
+     "sắp xếp theo thời gian kết thúc"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài đổi tiền có hai biến thể: số đồng xu ít nhất và số cách đổi. Trình bày công thức truy hồi của từng biến thể và lưu ý về thứ tự vòng lặp.",
+  "moreTerms": [
+   [
+    "số đồng xu tối thiểu",
+    "coin change minimum",
+    "lấy min của dp[x-c] cộng một",
+    "khởi tạo bằng giá trị lớn",
+    "không đổi được trả về -1",
+    "dp ban đầu là vô hạn"
+   ],
+   [
+    "tổng số cách",
+    "coin change 2",
+    "cộng dp[x-c] vào dp[x]",
+    "đếm phương án",
+    "dp[0] bằng 1",
+    "một cách đổi 0 đồng"
+   ],
+   [
+    "vòng for ngoài là mệnh giá",
+    "đếm tổ hợp",
+    "mỗi tổ hợp được đếm một lần",
+    "xét từng loại tiền lần lượt",
+    "thứ tự các đồng không quan trọng"
+   ],
+   [
+    "vòng for ngoài là số tiền",
+    "đếm cả thứ tự",
+    "một cộng hai khác hai cộng một",
+    "đếm hoán vị",
+    "đếm trùng lặp",
+    "giống bài leo cầu thang"
+   ],
+   [
+    "độ phức tạp thời gian o(s nhân k)",
+    "bộ nhớ một chiều",
+    "tích số tiền và số loại mệnh giá",
+    "chỉ cần mảng một chiều theo số tiền"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Hai biến thể cho thứ tự vòng lặp khác nhau chỉ ảnh hưởng ở bài đếm; với bài tìm số đồng ít nhất, thứ tự hai vòng lặp không làm thay đổi kết quả vì min không phụ thuộc thứ tự chọn.",
+    "terms": [
+     "min không phụ thuộc thứ tự",
+     "thứ tự vòng lặp không đổi kết quả",
+     "chỉ bài đếm cần chú ý",
+     "hoán đổi hai vòng for",
+     "bài tìm ít nhất"
+    ]
+   },
+   {
+    "text": "Mỗi mệnh giá có thể dùng không giới hạn (như cái túi không giới hạn), nên duyệt số tiền từ nhỏ đến lớn; nếu mỗi đồng chỉ dùng một lần thì thành bài 0/1 và phải duyệt ngược.",
+    "terms": [
+     "dùng không giới hạn số lần",
+     "duyệt xuôi cho unbounded",
+     "mỗi đồng một lần thì duyệt ngược",
+     "unbounded knapsack",
+     "bài 0/1"
+    ]
+   },
+   {
+    "text": "Cẩn thận khi trạng thái chưa đạt được: không cộng vào vô cực dẫn tới tràn số, và phải kiểm tra dp[x-c] hợp lệ trước khi dùng; kết quả cuối vẫn là vô cực thì trả về không thể đổi.",
+    "terms": [
+     "tránh tràn số với vô cực",
+     "kiểm tra dp[x-c] hợp lệ",
+     "kết quả vô cực thì trả về -1",
+     "trạng thái chưa đạt",
+     "không thể đổi được"
+    ]
+   },
+   {
+    "text": "Có thể giải bằng BFS trên số tiền còn lại cho bài số đồng ít nhất (mỗi bước trừ một mệnh giá), cho cùng độ phức tạp nhưng dễ hiểu theo hướng tìm đường đi ngắn nhất.",
+    "terms": [
+     "bfs",
+     "đường đi ngắn nhất",
+     "tìm kiếm theo chiều rộng",
+     "trừ một mệnh giá mỗi bước",
+     "mô hình hóa thành đồ thị"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài cái túi 0/1 (0/1 knapsack): trạng thái, công thức truy hồi, cách tối ưu về bộ nhớ một chiều, và vì sao độ phức tạp gọi là giả đa thức?",
+  "moreTerms": [
+   [
+    "giá trị lớn nhất với i vật đầu",
+    "xét i vật đầu tiên",
+    "dung lượng còn lại là w",
+    "bảng hai chiều vật và sức chứa",
+    "dp theo vật và trọng lượng"
+   ],
+   [
+    "không lấy vật i",
+    "lấy vật i thì trừ trọng lượng",
+    "cộng giá trị vật i",
+    "so sánh hai trường hợp",
+    "lấy max của hai nhánh",
+    "mỗi vật hai lựa chọn"
+   ],
+   [
+    "mảng dp một chiều",
+    "duyệt w từ lớn đến nhỏ",
+    "ghi đè mảng cũ",
+    "giảm từ w về trọng lượng vật",
+    "nén một hàng",
+    "rolling array"
+   ],
+   [
+    "duyệt tăng dần thì lấy nhiều lần",
+    "thành bài túi không giới hạn",
+    "vật được dùng lặp lại",
+    "dùng một vật nhiều lần",
+    "đảo chiều vòng lặp"
+   ],
+   [
+    "thời gian tỉ lệ với giá trị w",
+    "không đa thức theo kích thước đầu vào",
+    "số bit của w",
+    "np khó",
+    "np đầy đủ",
+    "pseudo polynomial time"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu W rất lớn nhưng giá trị các vật nhỏ, có thể đổi vai trò: trạng thái dp[v] là khối lượng nhỏ nhất để đạt tổng giá trị v, rồi chọn v lớn nhất mà khối lượng không vượt sức chứa.",
+    "terms": [
+     "đổi vai trò giá trị và khối lượng",
+     "dp theo giá trị",
+     "khối lượng nhỏ nhất để đạt giá trị v",
+     "w rất lớn",
+     "giá trị nhỏ"
+    ]
+   },
+   {
+    "text": "Có thể truy vết các vật được chọn bằng cách giữ bảng hai chiều và đi ngược từ dp[n][W]; nếu dp[i][w] khác dp[i-1][w] thì vật i được lấy.",
+    "terms": [
+     "truy vết vật được chọn",
+     "đi ngược từ dp[n][w]",
+     "xác định vật nào được lấy",
+     "giữ bảng hai chiều",
+     "dựng lại tập vật"
+    ]
+   },
+   {
+    "text": "Các biến thể thường gặp: túi không giới hạn, túi bị chặn (mỗi vật có số lượng giới hạn, tối ưu bằng nhị phân hóa hoặc hàng đợi đơn điệu), chia tập thành hai phần tổng bằng nhau (subset sum), túi nhiều chiều.",
+    "terms": [
+     "bounded knapsack",
+     "nhị phân hóa số lượng",
+     "subset sum",
+     "chia hai tập bằng nhau",
+     "túi nhiều chiều",
+     "partition equal subset sum"
+    ]
+   },
+   {
+    "text": "Có thể dùng bitset để tăng tốc bài subset sum (đúng sai), chia cho 64 hằng số; hoặc meet-in-the-middle khi số vật nhỏ nhưng khối lượng rất lớn.",
+    "terms": [
+     "bitset",
+     "meet in the middle",
+     "gặp nhau ở giữa",
+     "tăng tốc subset sum",
+     "số vật nhỏ khối lượng lớn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trình bày bài dãy con chung dài nhất (LCS) của hai chuỗi: trạng thái, công thức, độ phức tạp, cách truy vết ra chuỗi và tối ưu bộ nhớ.",
+  "moreTerms": [
+   [
+    "độ dài lcs của hai tiền tố",
+    "xét i ký tự đầu của chuỗi thứ nhất",
+    "dp hai chiều theo vị trí hai chuỗi",
+    "longest common subsequence",
+    "bảng n nhân m"
+   ],
+   [
+    "hai ký tự cuối trùng nhau",
+    "ghép cặp thì cộng một",
+    "lấy đường chéo cộng một",
+    "s[i] bằng t[j]",
+    "đi theo đường chéo"
+   ],
+   [
+    "hai ký tự khác nhau thì bỏ một bên",
+    "lấy max của ô trên và ô trái",
+    "loại ký tự cuối của một chuỗi",
+    "không ghép cặp",
+    "max của hai hướng"
+   ],
+   [
+    "độ phức tạp tích độ dài hai chuỗi",
+    "dùng hai mảng một chiều",
+    "giữ hai hàng liên tiếp",
+    "bộ nhớ theo chuỗi ngắn hơn",
+    "mảng cuộn"
+   ],
+   [
+    "lần ngược từ ô cuối",
+    "đi ngược theo bảng dp",
+    "khôi phục lcs",
+    "ghi lại hướng đi",
+    "mảng lưu hướng",
+    "thuật toán hirschberg"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cần phân biệt dãy con (subsequence, không cần liên tiếp) với xâu con (substring, liên tiếp): với xâu con chung dài nhất công thức đổi thành dp[i][j] = 0 khi ký tự khác nhau và đáp án là giá trị lớn nhất của cả bảng.",
+    "terms": [
+     "subsequence và substring",
+     "xâu con chung dài nhất",
+     "longest common substring",
+     "liên tiếp hay không",
+     "đáp án là max của cả bảng",
+     "ký tự khác nhau thì về 0"
+    ]
+   },
+   {
+    "text": "LCS là nền tảng của nhiều bài khác: edit distance, diff giữa hai tệp (công cụ diff và git), so sánh DNA, và bài đáp án dãy con tăng dài nhất có thể quy về LCS với bản sắp xếp.",
+    "terms": [
+     "công cụ diff",
+     "diff hai tệp",
+     "so sánh dna",
+     "git diff",
+     "so khớp chuỗi",
+     "nền tảng của edit distance"
+    ]
+   },
+   {
+    "text": "Khi cần hạ bộ nhớ nhưng vẫn truy vết, dùng thuật toán Hirschberg chia để trị với O(n + m) bộ nhớ và vẫn O(n * m) thời gian.",
+    "terms": [
+     "hirschberg",
+     "chia để trị truy vết",
+     "bộ nhớ tuyến tính",
+     "hirschberg tiết kiệm bộ nhớ",
+     "truy vết với ít bộ nhớ"
+    ]
+   },
+   {
+    "text": "Các trường hợp biên: một trong hai chuỗi rỗng thì LCS bằng 0; hàng và cột 0 được khởi tạo bằng 0; chú ý lệch chỉ số khi bảng có thêm một hàng và một cột phụ.",
+    "terms": [
+     "chuỗi rỗng thì bằng 0",
+     "hàng và cột đầu bằng 0",
+     "lệch chỉ số",
+     "bảng thêm hàng cột phụ",
+     "chỉ số bắt đầu từ 1"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Dãy con tăng dài nhất (LIS): so sánh lời giải O(n^2) và O(n log n). Giải thích ý tưởng mảng tails, xử lý tăng ngặt và không giảm, và hạn chế khi cần dựng lại dãy.",
+  "moreTerms": [
+   [
+    "độ dài lis kết thúc tại vị trí i",
+    "xét mọi j nhỏ hơn i",
+    "hai vòng for lồng nhau",
+    "longest increasing subsequence",
+    "dp theo vị trí kết thúc",
+    "bình phương theo n"
+   ],
+   [
+    "mảng giữ đuôi nhỏ nhất",
+    "đuôi nhỏ nhất theo độ dài",
+    "kỹ thuật patience sorting",
+    "tails[k] giữ giá trị cuối nhỏ nhất",
+    "tối ưu bằng mảng đuôi"
+   ],
+   [
+    "tìm vị trí bằng nhị phân",
+    "ghi đè phần tử đầu tiên lớn hơn",
+    "nếu lớn hơn tất cả thì nối thêm",
+    "kích thước mảng là đáp án",
+    "bisect",
+    "mỗi phần tử một lần nhị phân"
+   ],
+   [
+    "dãy tăng chặt dùng lower bound",
+    "dãy không giảm dùng upper bound",
+    "bisect left cho tăng nghiêm ngặt",
+    "bisect right cho không giảm",
+    "xử lý phần tử bằng nhau"
+   ],
+   [
+    "tails không phải dãy thật",
+    "lưu thêm mảng cha",
+    "lưu chỉ số của từng độ dài",
+    "truy ngược bằng mảng prev",
+    "khôi phục dãy con",
+    "mảng previous index"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể lưu thêm chỉ số của phần tử cuối ứng với mỗi độ dài và mảng trước (prev) khi cập nhật tails, rồi lần ngược từ chỉ số cuối cùng để dựng lại một dãy tăng dài nhất.",
+    "terms": [
+     "chỉ số phần tử cuối ứng với độ dài",
+     "mảng prev",
+     "lần ngược từ phần tử cuối",
+     "dựng một lis",
+     "lưu vị trí khi cập nhật tails"
+    ]
+   },
+   {
+    "text": "Có thể giải LIS bằng cây Fenwick (BIT) hoặc segment tree sau khi nén tọa độ, hữu ích khi cần biến thể như tổng lớn nhất của dãy con tăng hoặc đếm số dãy con tăng dài nhất.",
+    "terms": [
+     "fenwick",
+     "segment tree",
+     "nén tọa độ",
+     "tổng lớn nhất của dãy con tăng",
+     "đếm số lis",
+     "bit tree"
+    ]
+   },
+   {
+    "text": "Các biến thể phổ biến: đếm số dãy LIS, LIS trên mảng vòng, độ dài dãy con tăng liên tiếp (chỉ cần duyệt một lần), xếp phong bì (russian doll envelopes) bằng sắp xếp theo một chiều rồi LIS theo chiều còn lại.",
+    "terms": [
+     "russian doll envelopes",
+     "xếp phong bì",
+     "dãy con tăng liên tiếp",
+     "đếm số lis",
+     "sắp xếp một chiều rồi lis chiều kia"
+    ]
+   },
+   {
+    "text": "Theo định lý Dilworth, số dãy con không tăng ít nhất cần để phủ toàn bộ mảng bằng độ dài LIS tăng ngặt; đây là cách nhìn bổ sung, còn trong phỏng vấn chủ yếu cần nắm hai cách giải trên.",
+    "terms": [
+     "định lý dilworth",
+     "dãy giảm dài nhất",
+     "phủ mảng bằng dãy",
+     "dãy con không tăng",
+     "patience sorting"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài khoảng cách chỉnh sửa (edit distance) giữa hai chuỗi: định nghĩa trạng thái, ba thao tác, trường hợp biên, độ phức tạp và cách giảm bộ nhớ. Điều gì thay đổi nếu mỗi thao tác có chi phí khác nhau?",
+  "moreTerms": [
+   [
+    "levenshtein",
+    "số thao tác ít nhất",
+    "biến tiền tố s thành tiền tố t",
+    "khoảng cách levenshtein",
+    "dp hai chiều theo hai chuỗi",
+    "ít thao tác nhất để biến đổi"
+   ],
+   [
+    "thêm một ký tự",
+    "xóa một ký tự",
+    "thay một ký tự",
+    "ba lựa chọn tại mỗi ô",
+    "lấy min của ba hướng",
+    "ký tự giống nhau thì không tốn"
+   ],
+   [
+    "chuỗi rỗng biến thành chuỗi t",
+    "xóa toàn bộ s",
+    "thêm toàn bộ t",
+    "hàng đầu và cột đầu",
+    "khởi tạo biên",
+    "dp[i][0] bằng i"
+   ],
+   [
+    "độ phức tạp n nhân m",
+    "hai hàng liên tiếp",
+    "giữ một hàng trước",
+    "bộ nhớ theo chuỗi ngắn",
+    "mảng cuộn"
+   ],
+   [
+    "trọng số cho từng thao tác",
+    "chi phí thêm xóa thay khác nhau",
+    "thay số 1 bằng chi phí",
+    "damerau levenshtein",
+    "edit distance có trọng số",
+    "công thức giữ nguyên"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể truy vết dãy thao tác thực tế bằng cách đi ngược từ dp[n][m], chọn ô trước đã dẫn tới giá trị hiện tại để biết cần chèn, xóa hay thay ký tự nào.",
+    "terms": [
+     "truy vết dãy thao tác",
+     "đi ngược từ dp[n][m]",
+     "biết cần chèn xóa hay thay",
+     "ghi lại thao tác",
+     "dựng lại các bước biến đổi"
+    ]
+   },
+   {
+    "text": "Ứng dụng thực tế: sửa lỗi chính tả, gợi ý từ gần giống, tìm kiếm mờ (fuzzy search), so khớp DNA, và nhận biết đạo văn.",
+    "terms": [
+     "sửa lỗi chính tả",
+     "gợi ý từ gần giống",
+     "fuzzy search",
+     "tìm kiếm mờ",
+     "autocorrect",
+     "so khớp dna"
+    ]
+   },
+   {
+    "text": "Khi chỉ cần biết khoảng cách không vượt quá một ngưỡng nhỏ k, có thể chỉ tính dải chéo rộng 2k+1 để giảm thời gian còn O(n * k).",
+    "terms": [
+     "dải chéo",
+     "ngưỡng k",
+     "giới hạn khoảng cách",
+     "tính trong băng",
+     "banded",
+     "o(n nhân k)"
+    ]
+   },
+   {
+    "text": "Edit distance là một metric (đối xứng, bất đẳng thức tam giác) nên có thể dùng để gom nhóm, và các biến thể như Damerau-Levenshtein tính thêm thao tác hoán đổi hai ký tự kề nhau.",
+    "terms": [
+     "damerau levenshtein",
+     "hoán đổi hai ký tự kề nhau",
+     "transposition",
+     "tính đối xứng",
+     "bất đẳng thức tam giác",
+     "metric"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Quy hoạch động bitmask là gì? Lấy ví dụ bài người giao hàng (TSP): trạng thái, chuyển trạng thái, độ phức tạp và giới hạn n.",
+  "moreTerms": [
+   [
+    "biểu diễn tập hợp bằng số nguyên",
+    "mỗi bit là một phần tử",
+    "tập hợp nhỏ dưới dạng bit",
+    "bit 1 nghĩa là đã chọn",
+    "dùng số để lưu tập con",
+    "bitmask dp"
+   ],
+   [
+    "traveling salesman",
+    "người bán hàng",
+    "đã đi qua tập thành phố mask",
+    "đứng ở thành phố i",
+    "chi phí đi qua tập mask kết thúc tại i",
+    "held karp"
+   ],
+   [
+    "chọn thành phố tiếp theo chưa thăm",
+    "kiểm tra bit j của mask",
+    "bật bit j",
+    "dùng phép or và dịch bit",
+    "cập nhật min với chi phí đường đi"
+   ],
+   [
+    "hai mũ n nhân n bình phương",
+    "tốt hơn giai thừa",
+    "so với n giai thừa",
+    "độ phức tạp hàm mũ nhưng nhỏ hơn",
+    "vét cạn hoán vị"
+   ],
+   [
+    "n nhỏ cỡ 15 đến 20",
+    "không dùng được khi n lớn",
+    "kết quả là min trên mọi thành phố cuối cộng cạnh về đầu",
+    "khép kín chu trình",
+    "hamilton"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các thao tác bit cơ bản cần biết: kiểm tra bit (mask >> j) & 1, bật bit mask | (1 << j), tắt bit mask & ~(1 << j), duyệt mọi tập con của một mask bằng sub = (sub - 1) & mask.",
+    "terms": [
+     "kiểm tra bit j",
+     "bật bit",
+     "tắt bit",
+     "duyệt tập con của mask",
+     "sub trừ 1 and mask",
+     "thao tác bit"
+    ]
+   },
+   {
+    "text": "Ngoài TSP, bitmask DP dùng cho gán việc cho người (assignment), phủ tập, chia nhóm, bài đếm số cách xếp domino hay tô màu theo cột với trạng thái là các bit của cột trước (broken profile).",
+    "terms": [
+     "gán việc cho người",
+     "assignment problem",
+     "phủ tập hợp",
+     "broken profile",
+     "xếp domino",
+     "tô màu lưới"
+    ]
+   },
+   {
+    "text": "Bộ nhớ O(2^n * n) có thể trở thành điểm nghẽn trước thời gian; có thể giảm bằng cách chỉ lưu các mask có ý nghĩa hoặc dùng kiểu dữ liệu nhỏ, và TSP lớn hơn phải dùng heuristic hay xấp xỉ.",
+    "terms": [
+     "bộ nhớ là điểm nghẽn",
+     "heuristic cho tsp",
+     "thuật toán xấp xỉ",
+     "nearest neighbor",
+     "tsp lớn hơn 20",
+     "branch and bound"
+    ]
+   },
+   {
+    "text": "TSP là bài NP-khó nên chưa có thuật toán đa thức; thuật toán Held-Karp O(2^n * n^2) là thuật toán chính xác tốt nhất thông dụng, rõ ràng tốt hơn O(n!).",
+    "terms": [
+     "np khó",
+     "held karp",
+     "chưa có thuật toán đa thức",
+     "thuật toán chính xác",
+     "np hard"
+    ]
+   }
+  ]
+ }
+]

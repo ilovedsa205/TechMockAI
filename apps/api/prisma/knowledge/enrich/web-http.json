@@ -1,0 +1,1448 @@
+[
+ {
+  "question": "Các phương thức HTTP GET, POST, PUT, PATCH, DELETE dùng để làm gì? Thế nào là an toàn (safe) và idempotent?",
+  "moreTerms": [
+   [
+    "get lấy dữ liệu",
+    "post gửi dữ liệu lên",
+    "post tạo bản ghi",
+    "đọc tài nguyên",
+    "get không có body",
+    "post thực hiện hành động"
+   ],
+   [
+    "put ghi đè toàn bộ",
+    "patch cập nhật một phần",
+    "delete xóa tài nguyên",
+    "cập nhật toàn phần",
+    "cập nhật từng phần",
+    "update replace",
+    "partial update"
+   ],
+   [
+    "head options",
+    "không có tác dụng phụ",
+    "chỉ đọc",
+    "read only",
+    "không sửa dữ liệu",
+    "an toàn để gọi",
+    "không gây thay đổi trên server"
+   ],
+   [
+    "gọi nhiều lần kết quả như một lần",
+    "lặp lại không đổi",
+    "gọi lại an toàn",
+    "post không idempotent",
+    "put idempotent",
+    "delete idempotent",
+    "idempotence",
+    "gọi lặp không thêm tác dụng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phương thức idempotent không đồng nghĩa với an toàn: DELETE và PUT idempotent nhưng làm thay đổi dữ liệu; còn PATCH không bảo đảm idempotent (ví dụ tăng giá trị thêm 1).",
+    "terms": [
+     "delete idempotent nhưng không an toàn",
+     "patch không idempotent",
+     "idempotent không phải safe",
+     "tăng giá trị thêm 1",
+     "khác nhau giữa safe và idempotent"
+    ]
+   },
+   {
+    "text": "Phương thức GET có thể được cache và đánh dấu trang (bookmark), nên không dùng GET để thay đổi dữ liệu vì crawler hoặc prefetch có thể vô tình kích hoạt.",
+    "terms": [
+     "get có thể cache",
+     "không dùng get để thay đổi",
+     "crawler",
+     "prefetch",
+     "bookmark",
+     "vô tình kích hoạt"
+    ]
+   },
+   {
+    "text": "Không đưa thông tin nhạy cảm vào query string của GET vì URL bị lưu trong lịch sử, log và header Referer; dữ liệu nhạy cảm nên gửi trong body của POST.",
+    "terms": [
+     "query string",
+     "thông tin nhạy cảm trên url",
+     "lịch sử trình duyệt",
+     "log máy chủ",
+     "referer",
+     "body của post"
+    ]
+   },
+   {
+    "text": "Mã trạng thái nên khớp với thao tác: POST tạo mới trả 201 Created kèm header Location, DELETE thành công thường trả 204.",
+    "terms": [
+     "201 created",
+     "header location",
+     "204",
+     "trả mã đúng",
+     "post tạo mới trả 201"
+    ]
+   },
+   {
+    "text": "Các phương thức khác: HEAD lấy header không lấy body, OPTIONS hỏi các phương thức được hỗ trợ (dùng trong CORS preflight).",
+    "terms": [
+     "head",
+     "options",
+     "không lấy body",
+     "cors preflight",
+     "hỏi phương thức hỗ trợ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Các nhóm mã trạng thái HTTP 2xx, 3xx, 4xx, 5xx nghĩa là gì? Nêu vài mã thường gặp.",
+  "moreTerms": [
+   [
+    "200 ok",
+    "201 created",
+    "204 no content",
+    "mã thành công",
+    "thao tác thành công",
+    "trả về thành công",
+    "202 accepted"
+   ],
+   [
+    "301 moved permanently",
+    "302 found",
+    "304 not modified",
+    "307 308",
+    "chuyển hướng vĩnh viễn",
+    "chuyển hướng tạm thời",
+    "header location",
+    "chuyển sang url khác"
+   ],
+   [
+    "400 bad request",
+    "401 unauthorized",
+    "403 forbidden",
+    "404 not found",
+    "409 conflict",
+    "422 unprocessable",
+    "429",
+    "lỗi do yêu cầu của client"
+   ],
+   [
+    "500 internal server error",
+    "502 bad gateway",
+    "503 service unavailable",
+    "504 gateway timeout",
+    "lỗi do máy chủ",
+    "server gặp sự cố",
+    "lỗi phía server"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phân biệt 401 và 403: 401 là chưa xác thực hoặc thông tin xác thực không hợp lệ, 403 là đã xác thực nhưng không đủ quyền truy cập.",
+    "terms": [
+     "401 chưa đăng nhập",
+     "403 đã đăng nhập nhưng không đủ quyền",
+     "phân biệt 401 và 403",
+     "không đủ quyền",
+     "thiếu thông tin xác thực"
+    ]
+   },
+   {
+    "text": "Mã 1xx là thông tin tạm (ví dụ 100 Continue, 101 Switching Protocols khi nâng cấp lên WebSocket).",
+    "terms": [
+     "1xx",
+     "100 continue",
+     "101 switching protocols",
+     "nâng cấp websocket",
+     "thông tin tạm"
+    ]
+   },
+   {
+    "text": "Mã 409 Conflict dùng khi xung đột trạng thái (trùng dữ liệu), 422 khi dữ liệu hợp lệ cú pháp nhưng sai nghiệp vụ, 429 khi vượt giới hạn tốc độ.",
+    "terms": [
+     "409 conflict",
+     "422",
+     "429 too many requests",
+     "xung đột trạng thái",
+     "sai nghiệp vụ",
+     "vượt giới hạn tốc độ"
+    ]
+   },
+   {
+    "text": "Không nên trả 200 kèm lỗi trong body; client, proxy và công cụ giám sát dựa vào mã trạng thái để nhận biết thành công hay lỗi.",
+    "terms": [
+     "200 kèm lỗi",
+     "lỗi trong body",
+     "giám sát",
+     "mã trạng thái đúng ngữ nghĩa",
+     "proxy dựa vào mã"
+    ]
+   },
+   {
+    "text": "301 và 308 là vĩnh viễn (trình duyệt và công cụ tìm kiếm ghi nhớ), 302 và 307 là tạm thời; 307 và 308 giữ nguyên phương thức còn 301 và 302 có thể đổi POST thành GET.",
+    "terms": [
+     "301 vĩnh viễn",
+     "307",
+     "308",
+     "giữ nguyên phương thức",
+     "post thành get",
+     "seo redirect"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "REST là gì? Các nguyên tắc chính của một REST API?",
+  "moreTerms": [
+   [
+    "representational state transfer",
+    "kiến trúc api theo tài nguyên",
+    "uri danh từ số nhiều",
+    "/users/42",
+    "mỗi thứ là một resource",
+    "đường dẫn danh từ",
+    "định danh tài nguyên"
+   ],
+   [
+    "get post put delete",
+    "động từ http",
+    "không đặt động từ trong url",
+    "ánh xạ crud",
+    "http verb",
+    "phương thức thể hiện hành động"
+   ],
+   [
+    "không lưu session trên server",
+    "server không nhớ client",
+    "mỗi request tự đủ thông tin",
+    "gửi token trong mỗi request",
+    "dễ scale ngang",
+    "không phụ thuộc trạng thái phiên"
+   ],
+   [
+    "định dạng json",
+    "trả về json",
+    "content type application/json",
+    "mã http đúng",
+    "representation",
+    "xml hoặc json",
+    "đàm phán nội dung"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các ràng buộc khác của REST: kiến trúc client-server, cache được, giao diện thống nhất (uniform interface), hệ thống phân lớp, và HATEOAS (mã theo yêu cầu là tùy chọn).",
+    "terms": [
+     "client-server",
+     "uniform interface",
+     "giao diện thống nhất",
+     "hateoas",
+     "hệ thống phân lớp",
+     "cacheable"
+    ]
+   },
+   {
+    "text": "Quy ước đặt URL: dùng danh từ số nhiều (/orders), quan hệ lồng nhau (/users/42/orders), tham số lọc và sắp xếp trong query string (?status=paid&sort=-created).",
+    "terms": [
+     "danh từ số nhiều",
+     "quan hệ lồng nhau",
+     "lọc sắp xếp query",
+     "đặt tên url",
+     "/users/42/orders"
+    ]
+   },
+   {
+    "text": "Cần phiên bản hóa API (/v1/..., header Accept) để thay đổi không làm hỏng client cũ.",
+    "terms": [
+     "phiên bản hóa",
+     "versioning",
+     "/v1",
+     "header accept",
+     "không phá client cũ",
+     "version api"
+    ]
+   },
+   {
+    "text": "REST thực tế thường không tuân thủ hoàn toàn (HATEOAS ít được dùng); các lựa chọn khác như GraphQL hoặc gRPC phù hợp khi cần truy vấn linh hoạt hoặc giao tiếp nội bộ hiệu năng cao.",
+    "terms": [
+     "graphql",
+     "grpc",
+     "restful thực dụng",
+     "truy vấn linh hoạt",
+     "over-fetching",
+     "under-fetching"
+    ]
+   },
+   {
+    "text": "Nên có tài liệu API (OpenAPI/Swagger), định dạng lỗi thống nhất và phân trang, lọc, sắp xếp cho danh sách lớn.",
+    "terms": [
+     "openapi",
+     "swagger",
+     "tài liệu api",
+     "định dạng lỗi thống nhất",
+     "problem details",
+     "phân trang"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cookie, sessionStorage và localStorage khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "cookie gửi theo request",
+    "tự động gửi lên server",
+    "giới hạn 4kb",
+    "có expires max-age",
+    "set-cookie",
+    "cookie nhỏ",
+    "phía server đặt cookie"
+   ],
+   [
+    "localstorage không hết hạn",
+    "lưu vĩnh viễn trên máy",
+    "dung lượng 5mb",
+    "dữ liệu còn sau khi đóng trình duyệt",
+    "cùng origin",
+    "chỉ lưu chuỗi",
+    "không gửi theo request"
+   ],
+   [
+    "sessionstorage theo tab",
+    "mất khi đóng tab",
+    "dữ liệu theo phiên tab",
+    "mỗi tab riêng",
+    "không chia sẻ giữa các tab",
+    "tồn tại trong tab"
+   ],
+   [
+    "cookie http only",
+    "chống đánh cắp token",
+    "secure samesite",
+    "dễ bị xss đánh cắp",
+    "không lưu token nhạy cảm trong localstorage",
+    "javascript đọc được localstorage",
+    "cookie flag"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cookie có thuộc tính Domain, Path, Expires hoặc Max-Age; cookie không có thời hạn là cookie phiên và bị xóa khi đóng trình duyệt.",
+    "terms": [
+     "domain path",
+     "expires",
+     "max-age",
+     "cookie phiên",
+     "session cookie",
+     "thời hạn cookie"
+    ]
+   },
+   {
+    "text": "Cookie gắn với tên miền nên gửi kèm mọi request tới miền đó (kể cả ảnh, API) và có thể làm tăng kích thước request; localStorage và sessionStorage không tự gửi.",
+    "terms": [
+     "gửi kèm mọi request",
+     "tăng kích thước request",
+     "tăng băng thông",
+     "chỉ phía client",
+     "không tự gửi"
+    ]
+   },
+   {
+    "text": "SameSite (Strict, Lax, None) kiểm soát việc gửi cookie trong yêu cầu từ trang khác, giúp giảm CSRF; SameSite=None bắt buộc kèm Secure.",
+    "terms": [
+     "samesite strict",
+     "samesite lax",
+     "samesite none",
+     "secure",
+     "giảm csrf",
+     "cross-site"
+    ]
+   },
+   {
+    "text": "localStorage và sessionStorage là API đồng bộ nên ghi dữ liệu lớn có thể chặn luồng chính; dữ liệu lớn hoặc cấu trúc phức tạp nên dùng IndexedDB.",
+    "terms": [
+     "api đồng bộ",
+     "chặn luồng chính",
+     "indexeddb",
+     "dữ liệu lớn",
+     "dữ liệu có cấu trúc"
+    ]
+   },
+   {
+    "text": "Cookie dùng khi server cần đọc giá trị (phiên đăng nhập), còn Web Storage dùng cho thiết lập giao diện hoặc dữ liệu tạm thuần phía client; không lưu thông tin nhạy cảm không mã hóa ở cả hai.",
+    "terms": [
+     "phiên đăng nhập",
+     "thiết lập giao diện",
+     "dữ liệu tạm",
+     "khi nào dùng cookie",
+     "không lưu thông tin nhạy cảm"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "HTTPS khác HTTP ở điểm nào và vì sao cần?",
+  "moreTerms": [
+   [
+    "http over tls",
+    "http bảo mật",
+    "http secure",
+    "giao thức tls trên http",
+    "tls handshake",
+    "mã hóa đầu cuối giữa client và server",
+    "cổng 443"
+   ],
+   [
+    "bị bắt gói tin",
+    "sniffing",
+    "wifi công cộng",
+    "kẻ tấn công xen giữa",
+    "bị sửa nội dung",
+    "toàn vẹn dữ liệu",
+    "không đọc được nội dung"
+   ],
+   [
+    "chứng chỉ ssl",
+    "ca tin cậy",
+    "certificate authority",
+    "xác minh tên miền",
+    "giả mạo máy chủ",
+    "chuỗi chứng chỉ",
+    "chứng thực server"
+   ],
+   [
+    "ổ khóa trên trình duyệt",
+    "cảnh báo không an toàn",
+    "thông tin đăng nhập",
+    "thẻ thanh toán",
+    "bắt buộc cho pwa",
+    "yêu cầu của seo",
+    "hsts"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Quy trình bắt tay TLS: client và server thỏa thuận phiên bản và bộ mã hóa, server gửi chứng chỉ, hai bên trao đổi khóa để tạo khóa phiên đối xứng rồi mã hóa dữ liệu bằng khóa này.",
+    "terms": [
+     "bắt tay tls",
+     "khóa phiên",
+     "mã hóa đối xứng",
+     "mã hóa bất đối xứng",
+     "trao đổi khóa",
+     "cipher suite",
+     "diffie-hellman"
+    ]
+   },
+   {
+    "text": "HSTS (Strict-Transport-Security) buộc trình duyệt luôn dùng HTTPS cho tên miền, chống tấn công hạ cấp xuống HTTP.",
+    "terms": [
+     "hsts",
+     "strict-transport-security",
+     "luôn dùng https",
+     "tấn công hạ cấp",
+     "downgrade",
+     "chuyển hướng http sang https"
+    ]
+   },
+   {
+    "text": "HTTPS không bảo vệ mọi thứ: nó không chống XSS, SQL injection hay lộ dữ liệu ở server, và chỉ mã hóa trên đường truyền (không che tên miền ở DNS và SNI nếu không dùng thêm biện pháp).",
+    "terms": [
+     "không chống xss",
+     "chỉ mã hóa đường truyền",
+     "không thay thế bảo mật ứng dụng",
+     "sni",
+     "dns không mã hóa"
+    ]
+   },
+   {
+    "text": "Nhiều tính năng web hiện đại như Service Worker, geolocation, camera yêu cầu ngữ cảnh an toàn (HTTPS), và HTTP/2, HTTP/3 trình duyệt chỉ hỗ trợ qua TLS.",
+    "terms": [
+     "service worker",
+     "geolocation",
+     "ngữ cảnh an toàn",
+     "secure context",
+     "http/2 qua tls",
+     "tính năng web hiện đại"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân biệt xác thực (authentication) và phân quyền (authorization). Session và JWT khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "authn",
+    "authz",
+    "đăng nhập là xác thực",
+    "kiểm tra danh tính",
+    "kiểm tra quyền truy cập",
+    "rbac",
+    "vai trò admin user",
+    "xác minh bạn là ai"
+   ],
+   [
+    "session id trong cookie",
+    "lưu session ở server",
+    "redis session",
+    "thu hồi ngay lập tức",
+    "server nhớ phiên",
+    "stateful",
+    "đăng xuất xóa session"
+   ],
+   [
+    "json web token",
+    "token ký",
+    "header payload signature",
+    "stateless token",
+    "verify bằng khóa bí mật",
+    "không cần truy vấn db",
+    "scale ngang dễ",
+    "access token"
+   ],
+   [
+    "jwt khó hủy",
+    "thời hạn ngắn",
+    "access token ngắn hạn",
+    "refresh token dài hạn",
+    "xoay vòng refresh token",
+    "blacklist token",
+    "payload không mã hóa",
+    "chỉ base64"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "JWT gồm ba phần header, payload, signature mã hóa base64url; payload chỉ được mã hóa kiểu base64 (ai cũng đọc được), chữ ký chỉ đảm bảo không bị sửa đổi.",
+    "terms": [
+     "header payload signature",
+     "base64url",
+     "ai cũng đọc được",
+     "chữ ký chống sửa đổi",
+     "không mã hóa payload",
+     "hs256 rs256"
+    ]
+   },
+   {
+    "text": "Nơi lưu JWT phía client: cookie HttpOnly (an toàn hơn trước XSS nhưng cần chống CSRF) hoặc localStorage (dễ bị XSS đánh cắp); không có lựa chọn hoàn hảo.",
+    "terms": [
+     "cookie httponly",
+     "localstorage",
+     "đánh cắp token",
+     "chống csrf",
+     "nơi lưu token",
+     "xss"
+    ]
+   },
+   {
+    "text": "OAuth 2.0 là giao thức ủy quyền (cấp quyền truy cập hạn chế cho ứng dụng bên thứ ba), OpenID Connect xây trên OAuth để xác thực đăng nhập; không nhầm OAuth với xác thực thuần.",
+    "terms": [
+     "oauth 2.0",
+     "openid connect",
+     "oidc",
+     "ủy quyền bên thứ ba",
+     "đăng nhập google",
+     "sso"
+    ]
+   },
+   {
+    "text": "Phân quyền phải được kiểm tra ở phía server cho từng yêu cầu (RBAC, ABAC, kiểm tra quyền sở hữu tài nguyên) chứ không chỉ ẩn nút ở giao diện.",
+    "terms": [
+     "kiểm tra ở server",
+     "rbac",
+     "abac",
+     "quyền sở hữu tài nguyên",
+     "ẩn nút ở giao diện",
+     "idor",
+     "broken access control"
+    ]
+   },
+   {
+    "text": "Session phù hợp ứng dụng web truyền thống một miền, JWT tiện cho kiến trúc nhiều dịch vụ hoặc API cho mobile; có thể kết hợp (session server-side cho refresh token).",
+    "terms": [
+     "ứng dụng truyền thống",
+     "nhiều dịch vụ",
+     "mobile api",
+     "microservices",
+     "kết hợp session và jwt",
+     "single sign on"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "CORS là gì? Vì sao trình duyệt chặn và cách cấu hình đúng?",
+  "moreTerms": [
+   [
+    "chính sách cùng nguồn",
+    "khác origin",
+    "origin gồm scheme host port",
+    "khác cổng cũng là khác origin",
+    "trình duyệt chặn đọc phản hồi",
+    "same origin policy",
+    "khác subdomain"
+   ],
+   [
+    "access control allow origin",
+    "server cho phép origin",
+    "cấu hình header cors",
+    "allow methods allow headers",
+    "cho phép trang khác gọi api",
+    "thư viện cors",
+    "middleware cors"
+   ],
+   [
+    "yêu cầu preflight",
+    "gửi options trước",
+    "kiểm tra trước khi gửi request thật",
+    "access-control-request-method",
+    "phương thức khác get post",
+    "header tùy biến",
+    "content-type application/json",
+    "preflight cache max-age"
+   ],
+   [
+    "access-control-allow-credentials",
+    "không dùng dấu sao với cookie",
+    "whitelist origin",
+    "origin cụ thể",
+    "chỉ origin tin cậy",
+    "cors không phải bảo mật server",
+    "gọi từ server không bị cors",
+    "curl vẫn gọi được"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "CORS do trình duyệt thực thi: máy chủ vẫn nhận và xử lý request, trình duyệt chỉ chặn JavaScript đọc phản hồi; công cụ như curl, Postman hoặc gọi từ server sang server không bị CORS.",
+    "terms": [
+     "trình duyệt thực thi",
+     "vẫn nhận request",
+     "chỉ chặn đọc phản hồi",
+     "postman",
+     "server sang server",
+     "curl"
+    ]
+   },
+   {
+    "text": "Lỗi CORS thường gặp khi phát triển: gọi từ localhost:3000 tới API localhost:8080; cách xử lý là cấu hình CORS đúng ở backend hoặc dùng proxy dev server, không phải tắt bảo mật trình duyệt.",
+    "terms": [
+     "localhost",
+     "proxy dev server",
+     "lỗi cors khi phát triển",
+     "vite proxy",
+     "không tắt bảo mật trình duyệt",
+     "cổng khác nhau"
+    ]
+   },
+   {
+    "text": "Phản hồi cần thêm Vary: Origin khi trả Access-Control-Allow-Origin động theo origin để cache không trả nhầm cho origin khác.",
+    "terms": [
+     "vary origin",
+     "header vary",
+     "trả động theo origin",
+     "cache trả nhầm",
+     "cdn cache cors"
+    ]
+   },
+   {
+    "text": "Yêu cầu đơn giản (GET, POST với content-type form) không cần preflight; JSON POST có header Authorization hoặc Content-Type application/json sẽ cần preflight.",
+    "terms": [
+     "yêu cầu đơn giản",
+     "simple request",
+     "không cần preflight",
+     "authorization header",
+     "content-type tùy biến"
+    ]
+   },
+   {
+    "text": "Muốn gửi cookie cross-origin cần cả hai phía: fetch với credentials include và server trả Access-Control-Allow-Credentials true kèm origin cụ thể.",
+    "terms": [
+     "credentials include",
+     "withcredentials",
+     "allow-credentials",
+     "gửi cookie cross-origin",
+     "origin cụ thể"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Caching HTTP hoạt động thế nào? Cache-Control và ETag dùng để làm gì?",
+  "moreTerms": [
+   [
+    "thời gian lưu cache",
+    "max age",
+    "no cache",
+    "no store",
+    "public private",
+    "s-maxage",
+    "immutable",
+    "chỉ thị cache"
+   ],
+   [
+    "so sánh phiên bản",
+    "if-none-match",
+    "mã băm nội dung",
+    "validator",
+    "hỏi lại server",
+    "last-modified",
+    "if-modified-since",
+    "điều kiện"
+   ],
+   [
+    "trả về 304",
+    "không gửi lại body",
+    "dùng bản trong cache",
+    "tiết kiệm tải",
+    "revalidation",
+    "xác thực lại",
+    "conditional request"
+   ],
+   [
+    "file có hash trong tên",
+    "tài nguyên tĩnh cache dài hạn",
+    "cache busting",
+    "cdn cache",
+    "không cache dữ liệu cá nhân",
+    "cache-control private",
+    "nội dung tĩnh"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "no-cache không có nghĩa là không cache: nó cho phép lưu nhưng bắt buộc phải xác thực lại với máy chủ trước khi dùng; no-store mới là không lưu gì cả.",
+    "terms": [
+     "no-cache không phải không cache",
+     "xác thực lại",
+     "no-store không lưu",
+     "khác nhau no-cache no-store",
+     "must-revalidate"
+    ]
+   },
+   {
+    "text": "Các tầng cache: cache trình duyệt (private), proxy hoặc CDN (shared); public cho phép cache chung, private chỉ cho trình duyệt người dùng, s-maxage đặt thời hạn riêng cho cache chung.",
+    "terms": [
+     "cache trình duyệt",
+     "cdn",
+     "proxy",
+     "shared cache",
+     "private cache",
+     "s-maxage"
+    ]
+   },
+   {
+    "text": "Chiến lược stale-while-revalidate cho phép trả bản cũ ngay trong khi cập nhật ngầm, cân bằng giữa tốc độ và độ mới.",
+    "terms": [
+     "stale-while-revalidate",
+     "trả bản cũ",
+     "cập nhật ngầm",
+     "độ mới",
+     "stale if error"
+    ]
+   },
+   {
+    "text": "Vô hiệu hóa cache (invalidation) là khó: dùng tên file có hash, phiên bản trong URL hoặc purge CDN; HTML thường để cache ngắn còn JS/CSS có hash cache lâu.",
+    "terms": [
+     "invalidation",
+     "purge cdn",
+     "vô hiệu hóa cache",
+     "phiên bản trong url",
+     "html cache ngắn",
+     "cache busting"
+    ]
+   },
+   {
+    "text": "Header Vary báo cache rằng phản hồi thay đổi theo header yêu cầu (Accept-Encoding, Accept-Language) để không phục vụ nhầm biến thể.",
+    "terms": [
+     "vary",
+     "accept-encoding",
+     "biến thể",
+     "accept-language",
+     "phục vụ nhầm"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao API cần idempotency? Cho ví dụ khi client thử lại thanh toán.",
+  "moreTerms": [
+   [
+    "mất kết nối giữa chừng",
+    "không nhận được phản hồi",
+    "client retry",
+    "timeout phía client",
+    "không rõ yêu cầu đã xử lý",
+    "thử gửi lại",
+    "double submit",
+    "nhấn nút hai lần"
+   ],
+   [
+    "thanh toán hai lần",
+    "tạo đơn trùng",
+    "trừ tiền trùng",
+    "post không idempotent",
+    "giao dịch bị lặp",
+    "charge twice",
+    "đơn hàng trùng"
+   ],
+   [
+    "header idempotency key",
+    "uuid do client sinh",
+    "lưu kết quả theo key",
+    "trả lại phản hồi cũ",
+    "stripe idempotency",
+    "khóa chống trùng",
+    "key có thời hạn",
+    "khử trùng yêu cầu"
+   ],
+   [
+    "put delete tự nhiên idempotent",
+    "unique constraint",
+    "khóa duy nhất",
+    "upsert",
+    "kiểm tra trạng thái trước khi xử lý",
+    "chặn trùng ở database",
+    "bảng lưu key đã xử lý"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Server phải lưu key cùng trạng thái xử lý (đang chạy, thành công, thất bại) và băm của yêu cầu; nếu cùng key mà nội dung khác thì từ chối vì dùng sai.",
+    "terms": [
+     "băm của yêu cầu",
+     "cùng key khác nội dung",
+     "trạng thái đang xử lý",
+     "từ chối key tái sử dụng",
+     "409 hoặc 422",
+     "lưu trạng thái xử lý"
+    ]
+   },
+   {
+    "text": "Cần xử lý đồng thời: hai yêu cầu cùng key đến cùng lúc phải được tuần tự hóa bằng khóa (lock hoặc insert key vào bảng với ràng buộc duy nhất) để chỉ một cái chạy.",
+    "terms": [
+     "đồng thời",
+     "race condition",
+     "lock",
+     "insert key unique",
+     "hai yêu cầu cùng lúc",
+     "tuần tự hóa"
+    ]
+   },
+   {
+    "text": "Retry nên kết hợp exponential backoff và jitter để tránh dồn tải, và chỉ retry với lỗi tạm thời (timeout, 5xx, 429), không retry lỗi 4xx do client.",
+    "terms": [
+     "exponential backoff",
+     "jitter",
+     "retry lỗi tạm thời",
+     "không retry 4xx",
+     "dồn tải",
+     "429"
+    ]
+   },
+   {
+    "text": "Cùng ý tưởng áp dụng cho xử lý bất đồng bộ: consumer của hàng đợi tin nhắn phải idempotent vì hệ thống chỉ đảm bảo giao ít nhất một lần (at-least-once).",
+    "terms": [
+     "hàng đợi tin nhắn",
+     "at-least-once",
+     "consumer idempotent",
+     "message id",
+     "kafka",
+     "rabbitmq",
+     "xử lý trùng tin nhắn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Điều gì xảy ra từ lúc gõ một URL vào trình duyệt đến khi trang hiển thị?",
+  "moreTerms": [
+   [
+    "dns lookup",
+    "tìm ip từ tên miền",
+    "dns resolver",
+    "cache dns",
+    "nameserver",
+    "root server",
+    "bản ghi a",
+    "tên miền thành ip"
+   ],
+   [
+    "bắt tay ba bước",
+    "syn syn-ack ack",
+    "tls handshake",
+    "thỏa thuận mã hóa",
+    "kết nối tcp port 443",
+    "quic cho http/3",
+    "thiết lập kết nối an toàn"
+   ],
+   [
+    "trình duyệt gửi get",
+    "máy chủ trả response",
+    "reverse proxy",
+    "load balancer",
+    "nginx",
+    "máy chủ ứng dụng",
+    "trả mã 200 và html",
+    "edge cdn"
+   ],
+   [
+    "parse html",
+    "dựng dom và cssom",
+    "render tree",
+    "layout paint",
+    "tải css js ảnh",
+    "thực thi javascript",
+    "hiển thị trang",
+    "critical rendering path"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Trước khi gọi mạng, trình duyệt kiểm tra cache của chính nó, bộ nhớ DNS cục bộ, tệp hosts và HSTS list (để chuyển http thành https).",
+    "terms": [
+     "cache trình duyệt",
+     "tệp hosts",
+     "hsts",
+     "cache dns cục bộ",
+     "kiểm tra cache trước"
+    ]
+   },
+   {
+    "text": "Nếu máy chủ trả chuyển hướng (301, 302) hoặc từ HTTP sang HTTPS, trình duyệt lặp lại quy trình cho URL mới.",
+    "terms": [
+     "chuyển hướng",
+     "301 302",
+     "http sang https",
+     "lặp lại quy trình",
+     "redirect"
+    ]
+   },
+   {
+    "text": "Trình duyệt phát hiện tài nguyên phụ (CSS, JS, ảnh, font) trong HTML và tải song song; CSS và JS đồng bộ có thể chặn render.",
+    "terms": [
+     "tài nguyên phụ",
+     "tải song song",
+     "chặn render",
+     "render-blocking",
+     "preload scanner"
+    ]
+   },
+   {
+    "text": "Trình duyệt cũng có thể dùng preconnect, dns-prefetch hoặc HTTP/2 và HTTP/3 để giảm độ trễ; kết nối keep-alive tái sử dụng cho nhiều request.",
+    "terms": [
+     "preconnect",
+     "dns-prefetch",
+     "keep-alive",
+     "tái sử dụng kết nối",
+     "http/2",
+     "giảm độ trễ"
+    ]
+   },
+   {
+    "text": "Sau khi tải xong, các sự kiện DOMContentLoaded và load được bắn; với SPA, JavaScript tiếp tục gọi API để lấy dữ liệu rồi mới dựng nội dung.",
+    "terms": [
+     "domcontentloaded",
+     "sự kiện load",
+     "spa",
+     "gọi api sau khi tải",
+     "hydrate",
+     "fcp lcp"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Các tấn công web phổ biến XSS, CSRF và SQL injection là gì? Cách phòng chống từng loại?",
+  "moreTerms": [
+   [
+    "chèn script độc",
+    "cross site scripting",
+    "script chạy trên trình duyệt nạn nhân",
+    "đánh cắp cookie",
+    "stored xss reflected xss",
+    "mã hóa đầu ra",
+    "csp header",
+    "không dùng innerhtml"
+   ],
+   [
+    "giả mạo yêu cầu",
+    "cross site request forgery",
+    "trình duyệt tự gửi cookie",
+    "form ẩn từ trang khác",
+    "csrf token",
+    "samesite cookie",
+    "double submit cookie",
+    "kiểm tra header origin"
+   ],
+   [
+    "chèn câu lệnh sql",
+    "or 1=1",
+    "orm",
+    "truy vấn có tham số",
+    "không nối chuỗi vào câu sql",
+    "stored procedure",
+    "bind parameter",
+    "prepared statements"
+   ],
+   [
+    "validate đầu vào",
+    "allowlist",
+    "kiểm tra phía server",
+    "không tin dữ liệu client",
+    "tài khoản db tối thiểu quyền",
+    "principle of least privilege",
+    "làm sạch input",
+    "owasp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có ba loại XSS: stored (mã độc lưu trong CSDL), reflected (mã độc phản chiếu qua tham số URL), DOM-based (xử lý ở phía client không qua server).",
+    "terms": [
+     "stored xss",
+     "reflected xss",
+     "dom-based xss",
+     "mã độc lưu trong cơ sở dữ liệu",
+     "ba loại xss"
+    ]
+   },
+   {
+    "text": "React và các framework hiện đại mặc định escape nội dung chèn vào, nhưng dangerouslySetInnerHTML, href javascript: hoặc chèn HTML từ người dùng vẫn tạo lỗ hổng.",
+    "terms": [
+     "dangerouslysetinnerhtml",
+     "escape mặc định",
+     "href javascript",
+     "framework tự escape"
+    ]
+   },
+   {
+    "text": "CSRF chỉ liên quan đến xác thực bằng cookie; API dùng token trong header Authorization không bị CSRF theo cách này, nhưng lại có rủi ro XSS đánh cắp token.",
+    "terms": [
+     "authorization header",
+     "xác thực bằng cookie",
+     "token trong header",
+     "không bị csrf",
+     "xss đánh cắp token"
+    ]
+   },
+   {
+    "text": "Phòng thủ nhiều lớp (defense in depth): kết hợp WAF, Content-Security-Policy, header bảo mật (X-Content-Type-Options, X-Frame-Options), cập nhật thư viện, kiểm thử bảo mật và quét lỗ hổng.",
+    "terms": [
+     "defense in depth",
+     "waf",
+     "x-frame-options",
+     "header bảo mật",
+     "quét lỗ hổng",
+     "cập nhật thư viện"
+    ]
+   },
+   {
+    "text": "ORM giúp tránh SQL injection nếu dùng đúng cách, nhưng nối chuỗi vào truy vấn thô (raw query) vẫn gây lỗ hổng; tương tự với NoSQL injection.",
+    "terms": [
+     "orm",
+     "raw query",
+     "nosql injection",
+     "nối chuỗi vào truy vấn thô",
+     "parameterized query"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Giới hạn tốc độ (rate limiting) là gì? Mô tả thuật toán token bucket.",
+  "moreTerms": [
+   [
+    "giới hạn request",
+    "throttle",
+    "chống ddos",
+    "chống brute force",
+    "bảo vệ api",
+    "giới hạn theo ip",
+    "giới hạn theo api key",
+    "fair usage"
+   ],
+   [
+    "thùng chứa token",
+    "bucket capacity",
+    "refill rate",
+    "nạp token đều đặn",
+    "mỗi request tiêu một token",
+    "lấy token",
+    "tốc độ nạp"
+   ],
+   [
+    "trả mã 429",
+    "header retry after",
+    "x-ratelimit-remaining",
+    "từ chối khi hết token",
+    "báo thời gian thử lại",
+    "rate limit headers"
+   ],
+   [
+    "cho phép bùng nổ ngắn",
+    "tốc độ trung bình",
+    "khác leaky bucket",
+    "cửa sổ cố định",
+    "cửa sổ trượt",
+    "dồn ở đầu cửa sổ",
+    "sliding window log"
+   ],
+   [
+    "bộ đếm chung",
+    "redis incr",
+    "lua script nguyên tử",
+    "api gateway",
+    "nhiều instance",
+    "lưu trạng thái tập trung",
+    "đồng bộ giữa các node"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các thuật toán khác: leaky bucket (xả request ra với tốc độ đều), fixed window counter (đơn giản nhưng dồn ở ranh giới), sliding window log hoặc counter (chính xác hơn, tốn bộ nhớ hơn).",
+    "terms": [
+     "leaky bucket",
+     "fixed window counter",
+     "sliding window counter",
+     "sliding window log",
+     "xả đều",
+     "thuật toán rate limit"
+    ]
+   },
+   {
+    "text": "Chọn khóa giới hạn phù hợp: theo IP (dễ bị NAT dùng chung), theo người dùng hoặc API key, theo endpoint; endpoint nhạy cảm như đăng nhập nên giới hạn chặt hơn.",
+    "terms": [
+     "theo ip",
+     "theo người dùng",
+     "api key",
+     "nat",
+     "endpoint đăng nhập",
+     "giới hạn chặt hơn"
+    ]
+   },
+   {
+    "text": "Rate limiting thường đặt ở API gateway, reverse proxy (Nginx) hoặc middleware, để chặn sớm trước khi tới logic nghiệp vụ.",
+    "terms": [
+     "api gateway",
+     "nginx",
+     "middleware",
+     "chặn sớm",
+     "reverse proxy",
+     "cloudflare"
+    ]
+   },
+   {
+    "text": "Với thao tác đọc/ghi nguyên tử trên Redis nên dùng script Lua hoặc lệnh nguyên tử để tránh race condition giữa nhiều request đồng thời.",
+    "terms": [
+     "lua",
+     "nguyên tử",
+     "atomic",
+     "race condition",
+     "redis script",
+     "incr expire"
+    ]
+   },
+   {
+    "text": "Cần trả header cho client biết giới hạn còn lại (X-RateLimit-Limit, Remaining, Reset) và client nên retry với backoff.",
+    "terms": [
+     "x-ratelimit",
+     "remaining reset",
+     "retry với backoff",
+     "thông báo giới hạn còn lại",
+     "retry-after"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh HTTP/1.1, HTTP/2 và HTTP/3.",
+  "moreTerms": [
+   [
+    "giao thức văn bản",
+    "một request một lúc trên kết nối",
+    "head of line blocking",
+    "mở nhiều kết nối tcp",
+    "6 kết nối mỗi tên miền",
+    "keep-alive",
+    "pipelining"
+   ],
+   [
+    "giao thức nhị phân",
+    "multiplex",
+    "nhiều stream trên một kết nối",
+    "nén header",
+    "hpack",
+    "server push",
+    "ưu tiên luồng",
+    "một kết nối tcp duy nhất"
+   ],
+   [
+    "tcp mất gói làm chậm mọi stream",
+    "chặn đầu hàng ở tcp",
+    "head of line ở tầng tcp",
+    "mạng di động yếu",
+    "packet loss",
+    "một gói mất chặn cả kết nối"
+   ],
+   [
+    "quic",
+    "chạy trên udp",
+    "tích hợp tls 1.3",
+    "0-rtt",
+    "chuyển mạng không đứt kết nối",
+    "connection migration",
+    "stream độc lập",
+    "qpack"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "HTTP/2 bắt buộc nhiều trình duyệt phải dùng qua TLS; HTTP/2 làm giảm nhu cầu các thủ thuật tối ưu của HTTP/1.1 như gộp file (bundling), sprite, domain sharding.",
+    "terms": [
+     "domain sharding",
+     "sprite",
+     "gộp file",
+     "bundling",
+     "qua tls",
+     "thủ thuật http/1.1"
+    ]
+   },
+   {
+    "text": "Server push của HTTP/2 cho phép máy chủ chủ động gửi tài nguyên nhưng thực tế ít hiệu quả và đã bị nhiều trình duyệt bỏ; thay bằng preload hoặc 103 Early Hints.",
+    "terms": [
+     "server push",
+     "103 early hints",
+     "preload",
+     "bị loại bỏ",
+     "đẩy tài nguyên chủ động"
+    ]
+   },
+   {
+    "text": "HTTP/3 giảm số vòng đi về khi thiết lập kết nối (kết hợp bắt tay QUIC và TLS 1.3) và cho phép chuyển mạng (Wi-Fi sang 4G) mà không phải kết nối lại.",
+    "terms": [
+     "0-rtt",
+     "1-rtt",
+     "tls 1.3",
+     "chuyển wi-fi sang 4g",
+     "connection migration",
+     "giảm vòng bắt tay"
+    ]
+   },
+   {
+    "text": "Phiên bản được thương lượng qua ALPN (HTTP/2) hoặc header Alt-Svc (HTTP/3), và hệ thống vẫn phải tương thích ngược với HTTP/1.1.",
+    "terms": [
+     "alpn",
+     "alt-svc",
+     "thương lượng phiên bản",
+     "tương thích ngược",
+     "fallback http/1.1"
+    ]
+   },
+   {
+    "text": "Ngữ nghĩa HTTP (phương thức, mã trạng thái, header) không đổi giữa các phiên bản; chỉ khác cách đóng gói và truyền tải.",
+    "terms": [
+     "ngữ nghĩa không đổi",
+     "phương thức mã trạng thái giữ nguyên",
+     "cách đóng gói",
+     "tầng truyền tải",
+     "không đổi api"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh WebSocket, Server-Sent Events và long polling. Khi nào dùng loại nào?",
+  "moreTerms": [
+   [
+    "client hỏi server liên tục",
+    "polling dài",
+    "giữ request mở",
+    "trả về khi có dữ liệu",
+    "hỏi lại ngay sau khi nhận",
+    "gửi request lặp",
+    "short polling"
+   ],
+   [
+    "server-sent events",
+    "eventsource",
+    "server đẩy xuống client",
+    "luồng một chiều",
+    "text/event-stream",
+    "tự động kết nối lại",
+    "thông báo tiến độ",
+    "chỉ server gửi"
+   ],
+   [
+    "ws",
+    "wss",
+    "full duplex",
+    "hai chiều",
+    "giao thức nâng cấp từ http",
+    "game online",
+    "chat realtime",
+    "socket.io"
+   ],
+   [
+    "scale kết nối",
+    "sticky session",
+    "load balancer",
+    "heartbeat ping pong",
+    "giữ kết nối mở",
+    "xác thực khi kết nối",
+    "reconnect",
+    "pub sub redis"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "WebSocket bắt đầu bằng HTTP Upgrade (mã 101 Switching Protocols) rồi chuyển sang giao thức khung nhị phân hoặc văn bản trên cùng kết nối TCP.",
+    "terms": [
+     "http upgrade",
+     "101 switching protocols",
+     "nâng cấp giao thức",
+     "khung ws",
+     "cùng kết nối tcp"
+    ]
+   },
+   {
+    "text": "SSE chỉ truyền văn bản UTF-8 một chiều, tự động kết nối lại và hỗ trợ Last-Event-ID để tiếp tục; trình duyệt giới hạn số kết nối HTTP/1.1 mỗi tên miền nên dùng HTTP/2 để giảm vấn đề này.",
+    "terms": [
+     "last-event-id",
+     "utf-8",
+     "tiếp tục sự kiện",
+     "giới hạn kết nối",
+     "http/2",
+     "eventsource tự kết nối lại"
+    ]
+   },
+   {
+    "text": "Cân nhắc hạ tầng: WebSocket cần proxy, load balancer hỗ trợ kết nối dài (timeout idle), và dữ liệu thời gian thực nhiều người dùng cần hệ thống pub/sub (Redis, Kafka) giữa các server.",
+    "terms": [
+     "pub/sub",
+     "redis",
+     "kafka",
+     "timeout idle",
+     "proxy hỗ trợ websocket",
+     "nhiều server"
+    ]
+   },
+   {
+    "text": "Chọn công nghệ theo nhu cầu: cập nhật chỉ từ server (giá cổ phiếu, thông báo) hợp SSE; tương tác hai chiều tần suất cao (chat, game) hợp WebSocket; môi trường không hỗ trợ kết nối dài hợp long polling.",
+    "terms": [
+     "giá cổ phiếu",
+     "thông báo",
+     "chat game",
+     "môi trường hạn chế",
+     "chọn theo nhu cầu",
+     "cập nhật một chiều"
+    ]
+   },
+   {
+    "text": "Các giải pháp khác: WebRTC cho truyền thông ngang hàng (video, audio) và HTTP/2 hoặc gRPC streaming cho luồng giữa các dịch vụ.",
+    "terms": [
+     "webrtc",
+     "grpc streaming",
+     "ngang hàng",
+     "peer to peer",
+     "video call"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế phân trang cho API: so sánh offset và cursor. Ưu nhược điểm?",
+  "moreTerms": [
+   [
+    "offset limit",
+    "page và size",
+    "?page=2",
+    "skip take",
+    "chọn trang bất kỳ",
+    "phân trang theo số trang",
+    "dễ cài đặt",
+    "tính tổng số trang"
+   ],
+   [
+    "offset lớn chậm",
+    "quét và bỏ qua nhiều dòng",
+    "trang cuối chậm",
+    "độ phức tạp tăng theo offset",
+    "limit offset trên bảng lớn",
+    "tốn tài nguyên database"
+   ],
+   [
+    "dữ liệu mới chen vào",
+    "trùng bản ghi giữa các trang",
+    "bỏ sót bản ghi",
+    "xóa giữa chừng",
+    "danh sách thay đổi liên tục",
+    "kết quả không nhất quán"
+   ],
+   [
+    "keyset pagination",
+    "con trỏ",
+    "next cursor",
+    "where id lớn hơn",
+    "lấy tiếp sau bản ghi cuối",
+    "opaque cursor",
+    "base64 cursor",
+    "after id"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cursor nên là chuỗi đục (opaque, ví dụ base64 của khóa sắp xếp) để client không phụ thuộc cấu trúc; response trả nextCursor và hasMore thay vì tổng số trang.",
+    "terms": [
+     "opaque cursor",
+     "nextcursor",
+     "hasmore",
+     "base64",
+     "không phụ thuộc cấu trúc",
+     "chuỗi đục"
+    ]
+   },
+   {
+    "text": "Cursor cần cột sắp xếp xác định và duy nhất (ví dụ created_at kèm id làm tie-breaker) và có chỉ mục (index) trên các cột đó để truy vấn nhanh.",
+    "terms": [
+     "tie-breaker",
+     "created_at và id",
+     "chỉ mục",
+     "index",
+     "sắp xếp ổn định",
+     "cột duy nhất"
+    ]
+   },
+   {
+    "text": "Offset phù hợp khi dữ liệu nhỏ, ít thay đổi, giao diện cần số trang và nhảy trang (trang quản trị); cursor hợp với cuộn vô hạn (infinite scroll), feed mới nhất, dữ liệu lớn.",
+    "terms": [
+     "infinite scroll",
+     "cuộn vô hạn",
+     "feed",
+     "trang quản trị",
+     "dữ liệu nhỏ",
+     "dữ liệu lớn"
+    ]
+   },
+   {
+    "text": "Đếm tổng số bản ghi (COUNT) trên bảng lớn tốn kém; có thể bỏ, ước lượng hoặc cache tổng số.",
+    "terms": [
+     "tổng số bản ghi",
+     "ước lượng",
+     "cache tổng số",
+     "tốn kém"
+    ]
+   },
+   {
+    "text": "Cần đặt giới hạn tối đa cho limit (ví dụ tối đa 100) và trả metadata phân trang (link next/prev theo header Link hoặc trong body).",
+    "terms": [
+     "giới hạn tối đa limit",
+     "max page size",
+     "metadata phân trang",
+     "header link",
+     "next prev",
+     "hateoas link"
+    ]
+   }
+  ]
+ }
+]
