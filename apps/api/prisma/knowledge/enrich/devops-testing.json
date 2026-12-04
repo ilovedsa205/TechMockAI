@@ -1,0 +1,1747 @@
+[
+ {
+  "question": "Unit test là gì? Một unit test tốt có những đặc điểm nào?",
+  "moreTerms": [
+   [
+    "kiểm thử đơn vị",
+    "test từng hàm",
+    "kiểm tra một class riêng",
+    "tách khỏi cơ sở dữ liệu thật",
+    "không gọi mạng thật",
+    "phạm vi nhỏ nhất"
+   ],
+   [
+    "test nhanh",
+    "kết quả nhất quán",
+    "không phụ thuộc thứ tự chạy",
+    "không phụ thuộc giờ hệ thống",
+    "chạy lại ra cùng kết quả",
+    "không flaky"
+   ],
+   [
+    "chuẩn bị gọi khẳng định",
+    "setup act verify",
+    "bố cục ba phần",
+    "dựng dữ liệu rồi gọi rồi kiểm tra"
+   ],
+   [
+    "kiểm tra hành vi",
+    "kiểm tra đầu ra",
+    "không bám vào cài đặt nội bộ",
+    "refactor không làm vỡ test",
+    "test hành vi thay vì chi tiết",
+    "private method không test trực tiếp"
+   ],
+   [
+    "tên test rõ ràng",
+    "tên mô tả kỳ vọng",
+    "giá trị biên",
+    "trường hợp ngoại lệ",
+    "test cả trường hợp lỗi",
+    "giá trị rỗng null"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Mô hình kim tự tháp kiểm thử: nhiều unit test nhanh ở đáy, ít hơn integration test ở giữa và rất ít e2e chậm ở đỉnh; đảo ngược (ice cream cone) làm bộ test chậm và dễ vỡ.",
+    "terms": [
+     "kim tự tháp kiểm thử",
+     "test pyramid",
+     "ice cream cone",
+     "nhiều unit test ít e2e",
+     "tỷ lệ các loại test"
+    ]
+   },
+   {
+    "text": "Mỗi test nên kiểm tra một hành vi/lý do thất bại và có thể chạy độc lập (FIRST: Fast, Isolated, Repeatable, Self-validating, Timely); test nhiều việc cùng lúc khó chẩn đoán khi thất bại.",
+    "terms": [
+     "first fast isolated",
+     "self validating",
+     "một test một hành vi",
+     "một lý do thất bại",
+     "khó chẩn đoán khi thất bại"
+    ]
+   },
+   {
+    "text": "Parameterized test (table-driven) giúp kiểm tra nhiều cặp đầu vào/kết quả với cùng một logic mà không nhân bản code, còn property-based test sinh đầu vào ngẫu nhiên để tìm trường hợp biên bất ngờ.",
+    "terms": [
+     "parameterized test",
+     "table driven",
+     "property based",
+     "test theo bảng",
+     "fast check hypothesis",
+     "sinh đầu vào ngẫu nhiên"
+    ]
+   },
+   {
+    "text": "Code khó unit test thường là dấu hiệu thiết kế có coupling cao (new trực tiếp phụ thuộc, trạng thái toàn cục); dùng dependency injection để tách và thay thế phụ thuộc khi test.",
+    "terms": [
+     "khó test do coupling",
+     "dependency injection",
+     "trạng thái toàn cục",
+     "new trực tiếp phụ thuộc",
+     "thiết kế dễ test"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân biệt mock, stub, fake và spy trong kiểm thử. Khi nào dùng loại nào?",
+  "moreTerms": [
+   [
+    "đối tượng thay thế",
+    "double",
+    "thay phụ thuộc thật",
+    "giả lập database",
+    "giả lập api bên ngoài",
+    "kiểm soát môi trường test"
+   ],
+   [
+    "trả về giá trị định sẵn",
+    "điều khiển đầu vào",
+    "stub trả dữ liệu cố định",
+    "giả lập phản hồi",
+    "không quan tâm số lần gọi"
+   ],
+   [
+    "kiểm chứng lời gọi",
+    "xác nhận hàm đã được gọi",
+    "verify được gọi",
+    "đếm số lần gọi",
+    "kiểm tra tham số truyền vào",
+    "behavior verification"
+   ],
+   [
+    "cài đặt giả nhưng chạy thật",
+    "kho dữ liệu trong bộ nhớ",
+    "repository giả dùng map",
+    "sqlite in memory",
+    "bản cài đặt nhẹ",
+    "fake database"
+   ],
+   [
+    "bọc đối tượng thật",
+    "giám sát lời gọi",
+    "ghi nhận lời gọi",
+    "partial mock",
+    "lạm dụng mock làm test vỡ",
+    "test gắn với cài đặt",
+    "ưu tiên fake"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Stub dùng cho kiểm thử trạng thái (state verification: kiểm tra kết quả trả về), còn mock dùng cho kiểm thử hành vi (behavior verification: kiểm tra tương tác); đây là cách phân biệt kinh điển theo Martin Fowler.",
+    "terms": [
+     "state verification",
+     "behavior verification",
+     "martin fowler",
+     "kiểm thử trạng thái",
+     "kiểm thử hành vi",
+     "mocks aren't stubs"
+    ]
+   },
+   {
+    "text": "Dummy là đối tượng chỉ để lấp tham số bắt buộc và không bao giờ được dùng thật; đây là loại test double đơn giản nhất.",
+    "terms": [
+     "dummy",
+     "đối tượng lấp chỗ",
+     "tham số bắt buộc không dùng",
+     "null object",
+     "truyền cho đủ"
+    ]
+   },
+   {
+    "text": "Chỉ nên giả lập ranh giới hệ thống mình không sở hữu (HTTP, database, thời gian, hệ thống file); mock mọi lớp nội bộ làm test phản ánh cấu trúc code hơn là hành vi và vỡ khi refactor.",
+    "terms": [
+     "ranh giới hệ thống",
+     "không mock lớp nội bộ",
+     "mock thời gian",
+     "mock http",
+     "test vỡ khi refactor",
+     "chỉ mock thứ không sở hữu"
+    ]
+   },
+   {
+    "text": "Thư viện thường dùng: Jest, Vitest (jest.fn, vi.fn, spyOn), Mockito (Java), unittest.mock/pytest-mock (Python), Moq (.NET), Sinon; mock cần được reset giữa các test để không rò trạng thái.",
+    "terms": [
+     "jest fn",
+     "mockito",
+     "sinon",
+     "unittest mock",
+     "moq",
+     "reset mock giữa các test"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Docker image và container khác nhau thế nào? Dockerfile dùng để làm gì?",
+  "moreTerms": [
+   [
+    "bản đóng gói bất biến",
+    "chứa mã runtime thư viện",
+    "snapshot của ứng dụng",
+    "gói để chạy ứng dụng",
+    "chỉ đọc nhiều lớp"
+   ],
+   [
+    "thể hiện đang chạy của image",
+    "tiến trình chạy từ image",
+    "docker run tạo container",
+    "lớp ghi trên cùng",
+    "có thể dừng và xóa"
+   ],
+   [
+    "tạo nhiều container từ một image",
+    "image như class container như object",
+    "các container độc lập nhau",
+    "cùng image nhiều instance"
+   ],
+   [
+    "file mô tả cách build",
+    "chỉ thị from copy run cmd",
+    "docker build tạo image",
+    "build lặp lại được",
+    "công thức build image",
+    "infrastructure as code"
+   ],
+   [
+    "dùng chung kernel",
+    "nhẹ hơn vm",
+    "khởi động trong vài giây",
+    "cô lập bằng namespace",
+    "giới hạn tài nguyên bằng cgroups",
+    "không cần hệ điều hành đầy đủ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Image được lưu trữ và phân phối qua registry (Docker Hub, GHCR, ECR) với tag và digest; dùng tag cố định hoặc digest để triển khai lặp lại được thay vì latest.",
+    "terms": [
+     "registry",
+     "docker hub",
+     "tag phiên bản",
+     "digest",
+     "docker push pull",
+     "không dùng latest"
+    ]
+   },
+   {
+    "text": "ENTRYPOINT và CMD khác nhau: ENTRYPOINT là lệnh chính cố định của container còn CMD là tham số mặc định có thể bị ghi đè khi chạy; COPY khác ADD ở chỗ ADD còn giải nén và tải URL nên ít dùng hơn.",
+    "terms": [
+     "entrypoint và cmd",
+     "cmd có thể ghi đè",
+     "copy khác add",
+     "add giải nén",
+     "lệnh mặc định container"
+    ]
+   },
+   {
+    "text": "Container khác máy ảo ở mức cô lập: cô lập tiến trình chứ không phải phần cứng, nên kém an toàn hơn VM nếu bị thoát khỏi container; kernel của máy chủ phải tương thích với image.",
+    "terms": [
+     "cô lập tiến trình",
+     "container escape",
+     "kernel máy chủ tương thích",
+     "an toàn thấp hơn vm",
+     "không có hypervisor"
+    ]
+   },
+   {
+    "text": "Dữ liệu ghi vào lớp ghi của container mất khi xóa container; dữ liệu bền vững cần volume, còn container nên coi là dùng một lần (ephemeral/immutable infrastructure).",
+    "terms": [
+     "ephemeral",
+     "dùng một lần",
+     "immutable infrastructure",
+     "dữ liệu cần volume",
+     "pets and cattle"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao cấu hình ứng dụng nên đặt trong biến môi trường, và giữ bí mật như mật khẩu hay API key thế nào cho đúng?",
+  "moreTerms": [
+   [
+    "môi trường dev staging production khác nhau",
+    "cùng một bản build mọi môi trường",
+    "cấu hình ngoài mã nguồn",
+    "process env",
+    "nguyên tắc mười hai yếu tố"
+   ],
+   [
+    "không commit secret",
+    "tệp env không đưa vào git",
+    "đưa env vào gitignore",
+    "không ghi cứng trong mã",
+    "lộ khóa trên repository",
+    "bí mật trong lịch sử git"
+   ],
+   [
+    "không bỏ secret vào image",
+    "lộ qua docker history",
+    "layer lưu lại bí mật",
+    "arg build lộ",
+    "bí mật nằm trong lớp image",
+    "không copy file env vào image"
+   ],
+   [
+    "trình quản lý bí mật",
+    "aws secrets manager",
+    "hashicorp vault",
+    "secrets của github actions",
+    "secret của kubernetes",
+    "cấp quyền tối thiểu",
+    "nguyên tắc ít quyền nhất"
+   ],
+   [
+    "kiểm tra biến bắt buộc khi khởi động",
+    "fail fast khi thiếu cấu hình",
+    "không ghi bí mật vào log",
+    "thay khóa khi bị lộ",
+    "luân phiên khóa",
+    "che giá trị nhạy cảm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nên có file .env.example liệt kê tên biến (không chứa giá trị thật) để người mới biết cần cấu hình gì, và dùng schema (zod, joi) để kiểm tra kiểu và giá trị của biến môi trường ngay khi khởi động.",
+    "terms": [
+     "env.example",
+     "tệp mẫu env",
+     "zod validate env",
+     "joi",
+     "schema cho biến môi trường",
+     "tài liệu hóa biến cần thiết"
+    ]
+   },
+   {
+    "text": "Biến môi trường vẫn có thể lộ qua danh sách tiến trình, endpoint debug, báo lỗi hoặc ảnh chụp container; với bí mật nhạy cảm nên mount thành file hoặc dùng secret manager cấp phát ngắn hạn.",
+    "terms": [
+     "lộ qua docker inspect",
+     "mount secret thành file",
+     "docker secrets",
+     "cấp phát ngắn hạn",
+     "endpoint debug lộ env",
+     "tiến trình đọc được env"
+    ]
+   },
+   {
+    "text": "Nếu bí mật đã bị commit, xóa commit là chưa đủ vì lịch sử và bản sao vẫn còn; phải thu hồi và xoay khóa ngay, rồi dùng công cụ quét bí mật (gitleaks, trufflehog, push protection) để ngăn tái diễn.",
+    "terms": [
+     "gitleaks",
+     "trufflehog",
+     "push protection",
+     "thu hồi khóa",
+     "đã commit rồi thì phải đổi khóa",
+     "quét bí mật"
+    ]
+   },
+   {
+    "text": "Cấu hình không bí mật (URL, feature flag, mức log) có thể quản lý bằng file cấu hình theo môi trường hoặc config server, tách khỏi bí mật để phân quyền khác nhau.",
+    "terms": [
+     "feature flag",
+     "file cấu hình theo môi trường",
+     "config server",
+     "configmap",
+     "tách bí mật khỏi cấu hình"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Docker volume dùng để làm gì? Khác gì bind mount, và vì sao dữ liệu ghi trong container có thể mất?",
+  "moreTerms": [
+   [
+    "dữ liệu trong container bị mất",
+    "xóa container mất dữ liệu",
+    "hệ thống file tạm thời",
+    "dữ liệu gắn với vòng đời container",
+    "container không lưu trạng thái"
+   ],
+   [
+    "vùng lưu trữ do docker quản lý",
+    "giữ dữ liệu sau khi xóa container",
+    "lưu database bền vững",
+    "docker volume create",
+    "tồn tại độc lập",
+    "dữ liệu lâu dài"
+   ],
+   [
+    "ánh xạ thư mục host",
+    "mount thư mục máy vào container",
+    "sửa code thấy ngay",
+    "dùng khi phát triển",
+    "hot reload khi dev",
+    "đường dẫn tuyệt đối trên host"
+   ],
+   [
+    "nhiều container dùng chung volume",
+    "chia sẻ dữ liệu giữa container",
+    "volume không bị xóa cùng container",
+    "docker volume rm",
+    "dọn volume không dùng",
+    "named volume"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Volume được ưu tiên cho dữ liệu production vì Docker quản lý quyền, backup và hoạt động tốt trên mọi hệ điều hành; bind mount phụ thuộc cấu trúc thư mục của máy chủ và có thể gặp lỗi quyền (UID/GID).",
+    "terms": [
+     "lỗi quyền truy cập",
+     "uid gid",
+     "volume dễ backup",
+     "phụ thuộc cấu trúc thư mục máy chủ",
+     "quản lý bởi docker"
+    ]
+   },
+   {
+    "text": "tmpfs mount lưu dữ liệu trong bộ nhớ RAM, không ghi đĩa và biến mất khi dừng container, phù hợp cho dữ liệu nhạy cảm hoặc tạm thời.",
+    "terms": [
+     "tmpfs",
+     "lưu trong ram",
+     "dữ liệu tạm thời",
+     "không ghi ra đĩa",
+     "dữ liệu nhạy cảm tạm"
+    ]
+   },
+   {
+    "text": "Database trong container cần volume (hoặc dịch vụ managed bên ngoài); trong môi trường điều phối như Kubernetes dùng PersistentVolume/StatefulSet, và vẫn cần backup định kỳ vì volume không thay thế sao lưu.",
+    "terms": [
+     "persistentvolume",
+     "statefulset",
+     "backup định kỳ",
+     "volume không phải backup",
+     "database managed",
+     "pvc"
+    ]
+   },
+   {
+    "text": "Mount volume vào thư mục có sẵn dữ liệu trong image sẽ che dữ liệu đó (với bind mount) nên có thể làm ứng dụng thiếu file; ví dụ mount thư mục mã nguồn lên node_modules của image.",
+    "terms": [
+     "che dữ liệu trong image",
+     "mount đè lên thư mục",
+     "node_modules bị che",
+     "bind mount ghi đè",
+     "anonymous volume"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Độ phủ kiểm thử (code coverage) là gì? Độ phủ 100% có nghĩa là không còn lỗi không?",
+  "moreTerms": [
+   [
+    "tỷ lệ mã được thực thi",
+    "phần trăm dòng được test chạy qua",
+    "statement coverage",
+    "độ phủ nhánh",
+    "độ phủ hàm",
+    "đo bằng istanbul jacoco"
+   ],
+   [
+    "phát hiện vùng chưa test",
+    "chỉ ra chỗ thiếu test",
+    "độ phủ thấp là tín hiệu xấu",
+    "tìm mã chưa kiểm tra",
+    "báo cáo coverage"
+   ],
+   [
+    "chạy qua nhưng không kiểm tra kết quả",
+    "test không có assert",
+    "phủ cao vẫn có thể sai",
+    "không chứng minh đúng",
+    "chất lượng test quan trọng hơn con số"
+   ],
+   [
+    "thiếu yêu cầu không được phát hiện",
+    "lỗi đồng thời không bắt được",
+    "luật goodhart",
+    "ép đạt phần trăm",
+    "test vô nghĩa cho đủ phủ"
+   ],
+   [
+    "đặt ngưỡng hợp lý",
+    "phủ nhánh quan trọng",
+    "kiểm thử đột biến",
+    "stryker",
+    "code review test",
+    "ưu tiên logic cốt lõi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các loại độ phủ: statement/line, branch (mỗi nhánh if/else), condition, path; độ phủ nhánh chặt hơn độ phủ dòng vì một dòng có thể chứa nhiều điều kiện.",
+    "terms": [
+     "statement coverage",
+     "condition coverage",
+     "path coverage",
+     "branch chặt hơn line",
+     "điều kiện nhiều nhánh trong một dòng"
+    ]
+   },
+   {
+    "text": "Mutation testing cố ý sửa mã (đổi toán tử, xóa dòng) để xem test có phát hiện, đo được độ nhạy thật của test; mutation score thấp nghĩa là test yếu dù coverage cao.",
+    "terms": [
+     "mutation score",
+     "mutant sống",
+     "sửa mã cố ý",
+     "stryker pitest",
+     "đo độ nhạy của test"
+    ]
+   },
+   {
+    "text": "Nên theo dõi xu hướng và độ phủ của phần mã mới/thay đổi (diff coverage) trong CI thay vì một ngưỡng toàn dự án cứng nhắc, tránh làm chậm đội vì mã cũ.",
+    "terms": [
+     "diff coverage",
+     "độ phủ phần mã thay đổi",
+     "xu hướng độ phủ",
+     "ngưỡng trong ci",
+     "codecov",
+     "patch coverage"
+    ]
+   },
+   {
+    "text": "Có những đoạn mã khó hoặc không đáng test (getter đơn giản, mã sinh tự động, cấu hình); có thể loại trừ khỏi báo cáo nhưng cần minh bạch thay vì giấu để đạt ngưỡng.",
+    "terms": [
+     "loại trừ khỏi coverage",
+     "mã sinh tự động",
+     "getter đơn giản",
+     "istanbul ignore",
+     "giấu để đạt ngưỡng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "TDD là gì? Giải thích chu trình red - green - refactor và ưu nhược điểm của TDD.",
+  "moreTerms": [
+   [
+    "phát triển hướng kiểm thử",
+    "viết test trước rồi mới viết code",
+    "test dẫn dắt thiết kế",
+    "test trước code sau"
+   ],
+   [
+    "pha đỏ",
+    "viết test thất bại trước",
+    "xác nhận test fail đúng lý do",
+    "test mô tả hành vi mong muốn",
+    "một test nhỏ"
+   ],
+   [
+    "pha xanh",
+    "viết đủ code để test qua",
+    "làm cho test pass",
+    "cài đặt tối thiểu",
+    "không tối ưu sớm",
+    "giả lập cũng được"
+   ],
+   [
+    "pha tái cấu trúc",
+    "dọn code khi test vẫn xanh",
+    "cải thiện thiết kế",
+    "loại bỏ trùng lặp",
+    "lặp lại chu trình",
+    "chạy test sau mỗi bước nhỏ"
+   ],
+   [
+    "thiết kế dễ kiểm thử",
+    "an toàn khi sửa",
+    "tốn thời gian ban đầu",
+    "khó với yêu cầu chưa rõ",
+    "khó với giao diện hoặc thăm dò",
+    "làm test hiểu như tài liệu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Hai trường phái: TDD kiểu Chicago (classicist, ít mock, kiểm tra trạng thái, đi từ trong ra) và kiểu London (mockist, dùng mock nhiều, đi từ ngoài vào); mỗi trường phái ảnh hưởng thiết kế khác nhau.",
+    "terms": [
+     "chicago school",
+     "london school",
+     "classicist",
+     "mockist",
+     "outside in",
+     "inside out"
+    ]
+   },
+   {
+    "text": "TDD thường đi cùng quy tắc làm từng bước nhỏ và Transformation Priority Premise; mỗi vòng red-green-refactor chỉ vài phút, nếu một bước quá lớn thì nên chia nhỏ.",
+    "terms": [
+     "bước nhỏ",
+     "vòng lặp ngắn",
+     "baby steps",
+     "transformation priority premise",
+     "vài phút mỗi vòng"
+    ]
+   },
+   {
+    "text": "BDD (Behavior-Driven Development) mở rộng TDD ở mức hành vi nghiệp vụ với ngôn ngữ Given-When-Then (Cucumber, Gherkin), giúp cả người không chuyên kỹ thuật hiểu kịch bản.",
+    "terms": [
+     "bdd",
+     "cucumber",
+     "gherkin",
+     "kịch bản hành vi",
+     "behavior driven development",
+     "acceptance test driven"
+    ]
+   },
+   {
+    "text": "TDD không thay thế các loại test khác: vẫn cần integration, e2e và exploratory testing; và TDD không đảm bảo thiết kế tốt nếu bỏ qua bước refactor hoặc test quá bám cài đặt.",
+    "terms": [
+     "không thay thế integration test",
+     "exploratory testing",
+     "bỏ qua refactor",
+     "test bám cài đặt",
+     "không phải viên đạn bạc"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Test không ổn định (flaky test) là gì? Nguyên nhân thường gặp và cách xử lý?",
+  "moreTerms": [
+   [
+    "test lúc đạt lúc không",
+    "không đáng tin",
+    "kết quả ngẫu nhiên không đổi mã",
+    "mất lòng tin vào test",
+    "bỏ qua test fail",
+    "test không xác định"
+   ],
+   [
+    "phụ thuộc giờ hệ thống",
+    "thứ tự test",
+    "dữ liệu chia sẻ giữa test",
+    "trạng thái toàn cục",
+    "múi giờ",
+    "dữ liệu random",
+    "test chạy song song ghi chung"
+   ],
+   [
+    "chờ cố định bằng sleep",
+    "điều kiện đua",
+    "bất đồng bộ chưa xong",
+    "timeout không đủ",
+    "promise chưa resolve",
+    "chờ theo điều kiện thay vì chờ thời gian",
+    "async await thiếu"
+   ],
+   [
+    "gọi mạng thật",
+    "api bên ngoài chậm",
+    "ci chậm hơn máy local",
+    "tài nguyên ci hạn chế",
+    "phụ thuộc dịch vụ bên thứ ba",
+    "môi trường khác nhau"
+   ],
+   [
+    "tìm nguyên nhân gốc",
+    "đồng hồ giả",
+    "mock mạng",
+    "tự động chạy lại",
+    "đánh dấu cách ly",
+    "chạy lặp nhiều lần để tái hiện",
+    "sửa hoặc xóa test hỏng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Test không sạch dữ liệu: test A để lại bản ghi khiến test B fail tùy thứ tự; cách xử lý là mỗi test tạo dữ liệu riêng (id ngẫu nhiên, schema riêng) hoặc rollback transaction.",
+    "terms": [
+     "test ô nhiễm lẫn nhau",
+     "bản ghi còn sót",
+     "dữ liệu riêng mỗi test",
+     "schema riêng",
+     "rollback sau mỗi test",
+     "thứ tự chạy ngẫu nhiên để phát hiện"
+    ]
+   },
+   {
+    "text": "Phát hiện flaky: chạy lại test nhiều lần, xáo trộn thứ tự (randomize order), chạy song song và theo dõi tỷ lệ fail theo thời gian trên CI để xếp hạng test đáng sửa.",
+    "terms": [
+     "chạy lặp nhiều lần",
+     "xáo thứ tự test",
+     "theo dõi tỷ lệ fail",
+     "dashboard flaky",
+     "xếp hạng test hay fail",
+     "stress test cho test"
+    ]
+   },
+   {
+    "text": "Retry tự động trong CI che giấu vấn đề nếu không theo dõi; nên ghi nhận test phải retry, gắn ticket sửa và đặt thời hạn thay vì để quarantine mãi mãi.",
+    "terms": [
+     "retry che giấu",
+     "ghi nhận test retry",
+     "ticket sửa flaky",
+     "thời hạn quarantine",
+     "không để cách ly mãi"
+    ]
+   },
+   {
+    "text": "E2E và UI test dễ flaky do phần tử chưa render, animation hay mạng; dùng chờ tường minh (auto-wait của Playwright, waitFor) và selector ổn định (data-testid) giảm đáng kể.",
+    "terms": [
+     "playwright auto wait",
+     "waitfor",
+     "data testid",
+     "selector ổn định",
+     "e2e dễ flaky",
+     "animation"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Viết integration test cho một API có database như thế nào? Dùng database thật hay mock?",
+  "moreTerms": [
+   [
+    "kiểm tra các thành phần phối hợp",
+    "test tích hợp route service database",
+    "lỗi sai truy vấn sql",
+    "ràng buộc database",
+    "unit test với mock không thấy lỗi",
+    "kiểm tra lát cắt thật"
+   ],
+   [
+    "database cùng loại production",
+    "chạy database bằng docker",
+    "không dùng sqlite thay postgres",
+    "in memory khác hành vi",
+    "database thật trong ci"
+   ],
+   [
+    "dữ liệu mẫu cho từng test",
+    "factory tạo dữ liệu",
+    "dọn bằng rollback",
+    "truncate bảng",
+    "transaction rollback sau test",
+    "mỗi test dữ liệu sạch"
+   ],
+   [
+    "chạy migration thật",
+    "kiểm tra schema",
+    "migrate trước khi test",
+    "migration chạy đúng",
+    "prisma migrate deploy",
+    "đồng bộ schema với production"
+   ],
+   [
+    "giả lập cổng thanh toán",
+    "mock email bên ngoài",
+    "gọi http thật bằng supertest",
+    "kiểm tra mã trạng thái và body",
+    "nock wiremock",
+    "chỉ giả lập thứ ngoài tầm kiểm soát"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Integration test chậm hơn và khó chẩn đoán hơn unit test, nên tập trung vào các luồng chính và điểm tích hợp (xác thực, ghi database, phân trang, lỗi) thay vì lặp lại mọi nhánh logic đã có unit test.",
+    "terms": [
+     "chậm hơn unit test",
+     "tập trung luồng chính",
+     "điểm tích hợp",
+     "không lặp lại unit test",
+     "chi phí cao hơn"
+    ]
+   },
+   {
+    "text": "Để chạy song song an toàn, mỗi worker dùng database/schema riêng (ví dụ tên database theo worker id) hoặc transaction cô lập, tránh các test ghi chung vào cùng bảng.",
+    "terms": [
+     "chạy song song",
+     "database riêng mỗi worker",
+     "worker id",
+     "schema riêng",
+     "cô lập transaction",
+     "jest workers"
+    ]
+   },
+   {
+    "text": "Cần kiểm tra cả đường lỗi: ràng buộc unique bị vi phạm, khóa ngoại, transaction rollback khi lỗi giữa chừng, timeout kết nối, vì đây là chỗ mock thường không phản ánh đúng.",
+    "terms": [
+     "vi phạm unique",
+     "khóa ngoại",
+     "rollback giữa chừng",
+     "đường lỗi",
+     "kiểm tra ràng buộc",
+     "deadlock"
+    ]
+   },
+   {
+    "text": "Dùng container database tốn thời gian khởi động; có thể tái sử dụng một container cho cả bộ test (global setup) và reset dữ liệu giữa các test để cân bằng tốc độ và tính cô lập.",
+    "terms": [
+     "global setup",
+     "tái sử dụng container",
+     "khởi động database chậm",
+     "reset dữ liệu giữa test",
+     "tốc độ và cô lập"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Giải thích layer và cơ chế cache khi build Docker image. Sắp xếp Dockerfile thế nào để build nhanh?",
+  "moreTerms": [
+   [
+    "mỗi lệnh tạo một lớp",
+    "layer bất biến",
+    "chia sẻ layer giữa image",
+    "lớp chỉ đọc xếp chồng",
+    "run copy add tạo layer"
+   ],
+   [
+    "lưu cache theo từng lớp",
+    "dùng lại kết quả build",
+    "cache khớp thì bỏ qua bước",
+    "build lần sau nhanh",
+    "docker build cache"
+   ],
+   [
+    "một lớp đổi thì các lớp sau build lại",
+    "cache bị vô hiệu",
+    "đặt lệnh ít đổi lên trước",
+    "thứ tự dockerfile quan trọng",
+    "lớp trên đổi kéo theo lớp dưới"
+   ],
+   [
+    "copy file khai báo thư viện trước",
+    "cài dependencies trước",
+    "npm install trước copy source",
+    "cache lớp cài đặt thư viện",
+    "pnpm install frozen lockfile"
+   ],
+   [
+    "file dockerignore",
+    "loại bỏ file thừa khỏi context",
+    "không đưa node_modules vào context",
+    "gộp nhiều lệnh run",
+    "xóa cache trong cùng lệnh run",
+    "giảm kích thước layer",
+    "build context nhỏ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "BuildKit cung cấp cache mount (--mount=type=cache) để giữ cache của trình quản lý gói (npm, pip, apt) giữa các lần build mà không đưa vào image, và build song song các stage độc lập.",
+    "terms": [
+     "buildkit",
+     "cache mount",
+     "mount type cache",
+     "build song song",
+     "cache của npm pip",
+     "docker buildx"
+    ]
+   },
+   {
+    "text": "Trong CI cache cục bộ của runner thường không còn nên cần xuất/nhập cache (registry cache, GitHub Actions cache, --cache-from) để build vẫn nhanh.",
+    "terms": [
+     "cache from",
+     "cache to",
+     "registry cache",
+     "github actions cache",
+     "runner mới không có cache",
+     "ci cache"
+    ]
+   },
+   {
+    "text": "Dùng multi-stage để tách bước build khỏi image chạy, và chỉ copy artifact cần thiết; layer chứa file lớn rồi xóa ở layer sau vẫn làm image phình vì layer trước đã lưu nó.",
+    "terms": [
+     "multi stage",
+     "xóa ở layer sau vẫn phình",
+     "layer lưu file đã xóa",
+     "giảm kích thước image",
+     "chỉ copy artifact"
+    ]
+   },
+   {
+    "text": "Ghim phiên bản base image và dependencies (lockfile) để build lặp lại được; dùng latest hoặc cài không có lockfile làm cache và kết quả build thay đổi không dự đoán được.",
+    "terms": [
+     "ghim phiên bản",
+     "lockfile",
+     "không dùng latest",
+     "build lặp lại được",
+     "reproducible build",
+     "cài đặt không khóa phiên bản"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mạng trong Docker hoạt động thế nào? Vì sao container không gọi được database bằng localhost và cần publish port để làm gì?",
+  "moreTerms": [
+   [
+    "localhost là chính container",
+    "network namespace riêng",
+    "mỗi container có mạng riêng",
+    "127.0.0.1 trỏ về container",
+    "khác localhost của host"
+   ],
+   [
+    "mạng bridge tự định nghĩa",
+    "gọi nhau bằng tên service",
+    "dns của docker",
+    "tên container làm hostname",
+    "cùng mạng thì thấy nhau",
+    "service discovery"
+   ],
+   [
+    "cờ -p",
+    "host port container port",
+    "mở cổng ra ngoài",
+    "công khai cổng",
+    "cổng không tự mở"
+   ],
+   [
+    "chỉ mở cổng cần thiết",
+    "database không công khai",
+    "mạng nội bộ",
+    "giảm rủi ro bị tấn công",
+    "không publish database",
+    "bind 127.0.0.1"
+   ],
+   [
+    "chế độ host",
+    "chế độ none",
+    "mạng overlay",
+    "mạng bridge mặc định",
+    "kém cô lập hơn khi dùng host network",
+    "docker0"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Để container gọi dịch vụ chạy trên máy chủ dùng host.docker.internal (Docker Desktop) hoặc địa chỉ gateway của bridge; trên Linux cần thêm --add-host=host.docker.internal:host-gateway.",
+    "terms": [
+     "host.docker.internal",
+     "host gateway",
+     "gọi dịch vụ trên máy chủ",
+     "add host",
+     "truy cập host từ container"
+    ]
+   },
+   {
+    "text": "EXPOSE trong Dockerfile chỉ là tài liệu về cổng ứng dụng lắng nghe, không mở cổng ra ngoài; chỉ -p/--publish (hoặc ports trong compose) mới thực sự ánh xạ cổng.",
+    "terms": [
+     "expose chỉ là tài liệu",
+     "expose không mở cổng",
+     "publish thật sự ánh xạ",
+     "ports trong compose",
+     "khai báo cổng"
+    ]
+   },
+   {
+    "text": "Ứng dụng trong container phải lắng nghe trên 0.0.0.0 thay vì 127.0.0.1, nếu không kết nối từ ngoài container (kể cả port đã publish) sẽ bị từ chối.",
+    "terms": [
+     "0.0.0.0",
+     "lắng nghe 127.0.0.1",
+     "bind địa chỉ",
+     "connection refused",
+     "lắng nghe mọi interface"
+    ]
+   },
+   {
+    "text": "Trong Docker Compose các service tự nằm cùng một mạng mặc định và gọi nhau bằng tên service với cổng nội bộ của container (không phải cổng đã publish ra host).",
+    "terms": [
+     "cổng nội bộ container",
+     "không dùng cổng host",
+     "tên service trong compose",
+     "mạng mặc định của compose",
+     "port bên trong"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Docker Compose là gì và dùng khi nào? depends_on có đảm bảo database sẵn sàng trước khi ứng dụng chạy không?",
+  "moreTerms": [
+   [
+    "định nghĩa ứng dụng nhiều container",
+    "tệp yaml",
+    "chạy bằng một lệnh",
+    "khởi động cả stack",
+    "api database cache cùng nhau"
+   ],
+   [
+    "khai báo service image build",
+    "environment ports volumes networks",
+    "môi trường dev lặp lại được",
+    "giống nhau trên mọi máy",
+    "cấu hình dạng khai báo",
+    "infrastructure as code"
+   ],
+   [
+    "mạng chung tự tạo",
+    "môi trường test tích hợp",
+    "dùng cho dev local",
+    "tên service là hostname"
+   ],
+   [
+    "chỉ đảm bảo thứ tự khởi động",
+    "không đợi sẵn sàng",
+    "container chạy chưa nghĩa là database sẵn sàng",
+    "depends_on không chờ ready",
+    "database chưa nhận kết nối"
+   ],
+   [
+    "điều kiện service_healthy",
+    "ứng dụng tự retry kết nối",
+    "thử lại khi kết nối lỗi",
+    "script wait for it",
+    "pg_isready"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Compose phù hợp cho dev, CI và triển khai quy mô nhỏ trên một máy; với nhiều node, tự phục hồi, co giãn và rolling update thì dùng Kubernetes hay Docker Swarm.",
+    "terms": [
+     "kubernetes",
+     "docker swarm",
+     "nhiều node",
+     "co giãn tự động",
+     "tự phục hồi",
+     "một máy"
+    ]
+   },
+   {
+    "text": "Có thể tách cấu hình theo môi trường bằng file override (docker-compose.override.yml), profiles và biến môi trường từ file .env để dùng một file cơ sở cho dev và production.",
+    "terms": [
+     "override file",
+     "compose profiles",
+     "file .env của compose",
+     "nhiều file compose",
+     "cấu hình theo môi trường"
+    ]
+   },
+   {
+    "text": "Dùng restart policy (unless-stopped, on-failure) để container tự chạy lại khi lỗi, và depends_on kèm condition service_completed_successfully cho các bước khởi tạo một lần như migrate.",
+    "terms": [
+     "restart policy",
+     "unless stopped",
+     "service_completed_successfully",
+     "bước migrate một lần",
+     "init container"
+    ]
+   },
+   {
+    "text": "Đặt tên volume trong compose để dữ liệu database còn lại khi docker compose down; chỉ down -v mới xóa volume, nên cần cẩn thận để không mất dữ liệu.",
+    "terms": [
+     "compose down",
+     "down -v",
+     "giữ dữ liệu volume",
+     "tên volume trong compose",
+     "mất dữ liệu khi xóa volume"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Health check là gì? Phân biệt liveness, readiness và startup probe.",
+  "moreTerms": [
+   [
+    "cơ chế tự kiểm tra ứng dụng",
+    "endpoint health",
+    "kiểm tra sức khỏe dịch vụ",
+    "nền tảng gọi định kỳ",
+    "docker healthcheck",
+    "kubernetes probe"
+   ],
+   [
+    "liveness probe",
+    "ứng dụng còn chạy hay đã treo",
+    "thất bại thì khởi động lại",
+    "phát hiện deadlock",
+    "tự restart container"
+   ],
+   [
+    "readiness probe",
+    "đã sẵn sàng nhận lưu lượng",
+    "chưa ready thì không nhận request",
+    "không restart",
+    "đang khởi động hoặc quá tải"
+   ],
+   [
+    "probe khởi động",
+    "ứng dụng khởi động lâu",
+    "tránh bị giết sớm",
+    "chờ khởi động xong mới liveness",
+    "startup probe thất bại"
+   ],
+   [
+    "liveness không kiểm tra database",
+    "tránh restart dây chuyền",
+    "probe phải nhẹ",
+    "readiness kiểm tra phụ thuộc quan trọng",
+    "không gây tải",
+    "timeout ngắn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cấu hình probe hợp lý: initialDelaySeconds, periodSeconds, timeoutSeconds, failureThreshold; đặt quá nhạy gây restart không cần thiết, quá lỏng thì phát hiện lỗi chậm.",
+    "terms": [
+     "initialdelayseconds",
+     "periodseconds",
+     "failurethreshold",
+     "probe quá nhạy",
+     "cấu hình ngưỡng probe"
+    ]
+   },
+   {
+    "text": "Liveness nên chỉ phản ánh tiến trình có bị kẹt không (ví dụ vòng lặp sự kiện còn phản hồi), vì restart không sửa được lỗi do database ngoài hay dịch vụ khác gặp sự cố.",
+    "terms": [
+     "restart không sửa lỗi phụ thuộc",
+     "event loop còn phản hồi",
+     "tiến trình bị kẹt",
+     "lỗi do dịch vụ ngoài",
+     "chỉ kiểm tra nội bộ"
+    ]
+   },
+   {
+    "text": "Trong lúc tắt êm, readiness nên chuyển sang thất bại trước để load balancer ngừng gửi lưu lượng, rồi ứng dụng mới xử lý nốt request đang chạy và thoát.",
+    "terms": [
+     "tắt êm",
+     "readiness thất bại trước",
+     "ngừng gửi lưu lượng",
+     "xử lý nốt request",
+     "draining"
+    ]
+   },
+   {
+    "text": "Health check của Docker (HEALTHCHECK trong Dockerfile hoặc compose) chỉ đánh dấu healthy/unhealthy; tự nó không khởi động lại container trừ khi có orchestrator hoặc công cụ khác dựa vào trạng thái đó.",
+    "terms": [
+     "healthcheck trong dockerfile",
+     "trạng thái healthy unhealthy",
+     "không tự restart",
+     "orchestrator",
+     "docker ps health"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Logging, metrics và tracing khác nhau thế nào? Khi hệ thống chậm hoặc lỗi, bạn dùng chúng ra sao?",
+  "moreTerms": [
+   [
+    "bản ghi từng sự kiện",
+    "chi tiết sự kiện rời rạc",
+    "chuyện gì đã xảy ra",
+    "dòng log",
+    "ghi lại lỗi và hành động"
+   ],
+   [
+    "số liệu tổng hợp theo thời gian",
+    "đồng hồ đo",
+    "bộ đếm",
+    "histogram percentile",
+    "grafana",
+    "cảnh báo dựa trên metric",
+    "rps latency error rate"
+   ],
+   [
+    "theo dõi request qua nhiều service",
+    "hệ thống phân tán",
+    "trace id",
+    "thời gian từng bước",
+    "điểm nghẽn",
+    "otel",
+    "zipkin tempo"
+   ],
+   [
+    "log có cấu trúc",
+    "log dạng json",
+    "mức log debug info warn error",
+    "id tương quan",
+    "không log mật khẩu thẻ",
+    "dữ liệu cá nhân trong log",
+    "nối log cùng request"
+   ],
+   [
+    "metric báo có vấn đề",
+    "trace tìm service chậm",
+    "log tìm nguyên nhân",
+    "từ tổng quan đến chi tiết",
+    "quy trình điều tra sự cố",
+    "dashboard rồi trace rồi log"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ba trụ cột observability (logs, metrics, traces) bổ sung nhau: metric rẻ và phù hợp cảnh báo nhưng thiếu ngữ cảnh, log giàu chi tiết nhưng tốn kém ở khối lượng lớn, trace thể hiện quan hệ giữa các dịch vụ.",
+    "terms": [
+     "observability",
+     "ba trụ cột",
+     "chi phí lưu trữ log",
+     "thiếu ngữ cảnh của metric",
+     "opentelemetry"
+    ]
+   },
+   {
+    "text": "Chỉ số độ trễ nên đo bằng phân vị (p50, p95, p99) thay vì trung bình vì trung bình che giấu đuôi chậm ảnh hưởng một phần người dùng.",
+    "terms": [
+     "p95 p99",
+     "phân vị",
+     "đuôi chậm",
+     "tail latency",
+     "trung bình che giấu"
+    ]
+   },
+   {
+    "text": "Các phương pháp chuẩn: RED (Rate, Errors, Duration) cho dịch vụ request/response, USE (Utilization, Saturation, Errors) cho tài nguyên, và bốn tín hiệu vàng (latency, traffic, errors, saturation) của Google SRE.",
+    "terms": [
+     "red method",
+     "use method",
+     "golden signals",
+     "bốn tín hiệu vàng",
+     "rate errors duration",
+     "saturation"
+    ]
+   },
+   {
+    "text": "Cần kiểm soát số chiều (cardinality) của nhãn metric (không gắn user id vào nhãn) và lấy mẫu (sampling) trace để chi phí lưu trữ và tính toán hợp lý.",
+    "terms": [
+     "cardinality",
+     "nhãn metric",
+     "sampling trace",
+     "lấy mẫu",
+     "chi phí giám sát",
+     "user id làm label"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Multi-stage build trong Docker là gì? Làm sao tạo image production nhỏ và an toàn?",
+  "moreTerms": [
+   [
+    "nhiều from trong một dockerfile",
+    "giai đoạn build riêng",
+    "stage builder",
+    "copy from stage trước",
+    "tách build và runtime",
+    "chỉ copy sản phẩm cuối"
+   ],
+   [
+    "image cuối nhỏ",
+    "không chứa compiler",
+    "không có mã nguồn thừa",
+    "pull nhanh hơn",
+    "triển khai nhanh",
+    "ít gói ít lỗ hổng",
+    "bề mặt tấn công nhỏ"
+   ],
+   [
+    "image nền gọn",
+    "alpine musl",
+    "ghim tag cụ thể",
+    "tránh tag latest",
+    "base image đáng tin",
+    "slim variant"
+   ],
+   [
+    "user không phải root",
+    "chạy với quyền thấp",
+    "filesystem chỉ đọc",
+    "bỏ capability thừa",
+    "giảm thiệt hại nếu bị khai thác",
+    "lệnh user trong dockerfile"
+   ],
+   [
+    "không để secret trong layer",
+    "xóa ở layer sau vẫn còn",
+    "secret mount của buildkit",
+    "quét lỗ hổng image",
+    "trivy grype",
+    "quét trong ci",
+    "vulnerability scanning"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với ngôn ngữ biên dịch (Go, Rust, C++) có thể build thành binary tĩnh rồi copy sang image scratch/distroless; với Node/Python cần giai đoạn cài dependencies production và loại dev dependencies.",
+    "terms": [
+     "image scratch",
+     "binary tĩnh",
+     "go build",
+     "prune dev dependencies",
+     "npm ci omit dev",
+     "production dependencies"
+    ]
+   },
+   {
+    "text": "Dùng stage riêng cho test/lint (target) cho phép chạy cùng Dockerfile trong CI bằng docker build --target và chỉ đẩy stage cuối lên registry.",
+    "terms": [
+     "build target",
+     "stage test",
+     "chạy test trong dockerfile",
+     "docker build target",
+     "stage lint"
+    ]
+   },
+   {
+    "text": "Ký image và tạo SBOM (cosign, syft) giúp xác minh nguồn gốc và quản lý chuỗi cung ứng; image nhỏ chưa đủ, cần cập nhật base image thường xuyên vá lỗ hổng.",
+    "terms": [
+     "sbom",
+     "cosign",
+     "ký image",
+     "chuỗi cung ứng phần mềm",
+     "cập nhật base image",
+     "supply chain"
+    ]
+   },
+   {
+    "text": "Chú ý alpine dùng musl libc nên một số gói native (Node native modules, Python wheels) có thể chậm hoặc lỗi; khi gặp thì dùng slim (Debian) thay vì alpine.",
+    "terms": [
+     "musl libc",
+     "native modules alpine",
+     "python wheels",
+     "slim debian",
+     "khác biệt glibc",
+     "lỗi tương thích alpine"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh rolling update, blue-green và canary khi triển khai. Làm sao rollback an toàn, đặc biệt khi có thay đổi schema database?",
+  "moreTerms": [
+   [
+    "thay dần từng instance",
+    "không cần gấp đôi hạ tầng",
+    "hai phiên bản chạy song song tạm thời",
+    "cập nhật cuốn chiếu",
+    "maxsurge maxunavailable",
+    "rollback chậm hơn"
+   ],
+   [
+    "hai môi trường song song",
+    "chuyển lưu lượng một lần",
+    "rollback ngay lập tức",
+    "tốn tài nguyên gấp đôi",
+    "môi trường xanh lam",
+    "switch router"
+   ],
+   [
+    "một phần nhỏ lưu lượng",
+    "tăng dần phần trăm",
+    "theo dõi lỗi và độ trễ",
+    "giảm rủi ro",
+    "cần giám sát tốt",
+    "phát hành dần",
+    "percentage rollout"
+   ],
+   [
+    "giữ artifact phiên bản trước",
+    "quay lại tự động khi chỉ số xấu",
+    "tập dượt rollback",
+    "kế hoạch quay lui",
+    "triển khai lại bản cũ",
+    "feature flag tắt tính năng"
+   ],
+   [
+    "thêm cột trước rồi mới xóa",
+    "mã cũ và mới cùng chạy được",
+    "migration tương thích ngược",
+    "expand and contract",
+    "không đổi tên cột trực tiếp",
+    "tách migration và deploy"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Feature flag tách việc triển khai (deploy) khỏi việc phát hành (release): có thể đưa mã lên production ở trạng thái tắt rồi bật dần cho nhóm người dùng, và tắt ngay nếu có sự cố mà không cần rollback.",
+    "terms": [
+     "feature flag",
+     "dark launch",
+     "tách deploy và release",
+     "bật dần cho nhóm người dùng",
+     "tắt tính năng ngay"
+    ]
+   },
+   {
+    "text": "Một số thay đổi không đảo ngược được (xóa cột, đổi định dạng dữ liệu); nên sao lưu trước, thực hiện theo từng bước nhỏ và để bước phá hủy (drop) ở bản phát hành sau khi bản mới đã ổn định.",
+    "terms": [
+     "không đảo ngược",
+     "sao lưu trước migration",
+     "drop cột ở bản sau",
+     "bước phá hủy",
+     "backfill dữ liệu"
+    ]
+   },
+   {
+    "text": "Triển khai cần health check và readiness để rolling update không đưa lưu lượng vào instance chưa sẵn sàng, đồng thời cần tắt êm để không cắt ngang request đang xử lý.",
+    "terms": [
+     "readiness trong rolling update",
+     "tắt êm khi thay instance",
+     "không cắt ngang request",
+     "health check triển khai",
+     "thời gian chờ ổn định"
+    ]
+   },
+   {
+    "text": "Canary có thể phân loại theo tỷ lệ phần trăm, theo vùng hoặc theo nhóm người dùng nội bộ trước; phân tích canary tự động (so sánh chỉ số bản mới với bản cũ) giúp quyết định tiến hay lùi.",
+    "terms": [
+     "canary analysis",
+     "so sánh chỉ số bản mới",
+     "nhóm nội bộ trước",
+     "theo vùng địa lý",
+     "argo rollouts",
+     "tiến hay lùi tự động"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "SLI, SLO và SLA là gì? Error budget được dùng như thế nào?",
+  "moreTerms": [
+   [
+    "chỉ số chất lượng dịch vụ",
+    "đo từ góc nhìn người dùng",
+    "tỷ lệ request thành công",
+    "độ trễ phân vị",
+    "service level indicator",
+    "đo được bằng metric"
+   ],
+   [
+    "mục tiêu cho sli",
+    "99,9 phần trăm thành công",
+    "khoảng thời gian 30 ngày",
+    "service level objective",
+    "mục tiêu nội bộ đội",
+    "đặt ngưỡng chất lượng"
+   ],
+   [
+    "cam kết với khách hàng",
+    "hợp đồng mức dịch vụ",
+    "hậu quả khi vi phạm",
+    "đền bù",
+    "service level agreement",
+    "sla lỏng hơn slo"
+   ],
+   [
+    "phần lỗi được phép",
+    "một trừ slo",
+    "lượng lỗi cho phép trong kỳ",
+    "slo 99,9 thì được 0,1 lỗi",
+    "đo mức tiêu hao"
+   ],
+   [
+    "cân bằng tốc độ phát hành và độ tin cậy",
+    "còn budget thì thử nghiệm",
+    "hết budget thì ưu tiên ổn định",
+    "không nhắm tới 100 phần trăm",
+    "quyết định dựa trên dữ liệu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Không nên đặt SLO 100% vì không khả thi và rất tốn kém; mỗi chín thêm vào tăng chi phí đáng kể, và người dùng thường không phân biệt được ngoài mức nào đó (do mạng, thiết bị của họ).",
+    "terms": [
+     "không đặt 100",
+     "mỗi chữ số chín thêm",
+     "chi phí tăng dần",
+     "99.99",
+     "mức đủ tốt",
+     "người dùng không phân biệt"
+    ]
+   },
+   {
+    "text": "Thời gian ngừng cho phép tương ứng: 99,9% ≈ 43 phút/tháng, 99,99% ≈ 4,3 phút/tháng; con số cụ thể giúp thảo luận trade-off giữa độ tin cậy và tốc độ phát triển.",
+    "terms": [
+     "43 phút mỗi tháng",
+     "bốn chữ số chín",
+     "downtime cho phép",
+     "99,99",
+     "tính thời gian ngừng"
+    ]
+   },
+   {
+    "text": "SLI nên chọn theo hành trình quan trọng của người dùng (đăng nhập, thanh toán) chứ không phải số liệu hạ tầng (CPU), và nên đo ở load balancer hoặc phía client để gần trải nghiệm thật.",
+    "terms": [
+     "hành trình người dùng",
+     "đo ở load balancer",
+     "đo phía client",
+     "không chọn cpu làm sli",
+     "critical user journey"
+    ]
+   },
+   {
+    "text": "Cảnh báo theo tốc độ tiêu hao error budget (burn rate) nhiều cửa sổ thời gian giúp phát hiện sớm sự cố nghiêm trọng mà không bị nhiễu cảnh báo vặt.",
+    "terms": [
+     "burn rate",
+     "đa cửa sổ thời gian",
+     "tiêu hao error budget",
+     "cảnh báo theo budget",
+     "fast burn slow burn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế cảnh báo (alerting) tốt cho một dịch vụ như thế nào để tránh bị \"alert fatigue\"?",
+  "moreTerms": [
+   [
+    "cảnh báo theo triệu chứng",
+    "dựa trên trải nghiệm người dùng",
+    "tỷ lệ lỗi cao",
+    "độ trễ tăng",
+    "không cảnh báo mỗi lần cpu cao",
+    "cảnh báo nguyên nhân dễ ồn"
+   ],
+   [
+    "cảnh báo phải có hành động",
+    "có người chịu trách nhiệm",
+    "liên kết runbook",
+    "mô tả tác động",
+    "bỏ cảnh báo không cần làm gì",
+    "người trực"
+   ],
+   [
+    "phân mức khẩn cấp",
+    "chỉ gọi người khi cần xử lý ngay",
+    "ticket cho việc không gấp",
+    "kênh chat cho thông tin",
+    "mức độ nghiêm trọng",
+    "page ban đêm"
+   ],
+   [
+    "ngưỡng kéo dài một khoảng thời gian",
+    "gom nhóm cảnh báo trùng",
+    "tránh dao động quanh ngưỡng",
+    "cảnh báo theo tốc độ tiêu hao budget",
+    "ức chế cảnh báo phụ",
+    "alert grouping"
+   ],
+   [
+    "postmortem không đổ lỗi",
+    "rà soát cảnh báo sau sự cố",
+    "bổ sung cảnh báo thiếu",
+    "loại bỏ cảnh báo ồn",
+    "bài học kinh nghiệm",
+    "cải tiến liên tục"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Alert fatigue khiến người trực bỏ qua hoặc tắt cảnh báo và bỏ lỡ sự cố thật; nên theo dõi tỷ lệ cảnh báo có hành động trên tổng số cảnh báo như một chỉ số chất lượng của hệ thống cảnh báo.",
+    "terms": [
+     "alert fatigue",
+     "bỏ qua cảnh báo",
+     "tỷ lệ cảnh báo có hành động",
+     "chất lượng cảnh báo",
+     "người trực quá tải"
+    ]
+   },
+   {
+    "text": "Cảnh báo nên có thông tin ngữ cảnh: dịch vụ, môi trường, mức tác động, liên kết dashboard và log, cách khắc phục sơ bộ, để người trực xử lý nhanh mà không cần mò tìm.",
+    "terms": [
+     "ngữ cảnh cảnh báo",
+     "liên kết dashboard",
+     "cách khắc phục sơ bộ",
+     "tên dịch vụ môi trường",
+     "thông tin trong cảnh báo"
+    ]
+   },
+   {
+    "text": "Nên có cảnh báo cho chính hệ thống giám sát (dead man's switch/heartbeat) để biết khi pipeline metric hỏng, vì im lặng không đồng nghĩa với khỏe mạnh.",
+    "terms": [
+     "dead man's switch",
+     "heartbeat",
+     "giám sát chính hệ thống giám sát",
+     "im lặng không phải khỏe",
+     "watchdog"
+    ]
+   },
+   {
+    "text": "Luân phiên trực (on-call rotation) công bằng, có bàn giao, leo thang (escalation) khi không phản hồi, và giới hạn số lần bị gọi ban đêm để tránh kiệt sức.",
+    "terms": [
+     "on call rotation",
+     "leo thang",
+     "escalation policy",
+     "pagerduty",
+     "kiệt sức",
+     "bàn giao trực"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao kiểm thử một service phụ thuộc vào API của service khác hoặc bên thứ ba? Contract testing giải quyết vấn đề gì?",
+  "moreTerms": [
+   [
+    "gọi dịch vụ thật làm test chậm",
+    "tốn chi phí",
+    "không dựng được lỗi timeout",
+    "khó tạo phản hồi 500",
+    "môi trường sandbox hạn chế"
+   ],
+   [
+    "stub phản hồi",
+    "dựng phản hồi thành công và lỗi",
+    "giả lập http",
+    "mock service ngoài",
+    "dịch vụ giả"
+   ],
+   [
+    "giả lập lệch api thật",
+    "bên kia đổi định dạng",
+    "test vẫn xanh nhưng production hỏng",
+    "mock lỗi thời",
+    "hợp đồng không đồng bộ",
+    "drift của mock"
+   ],
+   [
+    "kiểm thử hợp đồng",
+    "hợp đồng do bên gọi định nghĩa",
+    "kiểm tra bên cung cấp đáp ứng",
+    "consumer provider",
+    "phát hiện thay đổi phá vỡ sớm",
+    "can i deploy"
+   ],
+   [
+    "smoke test trên staging",
+    "kiểm thử đầu cuối nhẹ",
+    "giám sát ở production",
+    "timeout và retry có giới hạn",
+    "xử lý lỗi phụ thuộc ngoài",
+    "tính idempotent"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể ghi lại và phát lại phản hồi thật (VCR, record/replay, Polly, HAR) để mock sát thực tế, nhưng cần làm mới bản ghi định kỳ để không lệch theo thời gian.",
+    "terms": [
+     "record replay",
+     "vcr",
+     "polly",
+     "har",
+     "bản ghi phản hồi thật",
+     "làm mới bản ghi"
+    ]
+   },
+   {
+    "text": "Nhiều nhà cung cấp có sandbox/test mode (Stripe, PayPal); dùng được cho vài e2e kiểm tra tích hợp thật nhưng không nên dựa vào cho mọi test vì chậm, giới hạn tốc độ và có thể thay đổi.",
+    "terms": [
+     "sandbox",
+     "stripe test mode",
+     "giới hạn tần suất",
+     "e2e với sandbox",
+     "test mode của nhà cung cấp"
+    ]
+   },
+   {
+    "text": "Với OpenAPI/JSON Schema có thể sinh mock từ đặc tả và kiểm tra schema phản hồi (schema validation) để phát hiện API lệch đặc tả, kể cả dùng công cụ như Prism, Dredd, Schemathesis.",
+    "terms": [
+     "openapi",
+     "prism mock",
+     "dredd",
+     "schemathesis",
+     "json schema validation",
+     "sinh mock từ đặc tả"
+    ]
+   },
+   {
+    "text": "Thiết kế code để dễ thay thế: bọc client của bên thứ ba sau một interface/adapter của mình để chỉ cần mock ở một chỗ và tránh rò rỉ chi tiết API ngoài vào toàn bộ ứng dụng.",
+    "terms": [
+     "bọc client bên thứ ba",
+     "adapter",
+     "anti corruption layer",
+     "interface của mình",
+     "mock ở một chỗ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao ứng dụng chạy trong container cần tắt êm (graceful shutdown) và nên là stateless? Làm sao làm đúng?",
+  "moreTerms": [
+   [
+    "container bị dừng thường xuyên",
+    "thay thế khi triển khai",
+    "autoscaling dừng instance",
+    "nền tảng điều phối di chuyển pod",
+    "chịu được bị dừng bất kỳ lúc nào",
+    "scale in"
+   ],
+   [
+    "tín hiệu sigterm",
+    "sigkill sau thời gian chờ",
+    "terminationgraceperiod",
+    "bắt signal",
+    "docker stop",
+    "xử lý tín hiệu dừng"
+   ],
+   [
+    "ngừng nhận request mới",
+    "hoàn tất request đang xử lý",
+    "đóng kết nối db",
+    "server close",
+    "readiness fail trước",
+    "xả hết hàng đợi rồi thoát",
+    "connection draining"
+   ],
+   [
+    "dạng exec của cmd",
+    "dạng shell không nhận signal",
+    "tiến trình pid 1",
+    "dumb init",
+    "init flag của docker",
+    "json array cmd"
+   ],
+   [
+    "không lưu trạng thái trong container",
+    "lưu session ở redis",
+    "dữ liệu ra database",
+    "scale ngang dễ dàng",
+    "log ra stdout",
+    "bất kỳ instance nào xử lý được"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Trong Node.js lắng nghe process.on('SIGTERM'), gọi server.close() để ngừng nhận kết nối mới và đóng pool database; framework như NestJS có enableShutdownHooks, Go có signal.NotifyContext/Shutdown.",
+    "terms": [
+     "process.on sigterm",
+     "server.close",
+     "enableshutdownhooks",
+     "signal notifycontext",
+     "http server shutdown",
+     "hook tắt ứng dụng"
+    ]
+   },
+   {
+    "text": "Cần đặt timeout cho tắt êm ngắn hơn grace period của nền tảng; nếu request chạy quá lâu thì phải hủy hoặc chấp nhận bị SIGKILL, và công việc nền dài hạn nên thiết kế có thể tiếp tục lại (idempotent, checkpoint).",
+    "terms": [
+     "timeout tắt êm",
+     "grace period",
+     "công việc nền dài",
+     "checkpoint",
+     "idempotent job",
+     "hủy request quá lâu"
+    ]
+   },
+   {
+    "text": "Log nên ghi ra stdout/stderr thay vì file trong container để hệ thống thu thập log tập trung, vì đĩa của container biến mất cùng container.",
+    "terms": [
+     "log ra stdout",
+     "stderr",
+     "thu thập log tập trung",
+     "không ghi log vào file",
+     "fluentd",
+     "log driver"
+    ]
+   },
+   {
+    "text": "Stateless cho phép bất kỳ instance nào xử lý bất kỳ request nào; trạng thái phiên chuyển ra Redis/JWT, file upload ra object storage (S3), và không dùng sticky session nếu có thể.",
+    "terms": [
+     "sticky session",
+     "session ra redis",
+     "jwt stateless",
+     "upload ra s3",
+     "bất kỳ instance nào cũng được",
+     "không phụ thuộc instance"
+    ]
+   }
+  ]
+ }
+]

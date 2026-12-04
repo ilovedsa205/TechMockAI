@@ -22,7 +22,13 @@ export interface KnowledgeEntry {
   commonMistakes: string[];
 }
 
-export type KnowledgeWithTerms = KnowledgeSeed & { keyPointTerms: string[][] };
+/** A further valid idea of an answer (another approach, a trade-off, an edge case) with the terms that show it was said. */
+export interface ExtraPoint {
+  text: string;
+  terms: string[];
+}
+
+export type KnowledgeWithTerms = KnowledgeSeed & { keyPointTerms: string[][]; extraPoints?: ExtraPoint[] };
 
 /** Build the entries of a topic: E(difficulty, question, points, answer, mistakes). */
 export function entry(difficulty: KnowledgeEntry['difficulty'], question: string, points: KeyPoint[], referenceAnswer: string, commonMistakes: string[]): KnowledgeEntry {

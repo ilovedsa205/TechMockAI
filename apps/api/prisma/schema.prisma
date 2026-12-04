@@ -165,6 +165,7 @@ model KnowledgeQuestion {
   referenceAnswer String   @map("dap_an_tham_chieu") @db.Text
   commonMistakes  String[] @default([]) @map("loi_thuong_gap")
   keyPointTerms   Json     @default("[]") @map("tu_khoa")
+  extraPoints     Json     @default("[]") @map("y_bo_sung")
   isActive        Boolean  @default(true) @map("con_hieu_luc")
   createdAt       DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
 
@@ -709,6 +710,8 @@ model InterviewFeedback {
   answerId        String @map("cau_tra_loi_id") @db.Uuid
   content         String @map("noi_dung") @db.Text
   promptVersionId String @map("phien_ban_prompt_id") @db.Uuid
+  // Ideas of the reference the answer was judged to contain: { core: [index], extra: [index], offTopic }. Null when only keywords were checked.
+  judgedIdeas     Json?  @map("y_da_nhan")
 
   entry         ConversationEntry @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
   answer        InterviewAnswer   @relation(fields: [answerId], references: [id], onDelete: Restrict, onUpdate: Restrict)

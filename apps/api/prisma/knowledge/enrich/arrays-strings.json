@@ -1,0 +1,2808 @@
+[
+ {
+  "question": "Truy cập một phần tử của mảng theo chỉ số có độ phức tạp bao nhiêu, và vì sao? Chèn hoặc xóa ở giữa mảng thì sao?",
+  "moreTerms": [
+   [
+    "truy cập tức thì",
+    "lấy phần tử theo chỉ số",
+    "arr[i]",
+    "tra cứu theo chỉ số",
+    "thời gian hằng số",
+    "constant time"
+   ],
+   [
+    "bộ nhớ liên tục",
+    "các ô nhớ nằm cạnh nhau",
+    "cấp phát liên tiếp",
+    "tính địa chỉ",
+    "số học con trỏ",
+    "độ lệch từ địa chỉ đầu"
+   ],
+   [
+    "dời các phần tử",
+    "đẩy các phần tử",
+    "kéo các phần tử",
+    "di chuyển các phần tử phía sau",
+    "chèn giữa mảng",
+    "xóa giữa mảng"
+   ],
+   [
+    "thêm vào cuối",
+    "thêm ở cuối",
+    "bỏ phần tử cuối",
+    "dynamic array",
+    "mảng động",
+    "amortized o(1)"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Mảng động (vector, ArrayList) khi đầy sẽ cấp phát vùng nhớ lớn gấp đôi rồi sao chép, nên thêm vào cuối là O(1) khấu hao dù thỉnh thoảng một lần tốn O(n).",
+    "terms": [
+     "nhân đôi dung lượng",
+     "gấp đôi dung lượng",
+     "cấp phát lại",
+     "vector",
+     "arraylist",
+     "capacity"
+    ]
+   },
+   {
+    "text": "Chèn hoặc xóa ở đầu mảng cũng là O(n) vì phải dịch toàn bộ phần tử; nếu hay thao tác ở đầu thì nên dùng deque hoặc danh sách liên kết.",
+    "terms": [
+     "chèn ở đầu",
+     "xóa ở đầu",
+     "đầu mảng",
+     "deque",
+     "hàng đợi hai đầu",
+     "danh sách liên kết"
+    ]
+   },
+   {
+    "text": "Tìm một giá trị trong mảng chưa sắp xếp vẫn là O(n); mảng đã sắp xếp mới tìm nhị phân được trong O(log n).",
+    "terms": [
+     "tìm kiếm trong mảng",
+     "tìm giá trị",
+     "tìm nhị phân",
+     "binary search",
+     "tìm tuần tự",
+     "mảng đã sắp xếp"
+    ]
+   },
+   {
+    "text": "Truy cập chỉ số ngoài khoảng hợp lệ gây lỗi hoặc hành vi không xác định tùy ngôn ngữ nên cần kiểm tra biên.",
+    "terms": [
+     "ngoài khoảng",
+     "vượt biên",
+     "out of bounds",
+     "index out of range",
+     "chỉ số không hợp lệ",
+     "truy cập ngoài mảng"
+    ]
+   },
+   {
+    "text": "Vì liền kề trong bộ nhớ nên duyệt mảng tận dụng tốt bộ nhớ đệm CPU (cache locality) và nhanh hơn cấu trúc dùng con trỏ.",
+    "terms": [
+     "bộ nhớ đệm cpu",
+     "cache locality",
+     "cache friendly",
+     "thân thiện với cache",
+     "tính cục bộ",
+     "cache cpu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Chuỗi là kiểu bất biến (immutable) nghĩa là gì? Việc nối chuỗi liên tục trong vòng lặp có vấn đề gì và cách khắc phục?",
+  "moreTerms": [
+   [
+    "không thể thay đổi",
+    "không sửa tại chỗ",
+    "mỗi lần sửa ra chuỗi mới",
+    "immutable string",
+    "chuỗi không đổi",
+    "không sửa được ký tự"
+   ],
+   [
+    "nối chuỗi trong vòng lặp",
+    "cộng chuỗi trong vòng lặp",
+    "sao chép lại toàn bộ chuỗi",
+    "copy lại chuỗi",
+    "string concatenation",
+    "nối chuỗi bằng cộng dồn"
+   ],
+   [
+    "dùng mảng rồi join",
+    "ostringstream",
+    "list rồi join",
+    "array join",
+    "dùng bộ đệm chuỗi"
+   ],
+   [
+    "compiler tối ưu",
+    "trình biên dịch tối ưu",
+    "tối ưu nối chuỗi",
+    "không nên phụ thuộc vào tối ưu",
+    "đừng dựa vào tối ưu",
+    "jit"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tính bất biến giúp chuỗi an toàn khi chia sẻ giữa nhiều luồng và dùng làm khóa bảng băm được vì giá trị băm không đổi.",
+    "terms": [
+     "an toàn luồng",
+     "thread safe",
+     "làm khóa",
+     "khóa của bảng băm",
+     "giá trị băm không đổi",
+     "chia sẻ giữa các luồng"
+    ]
+   },
+   {
+    "text": "Nhiều ngôn ngữ dùng string pool (interning) để các chuỗi giống nhau dùng chung một vùng nhớ, nên so sánh bằng tham chiếu và so sánh bằng nội dung có thể cho kết quả khác nhau.",
+    "terms": [
+     "string pool",
+     "interning",
+     "dùng chung vùng nhớ",
+     "so sánh tham chiếu"
+    ]
+   },
+   {
+    "text": "Nếu cần sửa từng ký tự thì chuyển chuỗi sang mảng ký tự (char array, list) rồi ghép lại ở cuối.",
+    "terms": [
+     "mảng ký tự",
+     "char array",
+     "list ký tự",
+     "chuyển thành list",
+     "sửa từng ký tự",
+     "chuyển sang mảng"
+    ]
+   },
+   {
+    "text": "Nối vài lần với chuỗi ngắn thì nối trực tiếp vẫn ổn; vấn đề chỉ lộ rõ khi số lần nối rất lớn.",
+    "terms": [
+     "nối ít lần",
+     "số lần nối nhỏ",
+     "chuỗi ngắn thì ổn",
+     "không đáng kể",
+     "nối nhiều lần",
+     "chuỗi dài"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm thế nào để kiểm tra một chuỗi có phải là palindrome? Nêu độ phức tạp thời gian và bộ nhớ.",
+  "moreTerms": [
+   [
+    "so sánh ký tự đầu và cuối",
+    "hai chỉ số i và j",
+    "left right",
+    "con trỏ trái phải",
+    "duyệt từ hai phía",
+    "so sánh đối xứng"
+   ],
+   [
+    "i < j",
+    "left < right",
+    "gặp nhau ở giữa",
+    "trả về false ngay",
+    "lệch thì dừng",
+    "đến giữa chuỗi"
+   ],
+   [
+    "o(n) thời gian",
+    "o(1) bộ nhớ phụ",
+    "không dùng thêm bộ nhớ",
+    "không tốn bộ nhớ phụ",
+    "bộ nhớ hằng số",
+    "space o(1)"
+   ],
+   [
+    "reverse chuỗi",
+    "đảo ngược rồi so sánh",
+    "so sánh với bản đảo",
+    "tạo chuỗi đảo",
+    "[::-1]",
+    "s bằng reverse của s"
+   ],
+   [
+    "tolower",
+    "toupper",
+    "bỏ dấu câu",
+    "bỏ khoảng trắng",
+    "isalnum",
+    "chỉ giữ chữ và số",
+    "bỏ qua ký tự đặc biệt",
+    "không phân biệt hoa thường"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể kiểm tra bằng đệ quy so cặp ký tự đầu cuối rồi thu hẹp chuỗi, nhưng tốn O(n) ngăn xếp gọi hàm.",
+    "terms": [
+     "đệ quy",
+     "recursive",
+     "thu hẹp chuỗi",
+     "call stack",
+     "ngăn xếp gọi hàm",
+     "substring đệ quy"
+    ]
+   },
+   {
+    "text": "Với phiên bản bỏ qua ký tự không phải chữ hoặc số, dùng hai con trỏ và nhảy qua ký tự không hợp lệ để không phải tạo chuỗi mới, giữ O(1) bộ nhớ.",
+    "terms": [
+     "nhảy qua ký tự",
+     "bỏ qua tại chỗ",
+     "không tạo chuỗi mới",
+     "isalnum",
+     "skip ký tự",
+     "ký tự không hợp lệ"
+    ]
+   },
+   {
+    "text": "Chuỗi rỗng hoặc chuỗi một ký tự luôn là palindrome.",
+    "terms": [
+     "chuỗi rỗng",
+     "một ký tự",
+     "ký tự đơn",
+     "trường hợp biên",
+     "empty string",
+     "độ dài 1"
+    ]
+   },
+   {
+    "text": "Nếu có Unicode thì cần chuẩn hóa (normalize) và xét ký tự tổ hợp trước khi so sánh.",
+    "terms": [
+     "unicode",
+     "normalize",
+     "chuẩn hóa unicode",
+     "ký tự tổ hợp",
+     "dấu tiếng việt",
+     "emoji"
+    ]
+   },
+   {
+    "text": "Biến thể valid palindrome II: được xóa tối đa một ký tự, khi gặp cặp khác nhau thì thử bỏ một trong hai ký tự rồi kiểm tra phần còn lại.",
+    "terms": [
+     "xóa tối đa một ký tự",
+     "bỏ một ký tự",
+     "valid palindrome ii",
+     "xóa nhiều nhất một",
+     "thử bỏ",
+     "palindrome ii"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao đảo ngược một mảng tại chỗ (in-place)? Độ phức tạp là bao nhiêu?",
+  "moreTerms": [
+   [
+    "đổi chỗ hai đầu",
+    "swap a[i] a[j]",
+    "i từ đầu j từ cuối",
+    "hoán vị hai phần tử",
+    "đổi chỗ đối xứng",
+    "lật mảng"
+   ],
+   [
+    "chỉ lặp n/2 lần",
+    "lặp nửa mảng",
+    "i < j",
+    "dừng ở giữa",
+    "khi hai chỉ số gặp nhau",
+    "n chia 2"
+   ],
+   [
+    "o(n) thời gian",
+    "o(1) không gian",
+    "không gian phụ hằng số",
+    "bộ nhớ phụ o(1)",
+    "space o(1)",
+    "time o(n)"
+   ],
+   [
+    "sửa trực tiếp mảng gốc",
+    "không cấp phát mảng mới",
+    "không copy mảng",
+    "không dùng mảng tạm",
+    "chỉnh sửa tại chỗ",
+    "ghi đè trực tiếp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng hàm có sẵn như reverse() của ngôn ngữ, nhưng khi phỏng vấn nên tự cài đặt được bằng hai con trỏ.",
+    "terms": [
+     "hàm reverse",
+     "reverse()",
+     "std::reverse",
+     "array.reverse",
+     "hàm có sẵn",
+     "thư viện chuẩn"
+    ]
+   },
+   {
+    "text": "Cách không tại chỗ: tạo mảng mới và ghi phần tử từ cuối về đầu, dễ viết nhưng tốn O(n) bộ nhớ.",
+    "terms": [
+     "mảng mới",
+     "tạo bản sao",
+     "ghi ngược",
+     "o(n) bộ nhớ",
+     "bộ nhớ phụ o(n)",
+     "copy rồi đảo"
+    ]
+   },
+   {
+    "text": "Đệ quy cũng đảo được mảng nhưng tốn thêm ngăn xếp gọi hàm theo độ sâu đệ quy.",
+    "terms": [
+     "đệ quy",
+     "recursion",
+     "ngăn xếp gọi hàm",
+     "call stack",
+     "đệ quy đảo",
+     "stack overflow"
+    ]
+   },
+   {
+    "text": "Với mảng rỗng hoặc một phần tử thì không làm gì; khi n lẻ thì phần tử giữa giữ nguyên.",
+    "terms": [
+     "n lẻ",
+     "phần tử giữa",
+     "mảng rỗng",
+     "một phần tử",
+     "giữ nguyên phần tử giữa",
+     "trường hợp biên"
+    ]
+   },
+   {
+    "text": "Phép đảo ngược là nền của kỹ thuật xoay mảng và đảo thứ tự các từ trong câu.",
+    "terms": [
+     "xoay mảng",
+     "đảo từ",
+     "reverse words",
+     "ba lần đảo",
+     "rotate array",
+     "đảo từng từ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tìm phần tử lớn nhất trong mảng: bạn làm thế nào và cần chú ý những trường hợp biên nào?",
+  "moreTerms": [
+   [
+    "lặp qua từng phần tử",
+    "so sánh từng phần tử",
+    "for each",
+    "biến max",
+    "max hiện tại",
+    "cập nhật max",
+    "quét một lượt"
+   ],
+   [
+    "khởi tạo max bằng a[0]",
+    "lấy phần tử đầu làm max",
+    "-infinity",
+    "number.negative_infinity",
+    "integer.min_value",
+    "float('-inf')",
+    "không gán 0"
+   ],
+   [
+    "mảng trống",
+    "danh sách rỗng",
+    "không có phần tử nào",
+    "ném ngoại lệ",
+    "trả về null",
+    "trả về none",
+    "kiểm tra độ dài trước"
+   ],
+   [
+    "giá trị lặp",
+    "nhiều phần tử bằng nhau",
+    "chỉ số đầu tiên",
+    "chỉ số cuối cùng",
+    "argmax",
+    "vị trí xuất hiện đầu tiên"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng hàm dựng sẵn (max, Math.max, std::max_element) nhưng vẫn là O(n); riêng spread mảng rất lớn vào Math.max có thể tràn ngăn xếp.",
+    "terms": [
+     "math.max",
+     "max()",
+     "max_element",
+     "hàm dựng sẵn"
+    ]
+   },
+   {
+    "text": "Sắp xếp rồi lấy phần tử cuối vẫn đúng nhưng tốn O(n log n), thừa so với một lần duyệt O(n).",
+    "terms": [
+     "sắp xếp rồi lấy",
+     "sort rồi lấy",
+     "không cần sắp xếp",
+     "phần tử cuối",
+     "tốn hơn"
+    ]
+   },
+   {
+    "text": "Giá trị đặc biệt như NaN, null hoặc undefined trong mảng cần có quy ước rõ trước khi so sánh.",
+    "terms": [
+     "nan trong mảng",
+     "null trong mảng",
+     "undefined trong mảng",
+     "giá trị đặc biệt",
+     "dữ liệu bẩn",
+     "kiểu dữ liệu không đồng nhất"
+    ]
+   },
+   {
+    "text": "Tìm đồng thời lớn nhất và nhỏ nhất, hoặc lớn thứ hai, vẫn làm được trong một lần duyệt với vài biến.",
+    "terms": [
+     "lớn thứ hai",
+     "lớn nhì",
+     "max và min",
+     "đồng thời",
+     "nhỏ nhất và lớn nhất",
+     "second largest"
+    ]
+   },
+   {
+    "text": "Với dữ liệu rất lớn có thể chia nhỏ, tìm max từng phần song song rồi gộp kết quả.",
+    "terms": [
+     "song song",
+     "chia để trị",
+     "chia nhỏ",
+     "map reduce",
+     "gộp kết quả"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài Two Sum: cho mảng và target, tìm hai phần tử có tổng bằng target. So sánh các cách vét cạn, sắp xếp cộng hai con trỏ, và bảng băm.",
+  "moreTerms": [
+   [
+    "hai vòng for",
+    "duyệt mọi cặp",
+    "thử mọi cặp",
+    "vét cạn mọi cặp",
+    "nested loop",
+    "cách ngây thơ"
+   ],
+   [
+    "lưu số đã gặp",
+    "tra target - x",
+    "phần bù",
+    "complement",
+    "map giá trị sang chỉ số",
+    "một lượt duyệt"
+   ],
+   [
+    "sort rồi hai con trỏ",
+    "đầu và cuối",
+    "tổng nhỏ quá thì tăng trái",
+    "tổng lớn quá thì giảm phải",
+    "sắp xếp rồi dùng hai đầu",
+    "hai đầu tiến vào"
+   ],
+   [
+    "đổi bộ nhớ lấy thời gian",
+    "space time tradeoff",
+    "tốn thêm o(n) bộ nhớ",
+    "nhanh hơn nhưng tốn bộ nhớ",
+    "ràng buộc bộ nhớ"
+   ],
+   [
+    "không dùng lại một phần tử",
+    "chỉ số khác nhau",
+    "i khác j",
+    "trùng giá trị",
+    "hai số bằng nhau",
+    "target chia đôi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu mảng đã sắp xếp sẵn thì hai con trỏ là tối ưu: O(n) thời gian, O(1) bộ nhớ, không cần bảng băm.",
+    "terms": [
+     "đã sắp xếp sẵn",
+     "mảng sorted",
+     "two sum ii",
+     "không cần bảng băm",
+     "input đã sắp xếp",
+     "hai con trỏ o(1)"
+    ]
+   },
+   {
+    "text": "Nếu cần mọi cặp hoặc đếm số cặp thì phải xử lý giá trị trùng bằng đếm tần suất hoặc nhảy qua giá trị lặp.",
+    "terms": [
+     "mọi cặp",
+     "đếm số cặp",
+     "đếm tần suất",
+     "nhảy qua giá trị lặp",
+     "all pairs",
+     "tránh cặp trùng"
+    ]
+   },
+   {
+    "text": "Khi dữ liệu quá lớn không vừa bộ nhớ thì dùng sắp xếp ngoài hoặc chia dữ liệu theo băm để xử lý từng phần.",
+    "terms": [
+     "không vừa bộ nhớ",
+     "sắp xếp ngoài",
+     "external sort",
+     "chia nhỏ dữ liệu",
+     "dữ liệu quá lớn",
+     "streaming"
+    ]
+   },
+   {
+    "text": "Nên hỏi lại đề: có đúng một đáp án không, có số âm hoặc trùng không, có tràn số khi cộng không.",
+    "terms": [
+     "hỏi lại đề",
+     "làm rõ đề",
+     "đúng một đáp án",
+     "tràn số",
+     "số âm"
+    ]
+   },
+   {
+    "text": "Bảng băm trung bình O(1) mỗi thao tác nhưng xấu nhất do va chạm có thể O(n), nên tổng xấu nhất lý thuyết là O(n^2).",
+    "terms": [
+     "va chạm",
+     "collision",
+     "trung bình o(1)",
+     "hash collision",
+     "xấu nhất",
+     "thao tác băm"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Kỹ thuật cửa sổ trượt (sliding window) là gì? Áp dụng cho bài tìm chuỗi con dài nhất không có ký tự lặp.",
+  "moreTerms": [
+   [
+    "hai con trỏ trái phải",
+    "mở rộng bên phải",
+    "thu hẹp bên trái",
+    "đẩy r",
+    "đẩy l",
+    "khung trượt",
+    "cửa sổ động"
+   ],
+   [
+    "lưu chỉ số cuối cùng của ký tự",
+    "last seen",
+    "map ký tự sang vị trí",
+    "hashset ký tự",
+    "set các ký tự trong cửa sổ",
+    "đếm tần suất ký tự"
+   ],
+   [
+    "mỗi phần tử duyệt tối đa hai lần",
+    "o(n) thời gian",
+    "l và r chỉ tiến",
+    "hai con trỏ chỉ đi tới"
+   ],
+   [
+    "max length",
+    "độ dài tối đa",
+    "độ dài bằng r trừ l cộng 1",
+    "cập nhật đáp án",
+    "so sánh với kết quả tốt nhất",
+    "ans = max"
+   ],
+   [
+    "đoạn liên tiếp",
+    "subarray",
+    "substring",
+    "điều kiện co dãn",
+    "tính chất đơn điệu",
+    "mảng con liên tục",
+    "bài toán đoạn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có hai dạng: cửa sổ kích thước cố định (tổng k phần tử liên tiếp) và cửa sổ kích thước thay đổi theo điều kiện.",
+    "terms": [
+     "kích thước cố định",
+     "kích thước thay đổi",
+     "fixed window",
+     "variable window",
+     "cửa sổ cố định",
+     "cửa sổ co giãn"
+    ]
+   },
+   {
+    "text": "Khi gặp ký tự lặp có thể nhảy thẳng con trỏ trái tới sau vị trí xuất hiện trước đó thay vì thu hẹp từng bước, nhưng phải lấy max với l hiện tại.",
+    "terms": [
+     "nhảy con trỏ trái",
+     "vị trí xuất hiện trước",
+     "nhảy trực tiếp",
+     "last index",
+     "bỏ qua từng bước",
+     "nhảy thẳng"
+    ]
+   },
+   {
+    "text": "Cửa sổ trượt còn giải các bài như tổng lớn nhất của k phần tử liên tiếp, mảng con ngắn nhất có tổng đạt target, chuỗi con nhỏ nhất chứa đủ ký tự (minimum window substring).",
+    "terms": [
+     "tổng k phần tử",
+     "minimum window substring",
+     "mảng con ngắn nhất",
+     "k phần tử liên tiếp",
+     "longest substring",
+     "anagram trong chuỗi"
+    ]
+   },
+   {
+    "text": "Cách vét cạn xét mọi chuỗi con rồi kiểm tra trùng là O(n^2) hoặc O(n^3); cửa sổ trượt giảm xuống O(n).",
+    "terms": [
+     "vét cạn",
+     "mọi chuỗi con",
+     "o(n^3)",
+     "brute force",
+     "kiểm tra từng chuỗi con",
+     "giảm xuống o(n)"
+    ]
+   },
+   {
+    "text": "Bộ nhớ của bảng đếm bị chặn bởi kích thước bảng chữ cái nên với ASCII là hằng số.",
+    "terms": [
+     "kích thước bảng chữ cái",
+     "bộ nhớ o(k)",
+     "ascii",
+     "bảng chữ cái",
+     "128 ký tự",
+     "bộ nhớ hằng số"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mảng tổng tiền tố (prefix sum) dùng để làm gì? Tính tổng đoạn [l, r] cho nhiều truy vấn như thế nào?",
+  "moreTerms": [
+   [
+    "bước tiền xử lý",
+    "dựng mảng cộng dồn",
+    "prefix[i] = prefix[i-1]",
+    "tính trước một lần",
+    "cumulative sum",
+    "running sum"
+   ],
+   [
+    "prefix r cộng 1 trừ prefix l",
+    "hiệu hai tiền tố",
+    "trừ hai giá trị cộng dồn",
+    "trả lời trong o(1)",
+    "tổng đoạn bằng hiệu",
+    "sum[r] - sum[l-1]"
+   ],
+   [
+    "chỉ số bắt đầu từ 0",
+    "thêm phần tử 0 đầu mảng",
+    "prefix[0] = 0",
+    "chỉ số 1",
+    "biên l = 0"
+   ],
+   [
+    "mảng bất biến",
+    "nhiều truy vấn",
+    "cập nhật phần tử",
+    "binary indexed tree",
+    "cây fenwick"
+   ],
+   [
+    "tràn số nguyên",
+    "kiểu long",
+    "int 64 bit",
+    "tổng vượt int",
+    "giá trị lớn",
+    "integer overflow"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu không tiền xử lý, mỗi truy vấn tính tổng đoạn là O(n), tổng cho q truy vấn là O(nq); prefix sum chỉ còn O(n + q).",
+    "terms": [
+     "o(nq)",
+     "không tiền xử lý",
+     "mỗi truy vấn o(n)",
+     "o(n q)",
+     "n cộng q",
+     "vét cạn từng truy vấn"
+    ]
+   },
+   {
+    "text": "Prefix sum mở rộng sang hai chiều (ma trận) để tính tổng hình chữ nhật trong O(1) bằng nguyên lý bao hàm loại trừ.",
+    "terms": [
+     "hai chiều",
+     "ma trận",
+     "hình chữ nhật",
+     "bao hàm loại trừ",
+     "2d prefix",
+     "tổng vùng"
+    ]
+   },
+   {
+    "text": "Kỹ thuật này còn dùng để đếm mảng con có tổng bằng k bằng bảng băm các tổng tiền tố.",
+    "terms": [
+     "mảng con có tổng k",
+     "subarray sum equals k",
+     "bảng băm tổng tiền tố",
+     "đếm mảng con",
+     "prefix sum+hash",
+     "tổng bằng k"
+    ]
+   },
+   {
+    "text": "Có mảng hiệu (difference array) là nghịch đảo: cộng một giá trị lên cả đoạn trong O(1) rồi cộng dồn để khôi phục.",
+    "terms": [
+     "difference array",
+     "mảng hiệu",
+     "cộng lên đoạn",
+     "cập nhật đoạn",
+     "khôi phục mảng",
+     "range update"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao kiểm tra hai chuỗi có phải là anagram của nhau? So sánh các cách làm.",
+  "moreTerms": [
+   [
+    "khác độ dài",
+    "độ dài khác nhau",
+    "không bằng chiều dài",
+    "len khác nhau",
+    "so độ dài trước",
+    "độ dài bằng nhau"
+   ],
+   [
+    "đếm số lần mỗi ký tự",
+    "bảng đếm",
+    "counter",
+    "mảng đếm 26",
+    "map đếm",
+    "so sánh hai bảng đếm",
+    "tăng giảm đếm"
+   ],
+   [
+    "sort hai chuỗi",
+    "sắp xếp ký tự rồi so sánh",
+    "so sánh chuỗi đã sắp xếp",
+    "chi phí sắp xếp",
+    "sorted(s)"
+   ],
+   [
+    "chuỗi unicode",
+    "nhiều loại ký tự",
+    "ngoài 26 chữ cái",
+    "bảng chữ cái rộng",
+    "hash map thay mảng",
+    "ký tự có dấu"
+   ],
+   [
+    "không phân biệt hoa thường",
+    "bỏ khoảng trắng",
+    "chuẩn hóa chữ thường",
+    "quy ước hoa thường",
+    "lowercase",
+    "ký tự trắng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng một bảng đếm duy nhất: cộng khi duyệt chuỗi thứ nhất, trừ khi duyệt chuỗi thứ hai, cuối cùng mọi ô phải bằng 0.",
+    "terms": [
+     "một bảng đếm",
+     "cộng rồi trừ",
+     "tăng giảm",
+     "mọi ô bằng 0",
+     "một mảng đếm",
+     "trừ đếm"
+    ]
+   },
+   {
+    "text": "Cách tạo khóa chuẩn: sắp xếp ký tự của chuỗi làm khóa để nhóm các anagram (group anagrams) với bảng băm.",
+    "terms": [
+     "group anagrams",
+     "nhóm anagram",
+     "khóa là chuỗi đã sắp xếp",
+     "nhóm các từ",
+     "khóa chuẩn",
+     "nhóm theo khóa"
+    ]
+   },
+   {
+    "text": "Cách dùng tích số nguyên tố hoặc tổng mã ký tự để so sánh nhanh dễ sai do va chạm hoặc tràn số nên không đáng tin.",
+    "terms": [
+     "tích số nguyên tố",
+     "tổng mã ký tự",
+     "va chạm",
+     "tràn số",
+     "không đáng tin",
+     "hash đơn giản"
+    ]
+   },
+   {
+    "text": "Tìm tất cả anagram của một chuỗi mẫu trong chuỗi dài dùng cửa sổ trượt với bảng đếm.",
+    "terms": [
+     "cửa sổ trượt",
+     "tìm mọi anagram",
+     "find all anagrams",
+     "chuỗi mẫu",
+     "sliding window",
+     "hoán vị của mẫu"
+    ]
+   },
+   {
+    "text": "Bộ nhớ O(1) với bảng chữ cái cố định, O(k) nếu bảng chữ cái là Unicode với k ký tự khác nhau.",
+    "terms": [
+     "bộ nhớ o(1)",
+     "o(k)",
+     "bảng chữ cái cố định",
+     "không gian hằng số",
+     "số ký tự khác nhau",
+     "không gian phụ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Gộp hai mảng đã sắp xếp thành một mảng sắp xếp: trình bày thuật toán và độ phức tạp.",
+  "moreTerms": [
+   [
+    "so sánh hai đầu hai mảng",
+    "lấy số nhỏ hơn",
+    "con trỏ i và j",
+    "chọn nhỏ hơn đẩy vào kết quả",
+    "hai chỉ số",
+    "merge hai mảng"
+   ],
+   [
+    "chép phần dư",
+    "còn phần tử thì chép nốt",
+    "một mảng cạn",
+    "nối phần còn lại",
+    "append phần còn lại",
+    "đẩy hết phần còn lại"
+   ],
+   [
+    "tuyến tính theo tổng độ dài",
+    "n cộng m",
+    "bộ nhớ o(m n)",
+    "mảng kết quả mới",
+    "tổng số phần tử"
+   ],
+   [
+    "bước merge của merge sort",
+    "merge của sắp xếp trộn",
+    "giữ thứ tự ổn định",
+    "lấy bên trái khi bằng nhau",
+    "sắp xếp ổn định",
+    "stable sort"
+   ],
+   [
+    "ghi từ cuối mảng",
+    "duyệt ngược",
+    "không cần mảng phụ",
+    "merge sorted array",
+    "điền từ phải sang trái",
+    "gộp tại chỗ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cũng có thể nối rồi sắp xếp lại, đơn giản nhưng O(n log n) và không tận dụng việc hai mảng đã có thứ tự.",
+    "terms": [
+     "nối rồi sắp xếp",
+     "concat rồi sort",
+     "o(n log n)",
+     "không tận dụng thứ tự",
+     "sort lại",
+     "cách ngây thơ"
+    ]
+   },
+   {
+    "text": "Gộp k mảng đã sắp xếp dùng min-heap kích thước k, độ phức tạp O(N log k) với N là tổng số phần tử.",
+    "terms": [
+     "gộp k mảng",
+     "k mảng đã sắp xếp",
+     "min-heap",
+     "o(n log k)",
+     "merge k sorted",
+     "hàng đợi ưu tiên"
+    ]
+   },
+   {
+    "text": "Với danh sách liên kết đã sắp xếp có thể gộp tại chỗ bằng cách nối lại con trỏ, O(1) bộ nhớ phụ.",
+    "terms": [
+     "danh sách liên kết",
+     "nối lại con trỏ",
+     "merge two sorted lists",
+     "gộp tại chỗ",
+     "nút giả",
+     "dummy node"
+    ]
+   },
+   {
+    "text": "Cần xử lý mảng rỗng và các phần tử trùng nhau giữa hai mảng.",
+    "terms": [
+     "mảng rỗng",
+     "phần tử trùng",
+     "một trong hai mảng rỗng",
+     "trường hợp biên",
+     "giá trị bằng nhau",
+     "dữ liệu trùng"
+    ]
+   },
+   {
+    "text": "Khi một mảng nhỏ hơn rất nhiều so với mảng kia, có thể dùng tìm nhị phân để chèn từng phần tử nhỏ, O(m log n).",
+    "terms": [
+     "mảng nhỏ hơn rất nhiều",
+     "tìm nhị phân",
+     "o(m log n)",
+     "chèn từng phần tử",
+     "chênh lệch kích thước",
+     "galloping"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài mảng con có tổng lớn nhất (thuật toán Kadane): trình bày ý tưởng, độ phức tạp và xử lý khi mảng toàn số âm.",
+  "moreTerms": [
+   [
+    "tổng lớn nhất kết thúc tại i",
+    "max ending here",
+    "max so far",
+    "cộng dồn hoặc bắt đầu lại",
+    "nối tiếp hay bắt đầu mới",
+    "curr = max"
+   ],
+   [
+    "tổng hiện tại âm thì bỏ",
+    "đặt lại tổng",
+    "bắt đầu đoạn mới",
+    "tổng âm kéo xuống",
+    "không mang theo phần âm",
+    "loại bỏ tiền tố âm"
+   ],
+   [
+    "tuyến tính",
+    "o(1) bộ nhớ",
+    "hai biến",
+    "time o(n)",
+    "chỉ cần hai biến"
+   ],
+   [
+    "mảng toàn âm",
+    "trả về số âm lớn nhất",
+    "không khởi tạo 0",
+    "khởi tạo bằng phần tử đầu",
+    "trường hợp tất cả âm",
+    "best = a[0]"
+   ],
+   [
+    "lưu chỉ số đầu và cuối",
+    "ghi lại vị trí",
+    "start end",
+    "đoạn tương ứng",
+    "tìm cả đoạn",
+    "temp start"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Kadane là quy hoạch động tối ưu bộ nhớ: dp[i] chỉ phụ thuộc dp[i-1] nên chỉ cần một biến.",
+    "terms": [
+     "quy hoạch động",
+     "dp[i]",
+     "dynamic programming",
+     "tối ưu bộ nhớ",
+     "trạng thái trước",
+     "dp một biến"
+    ]
+   },
+   {
+    "text": "Có thể giải bằng tổng tiền tố: tổng đoạn kết thúc tại r bằng prefix[r] trừ tiền tố nhỏ nhất trước đó, cũng O(n).",
+    "terms": [
+     "tổng tiền tố",
+     "prefix sum",
+     "min prefix",
+     "tiền tố nhỏ nhất",
+     "hiệu hai tiền tố",
+     "prefix nhỏ nhất"
+    ]
+   },
+   {
+    "text": "Cách chia để trị tách mảng làm hai nửa, đáp án là max của nửa trái, nửa phải và đoạn đi qua điểm giữa, O(n log n).",
+    "terms": [
+     "chia để trị",
+     "divide and conquer",
+     "đi qua điểm giữa",
+     "nửa trái nửa phải",
+     "o(n log n)",
+     "điểm giữa"
+    ]
+   },
+   {
+    "text": "Cách vét cạn xét mọi cặp (i, j) tốn O(n^2), hoặc O(n^3) nếu cộng lại từng đoạn.",
+    "terms": [
+     "vét cạn",
+     "o(n^2)",
+     "mọi cặp",
+     "o(n^3)",
+     "brute force",
+     "hai vòng lặp"
+    ]
+   },
+   {
+    "text": "Biến thể mảng con có tích lớn nhất cần giữ cả max và min vì hai số âm nhân lại thành dương; mảng vòng tròn cần xét thêm tổng toàn mảng trừ đoạn nhỏ nhất.",
+    "terms": [
+     "tích lớn nhất",
+     "maximum product",
+     "giữ cả min và max",
+     "mảng vòng tròn",
+     "circular",
+     "tổng toàn mảng trừ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài 3Sum: tìm mọi bộ ba số có tổng bằng 0 mà không trùng lặp kết quả. Bạn thiết kế thuật toán thế nào?",
+  "moreTerms": [
+   [
+    "sort mảng",
+    "sắp xếp tăng dần",
+    "sắp xếp trước",
+    "nlogn",
+    "sort trước khi duyệt",
+    "đã sắp xếp"
+   ],
+   [
+    "duyệt i rồi two sum",
+    "hai con trỏ l và r",
+    "l bắt đầu từ i cộng một",
+    "r = n - 1",
+    "rút về two sum",
+    "bài toán con two sum"
+   ],
+   [
+    "nhảy qua số trùng",
+    "a[i] == a[i-1]",
+    "bỏ qua bản sao",
+    "tránh bộ ba lặp",
+    "không dùng set kết quả",
+    "kiểm tra trùng"
+   ],
+   [
+    "o(n^2) thời gian",
+    "vòng ngoài n vòng trong n",
+    "không gian phụ o(1)",
+    "n bình phương",
+    "hai tầng lặp"
+   ],
+   [
+    "dừng khi a[i] dương",
+    "số dương đầu thì thoát",
+    "không thể tổng 0",
+    "break sớm",
+    "tối ưu cắt nhánh",
+    "a[i] > 0"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng bảng băm cho phần two sum bên trong, vẫn O(n^2) thời gian nhưng cần O(n) bộ nhớ và khó khử trùng hơn.",
+    "terms": [
+     "bảng băm",
+     "hash set",
+     "hash map",
+     "o(n) bộ nhớ",
+     "two sum bằng hash",
+     "khử trùng khó"
+    ]
+   },
+   {
+    "text": "Vét cạn ba vòng lặp là O(n^3) và cần khử trùng bằng set, quá chậm với n lớn.",
+    "terms": [
+     "ba vòng lặp",
+     "o(n^3)",
+     "vét cạn",
+     "brute force",
+     "bộ ba",
+     "ba vòng for"
+    ]
+   },
+   {
+    "text": "Khi tìm thấy một bộ ba cần dịch cả hai con trỏ và nhảy qua các giá trị bằng nhau để không lặp.",
+    "terms": [
+     "dịch cả hai con trỏ",
+     "tăng l giảm r",
+     "nhảy qua giá trị bằng nhau",
+     "sau khi tìm thấy",
+     "tăng l",
+     "giảm r"
+    ]
+   },
+   {
+    "text": "Mở rộng thành 4Sum hoặc kSum bằng đệ quy: cố định thêm phần tử rồi thu về bài toán two sum, O(n^(k-1)).",
+    "terms": [
+     "4sum",
+     "ksum",
+     "đệ quy",
+     "cố định thêm",
+     "n^3",
+     "tổng quát hóa"
+    ]
+   },
+   {
+    "text": "Biến thể 3Sum closest tìm bộ ba có tổng gần target nhất, cũng dùng sắp xếp và hai con trỏ.",
+    "terms": [
+     "3sum closest",
+     "gần target nhất",
+     "tổng gần nhất",
+     "hai con trỏ",
+     "bộ ba gần nhất"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tìm chuỗi con palindrome dài nhất: so sánh mở rộng từ tâm, quy hoạch động và thuật toán Manacher.",
+  "moreTerms": [
+   [
+    "mở rộng quanh tâm",
+    "expand around center",
+    "duyệt từng tâm",
+    "tâm là một ký tự hoặc giữa hai ký tự",
+    "2n-1 tâm",
+    "mở rộng hai phía"
+   ],
+   [
+    "substring palindrome",
+    "điền bảng theo độ dài",
+    "s[i] == s[j]",
+    "bài toán con"
+   ],
+   [
+    "thuật toán manacher",
+    "biến đổi chuỗi chèn ký tự đặc biệt",
+    "bán kính palindrome",
+    "mảng p",
+    "tận dụng đối xứng",
+    "tuyến tính o(n)"
+   ],
+   [
+    "palindrome chẵn",
+    "palindrome lẻ",
+    "tâm chẵn",
+    "tâm lẻ",
+    "hai loại tâm",
+    "độ dài chẵn"
+   ],
+   [
+    "đủ trong phỏng vấn",
+    "đơn giản dễ viết",
+    "không cần manacher",
+    "o(n^2) là đủ",
+    "tùy giới hạn n",
+    "manacher quá phức tạp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Vét cạn kiểm tra mọi chuỗi con có là palindrome hay không tốn O(n^3).",
+    "terms": [
+     "o(n^3)",
+     "vét cạn",
+     "mọi chuỗi con",
+     "brute force",
+     "kiểm tra từng chuỗi con",
+     "ba vòng"
+    ]
+   },
+   {
+    "text": "Có thể đảo ngược chuỗi rồi tìm chuỗi con chung dài nhất, nhưng phải kiểm tra vị trí khớp để không nhận nhầm.",
+    "terms": [
+     "chuỗi đảo ngược",
+     "longest common substring",
+     "chuỗi con chung dài nhất",
+     "đảo chuỗi",
+     "kiểm tra chỉ số",
+     "nhận nhầm"
+    ]
+   },
+   {
+    "text": "Mở rộng từ tâm chỉ tốn O(1) bộ nhớ, còn DP tốn O(n^2) bộ nhớ nên kém hơn về bộ nhớ.",
+    "terms": [
+     "o(1) bộ nhớ",
+     "bộ nhớ o(n^2)",
+     "dp tốn bộ nhớ",
+     "không gian",
+     "so sánh bộ nhớ",
+     "tiết kiệm bộ nhớ"
+    ]
+   },
+   {
+    "text": "Suffix tree hoặc suffix array, hoặc băm cuộn kết hợp tìm nhị phân độ dài, cũng giải được nhưng phức tạp hơn.",
+    "terms": [
+     "suffix tree",
+     "suffix array",
+     "rolling hash",
+     "hash và tìm nhị phân",
+     "băm chuỗi",
+     "phức tạp hơn"
+    ]
+   },
+   {
+    "text": "Biến thể: đếm số chuỗi con palindrome, hoặc phân hoạch chuỗi thành ít palindrome nhất (quy hoạch động).",
+    "terms": [
+     "đếm chuỗi con palindrome",
+     "palindromic substrings",
+     "phân hoạch",
+     "palindrome partitioning",
+     "ít palindrome nhất",
+     "đếm số"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tìm phần tử lớn thứ k trong mảng chưa sắp xếp: so sánh sắp xếp, min-heap kích thước k và quickselect.",
+  "moreTerms": [
+   [
+    "sort giảm dần lấy phần tử thứ k",
+    "sắp xếp rồi lấy a[n-k]",
+    "đơn giản nhưng chậm",
+    "sort rồi chỉ số",
+    "sắp xếp toàn bộ"
+   ],
+   [
+    "giữ k phần tử lớn nhất",
+    "heap k phần tử",
+    "đỉnh heap là phần tử lớn thứ k",
+    "pop khi quá k",
+    "o(k) bộ nhớ",
+    "xử lý luồng dữ liệu"
+   ],
+   [
+    "chọn pivot rồi chia",
+    "partition như quicksort",
+    "chỉ xử lý một bên",
+    "o(n) trung bình",
+    "chọn nhanh",
+    "hoare selection"
+   ],
+   [
+    "chọn pivot random",
+    "trung vị của các trung vị",
+    "tránh pivot xấu",
+    "o(n^2) trường hợp xấu",
+    "shuffle trước"
+   ],
+   [
+    "đổi thứ tự mảng gốc",
+    "sửa mảng đầu vào",
+    "không giữ nguyên mảng",
+    "cần copy mảng",
+    "in-place",
+    "hoán đổi phần tử"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng max-heap chứa mọi phần tử rồi pop k lần: O(n + k log n) với heapify O(n).",
+    "terms": [
+     "max-heap",
+     "heapify",
+     "pop k lần",
+     "dựng heap",
+     "xây heap",
+     "max heap"
+    ]
+   },
+   {
+    "text": "Với miền giá trị nhỏ có thể dùng counting sort hoặc bucket để tìm phần tử thứ k trong O(n + range).",
+    "terms": [
+     "counting sort",
+     "bucket",
+     "miền giá trị nhỏ",
+     "đếm tần suất",
+     "radix",
+     "o(n range)"
+    ]
+   },
+   {
+    "text": "Khi dữ liệu là luồng liên tục, min-heap kích thước k cập nhật được theo từng phần tử mới (kth largest in a stream).",
+    "terms": [
+     "stream",
+     "streaming",
+     "kth largest in a stream",
+     "dữ liệu đến liên tục"
+    ]
+   },
+   {
+    "text": "Cần làm rõ k tính trên phần tử trùng hay giá trị phân biệt, và k nằm trong khoảng 1 đến n.",
+    "terms": [
+     "phần tử trùng",
+     "giá trị phân biệt",
+     "k hợp lệ",
+     "1 đến n",
+     "làm rõ đề",
+     "trường hợp biên"
+    ]
+   },
+   {
+    "text": "Với dữ liệu quá lớn không vừa bộ nhớ có thể chia nhỏ, tìm cục bộ rồi gộp, hoặc xử lý phân tán.",
+    "terms": [
+     "không vừa bộ nhớ",
+     "chia nhỏ",
+     "dữ liệu quá lớn",
+     "phân tán",
+     "map reduce"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Đếm số mảng con có tổng bằng k khi mảng có thể chứa số âm. Vì sao cửa sổ trượt không dùng được và bạn làm gì thay thế?",
+  "moreTerms": [
+   [
+    "số âm thì tổng không đơn điệu",
+    "mở rộng có thể giảm tổng",
+    "không biết thu hẹp",
+    "cửa sổ không áp dụng được",
+    "tổng không tăng khi mở rộng",
+    "có số âm không dùng sliding window"
+   ],
+   [
+    "prefix sum cộng hash map",
+    "lưu tần suất tổng tiền tố",
+    "map đếm prefix",
+    "tổng tiền tố trước đó",
+    "đếm số lần prefix"
+   ],
+   [
+    "prefix[j] - prefix[i] = k",
+    "tìm prefix - k trong map",
+    "cần prefix - k",
+    "cộng số lần của prefix trừ k",
+    "prefix trừ k",
+    "ans cộng map"
+   ],
+   [
+    "map[0] = 1",
+    "khởi tạo 0 xuất hiện một lần",
+    "đoạn từ đầu",
+    "prefix 0",
+    "trường hợp mảng con bắt đầu ở 0",
+    "đặt count của 0 bằng 1"
+   ],
+   [
+    "o(n) thời gian",
+    "một lần quét",
+    "o(n) bộ nhớ cho map",
+    "time o(n) space o(n)",
+    "tuyến tính",
+    "hash map o(n)"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Vét cạn hai vòng lặp với tổng chạy là O(n^2), đúng nhưng chậm với n lớn.",
+    "terms": [
+     "vét cạn",
+     "hai vòng lặp",
+     "o(n^2)",
+     "brute force",
+     "tổng chạy"
+    ]
+   },
+   {
+    "text": "Phải cập nhật map sau khi đã cộng kết quả của vị trí hiện tại, nếu không sẽ đếm cả đoạn rỗng khi k = 0.",
+    "terms": [
+     "cập nhật map sau",
+     "đoạn rỗng",
+     "k = 0",
+     "thứ tự cập nhật",
+     "đếm đoạn rỗng",
+     "cập nhật sau khi cộng"
+    ]
+   },
+   {
+    "text": "Tổng có thể rất lớn nên cần kiểu số đủ rộng như long để tránh tràn.",
+    "terms": [
+     "tràn số",
+     "int 64",
+     "integer overflow",
+     "kiểu số lớn",
+     "tổng lớn"
+    ]
+   },
+   {
+    "text": "Biến thể tìm mảng con dài nhất có tổng k thì map lưu vị trí xuất hiện đầu tiên của từng tổng tiền tố; biến thể chia hết cho k dùng prefix mod k.",
+    "terms": [
+     "dài nhất",
+     "vị trí xuất hiện đầu tiên",
+     "prefix mod k",
+     "chia hết cho k",
+     "subarray sums divisible by k",
+     "lưu chỉ số đầu tiên"
+    ]
+   },
+   {
+    "text": "Nếu mảng chỉ gồm số dương thì cửa sổ trượt dùng được với O(1) bộ nhớ.",
+    "terms": [
+     "chỉ gồm số dương",
+     "số dương",
+     "cửa sổ trượt",
+     "o(1) bộ nhớ",
+     "sliding window",
+     "toàn số dương"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh tìm kiếm tuần tự và tìm kiếm nhị phân. Điều kiện để dùng tìm kiếm nhị phân?",
+  "moreTerms": [
+   [
+    "duyệt từ đầu đến cuối",
+    "linear search",
+    "so sánh từng phần tử",
+    "mảng không cần sắp xếp",
+    "tìm lần lượt",
+    "o(n) thời gian"
+   ],
+   [
+    "chia đôi khoảng tìm",
+    "giảm một nửa mỗi bước",
+    "so sánh với phần tử giữa",
+    "loại nửa còn lại"
+   ],
+   [
+    "mảng phải sorted",
+    "dữ liệu có thứ tự",
+    "tính đơn điệu",
+    "truy cập ngẫu nhiên",
+    "đã được sắp xếp",
+    "hàm đơn điệu"
+   ],
+   [
+    "ít truy vấn",
+    "không đáng sắp xếp",
+    "chi phí sắp xếp lớn hơn",
+    "mảng nhỏ",
+    "tìm một lần",
+    "sort rồi mới tìm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tìm nhị phân cần truy cập ngẫu nhiên O(1) nên không hiệu quả trên danh sách liên kết.",
+    "terms": [
+     "truy cập ngẫu nhiên",
+     "danh sách liên kết",
+     "linked list",
+     "không hiệu quả trên danh sách",
+     "chỉ số trực tiếp",
+     "random access"
+    ]
+   },
+   {
+    "text": "Với mảng rất nhỏ, tìm tuần tự thường nhanh hơn trong thực tế nhờ ít phân nhánh và thân thiện bộ nhớ đệm.",
+    "terms": [
+     "mảng rất nhỏ",
+     "bộ nhớ đệm",
+     "hằng số nhỏ",
+     "thực tế nhanh hơn",
+     "ít phân nhánh"
+    ]
+   },
+   {
+    "text": "Nhiều truy vấn trên cùng dữ liệu thì sắp xếp một lần rồi tìm nhị phân, hoặc dùng bảng băm tra cứu O(1) trung bình.",
+    "terms": [
+     "bảng băm",
+     "nhiều truy vấn",
+     "sắp xếp một lần",
+     "o(1) trung bình",
+     "tra cứu nhiều lần"
+    ]
+   },
+   {
+    "text": "Nhị phân tổng quát hóa thành tìm nhị phân trên đáp án: tìm giá trị nhỏ nhất thỏa một điều kiện đơn điệu.",
+    "terms": [
+     "tìm nhị phân trên đáp án",
+     "binary search on answer",
+     "điều kiện đơn điệu",
+     "giá trị nhỏ nhất thỏa",
+     "nhị phân đáp án",
+     "hàm kiểm tra"
+    ]
+   },
+   {
+    "text": "Có thể dùng hàm thư viện như bisect, lower_bound, Arrays.binarySearch.",
+    "terms": [
+     "bisect",
+     "lower_bound",
+     "arrays.binarysearch",
+     "thư viện",
+     "hàm dựng sẵn",
+     "std::binary_search"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Xóa phần tử trùng trong mảng đã sắp xếp tại chỗ: bạn làm thế nào?",
+  "moreTerms": [
+   [
+    "con trỏ chậm và nhanh",
+    "ghi và đọc",
+    "i là vị trí ghi",
+    "j duyệt",
+    "con trỏ i con trỏ j"
+   ],
+   [
+    "các số giống nhau đứng cạnh nhau",
+    "so với phần tử cuối đã giữ",
+    "a[j] khác a[i]",
+    "chỉ cần so sánh với kế bên",
+    "đã sort nên trùng nằm liền",
+    "so sánh với a[i]"
+   ],
+   [
+    "o(n) thời gian",
+    "o(1) bộ nhớ",
+    "không dùng set",
+    "không cấp phát thêm",
+    "sửa trực tiếp",
+    "ghi đè tại chỗ"
+   ],
+   [
+    "trả về k",
+    "độ dài mới của mảng",
+    "phần sau không quan trọng",
+    "mảng rỗng trả về 0",
+    "số phần tử duy nhất",
+    "cắt mảng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với mảng chưa sắp xếp có thể dùng set hoặc bảng băm, tốn O(n) bộ nhớ; hoặc sắp xếp trước rồi áp dụng cách hai con trỏ.",
+    "terms": [
+     "bảng băm",
+     "chưa sắp xếp",
+     "o(n) bộ nhớ",
+     "sắp xếp trước",
+     "hash set"
+    ]
+   },
+   {
+    "text": "Biến thể cho phép tối đa hai lần xuất hiện mỗi giá trị: so sánh với phần tử cách hai vị trí đã ghi.",
+    "terms": [
+     "tối đa hai lần",
+     "at most twice",
+     "cách hai vị trí",
+     "remove duplicates ii",
+     "cho phép lặp",
+     "a[i-2]"
+    ]
+   },
+   {
+    "text": "Xóa từng phần tử bằng erase hoặc remove giữa chừng là O(n^2) vì mỗi lần xóa phải dịch mảng, nên tránh.",
+    "terms": [
+     "erase",
+     "remove từng phần tử",
+     "o(n^2)",
+     "dịch mảng",
+     "xóa từng phần tử",
+     "splice"
+    ]
+   },
+   {
+    "text": "Cách này giữ nguyên thứ tự tương đối và chỉ ghi khi gặp giá trị mới.",
+    "terms": [
+     "giữ thứ tự",
+     "thứ tự tương đối",
+     "ổn định",
+     "ghi khi gặp giá trị mới",
+     "giữ nguyên thứ tự",
+     "stable"
+    ]
+   },
+   {
+    "text": "Biến thể trên danh sách liên kết đã sắp xếp: nối nút kế tiếp bỏ qua các nút trùng.",
+    "terms": [
+     "danh sách liên kết",
+     "bỏ qua nút trùng",
+     "nút kế tiếp",
+     "linked list",
+     "nối lại",
+     "remove duplicates from sorted list"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Xoay mảng sang phải k bước: trình bày các cách làm và cách dùng O(1) bộ nhớ.",
+  "moreTerms": [
+   [
+    "mảng phụ",
+    "đặt phần tử i vào vị trí i cộng k mod n",
+    "mảng tạm",
+    "sao chép sang mảng mới",
+    "copy rồi ghi lại",
+    "bộ nhớ phụ o(n)"
+   ],
+   [
+    "k = k % n",
+    "lấy k mod n",
+    "rút gọn k",
+    "k lớn hơn n",
+    "xoay n lần như cũ",
+    "k modulo độ dài"
+   ],
+   [
+    "đảo cả mảng",
+    "reverse ba lần",
+    "đảo hai đoạn",
+    "đảo k phần tử đầu",
+    "đảo n-k phần tử còn lại",
+    "thuật toán đảo ba bước"
+   ],
+   [
+    "o(n) thời gian",
+    "o(1) bộ nhớ",
+    "ba lượt đảo",
+    "mỗi phần tử đổi chỗ",
+    "hằng số bộ nhớ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cách vòng (cyclic replacement): chuyển từng phần tử tới vị trí mới theo chu trình, có gcd(n, k) chu trình, O(n) thời gian và O(1) bộ nhớ.",
+    "terms": [
+     "cyclic replacement",
+     "chu trình",
+     "gcd",
+     "ước chung lớn nhất",
+     "theo vòng",
+     "di chuyển theo chu trình"
+    ]
+   },
+   {
+    "text": "Xoay trái k bước tương đương xoay phải n - k bước.",
+    "terms": [
+     "xoay trái",
+     "n - k",
+     "xoay trái k bước",
+     "left rotate",
+     "đổi chiều",
+     "n trừ k"
+    ]
+   },
+   {
+    "text": "Có thể dùng hàm dựng sẵn như cắt lát trong Python hoặc std::rotate, nhưng cắt lát tạo mảng mới.",
+    "terms": [
+     "std::rotate",
+     "slicing",
+     "nums[-k:]",
+     "hàm dựng sẵn",
+     "cắt mảng",
+     "tạo mảng mới"
+    ]
+   },
+   {
+    "text": "Dịch từng bước một k lần là O(n·k), quá chậm khi k lớn.",
+    "terms": [
+     "dịch từng bước",
+     "n nhân k",
+     "lặp k lần",
+     "vét cạn",
+     "o(n·k)"
+    ]
+   },
+   {
+    "text": "Nếu mảng rỗng, k = 0 hoặc k chia hết n thì mảng không đổi.",
+    "terms": [
+     "k = 0",
+     "k chia hết n",
+     "mảng không đổi",
+     "mảng rỗng",
+     "giữ nguyên",
+     "trường hợp biên"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Đếm tần suất xuất hiện của từng ký tự trong chuỗi: bạn dùng cấu trúc nào và độ phức tạp ra sao?",
+  "moreTerms": [
+   [
+    "map ký tự số lần",
+    "counter",
+    "dict đếm",
+    "unordered_map",
+    "object đếm",
+    "duyệt một lần chuỗi"
+   ],
+   [
+    "array 26",
+    "int[256]",
+    "mảng 128",
+    "đếm bằng chỉ số ký tự",
+    "c - 'a'",
+    "ascii code"
+   ],
+   [
+    "o(n) thời gian",
+    "o(1) bộ nhớ với bảng chữ cái cố định",
+    "bộ nhớ theo số ký tự",
+    "một lần duyệt",
+    "time o(n)",
+    "không gian o(k)"
+   ],
+   [
+    "chữ hoa chữ thường",
+    "ký tự đa byte",
+    "emoji",
+    "chuỗi trống",
+    "chuỗi rỗng trả về bảng rỗng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể sắp xếp chuỗi rồi đếm các đoạn liên tiếp giống nhau: O(n log n), không cần bảng băm.",
+    "terms": [
+     "sắp xếp chuỗi",
+     "đếm các đoạn",
+     "o(n log n)",
+     "không cần bảng băm",
+     "sort rồi đếm",
+     "nhóm liền kề"
+    ]
+   },
+   {
+    "text": "Muốn giữ thứ tự xuất hiện đầu tiên của ký tự thì dùng map giữ thứ tự chèn (LinkedHashMap, dict của Python 3.7+).",
+    "terms": [
+     "giữ thứ tự xuất hiện",
+     "linkedhashmap",
+     "thứ tự chèn",
+     "ordered",
+     "dict giữ thứ tự",
+     "thứ tự đầu tiên"
+    ]
+   },
+   {
+    "text": "Bảng đếm là nền để giải các bài ký tự đầu tiên không lặp, anagram, ký tự xuất hiện nhiều nhất.",
+    "terms": [
+     "ký tự đầu tiên không lặp",
+     "first unique character",
+     "anagram",
+     "xuất hiện nhiều nhất",
+     "ký tự phổ biến",
+     "most frequent"
+    ]
+   },
+   {
+    "text": "Với Unicode cần duyệt theo code point chứ không phải code unit, vì một ký tự có thể gồm nhiều đơn vị.",
+    "terms": [
+     "code point",
+     "code unit",
+     "surrogate",
+     "duyệt theo code point",
+     "ký tự nhiều byte",
+     "unicode"
+    ]
+   },
+   {
+    "text": "Với dữ liệu rất lớn có thể đếm song song theo từng đoạn rồi gộp các bảng đếm.",
+    "terms": [
+     "song song",
+     "gộp các bảng đếm",
+     "dữ liệu lớn",
+     "chia đoạn",
+     "map reduce"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Di chuyển mọi số 0 về cuối mảng nhưng giữ thứ tự các phần tử khác (move zeroes). Bạn làm thế nào?",
+  "moreTerms": [
+   [
+    "con trỏ đọc",
+    "đẩy số khác 0 lên đầu",
+    "ghi phần tử khác 0",
+    "duyệt một lần",
+    "write index"
+   ],
+   [
+    "gán 0 cho phần còn lại",
+    "swap với vị trí ghi",
+    "điền 0 ở cuối",
+    "hoán đổi hai con trỏ",
+    "đổi chỗ khi khác 0",
+    "ghi 0 sau"
+   ],
+   [
+    "không đổi thứ tự",
+    "thứ tự ban đầu",
+    "relative order",
+    "giữ nguyên thứ tự"
+   ],
+   [
+    "o(n) thời gian",
+    "o(1) bộ nhớ",
+    "không dùng mảng phụ",
+    "không cần sort",
+    "một lượt",
+    "in-place"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cách dùng mảng phụ: chép phần tử khác 0 sang mảng mới rồi thêm 0, dễ làm nhưng tốn O(n) bộ nhớ.",
+    "terms": [
+     "mảng phụ",
+     "mảng mới",
+     "o(n) bộ nhớ",
+     "copy sang mảng",
+     "thêm 0 vào cuối",
+     "tạo danh sách mới"
+    ]
+   },
+   {
+    "text": "Khi hai con trỏ trùng nhau thì swap tự đổi với chính nó, vô hại nhưng có thể thêm điều kiện i khác j để bớt thao tác ghi thừa.",
+    "terms": [
+     "i != j",
+     "tự đổi chỗ",
+     "swap với chính nó",
+     "bớt thao tác",
+     "điều kiện i khác j",
+     "ghi thừa"
+    ]
+   },
+   {
+    "text": "Sắp xếp với comparator đưa 0 xuống cuối cũng được nhưng tốn O(n log n) và có thể phá thứ tự nếu thuật toán sắp xếp không ổn định.",
+    "terms": [
+     "comparator",
+     "sort",
+     "o(n log n)",
+     "sắp xếp không ổn định",
+     "phá thứ tự",
+     "đưa 0 xuống cuối"
+    ]
+   },
+   {
+    "text": "Biến thể như xóa mọi phần tử bằng một giá trị (remove element) hoặc dời số chẵn lên trước cũng dùng cùng ý tưởng hai con trỏ.",
+    "terms": [
+     "remove element",
+     "dời số chẵn",
+     "giá trị cho trước",
+     "partition",
+     "cùng ý tưởng",
+     "hai con trỏ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tìm kiếm nhị phân: cách cài đặt đúng, lỗi tràn số khi tính mid và biến thể tìm vị trí đầu tiên hoặc cuối cùng?",
+  "moreTerms": [
+   [
+    "lo hi mid",
+    "so sánh a[mid] với target",
+    "bỏ nửa trái hoặc nửa phải",
+    "thu hẹp khoảng tìm",
+    "left right",
+    "cập nhật lo hoặc hi"
+   ],
+   [
+    "tính mid an toàn",
+    "tránh lo cộng hi chia 2",
+    "lo cộng hi có thể tràn",
+    "tràn int",
+    "integer overflow",
+    "dịch bit để chia đôi"
+   ],
+   [
+    "loop invariant",
+    "bất biến vòng lặp",
+    "mid 1",
+    "mid - 1",
+    "vòng lặp vô hạn"
+   ],
+   [
+    "tìm vị trí đầu tiên",
+    "tìm vị trí cuối cùng",
+    "first occurrence",
+    "last occurrence",
+    "không dừng khi tìm thấy",
+    "tiếp tục thu hẹp",
+    "bisect_left",
+    "bisect_right"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cài đặt có thể dùng đệ quy hoặc vòng lặp; vòng lặp tốn O(1) bộ nhớ còn đệ quy tốn O(log n) ngăn xếp.",
+    "terms": [
+     "đệ quy",
+     "vòng lặp",
+     "o(log n) ngăn xếp",
+     "iterative",
+     "recursive",
+     "o(1) bộ nhớ"
+    ]
+   },
+   {
+    "text": "Có hai quy ước khoảng: đóng [lo, hi] và nửa mở [lo, hi); cần chọn một quy ước và giữ nhất quán điều kiện dừng với cách cập nhật biên.",
+    "terms": [
+     "khoảng đóng",
+     "nửa mở",
+     "quy ước khoảng",
+     "nhất quán",
+     "giữ nhất quán",
+     "điều kiện dừng nhất quán"
+    ]
+   },
+   {
+    "text": "Khi không tìm thấy, lo cuối cùng chính là vị trí cần chèn để mảng vẫn sắp xếp (search insert position).",
+    "terms": [
+     "vị trí chèn",
+     "search insert position",
+     "không tìm thấy",
+     "insertion point",
+     "lo là vị trí",
+     "vị trí cần chèn"
+    ]
+   },
+   {
+    "text": "Tìm nhị phân còn dùng cho mảng xoay (rotated sorted array) và tìm nhị phân trên đáp án với hàm kiểm tra đơn điệu.",
+    "terms": [
+     "mảng xoay",
+     "rotated sorted array",
+     "nhị phân trên đáp án",
+     "hàm đơn điệu",
+     "điều kiện đơn điệu",
+     "binary search on answer"
+    ]
+   },
+   {
+    "text": "Độ phức tạp thời gian là O(log n); mảng rỗng và mảng một phần tử là các trường hợp biên cần kiểm tra.",
+    "terms": [
+     "log n",
+     "mảng rỗng",
+     "một phần tử",
+     "trường hợp biên",
+     "độ phức tạp logarit",
+     "kiểm tra biên"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Sắp xếp mảng chỉ chứa 0, 1, 2 (bài cờ Hà Lan, Dutch National Flag) trong một lần duyệt và O(1) bộ nhớ.",
+  "moreTerms": [
+   [
+    "low mid high",
+    "chia làm ba vùng",
+    "vùng 0 vùng 1 vùng 2",
+    "ba đoạn",
+    "phân hoạch ba phần"
+   ],
+   [
+    "gặp 0 swap với low",
+    "gặp 1 chỉ tăng mid",
+    "tăng low và mid",
+    "a[mid] bằng 0",
+    "a[mid] bằng 1",
+    "đổi với low rồi tăng cả hai"
+   ],
+   [
+    "gặp 2 swap với high",
+    "không tăng mid",
+    "phần tử đổi về chưa kiểm tra",
+    "mid giữ nguyên",
+    "a[mid] bằng 2"
+   ],
+   [
+    "một lượt duyệt",
+    "đếm rồi ghi lại",
+    "counting sort",
+    "hai lượt duyệt",
+    "không gian o(1)",
+    "tuyến tính"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Bất biến: [0, low) toàn 0, [low, mid) toàn 1, (high, n-1] toàn 2, còn [mid, high] chưa xét; dừng khi mid vượt high.",
+    "terms": [
+     "bất biến",
+     "vùng chưa xét",
+     "mid vượt high",
+     "bốn vùng",
+     "invariant",
+     "dừng khi mid lớn hơn high"
+    ]
+   },
+   {
+    "text": "Cách đếm số 0, 1, 2 rồi ghi lại dễ hiểu nhưng cần hai lượt duyệt; cách ba con trỏ chỉ cần một lượt.",
+    "terms": [
+     "đếm số 0 1 2",
+     "hai lượt",
+     "counting sort",
+     "ghi lại",
+     "một lượt",
+     "đếm rồi ghi"
+    ]
+   },
+   {
+    "text": "Dùng sắp xếp tổng quát O(n log n) cũng đúng nhưng thừa vì chỉ có ba giá trị.",
+    "terms": [
+     "sort",
+     "o(n log n)",
+     "sắp xếp tổng quát",
+     "chỉ có ba giá trị",
+     "không cần sắp xếp tổng quát"
+    ]
+   },
+   {
+    "text": "Ý tưởng phân hoạch ba hướng này cũng dùng trong quicksort 3-way khi có nhiều phần tử trùng và bài sort colors.",
+    "terms": [
+     "quicksort 3-way",
+     "3-way partition",
+     "phân hoạch ba hướng",
+     "sort colors",
+     "nhiều phần tử trùng",
+     "dutch national flag"
+    ]
+   },
+   {
+    "text": "Thuật toán không ổn định: thứ tự tương đối của các phần tử bằng nhau không được bảo toàn.",
+    "terms": [
+     "không ổn định",
+     "unstable",
+     "thứ tự tương đối",
+     "không giữ thứ tự",
+     "không bảo toàn",
+     "thuật toán không ổn định"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài chứa nhiều nước nhất (container with most water): cho độ cao các cột, chọn hai cột tạo bể chứa lớn nhất. Giải thế nào?",
+  "moreTerms": [
+   [
+    "duyệt mọi cặp",
+    "hai vòng lặp",
+    "thử hết các cặp",
+    "tính diện tích từng cặp",
+    "chậm o(n^2)"
+   ],
+   [
+    "left và right",
+    "một đầu một cuối",
+    "diện tích = (r - l) * min",
+    "chiều rộng nhân chiều cao thấp hơn",
+    "chiều cao là min hai cột",
+    "hai đầu thu hẹp"
+   ],
+   [
+    "dịch cột thấp",
+    "bỏ cột thấp hơn",
+    "cột cao hơn không giúp",
+    "chiều rộng giảm mà chiều cao vẫn bị cột thấp giới hạn",
+    "tham lam",
+    "cột thấp quyết định"
+   ],
+   [
+    "một lượt duyệt",
+    "hai con trỏ o(n)",
+    "không gian hằng số",
+    "tuyến tính",
+    "time o(n)",
+    "space o(1)"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chứng minh tính đúng: mọi cặp dùng cột thấp hơn đang bị bỏ qua đều không thể tốt hơn đáp án hiện có vì chiều rộng nhỏ hơn mà chiều cao vẫn bị chặn bởi cột thấp.",
+    "terms": [
+     "chứng minh",
+     "chiều rộng nhỏ hơn",
+     "bị chặn bởi cột thấp",
+     "không thể tốt hơn",
+     "bỏ qua an toàn",
+     "lập luận loại bỏ"
+    ]
+   },
+   {
+    "text": "Khi hai cột bằng nhau, dịch bên nào cũng đúng.",
+    "terms": [
+     "hai cột bằng nhau",
+     "bằng nhau",
+     "dịch bên nào cũng được",
+     "trường hợp bằng nhau",
+     "dịch một trong hai",
+     "bằng chiều cao"
+    ]
+   },
+   {
+    "text": "Khác bài hứng nước mưa: ở đây chỉ chọn hai cột và bỏ qua các cột ở giữa.",
+    "terms": [
+     "hứng nước mưa",
+     "trapping rain water",
+     "khác bài",
+     "bỏ qua cột ở giữa",
+     "chỉ chọn hai cột",
+     "cột giữa không ảnh hưởng"
+    ]
+   },
+   {
+    "text": "Cần chú ý tràn số khi diện tích lớn và xử lý mảng ít hơn hai cột.",
+    "terms": [
+     "tràn số",
+     "ít hơn hai cột",
+     "mảng nhỏ",
+     "kiểu long",
+     "trường hợp biên",
+     "diện tích lớn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Gộp các đoạn chồng lấn (merge intervals): thuật toán và độ phức tạp?",
+  "moreTerms": [
+   [
+    "sort theo start",
+    "sắp xếp theo đầu mút trái",
+    "sắp theo điểm đầu",
+    "sort intervals",
+    "đoạn đầu nhỏ nhất trước",
+    "sort theo a[0]"
+   ],
+   [
+    "start nhỏ hơn hoặc bằng end của đoạn trước",
+    "giao nhau",
+    "chồng nhau",
+    "đoạn mới bắt đầu trước khi đoạn cũ kết thúc",
+    "so với đoạn cuối trong kết quả",
+    "last end"
+   ],
+   [
+    "cập nhật end bằng max",
+    "gộp thành một đoạn",
+    "mở rộng đoạn hiện tại",
+    "thêm đoạn mới vào kết quả",
+    "không chồng thì đẩy đoạn mới",
+    "merged"
+   ],
+   [
+    "o(n log n) thời gian",
+    "sắp xếp chiếm chi phí chính",
+    "một lượt duyệt",
+    "o(n) bộ nhớ kết quả",
+    "sort chiếm chi phí",
+    "tuyến tính sau khi sort"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cần quyết định hai đoạn chạm nhau ở biên (ví dụ [1, 2] và [2, 3]) có được gộp hay không; thường là có gộp.",
+    "terms": [
+     "chạm nhau",
+     "đầu mút bằng nhau",
+     "biên chạm",
+     "gộp khi chạm",
+     "điểm chung",
+     "đoạn liền kề"
+    ]
+   },
+   {
+    "text": "Đoạn nằm hoàn toàn trong đoạn trước thì end phải lấy max chứ không gán thẳng, tránh làm đoạn bị thu nhỏ.",
+    "terms": [
+     "nằm hoàn toàn trong",
+     "chứa trong",
+     "lấy max",
+     "không gán thẳng",
+     "đoạn lồng nhau",
+     "đoạn bao"
+    ]
+   },
+   {
+    "text": "Biến thể chèn một đoạn mới vào danh sách đã sắp xếp (insert interval) làm được trong O(n) không cần sắp xếp lại.",
+    "terms": [
+     "insert interval",
+     "chèn đoạn",
+     "đã sắp xếp",
+     "không cần sắp xếp lại",
+     "danh sách đoạn",
+     "chèn thêm đoạn"
+    ]
+   },
+   {
+    "text": "Cách khác là quét đường thẳng (sweep line) với các sự kiện bắt đầu và kết thúc, dùng cho bài đếm số cuộc họp chồng nhau hoặc phòng họp tối thiểu.",
+    "terms": [
+     "sweep line",
+     "quét đường thẳng",
+     "sự kiện",
+     "meeting rooms",
+     "phòng họp",
+     "số đoạn chồng nhau"
+    ]
+   },
+   {
+    "text": "Phải xử lý danh sách rỗng và đoạn một phần tử; không sửa mảng đầu vào nếu đề cấm.",
+    "terms": [
+     "danh sách rỗng",
+     "đoạn đơn",
+     "không sửa đầu vào",
+     "trường hợp biên",
+     "một đoạn",
+     "mảng rỗng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tìm độ dài mảng con liên tiếp ngắn nhất có tổng không nhỏ hơn target (các số dương). Giải thế nào?",
+  "moreTerms": [
+   [
+    "toàn số dương nên tổng tăng khi mở rộng",
+    "left right",
+    "cửa sổ co giãn",
+    "dương nên đơn điệu"
+   ],
+   [
+    "tăng right cộng vào tổng",
+    "mở rộng bên phải",
+    "cộng a[right]",
+    "đến khi tổng đạt target",
+    "tổng chưa đủ thì mở rộng",
+    "đẩy right"
+   ],
+   [
+    "while tổng đạt target",
+    "cập nhật độ dài nhỏ nhất",
+    "min length",
+    "trừ a[left] rồi tăng left",
+    "co cửa sổ",
+    "thu hẹp bên trái"
+   ],
+   [
+    "mỗi phần tử vào ra một lần",
+    "o(n) thời gian",
+    "o(1) bộ nhớ",
+    "có số âm thì không dùng được",
+    "không áp dụng được với số âm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu không tồn tại mảng con thỏa mãn thì trả về 0 (hoặc theo đề); cần khởi tạo kết quả là vô cực để phân biệt.",
+    "terms": [
+     "không tồn tại",
+     "trả về 0",
+     "khởi tạo vô cực",
+     "infinity",
+     "không có đáp án",
+     "int_max"
+    ]
+   },
+   {
+    "text": "Cách khác: tổng tiền tố kết hợp tìm nhị phân cho mỗi vị trí, O(n log n).",
+    "terms": [
+     "tổng tiền tố",
+     "tìm nhị phân",
+     "prefix sum",
+     "o(n log n)",
+     "binary search",
+     "bisect"
+    ]
+   },
+   {
+    "text": "Với số âm cần tổng tiền tố và hàng đợi hai đầu đơn điệu (monotonic deque), vẫn O(n) (shortest subarray with sum at least K).",
+    "terms": [
+     "monotonic deque",
+     "hàng đợi hai đầu",
+     "deque đơn điệu",
+     "shortest subarray with sum at least k",
+     "số âm",
+     "tiền tố"
+    ]
+   },
+   {
+    "text": "Vét cạn xét mọi cặp đầu cuối là O(n^2), cửa sổ trượt giảm xuống O(n).",
+    "terms": [
+     "vét cạn",
+     "o(n^2)",
+     "brute force",
+     "mọi cặp đầu cuối",
+     "hai vòng lặp",
+     "giảm xuống o(n)"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài hứng nước mưa (trapping rain water): tính tổng lượng nước giữa các cột. Trình bày cách giải tối ưu.",
+  "moreTerms": [
+   [
+    "nước tại i bằng min của max trái và max phải trừ h[i]",
+    "giới hạn bởi cột thấp hơn trong hai phía",
+    "cột cao nhất bên trái",
+    "cột cao nhất bên phải",
+    "trừ độ cao",
+    "nước ở trên cột"
+   ],
+   [
+    "mảng leftmax",
+    "mảng rightmax",
+    "tính trước hai mảng",
+    "prefix max suffix max",
+    "o(n) bộ nhớ",
+    "hai mảng phụ"
+   ],
+   [
+    "left right con trỏ",
+    "so sánh h[left] và h[right]",
+    "xử lý phía thấp",
+    "giữ leftmax rightmax",
+    "di chuyển bên thấp hơn",
+    "hai con trỏ hai biến max"
+   ],
+   [
+    "dùng ngăn xếp",
+    "monotonic stack",
+    "stack giảm dần",
+    "tính theo hàng ngang",
+    "không gian o(1)",
+    "một lượt"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Vét cạn cho mỗi cột quét trái phải để tìm max là O(n^2), dễ hiểu nhưng chậm.",
+    "terms": [
+     "vét cạn",
+     "o(n^2)",
+     "quét trái phải",
+     "brute force",
+     "mỗi cột quét"
+    ]
+   },
+   {
+    "text": "Hai con trỏ đúng vì phía có max thấp hơn đã bị giới hạn bởi chính max đó, không cần biết max phía còn lại.",
+    "terms": [
+     "phía thấp hơn bị giới hạn",
+     "không cần biết max phía kia",
+     "chứng minh",
+     "max thấp hơn",
+     "giới hạn bởi",
+     "tính đúng đắn"
+    ]
+   },
+   {
+    "text": "Cần xử lý mảng ít hơn ba cột (không giữ được nước) và các cột bằng nhau.",
+    "terms": [
+     "ít hơn ba cột",
+     "không giữ được nước",
+     "mảng ngắn",
+     "trường hợp biên",
+     "cột bằng nhau",
+     "dưới ba cột"
+    ]
+   },
+   {
+    "text": "Phiên bản 2D (trapping rain water II) dùng min-heap theo biên, mở rộng từ biên vào trong.",
+    "terms": [
+     "trapping rain water ii",
+     "2d",
+     "min-heap",
+     "biên",
+     "ma trận",
+     "mở rộng từ biên"
+    ]
+   },
+   {
+    "text": "Stack đơn điệu tính nước theo từng lớp ngang khi gặp cột cao hơn.",
+    "terms": [
+     "theo lớp ngang",
+     "cột cao hơn",
+     "pop",
+     "stack đơn điệu",
+     "lớp ngang",
+     "tính theo hàng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tìm độ dài dãy số liên tiếp dài nhất trong mảng chưa sắp xếp (longest consecutive sequence) trong O(n).",
+  "moreTerms": [
+   [
+    "sort tốn n log n",
+    "đề yêu cầu tuyến tính",
+    "không dùng sort",
+    "sort rồi đếm liên tiếp",
+    "cần cách khác",
+    "không đạt o(n)"
+   ],
+   [
+    "set các số",
+    "tra cứu o(1)",
+    "unordered_set",
+    "đưa vào set",
+    "kiểm tra tồn tại nhanh"
+   ],
+   [
+    "chỉ bắt đầu nếu x-1 không có",
+    "start của chuỗi",
+    "không đếm lại từ giữa",
+    "bỏ qua nếu có số trước",
+    "num - 1 not in set"
+   ],
+   [
+    "đếm lên x 1 x 2",
+    "mở rộng tới khi hết",
+    "mỗi số đếm một lần",
+    "tổng cộng o(n)",
+    "vòng while",
+    "độ dài dãy"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Giải thích O(n): vòng while chỉ chạy từ đầu dãy, mà mỗi số thuộc đúng một dãy nên tổng số bước while không vượt n.",
+    "terms": [
+     "mỗi số thuộc một dãy",
+     "tổng bước while",
+     "phân tích khấu hao",
+     "không vượt n",
+     "amortized",
+     "chứng minh o(n)"
+    ]
+   },
+   {
+    "text": "Phải loại trùng: các phần tử giống nhau không được đếm hai lần, set tự xử lý việc này.",
+    "terms": [
+     "loại trùng",
+     "phần tử trùng",
+     "duplicate",
+     "set tự loại",
+     "không đếm hai lần",
+     "giá trị lặp"
+    ]
+   },
+   {
+    "text": "Cách khác dùng Union-Find hoặc bảng băm lưu độ dài dãy tại hai đầu mút, cũng O(n).",
+    "terms": [
+     "union-find",
+     "bảng băm lưu độ dài",
+     "hai đầu mút",
+     "dsu",
+     "gộp dãy",
+     "hash map độ dài"
+    ]
+   },
+   {
+    "text": "Sắp xếp rồi quét là O(n log n), có thể chấp nhận nếu đề không ép O(n); cần nêu rõ đánh đổi.",
+    "terms": [
+     "sắp xếp rồi quét",
+     "o(n log n)",
+     "chấp nhận",
+     "đánh đổi",
+     "đơn giản hơn",
+     "bộ nhớ o(1)"
+    ]
+   },
+   {
+    "text": "Cần xử lý mảng rỗng (trả về 0) và số âm.",
+    "terms": [
+     "mảng rỗng",
+     "trả về 0",
+     "số âm",
+     "trường hợp biên",
+     "rỗng",
+     "giá trị âm"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tích của mọi phần tử trừ phần tử hiện tại (product except self) mà không dùng phép chia và trong O(n).",
+  "moreTerms": [
+   [
+    "số 0 làm chia lỗi",
+    "tổng tích chia cho a[i] không dùng được",
+    "có hai số 0",
+    "đề cấm chia"
+   ],
+   [
+    "tích bên trái",
+    "left product",
+    "mảng left",
+    "nhân dồn từ trái",
+    "prefix product",
+    "tích các phần tử trước i"
+   ],
+   [
+    "tích bên phải",
+    "right product",
+    "nhân dồn từ phải",
+    "suffix product",
+    "tích các phần tử sau i",
+    "left nhân right"
+   ],
+   [
+    "dùng chính mảng kết quả",
+    "một biến chạy right",
+    "không thêm mảng",
+    "o(1) bộ nhớ phụ",
+    "hai lượt duyệt",
+    "không tính mảng output"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu cho phép chia: tính tích tổng rồi chia, nhưng phải xử lý riêng khi có một hoặc nhiều số 0.",
+    "terms": [
+     "tích tổng",
+     "chia cho từng phần tử",
+     "một số 0",
+     "nhiều số 0",
+     "đếm số 0",
+     "xử lý số 0"
+    ]
+   },
+   {
+    "text": "Cách chuẩn hai mảng tiền tố và hậu tố tốn O(n) bộ nhớ phụ, rồi tối ưu xuống O(1) ngoài mảng kết quả.",
+    "terms": [
+     "hai mảng phụ",
+     "o(n) bộ nhớ phụ",
+     "tối ưu bộ nhớ",
+     "ngoài mảng kết quả",
+     "mảng prefix suffix",
+     "tối ưu xuống"
+    ]
+   },
+   {
+    "text": "Phần tử đầu không có bên trái nên prefix là 1, phần tử cuối không có bên phải nên suffix là 1.",
+    "terms": [
+     "khởi tạo 1",
+     "phần tử đầu",
+     "phần tử cuối",
+     "prefix bằng 1",
+     "suffix bằng 1",
+     "đơn vị phép nhân"
+    ]
+   },
+   {
+    "text": "Cần lưu ý tràn số khi tích lớn.",
+    "terms": [
+     "tràn số",
+     "integer overflow",
+     "tích lớn",
+     "kiểu long",
+     "big integer",
+     "giá trị lớn"
+    ]
+   },
+   {
+    "text": "Vét cạn hai vòng lặp O(n^2) là cách ngây thơ.",
+    "terms": [
+     "vét cạn",
+     "o(n^2)",
+     "hai vòng lặp",
+     "brute force",
+     "cách ngây thơ",
+     "nhân từng phần tử"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thuật toán KMP tìm chuỗi con là gì? Vì sao nhanh hơn cách so khớp ngây thơ?",
+  "moreTerms": [
+   [
+    "so khớp từng vị trí",
+    "brute force",
+    "quay lại đầu mẫu khi lệch",
+    "lùi con trỏ văn bản",
+    "o(n*m)",
+    "o(nm)"
+   ],
+   [
+    "bảng lps",
+    "longest proper prefix suffix",
+    "tiền tố đồng thời là hậu tố",
+    "mảng pi"
+   ],
+   [
+    "khi lệch nhảy theo lps",
+    "không lùi trên văn bản",
+    "dịch mẫu thông minh",
+    "tận dụng phần đã khớp",
+    "tránh so sánh lại",
+    "không so khớp lại"
+   ],
+   [
+    "o(n m)",
+    "tiền xử lý o(m)",
+    "thời gian tuyến tính",
+    "bộ nhớ o(m)",
+    "dựng bảng o(m)",
+    "tìm kiếm o(n)"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các thuật toán khác: Rabin-Karp dùng băm cuộn (trung bình O(n + m)), Boyer-Moore nhảy từ cuối mẫu và thường rất nhanh trong thực tế, Z-algorithm cũng tuyến tính.",
+    "terms": [
+     "rabin-karp",
+     "boyer-moore",
+     "z-algorithm",
+     "băm cuộn",
+     "rolling hash",
+     "z algorithm"
+    ]
+   },
+   {
+    "text": "Bảng LPS có thể dựng bằng chính ý tưởng KMP: so mẫu với chính nó.",
+    "terms": [
+     "so mẫu với chính nó",
+     "dựng lps",
+     "tự so khớp",
+     "xây bảng",
+     "mẫu với chính nó",
+     "tính lps"
+    ]
+   },
+   {
+    "text": "Thư viện chuẩn (indexOf, find) thường dùng thuật toán tối ưu hỗn hợp, và với chuỗi ngắn so khớp ngây thơ vẫn đủ nhanh.",
+    "terms": [
+     "indexof",
+     "find",
+     "thư viện chuẩn",
+     "chuỗi ngắn",
+     "đủ nhanh",
+     "hàm dựng sẵn"
+    ]
+   },
+   {
+    "text": "KMP tìm được mọi vị trí xuất hiện, không chỉ vị trí đầu, mà vẫn giữ O(n + m).",
+    "terms": [
+     "mọi vị trí",
+     "tất cả vị trí",
+     "nhiều lần xuất hiện",
+     "tìm mọi",
+     "không chỉ vị trí đầu",
+     "all occurrences"
+    ]
+   },
+   {
+    "text": "Ứng dụng khác: tìm chu kỳ nhỏ nhất của chuỗi, kiểm tra chuỗi xoay.",
+    "terms": [
+     "chu kỳ",
+     "chuỗi xoay",
+     "chu kỳ nhỏ nhất",
+     "rotation",
+     "repeated substring",
+     "period"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tìm trung vị của hai mảng đã sắp xếp trong O(log(min(m, n))). Ý tưởng chính?",
+  "moreTerms": [
+   [
+    "merge rồi lấy giữa",
+    "ghép hai mảng",
+    "duyệt đến nửa",
+    "hai con trỏ đến vị trí giữa",
+    "chưa đạt log",
+    "sort cả hai rồi lấy giữa"
+   ],
+   [
+    "nhị phân trên mảng ngắn",
+    "chia mảng",
+    "cắt i và j",
+    "i j bằng nửa tổng",
+    "chọn điểm cắt",
+    "binary search partition"
+   ],
+   [
+    "maxleft <= minright",
+    "left1 <= right2",
+    "left2 <= right1",
+    "điều kiện phân hoạch hợp lệ",
+    "mọi phần tử bên trái nhỏ hơn bên phải",
+    "đúng điểm cắt"
+   ],
+   [
+    "tổng chẵn lấy trung bình hai số giữa",
+    "tổng lẻ lấy max trái",
+    "vô cực hai phía",
+    "sentinel",
+    "dùng vô cực cho biên"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chọn mảng ngắn hơn để tìm nhị phân vừa đảm bảo O(log(min(m, n))) vừa tránh chỉ số j âm.",
+    "terms": [
+     "mảng ngắn hơn",
+     "hoán đổi hai mảng",
+     "j âm",
+     "swap hai mảng",
+     "đảm bảo chỉ số",
+     "chọn mảng ngắn"
+    ]
+   },
+   {
+    "text": "Cách khác: tìm phần tử thứ k của hai mảng sắp xếp bằng cách loại bỏ k/2 phần tử mỗi bước, O(log(m + n)).",
+    "terms": [
+     "phần tử thứ k",
+     "k/2",
+     "loại k/2",
+     "loại bỏ nửa",
+     "kth element of two sorted arrays",
+     "loại bỏ k/2"
+    ]
+   },
+   {
+    "text": "Nếu một mảng rỗng thì trung vị là trung vị của mảng còn lại.",
+    "terms": [
+     "một mảng rỗng",
+     "mảng còn lại",
+     "mảng rỗng",
+     "trường hợp biên",
+     "trung vị của mảng kia",
+     "rỗng"
+    ]
+   },
+   {
+    "text": "Cách dùng hai heap (max-heap nửa dưới, min-heap nửa trên) phù hợp luồng dữ liệu chứ không phải hai mảng cố định.",
+    "terms": [
+     "hai heap",
+     "max-heap",
+     "min-heap",
+     "luồng dữ liệu",
+     "median of data stream",
+     "trung vị luồng"
+    ]
+   },
+   {
+    "text": "Cần chú ý tràn số khi tính trung bình hai số nguyên lớn và kết quả có thể là số thực.",
+    "terms": [
+     "tràn số",
+     "số thực",
+     "kiểu double",
+     "trung bình hai số",
+     "chia 2.0",
+     "integer overflow"
+    ]
+   }
+  ]
+ }
+]

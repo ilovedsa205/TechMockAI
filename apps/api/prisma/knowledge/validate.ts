@@ -16,7 +16,7 @@ export function checked(items: KnowledgeWithTerms[], topic: string): KnowledgeWi
       throw new Error(`${topic}, câu ${index + 1}: ${item.keyPoints.length} ý chính nhưng ${item.keyPointTerms.length} nhóm từ khóa.`);
     }
 
-    for (const term of item.keyPointTerms.flat()) {
+    for (const term of [...item.keyPointTerms.flat(), ...(item.extraPoints ?? []).flatMap((point) => point.terms)]) {
       const tooShort = term.split('+').some((part) => !/[=<>[\]{}:]/.test(part) && normalize(part).trim().length < 2);
 
       if (tooShort) {

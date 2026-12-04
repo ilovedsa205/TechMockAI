@@ -1,4 +1,5 @@
 import { arraysAndStrings } from './arrays-strings.js';
+import { enriched } from './enrich.js';
 import { dataStructures } from './data-structures.js';
 import { databaseSql } from './database-sql.js';
 import { gitProcess } from './git-process.js';
@@ -41,7 +42,7 @@ function withTerms(items: KnowledgeSeed[], terms: string[][][], topic: string): 
 }
 
 function curated(base: KnowledgeWithTerms[], extra: KnowledgeEntry[], topic: string): KnowledgeWithTerms[] {
-  return checked([...base, ...toKnowledge(extra)], topic);
+  return checked(enriched([...base, ...toKnowledge(extra)], topic), topic);
 }
 
 /** Knowledge items per topic name (the seeded topics), each key point with its match terms. */

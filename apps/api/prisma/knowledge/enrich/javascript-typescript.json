@@ -1,0 +1,2689 @@
+[
+ {
+  "question": "Sự khác nhau giữa var, let và const trong JavaScript về phạm vi, hoisting và khả năng gán lại?",
+  "moreTerms": [
+   [
+    "function scoped",
+    "block scoped",
+    "scope hàm",
+    "scope khối",
+    "trong khối lệnh",
+    "trong cặp ngoặc nhọn"
+   ],
+   [
+    "được kéo lên đầu",
+    "hoisted",
+    "chưa khởi tạo",
+    "trước khi được khởi tạo",
+    "referenceerror",
+    "cannot access before initialization",
+    "vùng chết thời gian"
+   ],
+   [
+    "const+push",
+    "const+thuộc tính",
+    "object.freeze",
+    "tham chiếu không đổi",
+    "không reassign",
+    "gán lại giá trị"
+   ],
+   [
+    "ưu tiên dùng const",
+    "mặc định dùng const",
+    "hạn chế dùng var",
+    "không nên dùng var",
+    "tránh dùng var",
+    "dùng let khi cần thay đổi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "var cho phép khai báo lại cùng tên trong cùng phạm vi mà không báo lỗi, còn let và const báo lỗi nên tránh ghi đè biến vô tình.",
+    "terms": [
+     "khai báo lại",
+     "redeclare",
+     "khai báo trùng",
+     "trùng tên biến",
+     "cùng tên biến"
+    ]
+   },
+   {
+    "text": "Biến var khai báo ở phạm vi toàn cục trở thành thuộc tính của window hoặc globalThis, còn let và const thì không.",
+    "terms": [
+     "thuộc tính của window",
+     "var+window",
+     "globalthis",
+     "var toàn cục",
+     "biến toàn cục+window"
+    ]
+   },
+   {
+    "text": "Trong vòng lặp for, let tạo liên kết mới cho mỗi lần lặp nên closure bắt đúng giá trị, còn var dùng chung một biến cho mọi lần lặp.",
+    "terms": [
+     "mỗi lần lặp",
+     "vòng lặp+let",
+     "binding mới",
+     "closure+vòng lặp",
+     "settimeout+vòng lặp"
+    ]
+   },
+   {
+    "text": "Hàm khai báo (function declaration) được hoisting cả thân hàm nên gọi được trước dòng khai báo, khác với function expression gán vào biến.",
+    "terms": [
+     "function declaration",
+     "function expression",
+     "khai báo hàm",
+     "gọi hàm trước khi khai báo"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khác biệt giữa == và === trong JavaScript? Khi nào dùng cái nào?",
+  "moreTerms": [
+   [
+    "strict equal",
+    "so sánh nghiêm ngặt",
+    "so sánh chặt",
+    "khác kiểu thì không bằng",
+    "giá trị và kiểu dữ liệu"
+   ],
+   [
+    "loose equality",
+    "so sánh lỏng",
+    "ép kiểu ngầm",
+    "implicit coercion",
+    "tự ép kiểu",
+    "kết quả khó đoán"
+   ],
+   [
+    "nên dùng ba dấu bằng",
+    "luôn dùng ba dấu bằng",
+    "tránh dùng hai dấu bằng",
+    "hạn chế hai dấu bằng",
+    "eqeqeq"
+   ],
+   [
+    "nan !== nan",
+    "nan khác nan",
+    "nan không bằng nan",
+    "object.is",
+    "kiểm tra nan",
+    "nan khác chính nó"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ngoại lệ hợp lý của ==: x == null kiểm tra cả null lẫn undefined cùng lúc, một số quy ước code vẫn cho phép dùng cách này.",
+    "terms": [
+     "== null",
+     "null và undefined cùng lúc",
+     "kiểm tra null hoặc undefined",
+     "ngoại lệ+null"
+    ]
+   },
+   {
+    "text": "Với object và mảng, === chỉ so sánh tham chiếu nên hai object có nội dung giống nhau vẫn không bằng nhau; muốn so sánh nội dung phải tự so từng thuộc tính hoặc dùng hàm so sánh sâu.",
+    "terms": [
+     "so sánh tham chiếu",
+     "cùng tham chiếu",
+     "hai object giống nhau",
+     "so sánh nội dung",
+     "so sánh sâu",
+     "deep equal"
+    ]
+   },
+   {
+    "text": "Object.is giống === nhưng coi NaN bằng NaN và phân biệt +0 với -0.",
+    "terms": [
+     "object.is",
+     "nan bằng nan",
+     "phân biệt hai số không",
+     "phân biệt cộng không và trừ không",
+     "so sánh giá trị chính xác"
+    ]
+   },
+   {
+    "text": "Quy tắc ép kiểu của ==: khi so chuỗi với số thì chuỗi được chuyển thành số, boolean được chuyển thành số trước, nên '0' == false là true.",
+    "terms": [
+     "chuyển chuỗi thành số",
+     "boolean thành số",
+     "false thành 0",
+     "quy tắc ép kiểu",
+     "ép về số"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "TypeScript là gì và lợi ích so với JavaScript? Kiểu có tồn tại lúc chạy không?",
+  "moreTerms": [
+   [
+    "typescript superset",
+    "thêm kiểu cho javascript",
+    "javascript có kiểu",
+    "mở rộng của javascript",
+    "do microsoft phát triển",
+    "kiểm tra kiểu tĩnh"
+   ],
+   [
+    "bắt lỗi khi biên dịch",
+    "bắt lỗi ngay khi viết",
+    "intellisense",
+    "đổi tên an toàn",
+    "refactor an toàn",
+    "kiểm tra kiểu trước khi chạy",
+    "type checking"
+   ],
+   [
+    "tsc",
+    "biên dịch sang javascript",
+    "compile ra js",
+    "kiểu chỉ có lúc biên dịch",
+    "kiểu biến mất",
+    "không tồn tại ở runtime",
+    "xóa kiểu"
+   ],
+   [
+    "kiểm tra kiểu lúc chạy",
+    "schema validation",
+    "validate dữ liệu",
+    "valibot",
+    "yup",
+    "joi",
+    "dữ liệu từ api không đảm bảo"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Bật chế độ strict trong tsconfig (strictNullChecks, noImplicitAny) để TypeScript kiểm tra chặt hơn và bắt được lỗi null hoặc undefined.",
+    "terms": [
+     "strict mode",
+     "tsconfig",
+     "strictnullchecks",
+     "noimplicitany",
+     "bật strict"
+    ]
+   },
+   {
+    "text": "TypeScript có suy luận kiểu (type inference) nên không cần chú thích kiểu ở mọi chỗ, chỉ cần ở ranh giới như tham số hàm và giá trị trả về công khai.",
+    "terms": [
+     "suy luận kiểu",
+     "type inference",
+     "tự suy ra kiểu",
+     "không cần chú thích",
+     "chú thích kiểu"
+    ]
+   },
+   {
+    "text": "Nhược điểm: thêm bước build, đường cong học tập, và kiểu vẫn có thể bị vượt qua bằng any hoặc ép kiểu as nên không đảm bảo an toàn tuyệt đối.",
+    "terms": [
+     "đường cong học tập",
+     "bước biên dịch",
+     "type assertion",
+     "ép kiểu as",
+     "vượt qua kiểm tra"
+    ]
+   },
+   {
+    "text": "TypeScript dùng hệ thống kiểu theo cấu trúc (structural typing): hai kiểu tương thích nếu có cùng hình dạng, không cần khai báo kế thừa tường minh.",
+    "terms": [
+     "structural typing",
+     "kiểu theo cấu trúc",
+     "duck typing",
+     "tương thích theo hình dạng",
+     "cùng hình dạng"
+    ]
+   },
+   {
+    "text": "Thư viện JavaScript thuần được gắn kiểu qua tệp khai báo .d.ts hoặc gói DefinitelyTyped.",
+    "terms": [
+     "definitelytyped",
+     "file d.ts",
+     "tệp d.ts",
+     "khai báo kiểu",
+     "tệp định nghĩa kiểu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hàm mũi tên (arrow function) khác hàm thường như thế nào?",
+  "moreTerms": [
+   [
+    "không có this của riêng nó",
+    "this lấy từ ngoài",
+    "kế thừa this từ cha",
+    "this cố định",
+    "this theo ngữ cảnh khai báo",
+    "this từ scope bao ngoài"
+   ],
+   [
+    "không có arguments",
+    "dùng rest thay cho arguments",
+    "không có biến arguments",
+    "rest parameters"
+   ],
+   [
+    "không thể dùng với new",
+    "không làm constructor",
+    "new arrow function lỗi",
+    "không có prototype",
+    "typeerror+new"
+   ],
+   [
+    "viết gọn",
+    "trả về ngầm định",
+    "bỏ return",
+    "bỏ dấu ngoặc nhọn"
+   ],
+   [
+    "không dùng làm method",
+    "không nên làm method",
+    "phương thức của object",
+    "this không trỏ tới object",
+    "this bị sai",
+    "thường không hợp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Arrow function không thể dùng call, apply hoặc bind để đổi this vì this đã được cố định theo phạm vi từ lúc khai báo.",
+    "terms": [
+     "call apply bind",
+     "không đổi được this",
+     "bind không có tác dụng",
+     "this đã cố định"
+    ]
+   },
+   {
+    "text": "Arrow function rất hợp làm callback trong map, filter, setTimeout hoặc trong method của class để giữ this của đối tượng bao ngoài.",
+    "terms": [
+     "callback",
+     "settimeout",
+     "map filter",
+     "giữ this",
+     "trong class"
+    ]
+   },
+   {
+    "text": "Khi trả về một object literal bằng cú pháp ngắn phải bọc object trong dấu ngoặc đơn, nếu không dấu ngoặc nhọn bị hiểu là thân hàm.",
+    "terms": [
+     "trả về object literal",
+     "bọc trong ngoặc đơn",
+     "ngoặc đơn quanh object",
+     "object literal"
+    ]
+   },
+   {
+    "text": "Arrow function cũng không có super và new.target riêng, và không dùng được làm generator.",
+    "terms": [
+     "new.target",
+     "không làm generator",
+     "không dùng yield",
+     "super riêng",
+     "new target riêng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân biệt map, filter, reduce và forEach trên mảng. Cái nào thay đổi mảng gốc?",
+  "moreTerms": [
+   [
+    "map tạo mảng mới",
+    "map biến đổi từng phần tử",
+    "map trả về mảng mới",
+    "ánh xạ từng phần tử",
+    "map giữ nguyên độ dài",
+    "map cùng độ dài"
+   ],
+   [
+    "filter lọc phần tử",
+    "filter giữ lại phần tử",
+    "filter trả về mảng con",
+    "lọc theo điều kiện",
+    "filter có thể ngắn hơn",
+    "filter mảng con"
+   ],
+   [
+    "reduce gom thành một giá trị",
+    "reduce tính tổng",
+    "reduce tích lũy",
+    "reduce một kết quả duy nhất",
+    "giá trị ban đầu",
+    "accumulator",
+    "reduce thành object"
+   ],
+   [
+    "foreach trả về undefined",
+    "foreach chỉ lặp",
+    "foreach không có giá trị trả về",
+    "foreach không chain",
+    "foreach không break",
+    "foreach dùng cho tác dụng phụ"
+   ],
+   [
+    "không làm thay đổi mảng gốc",
+    "mảng gốc giữ nguyên",
+    "bất biến",
+    "không mutate",
+    "không ảnh hưởng mảng gốc",
+    "callback sửa phần tử"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các phương thức sau thì làm thay đổi mảng gốc: push, pop, shift, unshift, splice, sort, reverse; nên chú ý khi dùng sort vì nó sắp xếp tại chỗ.",
+    "terms": [
+     "push pop",
+     "splice",
+     "sort tại chỗ",
+     "sắp xếp tại chỗ",
+     "reverse",
+     "mutate mảng",
+     "làm thay đổi mảng gốc"
+    ]
+   },
+   {
+    "text": "map, filter, reduce có thể nối chuỗi (chaining) vì map và filter trả về mảng mới, còn forEach trả về undefined nên không nối tiếp được.",
+    "terms": [
+     "chaining",
+     "nối chuỗi",
+     "gọi nối tiếp",
+     "method chaining"
+    ]
+   },
+   {
+    "text": "forEach không thể dừng sớm bằng break hoặc return; cần dừng sớm thì dùng for...of, some hoặc every.",
+    "terms": [
+     "break",
+     "dừng sớm",
+     "for of",
+     "some",
+     "every",
+     "thoát sớm"
+    ]
+   },
+   {
+    "text": "reduce không có giá trị khởi tạo trên mảng rỗng sẽ ném TypeError, nên nên luôn truyền giá trị khởi tạo.",
+    "terms": [
+     "mảng rỗng",
+     "typeerror",
+     "reduce of empty array",
+     "luôn truyền giá trị khởi tạo",
+     "không có initial value"
+    ]
+   },
+   {
+    "text": "Callback của forEach và map không chờ await bên trong, nên với tác vụ bất đồng bộ cần dùng for...of hoặc Promise.all(map(...)).",
+    "terms": [
+     "await trong foreach",
+     "for of+await",
+     "promise.all+map",
+     "không chờ await",
+     "bất đồng bộ+foreach"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Event loop trong JavaScript hoạt động thế nào? Phân biệt call stack, microtask và macrotask.",
+  "moreTerms": [
+   [
+    "javascript single threaded",
+    "một luồng duy nhất",
+    "chạy tuần tự từng dòng",
+    "call stack ngăn xếp",
+    "stack gọi hàm",
+    "đồng bộ trên stack"
+   ],
+   [
+    "macro task",
+    "task queue",
+    "hàng đợi macrotask",
+    "settimeout setinterval",
+    "sự kiện click",
+    "callback i/o",
+    "setimmediate"
+   ],
+   [
+    "micro task",
+    "hàng đợi microtask",
+    "promise callback",
+    "async await",
+    "mutationobserver",
+    "process.nexttick",
+    "then catch finally"
+   ],
+   [
+    "stack trống",
+    "sau mỗi macrotask",
+    "xả hết microtask",
+    "chạy sạch microtask",
+    "vòng lặp sự kiện",
+    "event loop lấy task",
+    "hết microtask mới"
+   ],
+   [
+    "promise chạy trước timeout",
+    "then trước settimeout",
+    "settimeout 0 chạy sau",
+    "microtask ưu tiên hơn",
+    "microtask có ưu tiên cao hơn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Mã đồng bộ nặng trên call stack sẽ chặn event loop, làm giao diện đơ và các callback phải chờ; nên chia nhỏ hoặc đưa sang Web Worker.",
+    "terms": [
+     "chặn event loop",
+     "giao diện đơ",
+     "web worker",
+     "chia nhỏ công việc",
+     "block ui"
+    ]
+   },
+   {
+    "text": "Trình duyệt vẽ lại màn hình (render) giữa các macrotask; microtask chạy trước khi vẽ nên vòng lặp microtask vô hạn có thể làm treo trang.",
+    "terms": [
+     "vẽ lại",
+     "requestanimationframe",
+     "treo trang",
+     "microtask vô hạn",
+     "trước khi vẽ"
+    ]
+   },
+   {
+    "text": "Thời gian trong setTimeout là mức chờ tối thiểu, không bảo đảm chạy đúng thời điểm vì còn phụ thuộc call stack đang bận.",
+    "terms": [
+     "thời gian tối thiểu",
+     "không đảm bảo thời điểm",
+     "không chính xác",
+     "delay tối thiểu",
+     "trễ hơn"
+    ]
+   },
+   {
+    "text": "Node.js có thêm các pha của event loop (timers, poll, check) và process.nextTick chạy trước cả microtask của Promise.",
+    "terms": [
+     "process.nexttick",
+     "các pha",
+     "pha poll",
+     "libuv",
+     "setimmediate"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Closure là gì? Cho một ví dụ ứng dụng và một lỗi thường gặp.",
+  "moreTerms": [
+   [
+    "hàm nhớ môi trường",
+    "hàm bên trong truy cập biến hàm ngoài",
+    "giữ lại biến của hàm cha",
+    "biến nằm ngoài hàm",
+    "phạm vi từ vựng",
+    "vẫn truy cập sau khi hàm cha chạy xong"
+   ],
+   [
+    "biến private",
+    "đóng gói dữ liệu",
+    "hàm đếm",
+    "counter",
+    "once",
+    "partial application",
+    "module pattern",
+    "che giấu dữ liệu"
+   ],
+   [
+    "var trong for",
+    "settimeout trong vòng lặp",
+    "in ra giá trị cuối",
+    "tất cả in cùng một số",
+    "dùng let thay var",
+    "bọc trong iife",
+    "vòng lặp for+var"
+   ],
+   [
+    "memory leak",
+    "tốn bộ nhớ",
+    "không giải phóng",
+    "giữ biến lâu",
+    "tham chiếu không được thu gom",
+    "giữ dom",
+    "bộ nhớ không được dọn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Closure là nền tảng của hook React: useState và useEffect dựa vào closure nên có thể gặp lỗi stale closure, tức callback đọc giá trị state cũ.",
+    "terms": [
+     "stale closure",
+     "hook",
+     "usestate",
+     "usecallback",
+     "giá trị cũ",
+     "state cũ",
+     "dependency array"
+    ]
+   },
+   {
+    "text": "Closure giúp tạo hàm bậc cao (higher-order function) và hàm nhà máy (factory) cấu hình sẵn một số tham số.",
+    "terms": [
+     "higher order function",
+     "hàm bậc cao",
+     "factory",
+     "hàm nhà máy",
+     "hàm trả về hàm"
+    ]
+   },
+   {
+    "text": "Mỗi lần gọi hàm ngoài tạo một môi trường mới, nên nhiều closure từ các lần gọi khác nhau có trạng thái độc lập.",
+    "terms": [
+     "trạng thái độc lập",
+     "mỗi lần gọi",
+     "môi trường riêng",
+     "mỗi closure có biến riêng",
+     "bản sao biến riêng"
+    ]
+   },
+   {
+    "text": "Closure có thể dùng để triển khai debounce, throttle và event handler giữ trạng thái giữa các lần gọi.",
+    "terms": [
+     "debounce",
+     "throttle",
+     "event handler",
+     "giữ trạng thái",
+     "trạng thái giữa các lần gọi"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh Promise và async/await. Promise.all khác Promise.allSettled thế nào, và vì sao await trong vòng lặp có thể chậm?",
+  "moreTerms": [
+   [
+    "async await là syntactic sugar",
+    "cú pháp đường",
+    "viết bất đồng bộ như đồng bộ",
+    "async function trả về promise",
+    "bọc try catch",
+    "dễ đọc hơn then chain",
+    "tránh callback hell"
+   ],
+   [
+    "promise.all song song",
+    "chờ tất cả thành công",
+    "một cái lỗi là cả nhóm lỗi",
+    "fail fast",
+    "reject ngay",
+    "trả về mảng kết quả"
+   ],
+   [
+    "promise.allsettled",
+    "chờ tất cả hoàn tất",
+    "fulfilled rejected",
+    "status fulfilled",
+    "không reject",
+    "kết quả từng promise",
+    "dù thành công hay thất bại"
+   ],
+   [
+    "await trong for",
+    "await tuần tự",
+    "chạy lần lượt từng cái",
+    "tổng thời gian cộng dồn",
+    "chạy song song bằng promise.all",
+    "for await",
+    "map+promise.all",
+    "waterfall"
+   ],
+   [
+    "unhandled promise rejection",
+    "promise không được catch",
+    "quên catch",
+    "bắt lỗi promise",
+    "bỏ sót lỗi",
+    "floating promise"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Promise.race trả về kết quả của Promise đầu tiên hoàn tất (thành công hoặc lỗi), còn Promise.any trả về Promise đầu tiên thành công.",
+    "terms": [
+     "promise.race",
+     "promise.any",
+     "đầu tiên hoàn tất",
+     "đầu tiên thành công",
+     "timeout bằng race"
+    ]
+   },
+   {
+    "text": "Với danh sách lớn nên giới hạn số tác vụ chạy đồng thời (concurrency limit) thay vì Promise.all vô hạn để tránh quá tải máy chủ hoặc bị rate limit.",
+    "terms": [
+     "giới hạn đồng thời",
+     "concurrency limit",
+     "p-limit",
+     "rate limit",
+     "chạy theo lô",
+     "batch"
+    ]
+   },
+   {
+    "text": "Hàm async luôn trả về Promise; return giá trị thường được bọc thành Promise resolved, còn throw thì thành Promise rejected.",
+    "terms": [
+     "async luôn trả về promise",
+     "bọc thành promise",
+     "throw thành reject",
+     "return trong async",
+     "async function return"
+    ]
+   },
+   {
+    "text": "Có thể dùng finally để dọn dẹp tài nguyên và AbortController để hủy yêu cầu đang chờ.",
+    "terms": [
+     "finally",
+     "abortcontroller",
+     "hủy yêu cầu",
+     "dọn dẹp tài nguyên",
+     "hủy fetch"
+    ]
+   },
+   {
+    "text": "await ở cấp cao nhất (top-level await) chỉ dùng được trong ES module.",
+    "terms": [
+     "top level await",
+     "await cấp cao nhất",
+     "es module",
+     "await ngoài hàm"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Giá trị của this trong JavaScript được xác định thế nào? Vì sao truyền phương thức làm callback có thể mất this?",
+  "moreTerms": [
+   [
+    "gọi qua đối tượng",
+    "this bằng đối tượng gọi",
+    "this là object trước dấu chấm",
+    "method call",
+    "this trỏ tới đối tượng sở hữu"
+   ],
+   [
+    "this là window",
+    "this là globalthis",
+    "use strict",
+    "chế độ nghiêm ngặt",
+    "hàm độc lập",
+    "gọi hàm trần",
+    "this bằng undefined"
+   ],
+   [
+    "call apply bind",
+    "đặt this thủ công",
+    "chỉ định this",
+    "bind tạo hàm mới",
+    "apply truyền mảng",
+    "call truyền từng đối số"
+   ],
+   [
+    "new tạo this mới",
+    "gọi với new",
+    "constructor",
+    "this của hàm mũi tên",
+    "this lexical",
+    "arrow không có this"
+   ],
+   [
+    "mất ngữ cảnh",
+    "mất this khi truyền callback",
+    "this là undefined trong callback",
+    "gán method ra biến",
+    "method tách khỏi object",
+    "dùng bind",
+    "dùng hàm mũi tên"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Trong event handler của DOM (hàm thường), this thường là phần tử đã gắn sự kiện (event.currentTarget).",
+    "terms": [
+     "event handler",
+     "phần tử dom",
+     "currenttarget",
+     "addeventlistener+this",
+     "sự kiện dom"
+    ]
+   },
+   {
+    "text": "Trong class React kiểu cũ, handler phải bind(this) trong constructor hoặc dùng class field arrow function, vì truyền phương thức làm onClick làm mất this.",
+    "terms": [
+     "class component",
+     "bind trong constructor",
+     "class field",
+     "onclick+this",
+     "react+this"
+    ]
+   },
+   {
+    "text": "bind trả về một hàm mới với this cố định (có thể cả đối số được điền sẵn), không gọi hàm ngay như call và apply.",
+    "terms": [
+     "bind trả về hàm mới",
+     "hàm mới",
+     "không gọi ngay",
+     "điền sẵn đối số",
+     "partial"
+    ]
+   },
+   {
+    "text": "Quy tắc ưu tiên: new cao nhất, rồi bind/call/apply tường minh, rồi gọi qua đối tượng, cuối cùng là mặc định.",
+    "terms": [
+     "thứ tự ưu tiên",
+     "quy tắc ưu tiên",
+     "new binding",
+     "default binding",
+     "implicit binding",
+     "explicit binding"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trong TypeScript, interface và type alias khác nhau thế nào? Khi nào chọn cái nào?",
+  "moreTerms": [
+   [
+    "mô tả cấu trúc object",
+    "định nghĩa hình dạng",
+    "class implements interface",
+    "dùng cho object",
+    "object type"
+   ],
+   [
+    "interface merge",
+    "trùng tên thì gộp",
+    "khai báo nhiều lần",
+    "interface extends",
+    "kế thừa interface",
+    "mở rộng interface",
+    "augment"
+   ],
+   [
+    "type union",
+    "type intersection",
+    "kiểu hợp",
+    "kiểu giao",
+    "type tuple",
+    "alias cho kiểu nguyên thủy",
+    "mapped types",
+    "conditional types"
+   ],
+   [
+    "interface cho object",
+    "interface cho api",
+    "dùng type khi cần union",
+    "dùng type cho kiểu phức tạp",
+    "quy ước dùng interface",
+    "type cho union"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Interface mở rộng bằng extends, type mở rộng bằng intersection (&); khi xung đột thuộc tính, interface báo lỗi sớm còn intersection có thể ra kiểu never.",
+    "terms": [
+     "intersection",
+     "xung đột thuộc tính",
+     "báo lỗi sớm",
+     "never"
+    ]
+   },
+   {
+    "text": "Declaration merging của interface hữu ích để bổ sung kiểu cho thư viện bên thứ ba hoặc global (ví dụ thêm thuộc tính vào Window hoặc Express Request).",
+    "terms": [
+     "bổ sung kiểu thư viện",
+     "augmentation",
+     "module augmentation",
+     "mở rộng window",
+     "express request",
+     "kiểu toàn cục"
+    ]
+   },
+   {
+    "text": "type alias không thể khai báo lại cùng tên, sẽ báo lỗi duplicate identifier.",
+    "terms": [
+     "duplicate identifier",
+     "không khai báo lại",
+     "không gộp được",
+     "type không merge"
+    ]
+   },
+   {
+    "text": "Hiệu năng trình biên dịch: interface với extends thường được cache tốt hơn intersection của nhiều type trong dự án lớn.",
+    "terms": [
+     "hiệu năng biên dịch",
+     "tốc độ kiểm tra kiểu",
+     "dự án lớn",
+     "compiler performance"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Prototype và kế thừa trong JavaScript: chuỗi prototype hoạt động thế nào và class liên quan ra sao?",
+  "moreTerms": [
+   [
+    "liên kết prototype",
+    "prototype chain",
+    "chuỗi kế thừa prototype",
+    "tìm thuộc tính ngược lên",
+    "kế thừa qua prototype",
+    "cuối chuỗi là null",
+    "object.prototype"
+   ],
+   [
+    "function constructor",
+    "hàm tạo",
+    "new gắn prototype",
+    "instance trỏ tới prototype",
+    "f.prototype",
+    "object.getprototypeof"
+   ],
+   [
+    "class là syntactic sugar",
+    "class chỉ là cú pháp",
+    "class bên dưới vẫn là prototype",
+    "extends prototype",
+    "kế thừa dựa trên prototype",
+    "không có class thực sự"
+   ],
+   [
+    "object.create",
+    "object.hasown",
+    "hasownproperty",
+    "own property",
+    "kiểm tra thuộc tính riêng",
+    "object.setprototypeof",
+    "for in"
+   ],
+   [
+    "gán thuộc tính tạo thuộc tính riêng",
+    "ghi đè trên instance",
+    "shadowing",
+    "che thuộc tính prototype",
+    "không thay đổi prototype",
+    "thuộc tính riêng che prototype"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "__proto__ là accessor cũ (deprecated) để đọc hoặc đặt prototype; nên dùng Object.getPrototypeOf và Object.setPrototypeOf.",
+    "terms": [
+     "__proto__",
+     "object.getprototypeof",
+     "object.setprototypeof",
+     "deprecated",
+     "accessor"
+    ]
+   },
+   {
+    "text": "Thêm phương thức vào prototype giúp mọi instance dùng chung một bản hàm, tiết kiệm bộ nhớ hơn khai báo hàm trong constructor cho mỗi instance.",
+    "terms": [
+     "dùng chung phương thức",
+     "tiết kiệm bộ nhớ",
+     "method trên prototype",
+     "một bản hàm",
+     "mỗi instance một bản"
+    ]
+   },
+   {
+    "text": "Không nên sửa prototype của đối tượng dựng sẵn (monkey patching Array.prototype) vì dễ gây xung đột và lỗi khó tìm.",
+    "terms": [
+     "monkey patching",
+     "sửa array.prototype",
+     "prototype dựng sẵn",
+     "built in prototype",
+     "ô nhiễm prototype"
+    ]
+   },
+   {
+    "text": "Prototype pollution là lỗ hổng bảo mật khi kẻ tấn công gán thuộc tính vào Object.prototype qua khóa như __proto__ trong dữ liệu đầu vào.",
+    "terms": [
+     "prototype pollution",
+     "ô nhiễm prototype",
+     "lỗ hổng",
+     "object.prototype",
+     "merge không an toàn"
+    ]
+   },
+   {
+    "text": "Từ khóa extends và super trong class dựng chuỗi prototype giữa hai class; instanceof kiểm tra chuỗi prototype.",
+    "terms": [
+     "instanceof",
+     "extends",
+     "chuỗi prototype của class",
+     "kế thừa class"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Generics trong TypeScript: dùng để làm gì, ràng buộc bằng extends ra sao? Cho ví dụ hàm lấy một thuộc tính của đối tượng an toàn kiểu.",
+  "moreTerms": [
+   [
+    "kiểu tổng quát",
+    "tham số hóa kiểu",
+    "viết một lần dùng nhiều kiểu",
+    "tránh dùng any",
+    "an toàn kiểu",
+    "kiểu linh hoạt",
+    "hàm generic"
+   ],
+   [
+    "t extends",
+    "type parameter",
+    "tham số kiểu t",
+    "tự suy ra kiểu",
+    "kiểu được suy luận từ đối số",
+    "chỉ định kiểu tường minh"
+   ],
+   [
+    "giới hạn kiểu",
+    "kiểu phải có thuộc tính",
+    "ràng buộc kiểu",
+    "t extends object",
+    "bound",
+    "chỉ chấp nhận kiểu có"
+   ],
+   [
+    "k extends keyof t",
+    "lấy kiểu của thuộc tính",
+    "truy cập thuộc tính an toàn",
+    "indexed access",
+    "kiểu trả về t[k]",
+    "hàm getprop"
+   ],
+   [
+    "kiểu tiện ích",
+    "utility types",
+    "omit",
+    "readonly",
+    "returntype",
+    "nonnullable",
+    "kiểu dựng sẵn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể đặt giá trị mặc định cho tham số kiểu, ví dụ <T = string>, và dùng nhiều tham số kiểu cùng lúc như <K, V>.",
+    "terms": [
+     "mặc định cho tham số kiểu",
+     "t = string",
+     "nhiều tham số kiểu",
+     "<k, v>",
+     "default type parameter"
+    ]
+   },
+   {
+    "text": "Generic dùng được cho interface, class và type alias, ví dụ Array<T>, Promise<T>, Repository<T>, ApiResponse<T>.",
+    "terms": [
+     "array<t>",
+     "promise<t>",
+     "repository",
+     "apiresponse",
+     "generic class",
+     "generic interface"
+    ]
+   },
+   {
+    "text": "Ví dụ thực tế: hàm hoặc component bọc dữ liệu từ API với kiểu trả về phụ thuộc kiểu đầu vào (fetchData<User>) hoặc hook useState<T>.",
+    "terms": [
+     "fetchdata",
+     "usestate<",
+     "api response generic",
+     "dữ liệu từ api",
+     "hook generic"
+    ]
+   },
+   {
+    "text": "Generic không tồn tại lúc chạy nên không thể dùng new T() hoặc kiểm tra typeof T; kiểu bị xóa khi biên dịch.",
+    "terms": [
+     "bị xóa lúc biên dịch",
+     "không dùng new t",
+     "không kiểm tra được t lúc chạy",
+     "type erasure",
+     "không tồn tại runtime"
+    ]
+   },
+   {
+    "text": "Tránh lạm dụng generic khi chỉ có một kiểu cụ thể; dùng quá nhiều tham số kiểu làm mã khó đọc.",
+    "terms": [
+     "lạm dụng generic",
+     "quá phức tạp",
+     "khó đọc",
+     "over engineering",
+     "không cần thiết"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Đoạn mã sau in ra thứ tự nào và vì sao? console.log(\"A\"); setTimeout(() => console.log(\"B\"), 0); Promise.resolve().then(() => console.log(\"C\")); console.log(\"D\");",
+  "moreTerms": [
+   [
+    "in ra a d c b",
+    "thứ tự a d c b",
+    "output a d c b",
+    "a rồi d rồi c rồi b",
+    "adcb",
+    "kết quả a d c b"
+   ],
+   [
+    "log a log d chạy ngay",
+    "mã đồng bộ chạy trước",
+    "chạy tuần tự trước",
+    "đồng bộ xong trước",
+    "synchronous code",
+    "a và d in trước"
+   ],
+   [
+    "promise resolve then",
+    "then là microtask",
+    "microtask chạy trước timeout",
+    "c in trước b",
+    "c nằm trong microtask queue",
+    "microtask queue"
+   ],
+   [
+    "settimeout là macrotask",
+    "timeout 0 vẫn chờ",
+    "b chạy sau cùng",
+    "callback của settimeout vào task queue",
+    "chạy ở vòng lặp sau",
+    "macrotask chạy sau microtask"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu thêm process.nextTick trong Node.js thì nó chạy trước callback của Promise.then trong hàng đợi microtask.",
+    "terms": [
+     "process.nexttick",
+     "nexttick",
+     "trước promise",
+     "hàng đợi nexttick"
+    ]
+   },
+   {
+    "text": "Nếu thêm async function và await, phần code sau await được xếp vào microtask như một then callback.",
+    "terms": [
+     "code sau await",
+     "await là microtask",
+     "async function",
+     "phần sau await",
+     "tiếp tục sau await"
+    ]
+   },
+   {
+    "text": "Delay 0 của setTimeout thực tế vẫn có độ trễ tối thiểu (khoảng vài ms ở trình duyệt) và phải chờ stack rỗng, không chạy ngay lập tức.",
+    "terms": [
+     "độ trễ tối thiểu",
+     "không chạy ngay",
+     "chờ stack rỗng",
+     "vài ms",
+     "clamp"
+    ]
+   },
+   {
+    "text": "Nếu có nhiều Promise.then và setTimeout, tất cả microtask được xả hết trước khi chạy macrotask kế tiếp, kể cả microtask mới sinh ra trong lúc xả.",
+    "terms": [
+     "xả hết microtask",
+     "microtask mới sinh ra",
+     "mọi microtask",
+     "nhiều then",
+     "kế tiếp macrotask"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Nguyên nhân thường gặp gây rò rỉ bộ nhớ trong ứng dụng JavaScript hoặc React và cách phát hiện, khắc phục?",
+  "moreTerms": [
+   [
+    "quên removeeventlistener",
+    "không hủy listener",
+    "không clearinterval",
+    "không clear timer",
+    "không unsubscribe",
+    "không hủy đăng ký",
+    "setinterval chạy mãi",
+    "websocket không đóng"
+   ],
+   [
+    "closure giữ biến",
+    "biến global không giải phóng",
+    "biến toàn cục phình ra",
+    "tham chiếu dom bị tách",
+    "detached dom",
+    "giữ tham chiếu lâu"
+   ],
+   [
+    "cache phình to",
+    "map tăng mãi",
+    "không có giới hạn cache",
+    "lru cache",
+    "giới hạn kích thước cache",
+    "weakmap weakref",
+    "object lớn"
+   ],
+   [
+    "cleanup function",
+    "return trong useeffect",
+    "hủy fetch",
+    "dọn dẹp useeffect",
+    "hủy request khi unmount",
+    "unmount",
+    "abort signal"
+   ],
+   [
+    "chrome devtools",
+    "heap snapshot",
+    "performance monitor",
+    "tab memory",
+    "so sánh snapshot",
+    "bộ nhớ tăng liên tục",
+    "allocation timeline",
+    "retainers"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Gọi setState trên component đã unmount hoặc để request trả về sau khi component hủy có thể giữ tham chiếu và gây lỗi hoặc rò rỉ; cần hủy yêu cầu hoặc kiểm tra cờ trước khi cập nhật.",
+    "terms": [
+     "setstate sau unmount",
+     "component đã unmount",
+     "request trả về muộn",
+     "cờ ismounted",
+     "cập nhật sau khi hủy"
+    ]
+   },
+   {
+    "text": "Phần tử DOM đã bị gỡ khỏi trang nhưng vẫn được biến JavaScript tham chiếu (detached DOM nodes) sẽ không được thu gom.",
+    "terms": [
+     "detached dom",
+     "dom node bị gỡ",
+     "tham chiếu dom",
+     "phần tử dom bị tách",
+     "gỡ khỏi dom"
+    ]
+   },
+   {
+    "text": "Biến toàn cục vô tình tạo ra do quên khai báo (không dùng strict mode) tồn tại suốt vòng đời trang và không bị thu gom.",
+    "terms": [
+     "biến toàn cục vô tình",
+     "quên khai báo",
+     "strict mode",
+     "window property",
+     "global leak"
+    ]
+   },
+   {
+    "text": "Danh sách sự kiện, store hoặc mảng log chỉ thêm mà không bao giờ xóa cũng làm bộ nhớ tăng dần theo thời gian.",
+    "terms": [
+     "mảng chỉ thêm",
+     "log tăng mãi",
+     "danh sách tăng vô hạn",
+     "store phình to",
+     "không bao giờ xóa"
+    ]
+   },
+   {
+    "text": "Cách xác nhận: lặp lại một thao tác nhiều lần rồi buộc thu gom rác và xem số lượng đối tượng có tăng không, tìm theo retainers trong heap snapshot.",
+    "terms": [
+     "buộc thu gom rác",
+     "force gc",
+     "lặp lại thao tác",
+     "retainers",
+     "so sánh hai snapshot",
+     "đối tượng tăng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Discriminated union và thu hẹp kiểu (narrowing) trong TypeScript: là gì và vì sao tốt hơn các trường tùy chọn?",
+  "moreTerms": [
+   [
+    "trường kind",
+    "trường type",
+    "thuộc tính phân biệt",
+    "literal type",
+    "union có tag",
+    "tagged union",
+    "kiểu hợp có nhãn",
+    "sum type"
+   ],
+   [
+    "thu hẹp theo kind",
+    "switch case trên kind",
+    "if kiểm tra type",
+    "kiểu tự thu hẹp",
+    "narrowing trong nhánh",
+    "control flow analysis",
+    "truy cập đúng thuộc tính"
+   ],
+   [
+    "kiểm tra vét cạn",
+    "assertnever",
+    "default never",
+    "thêm biến thể mới báo lỗi",
+    "compiler báo thiếu case",
+    "xử lý đủ mọi trường hợp",
+    "exhaustive check"
+   ],
+   [
+    "tránh optional chồng chất",
+    "tổ hợp thuộc tính không hợp lệ",
+    "làm cho trạng thái bất hợp lệ không thể biểu diễn",
+    "an toàn hơn optional",
+    "không còn trường undefined",
+    "trạng thái không hợp lệ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ví dụ thực tế: trạng thái tải dữ liệu { status: 'loading' } | { status: 'success', data } | { status: 'error', error }, hoặc action của Redux reducer.",
+    "terms": [
+     "trạng thái tải",
+     "loading success error",
+     "redux action",
+     "action reducer",
+     "kết quả api"
+    ]
+   },
+   {
+    "text": "Các cách thu hẹp kiểu khác: typeof, instanceof, toán tử in, kiểm tra bằng null và type guard tự định nghĩa.",
+    "terms": [
+     "typeof",
+     "instanceof",
+     "toán tử in",
+     "type predicate"
+    ]
+   },
+   {
+    "text": "Trường phân biệt phải là kiểu literal (chuỗi, số, boolean), không thể là string chung chung nếu muốn compiler thu hẹp.",
+    "terms": [
+     "kiểu literal",
+     "literal chuỗi",
+     "không phải string",
+     "as const",
+     "string chung chung"
+    ]
+   },
+   {
+    "text": "Có thể dùng Extract hoặc Exclude để lấy một biến thể của union theo giá trị phân biệt.",
+    "terms": [
+     "extract",
+     "exclude",
+     "lấy một biến thể",
+     "lọc union"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Toán tử spread (...), tham số rest và destructuring trong JavaScript dùng để làm gì?",
+  "moreTerms": [
+   [
+    "toán tử ba chấm",
+    "trải mảng",
+    "trải object",
+    "copy mảng",
+    "gộp mảng",
+    "gộp object",
+    "object spread",
+    "array spread"
+   ],
+   [
+    "rest parameter",
+    "gom đối số còn lại",
+    "tham số rest",
+    "thay cho arguments",
+    "gom phần tử còn lại",
+    "hàm nhận số đối số bất kỳ"
+   ],
+   [
+    "phân rã",
+    "gán tách biến",
+    "lấy giá trị ra biến",
+    "destructure",
+    "đặt tên lại khi destructuring",
+    "giá trị mặc định khi destructuring",
+    "hoán đổi biến"
+   ],
+   [
+    "shallow copy",
+    "không sâu",
+    "chỉ copy một cấp",
+    "tham chiếu chung",
+    "object lồng nhau dùng chung",
+    "cùng tham chiếu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể hoán đổi hai biến bằng destructuring mảng: [a, b] = [b, a], không cần biến tạm.",
+    "terms": [
+     "hoán đổi",
+     "swap",
+     "[a, b] = [b, a]",
+     "không cần biến tạm",
+     "đổi chỗ hai biến"
+    ]
+   },
+   {
+    "text": "Destructuring trong tham số hàm cho phép nhận object cấu hình với giá trị mặc định, thay cho nhiều tham số vị trí.",
+    "terms": [
+     "tham số hàm",
+     "object cấu hình",
+     "options object",
+     "giá trị mặc định",
+     "đối số dạng object"
+    ]
+   },
+   {
+    "text": "Spread để cập nhật bất biến (immutable) state trong React hoặc Redux: {...state, count: state.count + 1}.",
+    "terms": [
+     "bất biến",
+     "immutable",
+     "react state",
+     "redux",
+     "cập nhật state",
+     "tạo object mới"
+    ]
+   },
+   {
+    "text": "Spread với object: khi trùng khóa, thuộc tính đứng sau ghi đè thuộc tính đứng trước.",
+    "terms": [
+     "ghi đè",
+     "thuộc tính đứng sau",
+     "trùng khóa",
+     "thứ tự spread",
+     "khóa trùng"
+    ]
+   },
+   {
+    "text": "Spread chuỗi hoặc Set hoặc mọi iterable thành mảng, ví dụ [...new Set(arr)] để loại phần tử trùng.",
+    "terms": [
+     "iterable",
+     "new set",
+     "loại trùng",
+     "khử trùng",
+     "chuỗi thành mảng",
+     "[...new set"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Giá trị falsy trong JavaScript gồm những gì? typeof null cho kết quả gì và null khác undefined thế nào?",
+  "moreTerms": [
+   [
+    "giá trị sai",
+    "giá trị bị coi là false",
+    "0 chuỗi rỗng null undefined nan",
+    "8 giá trị falsy",
+    "boolean hóa thành false",
+    "falsy value"
+   ],
+   [
+    "array rỗng là true",
+    "[] là truthy",
+    "{} là truthy",
+    "mảng rỗng vẫn là true",
+    "object luôn truthy"
+   ],
+   [
+    "typeof null trả về object",
+    "bug lịch sử",
+    "lỗi từ phiên bản đầu",
+    "null có kiểu object",
+    "sai sót ban đầu của javascript"
+   ],
+   [
+    "undefined là chưa có giá trị",
+    "null là rỗng có chủ ý",
+    "null gán thủ công",
+    "biến chưa khởi tạo",
+    "giá trị mặc định của biến",
+    "không có giá trị chủ động"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cách kiểm tra null thực sự: value === null; kiểm tra cả null và undefined dùng value == null hoặc value ?? mặc định.",
+    "terms": [
+     "=== null",
+     "== null",
+     "kiểm tra null hoặc undefined",
+     "phân biệt null và undefined"
+    ]
+   },
+   {
+    "text": "typeof undefined là 'undefined' và typeof một biến chưa khai báo cũng là 'undefined' thay vì ném lỗi, còn truy cập trực tiếp thì ném ReferenceError.",
+    "terms": [
+     "typeof biến chưa khai báo",
+     "referenceerror",
+     "chưa khai báo",
+     "typeof undefined",
+     "kiểm tra biến tồn tại"
+    ]
+   },
+   {
+    "text": "Để kiểm tra mảng dùng Array.isArray vì typeof mảng cũng là 'object'.",
+    "terms": [
+     "array.isarray",
+     "typeof mảng",
+     "kiểm tra mảng",
+     "typeof array",
+     "isarray"
+    ]
+   },
+   {
+    "text": "Dùng !! hoặc Boolean(x) để ép giá trị về boolean; cẩn thận khi dùng if (value) vì 0 và chuỗi rỗng cũng là falsy.",
+    "terms": [
+     "boolean(x)",
+     "ép về boolean",
+     "toán tử phủ định kép",
+     "if value",
+     "0 là falsy",
+     "chuỗi rỗng là falsy"
+    ]
+   },
+   {
+    "text": "Trong JSON, undefined không tồn tại: JSON.stringify bỏ thuộc tính undefined, còn null được giữ lại.",
+    "terms": [
+     "json.stringify",
+     "bỏ thuộc tính undefined",
+     "null được giữ",
+     "stringify"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "ES Modules (import/export) khác CommonJS (require/module.exports) thế nào?",
+  "moreTerms": [
+   [
+    "esm",
+    "chuẩn ecmascript",
+    "import export",
+    "import from",
+    "phân tích tĩnh lúc biên dịch",
+    "khai báo ở đầu file",
+    "named export",
+    "default export"
+   ],
+   [
+    "cjs",
+    "module.exports",
+    "require trả về object",
+    "nạp đồng bộ",
+    "nạp khi chạy",
+    "chuẩn của node cũ"
+   ],
+   [
+    "loại bỏ mã chết",
+    "giảm kích thước bundle",
+    "dead code elimination",
+    "bundler",
+    "webpack rollup",
+    "tree shake"
+   ],
+   [
+    "import động",
+    "dynamic import",
+    "import()",
+    "lazy load",
+    "code splitting",
+    "đuôi mjs",
+    "type module",
+    "package.json"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "ESM hỗ trợ top-level await, còn CommonJS thì không.",
+    "terms": [
+     "top level await",
+     "await cấp cao nhất",
+     "await ở ngoài hàm",
+     "không hỗ trợ top level await"
+    ]
+   },
+   {
+    "text": "ESM luôn chạy ở strict mode và có this ở cấp module là undefined, còn trong CommonJS this là module.exports.",
+    "terms": [
+     "strict mode",
+     "this là undefined",
+     "this ở cấp module",
+     "module.exports",
+     "luôn strict"
+    ]
+   },
+   {
+    "text": "CommonJS có __dirname và __filename còn ESM thì không (dùng import.meta.url).",
+    "terms": [
+     "__dirname",
+     "__filename",
+     "import.meta",
+     "import.meta.url",
+     "dirname"
+    ]
+   },
+   {
+    "text": "Dùng lẫn hai hệ module gây khó khăn về tương thích (interop), nhất là default export và named export giữa ESM và CommonJS.",
+    "terms": [
+     "dùng lẫn",
+     "tương thích hai hệ",
+     "require esm",
+     "không require được esm",
+     "interop",
+     "import commonjs"
+    ]
+   },
+   {
+    "text": "CommonJS dùng require không nạp trực tiếp ESM (thường phải dùng import() động; từ các bản Node mới hơn có hỗ trợ require ESM trong một số điều kiện), còn ESM thì import được CommonJS.",
+    "terms": [
+     "bản sao giá trị",
+     "export là bản sao",
+     "thay đổi ở module nguồn",
+     "live binding",
+     "ràng buộc sống"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Optional chaining (?.) và nullish coalescing (??) là gì? ?? khác || thế nào?",
+  "moreTerms": [
+   [
+    "toán tử ?.",
+    "dấu chấm hỏi chấm",
+    "truy cập an toàn",
+    "tránh lỗi cannot read properties of undefined",
+    "bỏ qua nếu null",
+    "short circuit",
+    "gọi hàm an toàn"
+   ],
+   [
+    "toán tử ??",
+    "gán mặc định cho null undefined",
+    "giá trị mặc định",
+    "vế trái nullish",
+    "chỉ thay thế null và undefined",
+    "fallback"
+   ],
+   [
+    "toán tử ||",
+    "hoặc logic",
+    "ghi đè 0",
+    "ghi đè false",
+    "chuỗi rỗng bị thay",
+    "giá trị falsy bị thay thế",
+    "bug với 0"
+   ],
+   [
+    "số 0 hợp lệ",
+    "chuỗi rỗng hợp lệ",
+    "false hợp lệ",
+    "phân biệt 0 với null",
+    "giữ giá trị 0",
+    "cấu hình có thể là 0"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Optional chaining dùng được cho thuộc tính (a?.b), chỉ mục (a?.[0]) và lời gọi hàm (fn?.()), và dừng ngay (short-circuit) nếu vế trái là null hoặc undefined.",
+    "terms": [
+     "a?.b",
+     "a?.[0]",
+     "fn?.()",
+     "dừng ngay",
+     "short-circuit",
+     "truy cập mảng an toàn",
+     "gọi hàm tùy chọn"
+    ]
+   },
+   {
+    "text": "Toán tử gán ??= chỉ gán khi biến đang là null hoặc undefined, tương tự ||= và &&= nhưng theo nghĩa nullish.",
+    "terms": [
+     "gán nullish",
+     "logical assignment",
+     "gán có điều kiện",
+     "a ??= b",
+     "gán khi null"
+    ]
+   },
+   {
+    "text": "Không nên lạm dụng ?. che giấu lỗi dữ liệu: nếu thuộc tính bắt buộc phải có thì nên để lỗi lộ ra hoặc xác thực dữ liệu thay vì dùng ?. tràn lan.",
+    "terms": [
+     "lạm dụng",
+     "che giấu lỗi",
+     "dữ liệu bắt buộc",
+     "xác thực dữ liệu",
+     "dùng tràn lan",
+     "code smell"
+    ]
+   },
+   {
+    "text": "Không thể trộn trực tiếp ?? với || hoặc && mà không có dấu ngoặc (a || b ?? c là lỗi cú pháp).",
+    "terms": [
+     "lỗi cú pháp",
+     "trộn với ||",
+     "không trộn được",
+     "precedence"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Sao chép nông (shallow copy) và sao chép sâu (deep copy) khác nhau thế nào? Cách sao chép sâu một object?",
+  "moreTerms": [
+   [
+    "copy nông",
+    "bản sao nông",
+    "chỉ copy một cấp",
+    "lồng nhau dùng chung tham chiếu",
+    "sửa bản sao ảnh hưởng bản gốc",
+    "tham chiếu chung"
+   ],
+   [
+    "copy sâu",
+    "bản sao sâu",
+    "bản sao độc lập hoàn toàn",
+    "copy mọi cấp",
+    "sửa bản sao không ảnh hưởng gốc",
+    "deep clone",
+    "deepclone"
+   ],
+   [
+    "structuredclone",
+    "đệ quy tự viết",
+    "lodash clonedeep",
+    "clonedeep",
+    "json parse stringify",
+    "mất hàm",
+    "mất date",
+    "mất undefined"
+   ],
+   [
+    "spread operator",
+    "object.assign",
+    "array.from",
+    "copy một cấp",
+    "[...arr]",
+    "{...obj}"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "structuredClone hỗ trợ Date, Map, Set, RegExp và tham chiếu vòng nhưng không sao chép được hàm, và ném lỗi với một số đối tượng như DOM node.",
+    "terms": [
+     "date map set",
+     "regexp",
+     "tham chiếu vòng",
+     "không copy được hàm",
+     "datacloneerror",
+     "dom node",
+     "hàm không clone được"
+    ]
+   },
+   {
+    "text": "Với trạng thái bất biến trong React hoặc Redux, thường chỉ cần sao chép nông các nhánh được thay đổi (structural sharing) thay vì sao chép sâu toàn bộ.",
+    "terms": [
+     "structural sharing",
+     "immutable",
+     "react state",
+     "chỉ copy nhánh thay đổi",
+     "immer",
+     "redux",
+     "bất biến"
+    ]
+   },
+   {
+    "text": "Thư viện lodash có cloneDeep, và Immer cho phép viết kiểu sửa trực tiếp nhưng tạo state bất biến.",
+    "terms": [
+     "lodash",
+     "clonedeep",
+     "immer",
+     "produce"
+    ]
+   },
+   {
+    "text": "Sao chép sâu tốn thời gian và bộ nhớ với dữ liệu lớn, nên chỉ dùng khi thật sự cần bản độc lập.",
+    "terms": [
+     "tốn hiệu năng",
+     "dữ liệu lớn",
+     "chi phí",
+     "tốn bộ nhớ",
+     "chỉ dùng khi cần"
+    ]
+   },
+   {
+    "text": "Object.freeze chỉ đóng băng nông một cấp, không giúp sao chép và cũng không bảo vệ object lồng nhau.",
+    "terms": [
+     "object.freeze",
+     "đóng băng",
+     "freeze nông",
+     "freeze không sâu",
+     "không bảo vệ lồng nhau"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Debounce và throttle khác nhau thế nào? Cho ví dụ dùng cho từng loại.",
+  "moreTerms": [
+   [
+    "trì hoãn gọi hàm",
+    "chờ người dùng ngừng gõ",
+    "chạy sau khi ngừng",
+    "reset timer mỗi lần gọi",
+    "gọi lần cuối cùng",
+    "hủy lần gọi trước"
+   ],
+   [
+    "giới hạn tần suất",
+    "gọi đều đặn",
+    "tối đa một lần trong mỗi khoảng",
+    "bỏ qua lời gọi trong khoảng chờ",
+    "rate limit phía client",
+    "chạy định kỳ khi bị gọi liên tục"
+   ],
+   [
+    "search as you type",
+    "autocomplete",
+    "tự động lưu",
+    "onchange input",
+    "sự kiện scroll",
+    "sự kiện resize",
+    "mousemove",
+    "nút bấm nhiều lần"
+   ],
+   [
+    "clear timeout",
+    "settimeout cleartimeout",
+    "dùng closure lưu timer",
+    "dọn dẹp khi unmount",
+    "hủy timer",
+    "useeffect cleanup",
+    "lodash debounce"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Debounce có hai kiểu: trailing (chạy khi ngừng gọi, mặc định) và leading (chạy ngay lần đầu rồi chặn các lần sau); throttle cũng có thể chạy ở đầu hoặc cuối khoảng.",
+    "terms": [
+     "leading",
+     "trailing",
+     "chạy ngay lần đầu",
+     "leading edge",
+     "trailing edge",
+     "kiểu leading"
+    ]
+   },
+   {
+    "text": "Throttle dùng timestamp (so thời điểm gọi cuối) hoặc cờ kết hợp setTimeout; requestAnimationFrame cũng là cách throttle theo khung hình khi xử lý animation hoặc scroll.",
+    "terms": [
+     "timestamp",
+     "requestanimationframe",
+     "khung hình",
+     "thời điểm gọi cuối",
+     "raf",
+     "animation"
+    ]
+   },
+   {
+    "text": "Trong React, hàm debounce phải được giữ ổn định giữa các lần render (useRef, useCallback, useMemo) nếu không mỗi lần render tạo bộ đếm mới và debounce mất tác dụng.",
+    "terms": [
+     "usecallback",
+     "useref",
+     "usememo",
+     "giữ ổn định",
+     "tạo lại mỗi lần render",
+     "render lại",
+     "usedebounce"
+    ]
+   },
+   {
+    "text": "Debounce cũng dùng để giảm số lượng request gọi API khi tìm kiếm, tránh bị rate limit và tiết kiệm băng thông; có thể kết hợp hủy request cũ bằng AbortController.",
+    "terms": [
+     "giảm số request",
+     "giảm gọi api",
+     "tiết kiệm băng thông",
+     "abortcontroller",
+     "hủy request cũ",
+     "race condition"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trong TypeScript any, unknown và never khác nhau thế nào? Khi nào dùng unknown?",
+  "moreTerms": [
+   [
+    "any bỏ qua kiểm tra",
+    "any là kiểu tùy ý",
+    "mất an toàn kiểu",
+    "không báo lỗi lúc biên dịch",
+    "lỗi xuất hiện lúc chạy",
+    "gán gì cũng được"
+   ],
+   [
+    "unknown bắt buộc kiểm tra",
+    "ép thu hẹp kiểu",
+    "kiểu an toàn thay any",
+    "phải kiểm tra trước khi dùng",
+    "narrowing",
+    "instanceof",
+    "type predicate"
+   ],
+   [
+    "kiểu rỗng",
+    "không bao giờ có giá trị",
+    "hàm không bao giờ trả về",
+    "luôn throw",
+    "vòng lặp vô hạn",
+    "nhánh không thể tới",
+    "exhaustive check"
+   ],
+   [
+    "unknown cho json parse",
+    "kết quả api",
+    "lỗi trong catch",
+    "use unknown in catch",
+    "useunknownincatchvariables",
+    "dữ liệu không tin cậy",
+    "dữ liệu người dùng nhập"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "any lây lan: một giá trị any làm mất kiểu của mọi biểu thức dùng nó, nên nên bật noImplicitAny và dùng ESLint để hạn chế any.",
+    "terms": [
+     "any lây lan",
+     "noimplicitany",
+     "eslint no explicit any",
+     "hạn chế any",
+     "lây sang",
+     "mất kiểu"
+    ]
+   },
+   {
+    "text": "Có thể gán mọi giá trị cho unknown nhưng không thể gán unknown cho kiểu khác (trừ unknown và any) nếu chưa thu hẹp.",
+    "terms": [
+     "gán cho unknown",
+     "không gán unknown được",
+     "chưa thu hẹp",
+     "gán unknown cho kiểu khác",
+     "chỉ gán cho unknown hoặc any"
+    ]
+   },
+   {
+    "text": "never là kiểu con của mọi kiểu nên gán được vào mọi chỗ, và union với never thì never biến mất (string | never là string).",
+    "terms": [
+     "kiểu con của mọi kiểu",
+     "string | never",
+     "bottom type",
+     "never biến mất",
+     "gán được cho mọi kiểu"
+    ]
+   },
+   {
+    "text": "Khi cần tạm thời bỏ qua kiểm tra, có thể dùng as unknown as T hoặc @ts-expect-error nhưng phải ghi chú lý do; any chỉ nên dùng khi di trú mã JavaScript cũ.",
+    "terms": [
+     "as unknown as",
+     "ts-expect-error",
+     "ts-ignore",
+     "di trú",
+     "migration",
+     "ghi chú lý do"
+    ]
+   },
+   {
+    "text": "Kết hợp với thư viện xác thực lúc chạy như Zod để biến unknown thành kiểu cụ thể một cách an toàn.",
+    "terms": [
+     "zod",
+     "xác thực lúc chạy",
+     "safeparse",
+     "runtime validation"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Utility types Partial, Required, Pick, Omit, Readonly và Record trong TypeScript dùng để làm gì?",
+  "moreTerms": [
+   [
+    "partial thuộc tính tùy chọn",
+    "đặt tất cả thành optional",
+    "required bắt buộc",
+    "bỏ dấu hỏi",
+    "tạo kiểu cập nhật một phần",
+    "dùng cho patch update"
+   ],
+   [
+    "pick chọn thuộc tính",
+    "omit bỏ thuộc tính",
+    "lấy tập con thuộc tính",
+    "loại trừ khóa",
+    "giữ lại một số khóa",
+    "bỏ id"
+   ],
+   [
+    "readonly chỉ đọc",
+    "không cho gán lại thuộc tính",
+    "record<string, t>",
+    "từ điển kiểu",
+    "map khóa giá trị",
+    "ánh xạ khóa sang giá trị",
+    "object dạng từ điển"
+   ],
+   [
+    "không lặp lại kiểu",
+    "dùng lại kiểu gốc",
+    "đồng bộ theo kiểu gốc",
+    "một nguồn sự thật",
+    "single source of truth",
+    "dẫn xuất từ interface",
+    "mapped types bên dưới"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "ReturnType<T>, Parameters<T> và Awaited<T> lấy ra kiểu trả về, kiểu tham số của hàm và kiểu sau khi await một Promise.",
+    "terms": [
+     "returntype",
+     "awaited",
+     "kiểu trả về của hàm",
+     "kiểu tham số hàm",
+     "kiểu sau await"
+    ]
+   },
+   {
+    "text": "Exclude<T, U>, Extract<T, U> và NonNullable<T> lọc các thành viên của union.",
+    "terms": [
+     "exclude",
+     "extract",
+     "nonnullable",
+     "lọc union",
+     "loại null"
+    ]
+   },
+   {
+    "text": "Ví dụ thực tế: dùng Partial<User> cho dữ liệu cập nhật (PATCH), Omit<User, 'password'> cho dữ liệu trả về client, Pick cho DTO.",
+    "terms": [
+     "partial<user>",
+     "omit<user",
+     "dto",
+     "patch",
+     "bỏ password",
+     "dữ liệu trả về client"
+    ]
+   },
+   {
+    "text": "Readonly chỉ có tác dụng lúc biên dịch và chỉ ở một cấp; không bảo vệ lúc chạy như Object.freeze và không đệ quy vào object lồng nhau.",
+    "terms": [
+     "readonly một cấp",
+     "chỉ lúc biên dịch",
+     "object.freeze",
+     "không đệ quy",
+     "deep readonly",
+     "readonly nông"
+    ]
+   },
+   {
+    "text": "Record<K, V> với K là union literal ép phải khai báo đủ mọi khóa, giúp compiler báo thiếu khi thêm khóa mới.",
+    "terms": [
+     "union literal",
+     "đủ mọi khóa",
+     "thiếu khóa",
+     "bắt buộc đủ khóa",
+     "khóa là union"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Xử lý lỗi trong mã bất đồng bộ: try/catch với async/await, lỗi trong Promise và unhandled rejection?",
+  "moreTerms": [
+   [
+    "bọc await trong try catch",
+    "bắt promise bị reject",
+    "try catch cho async",
+    "reject thành exception",
+    "await ném lỗi",
+    "lỗi từ promise bị reject",
+    "catch block"
+   ],
+   [
+    "promise.catch",
+    "then catch",
+    "chuỗi then",
+    "lỗi ném trong then",
+    "lỗi lan xuống catch",
+    "catch cuối chuỗi",
+    "finally"
+   ],
+   [
+    "unhandledrejection",
+    "promise bị reject không catch",
+    "process.on unhandledrejection",
+    "node thoát",
+    "cảnh báo không bắt lỗi",
+    "lỗi không được xử lý",
+    "global handler"
+   ],
+   [
+    "quên await",
+    "quên return promise",
+    "lỗi nằm ngoài try",
+    "floating promise",
+    "fire and forget",
+    "allsettled",
+    "không dừng ở lỗi đầu tiên"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Trong Node nên đăng ký trình xử lý toàn cục process.on('unhandledRejection') và uncaughtException để ghi log, nhưng không nên coi đó là cách xử lý chính; từ Node 15 mặc định unhandled rejection làm tiến trình thoát.",
+    "terms": [
+     "process.on",
+     "unhandledrejection",
+     "uncaughtexception",
+     "node 15",
+     "làm tiến trình thoát",
+     "global handler"
+    ]
+   },
+   {
+    "text": "Trong trình duyệt có sự kiện window.onunhandledrejection để bắt các Promise bị từ chối mà không có catch.",
+    "terms": [
+     "window.onunhandledrejection",
+     "sự kiện unhandledrejection",
+     "addeventlistener unhandledrejection",
+     "window unhandledrejection",
+     "bắt promise bị từ chối ở trình duyệt"
+    ]
+   },
+   {
+    "text": "Nên ném đối tượng Error (hoặc lớp con tùy biến) thay vì ném chuỗi để có stack trace và thông tin lỗi có cấu trúc.",
+    "terms": [
+     "đối tượng error",
+     "stack trace",
+     "lớp lỗi tùy biến",
+     "custom error",
+     "throw new error",
+     "không ném chuỗi"
+    ]
+   },
+   {
+    "text": "Trong Express cần bọc handler async (hoặc dùng middleware xử lý lỗi) vì lỗi trong handler async không tự chuyển tới error middleware ở Express 4.",
+    "terms": [
+     "express",
+     "error middleware",
+     "handler async",
+     "next(err)",
+     "express 4",
+     "bọc async handler"
+    ]
+   },
+   {
+    "text": "Có thể thử lại (retry) với backoff hoặc có giá trị dự phòng (fallback) cho lỗi tạm thời như lỗi mạng, thay vì bỏ cuộc ngay.",
+    "terms": [
+     "retry",
+     "thử lại",
+     "backoff",
+     "fallback",
+     "lỗi tạm thời",
+     "exponential backoff"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "enum so với union literal type trong TypeScript: ưu nhược điểm và khi nào chọn cái nào?",
+  "moreTerms": [
+   [
+    "union của chuỗi literal",
+    "kiểu literal",
+    "chỉ tồn tại lúc biên dịch",
+    "không tạo mã javascript",
+    "không có object lúc chạy",
+    "type alias union",
+    "a hoặc b"
+   ],
+   [
+    "enum biên dịch ra object",
+    "enum có mã lúc chạy",
+    "numeric enum",
+    "enum số",
+    "gán số bất kỳ cho enum",
+    "reverse mapping",
+    "string enum"
+   ],
+   [
+    "const enum bị thay bằng giá trị",
+    "inline giá trị",
+    "isolatedmodules",
+    "babel",
+    "esbuild",
+    "transpile từng file",
+    "preserveconstenums"
+   ],
+   [
+    "object as const",
+    "as const",
+    "tree shakable",
+    "nhẹ hơn enum",
+    "enum cho code cũ",
+    "ánh xạ ngược giá trị sang tên",
+    "tương thích ngược",
+    "dùng union literal cho đơn giản"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Enum chuỗi (string enum) không có ánh xạ ngược và không tương thích cấu trúc: giá trị chuỗi thường không gán được cho kiểu enum, phải dùng member của enum.",
+    "terms": [
+     "string enum",
+     "không gán chuỗi thường",
+     "enum chuỗi",
+     "tương thích cấu trúc",
+     "danh nghĩa",
+     "nominal"
+    ]
+   },
+   {
+    "text": "Muốn có danh sách giá trị lúc chạy và kiểu cùng lúc thì dùng object as const rồi lấy kiểu bằng keyof typeof và typeof obj[keyof typeof obj].",
+    "terms": [
+     "as const",
+     "keyof typeof",
+     "lấy danh sách giá trị",
+     "object.values",
+     "kiểu từ object",
+     "vừa có giá trị vừa có kiểu"
+    ]
+   },
+   {
+    "text": "Từ TypeScript 5.0 enum số được kiểm tra chặt hơn nhưng enum vẫn là tính năng không thuộc chuẩn JavaScript; cờ erasableSyntaxOnly hoặc Node type stripping không hỗ trợ enum.",
+    "terms": [
+     "erasablesyntaxonly",
+     "type stripping",
+     "không thuộc chuẩn javascript",
+     "typescript 5",
+     "tính năng riêng của typescript",
+     "node strip types"
+    ]
+   },
+   {
+    "text": "Union literal cho thông báo lỗi và gợi ý tự hoàn thành (autocomplete) rõ ràng, dễ dùng với dữ liệu JSON từ API vì giá trị chuỗi khớp trực tiếp.",
+    "terms": [
+     "autocomplete",
+     "json từ api",
+     "khớp trực tiếp",
+     "gợi ý trong editor",
+     "dữ liệu từ api",
+     "thông báo lỗi rõ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mapped types và conditional types trong TypeScript: là gì và ví dụ ứng dụng?",
+  "moreTerms": [
+   [
+    "kiểu ánh xạ",
+    "duyệt khóa của kiểu",
+    "[k in keyof t]",
+    "tạo kiểu mới từ kiểu cũ",
+    "biến đổi từng thuộc tính",
+    "kiểu dẫn xuất từ khóa"
+   ],
+   [
+    "thêm bỏ readonly",
+    "bỏ dấu hỏi",
+    "-readonly",
+    "đổi modifier",
+    "remove optional"
+   ],
+   [
+    "kiểu điều kiện",
+    "t extends u ? x : y",
+    "chọn kiểu theo điều kiện",
+    "if else ở mức kiểu",
+    "phân nhánh kiểu",
+    "kiểm tra kiểu con"
+   ],
+   [
+    "infer kiểu",
+    "returntype dùng infer",
+    "phân phối trên union",
+    "distributive conditional",
+    "trích xuất kiểu",
+    "awaited",
+    "lấy kiểu phần tử mảng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể đổi tên khóa trong mapped type bằng mệnh đề as (key remapping), ví dụ tạo getter getName từ name bằng template literal type.",
+    "terms": [
+     "key remapping",
+     "mệnh đề as",
+     "template literal type",
+     "đổi tên khóa",
+     "capitalize",
+     "getter"
+    ]
+   },
+   {
+    "text": "Conditional type phân phối trên union: T extends U ? X : Y với T là union sẽ áp dụng cho từng thành viên; bọc [T] để tắt hành vi này.",
+    "terms": [
+     "phân phối trên union",
+     "distributive",
+     "bọc trong mảng",
+     "tắt phân phối",
+     "[t] extends",
+     "từng thành viên union"
+    ]
+   },
+   {
+    "text": "Ví dụ: Partial, Readonly, Pick, Record đều là mapped type; ReturnType, Exclude, Extract, NonNullable đều là conditional type.",
+    "terms": [
+     "partial readonly",
+     "utility type viết bằng mapped type",
+     "exclude extract",
+     "nonnullable",
+     "returntype",
+     "dựng sẵn"
+    ]
+   },
+   {
+    "text": "Kiểu đệ quy kết hợp với conditional type cho phép tạo DeepPartial, DeepReadonly hoặc kiểu cho đường dẫn thuộc tính; cần chú ý độ sâu và hiệu năng trình biên dịch.",
+    "terms": [
+     "deeppartial",
+     "deepreadonly",
+     "kiểu đệ quy",
+     "đường dẫn thuộc tính",
+     "độ sâu",
+     "recursive type"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Type guard tự định nghĩa (user-defined type guard) và toán tử satisfies trong TypeScript?",
+  "moreTerms": [
+   [
+    "hàm kiểm tra kiểu",
+    "x is string",
+    "kiểu trả về là vị ngữ",
+    "user defined type guard",
+    "is type",
+    "thu hẹp trong if",
+    "hàm trả về boolean thu hẹp"
+   ],
+   [
+    "compiler tin tưởng",
+    "viết sai logic",
+    "kiểm tra sai",
+    "không kiểm tra lại",
+    "lỗi runtime dù biên dịch qua",
+    "an toàn giả"
+   ],
+   [
+    "asserts x is t",
+    "hàm khẳng định",
+    "hàm assert",
+    "ném lỗi nếu không đúng",
+    "assertion function",
+    "assert condition"
+   ],
+   [
+    "toán tử satisfies",
+    "kiểm tra mà không đổi kiểu",
+    "giữ nguyên kiểu hẹp",
+    "không mở rộng kiểu",
+    "khác với as",
+    "khác chú thích kiểu",
+    "typescript 4.9"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các cách thu hẹp kiểu có sẵn không cần viết hàm: typeof, instanceof, toán tử in, so sánh bằng, kiểm tra truthy.",
+    "terms": [
+     "typeof",
+     "instanceof",
+     "toán tử in",
+     "truthy",
+     "so sánh bằng",
+     "thu hẹp có sẵn"
+    ]
+   },
+   {
+    "text": "Type guard thường dùng để kiểm tra dữ liệu unknown từ API hoặc JSON: kiểm tra từng trường rồi trả về x is User.",
+    "terms": [
+     "unknown",
+     "dữ liệu api",
+     "x is user",
+     "kiểm tra từng trường",
+     "dữ liệu từ ngoài"
+    ]
+   },
+   {
+    "text": "as (type assertion) chỉ nói với compiler tin mình mà không kiểm tra gì lúc chạy, trong khi satisfies vẫn bắt lỗi nếu giá trị không khớp kiểu.",
+    "terms": [
+     "type assertion",
+     "as ép kiểu",
+     "không kiểm tra lúc chạy",
+     "bắt lỗi nếu không khớp",
+     "ép kiểu",
+     "khác as"
+    ]
+   },
+   {
+    "text": "Ví dụ satisfies: const colors = { red: [255, 0, 0], green: '#0f0' } satisfies Record<string, string | number[]> vẫn cho phép gọi colors.red.map và colors.green.toUpperCase.",
+    "terms": [
+     "record<string",
+     "colors.red",
+     "giữ kiểu từng thuộc tính",
+     "kiểm tra khóa",
+     "object cấu hình"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Generator và async iterator trong JavaScript là gì? Dùng cho bài toán nào?",
+  "moreTerms": [
+   [
+    "function*",
+    "yield",
+    "hàm có thể tạm dừng",
+    "tạo iterator",
+    "tính toán lười",
+    "sinh giá trị theo yêu cầu",
+    "next() tiếp tục"
+   ],
+   [
+    "giao thức iterator",
+    "symbol.iterator",
+    "iterable",
+    "next trả về value done",
+    "vòng for of",
+    "done true",
+    "spread iterable"
+   ],
+   [
+    "symbol.asynciterator",
+    "for await of",
+    "async generator",
+    "async function*",
+    "đọc stream",
+    "phân trang api",
+    "luồng bất đồng bộ"
+   ],
+   [
+    "lazy evaluation",
+    "tiết kiệm bộ nhớ",
+    "chuỗi vô hạn",
+    "dãy vô hạn",
+    "backpressure",
+    "tạo giá trị khi cần",
+    "xử lý file lớn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Generator có thể nhận giá trị từ bên ngoài qua next(value) và ném lỗi vào bên trong bằng throw(); từng được dùng làm nền cho coroutine như redux-saga hoặc co.",
+    "terms": [
+     "next(value)",
+     "throw()",
+     "redux-saga",
+     "saga",
+     "coroutine",
+     "truyền giá trị vào generator"
+    ]
+   },
+   {
+    "text": "yield* ủy quyền cho một iterable hoặc generator khác, giúp ghép các generator.",
+    "terms": [
+     "yield*",
+     "ủy quyền",
+     "delegate",
+     "ghép generator",
+     "generator lồng nhau"
+    ]
+   },
+   {
+    "text": "Ví dụ ứng dụng: sinh dãy Fibonacci vô hạn, duyệt cây, đọc từng dòng của tệp lớn, lấy từng trang dữ liệu API bằng async generator.",
+    "terms": [
+     "fibonacci",
+     "duyệt cây",
+     "đọc từng dòng",
+     "tệp lớn",
+     "lấy từng trang",
+     "phân trang"
+    ]
+   },
+   {
+    "text": "Có thể tự định nghĩa iterable cho class bằng [Symbol.iterator]() để dùng được với for...of và spread; một iterator đã chạy hết không dùng lại được.",
+    "terms": [
+     "symbol.iterator",
+     "tự định nghĩa iterable",
+     "dùng với for of",
+     "iterator đã hết",
+     "class iterable",
+     "spread"
+    ]
+   },
+   {
+    "text": "Node.js stream có thể đọc bằng for await...of, vừa gọn vừa tôn trọng backpressure.",
+    "terms": [
+     "node.js stream",
+     "readable stream",
+     "for await",
+     "đọc stream",
+     "tôn trọng backpressure"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao mã tốn CPU làm treo ứng dụng Node.js? Cách khắc phục?",
+  "moreTerms": [
+   [
+    "node đơn luồng",
+    "tác vụ cpu nặng",
+    "vòng lặp tính toán nặng",
+    "chặn vòng lặp sự kiện",
+    "block event loop",
+    "các request khác bị treo",
+    "chờ lâu"
+   ],
+   [
+    "latency tăng vọt",
+    "server không phản hồi",
+    "health check thất bại",
+    "timeout hàng loạt",
+    "cpu 100% một lõi",
+    "mọi request chậm",
+    "ứng dụng bị đứng"
+   ],
+   [
+    "worker_threads",
+    "worker thread",
+    "fork tiến trình con",
+    "child_process",
+    "cluster module",
+    "nhiều tiến trình",
+    "pm2 cluster",
+    "chạy song song nhiều lõi"
+   ],
+   [
+    "chia nhỏ công việc",
+    "setimmediate",
+    "queue công việc nền",
+    "bullmq",
+    "job queue",
+    "microservice",
+    "dịch vụ riêng",
+    "không dùng hàm đồng bộ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ví dụ tác vụ nặng thường gặp: băm mật khẩu (bcrypt đồng bộ), nén ảnh hoặc video, parse JSON hoặc xử lý CSV rất lớn, regex backtracking nặng, vòng lặp lồng nhau trên dữ liệu lớn.",
+    "terms": [
+     "bcrypt",
+     "nén ảnh",
+     "parse json lớn",
+     "regex backtracking",
+     "redos",
+     "xử lý csv",
+     "vòng lặp lồng nhau"
+    ]
+   },
+   {
+    "text": "Chạy nhiều tiến trình Node (cluster, PM2, container) sau một load balancer để tận dụng nhiều lõi CPU, tuy không giải quyết một request nặng đơn lẻ.",
+    "terms": [
+     "cluster",
+     "pm2",
+     "load balancer",
+     "nhiều container",
+     "tận dụng nhiều lõi",
+     "scale ngang"
+    ]
+   },
+   {
+    "text": "Các thao tác I/O (đọc tệp, mạng, truy vấn DB) không chặn event loop nếu dùng API bất đồng bộ vì được libuv xử lý nền; vấn đề chỉ ở tính toán CPU hoặc API đồng bộ.",
+    "terms": [
+     "libuv",
+     "i/o bất đồng bộ",
+     "thread pool",
+     "không chặn",
+     "readfile bất đồng bộ",
+     "i/o không chặn"
+    ]
+   },
+   {
+    "text": "Dùng công cụ đo như --prof, clinic.js hoặc event loop lag (perf_hooks monitorEventLoopDelay) để phát hiện chỗ chặn event loop.",
+    "terms": [
+     "clinic.js",
+     "--prof",
+     "event loop lag",
+     "monitoreventloopdelay",
+     "flame graph",
+     "profiling",
+     "perf hooks"
+    ]
+   },
+   {
+    "text": "Việc nặng có thể chuyển sang ngôn ngữ hoặc dịch vụ khác (Go, Rust, addon native, WebAssembly) khi Node không còn phù hợp.",
+    "terms": [
+     "native addon",
+     "webassembly",
+     "ngôn ngữ khác",
+     "dịch vụ viết bằng go",
+     "dịch vụ viết bằng rust"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "WeakMap và WeakSet khác Map và Set thế nào? Khi nào dùng, liên quan gì tới bộ nhớ?",
+  "moreTerms": [
+   [
+    "giữ khóa yếu",
+    "weak reference",
+    "khóa phải là đối tượng",
+    "garbage collector dọn",
+    "không ngăn thu gom",
+    "khóa bị gc",
+    "tham chiếu yếu"
+   ],
+   [
+    "không có size",
+    "không lặp được",
+    "không có foreach",
+    "không có keys",
+    "không liệt kê",
+    "không đếm được",
+    "phụ thuộc gc"
+   ],
+   [
+    "gắn metadata",
+    "dữ liệu riêng tư của class",
+    "private data",
+    "cache theo object",
+    "lưu thông tin phụ cho dom node",
+    "memoize theo object",
+    "không làm rò rỉ"
+   ],
+   [
+    "map giữ tham chiếu mạnh",
+    "memory leak với map",
+    "map giữ đối tượng mãi",
+    "strong reference",
+    "giải phóng khi hết tham chiếu",
+    "tự dọn dẹp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "WeakMap chỉ nhận khóa là object (hoặc symbol không đăng ký), không nhận kiểu nguyên thủy như chuỗi hoặc số; thêm khóa nguyên thủy sẽ ném TypeError.",
+    "terms": [
+     "không nhận kiểu nguyên thủy",
+     "khóa nguyên thủy",
+     "typeerror",
+     "khóa là symbol",
+     "không dùng chuỗi làm khóa"
+    ]
+   },
+   {
+    "text": "WeakRef và FinalizationRegistry cho tham chiếu yếu tới giá trị và đăng ký callback khi bị dọn, nhưng thời điểm thu gom không xác định nên không nên dựa vào chúng cho logic quan trọng.",
+    "terms": [
+     "weakref",
+     "finalizationregistry",
+     "thời điểm thu gom",
+     "không xác định",
+     "không nên dựa vào"
+    ]
+   },
+   {
+    "text": "Ví dụ dùng: lưu trạng thái của phần tử DOM mà không cần gỡ thủ công khi phần tử bị xóa; đánh dấu object đã duyệt (WeakSet) để tránh xử lý lặp hoặc vòng tham chiếu.",
+    "terms": [
+     "phần tử dom",
+     "đã duyệt",
+     "tránh xử lý lặp",
+     "weakset",
+     "đánh dấu",
+     "vòng tham chiếu"
+    ]
+   },
+   {
+    "text": "Map và Set phù hợp hơn khi cần duyệt, đếm, hoặc dùng khóa nguyên thủy; WeakMap chỉ dùng khi vòng đời dữ liệu phải gắn với vòng đời khóa.",
+    "terms": [
+     "map set",
+     "khi cần duyệt",
+     "khóa nguyên thủy",
+     "vòng đời gắn với khóa",
+     "khi nào dùng map"
+    ]
+   }
+  ]
+ }
+]

@@ -23,7 +23,8 @@ import {
   type Tx,
 } from './interview.common.js';
 import type { CreateSessionDto, ListSessionsDto, RequestHintDto, SubmitAnswerDto, SubmitSessionDto } from './interview.dto.js';
-import { buildSnapshot, feedbackReference, feedbackSections, hintGivesAway, hintReference, singleHint, withoutFalseClaims } from './knowledge-reference.js';
+import { IdeaJudgeService } from './idea-judge.service.js';
+import { buildSnapshot, feedbackReference, feedbackSections, hintGivesAway, hintReference, readSnapshot, singleHint, withoutFalseClaims } from './knowledge-reference.js';
 import { personalizeQuestion, type ProfileFacts } from './personalization.js';
 import { InterviewReportService } from './interview-report.service.js';
 import { InterviewRunService, type RunView } from './interview-run.service.js';
@@ -34,6 +35,7 @@ interface PickedKnowledge {
   question: string;
   keyPoints: string[];
   keyPointTerms: unknown;
+  extraPoints: unknown;
   referenceAnswer: string;
 }
 
@@ -68,6 +70,7 @@ export class InterviewSessionService {
     private readonly ai: AiService,
     private readonly runs: InterviewRunService,
     private readonly reports: InterviewReportService,
+    private readonly judge: IdeaJudgeService,
     private readonly config: ConfigService,
   ) {}
 
@@ -563,7 +566,7 @@ export class InterviewSessionService {
   private async pickKnowledge(session: LoadedSession): Promise<PickedKnowledge | null> {
     const used = session.entries.flatMap((entry) => (entry.question?.knowledgeQuestionId ? [entry.question.knowledgeQuestionId] : []));
     const where = { topicId: session.topicId, isActive: true, id: { notIn: used } };
-    const select = { id: true, question: true, keyPoints: true, keyPointTerms: true, referenceAnswer: true } as const;
+    const select = { id: true, question: true, keyPoints: true, keyPointTerms: true, extraPoints: true, referenceAnswer: true } as const;
     const exact = await this.prisma.knowledgeQuestion.findMany({ where: { ...where, difficulty: session.difficulty }, select });
     const pool = exact.length ? exact : await this.prisma.knowledgeQuestion.findMany({ where, select });
 
@@ -621,7 +624,10 @@ export class InterviewSessionService {
     }
 
     const answerText = [answer.content, answer.sourceCode ? `[Mã ${answer.language}]\n${answer.sourceCode}` : null].filter(Boolean).join('\n');
-    const sections = feedbackSections(question.referenceSnapshot, answerText);
+    // The answer is judged by its ideas when a model is bound to GRADING; keywords alone decide otherwise or when the model fails.
+    const snapshot = readSnapshot(question.referenceSnapshot);
+    const judged = snapshot ? await this.judge.judge(snapshot, { topic: session.topicNameSnapshot, question: question.content, answer: answerText }) : null;
+    const sections = feedbackSections(question.referenceSnapshot, answerText, judged);
     let ai: { content: string; promptVersionId: string } | null = null;
 
     // A question with a reference is graded by the server; the AI only adds a comment when AI_FEEDBACK_COMMENT=true (it needs a capable model)
@@ -635,7 +641,7 @@ export class InterviewSessionService {
           answer: answerText,
           history: buildHistory(session.entries.filter((entry) => entry.sequence < answerEntry.sequence)),
           testSummary: 'Không áp dụng.',
-          reference: feedbackReference(question.referenceSnapshot, answerText),
+          reference: feedbackReference(question.referenceSnapshot, answerText, judged),
         });
       } catch (error) {
         // The automatic part is a complete answer on its own; without a reference the AI failure must surface.
@@ -652,7 +658,7 @@ export class InterviewSessionService {
 
     await this.writeEntry(session.id, 'FEEDBACK', `feedback:${answerEntry.id}`, async (tx, entryId) => {
       await tx.interviewFeedback.create({
-        data: { id: entryId, answerId: answerEntry.id, content: content.slice(0, 4000), promptVersionId },
+        data: { id: entryId, answerId: answerEntry.id, content: content.slice(0, 4000), promptVersionId, judgedIdeas: judged ?? undefined },
       });
     });
   }

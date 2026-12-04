@@ -1,0 +1,1794 @@
+[
+ {
+  "question": "Phân biệt tiến trình (process) và luồng (thread). Khi nào nên dùng nhiều tiến trình, khi nào nên dùng nhiều luồng?",
+  "moreTerms": [
+   [
+    "process có vùng nhớ riêng",
+    "mỗi tiến trình một bộ nhớ",
+    "instance của chương trình",
+    "tài nguyên riêng của tiến trình",
+    "pid"
+   ],
+   [
+    "thread dùng chung heap",
+    "các luồng cùng tiến trình",
+    "luồng chia sẻ dữ liệu",
+    "stack và thanh ghi riêng",
+    "tid"
+   ],
+   [
+    "tạo thread rẻ hơn",
+    "tạo luồng nhanh hơn tạo tiến trình",
+    "chuyển đổi luồng nhanh",
+    "thread nhẹ",
+    "không cần copy bộ nhớ"
+   ],
+   [
+    "giao tiếp liên tiến trình",
+    "unix socket",
+    "named pipe",
+    "bộ nhớ chia sẻ",
+    "truyền thông điệp giữa process"
+   ],
+   [
+    "một luồng lỗi làm chết cả tiến trình",
+    "process độc lập khi lỗi",
+    "tính cô lập của process",
+    "cần lock khi dùng chung",
+    "thread không an toàn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nên dùng nhiều tiến trình khi cần cô lập và độ an toàn cao, ví dụ trình duyệt tách mỗi tab thành một tiến trình riêng, hoặc khi muốn tận dụng nhiều lõi mà tránh giới hạn như GIL của Python.",
+    "terms": [
+     "mỗi tab một tiến trình",
+     "multiprocessing",
+     "gil của python",
+     "cô lập tab",
+     "sandbox tiến trình",
+     "chrome tách process"
+    ]
+   },
+   {
+    "text": "Nên dùng nhiều luồng khi các tác vụ cần chia sẻ nhiều dữ liệu và độ trễ trao đổi thấp, ví dụ web server xử lý nhiều request hoặc tác vụ nền song song với giao diện.",
+    "terms": [
+     "web server nhiều request",
+     "tác vụ nền",
+     "chia sẻ nhiều dữ liệu",
+     "thread pool xử lý request",
+     "giữ giao diện không bị đơ",
+     "ui thread"
+    ]
+   },
+   {
+    "text": "Có mô hình trung gian như coroutine, green thread hoặc async/await cho tác vụ chủ yếu chờ I/O, nhẹ hơn cả thread của hệ điều hành.",
+    "terms": [
+     "coroutine",
+     "green thread",
+     "goroutine",
+     "async await",
+     "luồng ảo",
+     "virtual thread"
+    ]
+   },
+   {
+    "text": "Trên Linux, tạo tiến trình dùng fork với copy-on-write nên không sao chép bộ nhớ ngay, còn thread thực chất cũng là tác vụ chia sẻ không gian địa chỉ tạo bằng clone.",
+    "terms": [
+     "fork",
+     "copy on write",
+     "clone",
+     "pthread",
+     "tạo tiến trình con"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mô hình OSI và TCP/IP có những tầng nào? Mỗi tầng làm nhiệm vụ gì?",
+  "moreTerms": [
+   [
+    "bảy lớp",
+    "lớp vật lý",
+    "lớp liên kết dữ liệu",
+    "lớp mạng lớp giao vận",
+    "lớp trình bày",
+    "lớp phiên"
+   ],
+   [
+    "bốn lớp",
+    "mô hình tcp ip",
+    "network access",
+    "tầng truy cập mạng",
+    "tầng internet"
+   ],
+   [
+    "ip packet",
+    "gói tin ip",
+    "chọn đường đi",
+    "router chuyển gói",
+    "định tuyến gói tin",
+    "tầng 3"
+   ],
+   [
+    "tầng 4",
+    "số hiệu cổng",
+    "tcp udp",
+    "tầng 2",
+    "mac address",
+    "switch chuyển frame"
+   ],
+   [
+    "http dns",
+    "tầng 7",
+    "đóng gói dữ liệu",
+    "thêm header",
+    "bóc header",
+    "ftp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các thiết bị gắn với từng tầng: hub và cáp ở tầng vật lý, switch ở tầng liên kết dữ liệu, router ở tầng mạng, còn firewall và load balancer có thể hoạt động ở tầng 4 hoặc tầng 7.",
+    "terms": [
+     "hub tầng vật lý",
+     "switch tầng 2",
+     "router tầng 3",
+     "load balancer tầng 7",
+     "load balancer l4",
+     "firewall tầng 4"
+    ]
+   },
+   {
+    "text": "OSI chủ yếu là mô hình tham chiếu để học và thảo luận, còn TCP/IP là mô hình thực sự được cài đặt trên Internet; ba tầng trên của OSI (session, presentation, application) trong thực tế do ứng dụng tự đảm nhiệm.",
+    "terms": [
+     "mô hình tham chiếu",
+     "mô hình lý thuyết",
+     "tcp ip thực tế",
+     "ứng dụng tự xử lý",
+     "osi chỉ để học"
+    ]
+   },
+   {
+    "text": "Đơn vị dữ liệu (PDU) khác nhau theo tầng: bit ở tầng vật lý, frame ở tầng liên kết, packet ở tầng mạng, segment (TCP) hoặc datagram (UDP) ở tầng giao vận.",
+    "terms": [
+     "pdu",
+     "segment",
+     "packet",
+     "đơn vị dữ liệu",
+     "datagram",
+     "bit frame packet"
+    ]
+   },
+   {
+    "text": "Ví dụ thực tế khi mở một trang web: HTTP ở tầng ứng dụng, TLS bảo vệ phía dưới, TCP đảm bảo tin cậy, IP định tuyến, Ethernet hoặc Wi-Fi chuyển frame trên đường truyền.",
+    "terms": [
+     "http tls tcp ip",
+     "ethernet",
+     "wi fi",
+     "mở trang web",
+     "ví dụ mở website",
+     "https qua tcp"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh TCP và UDP. Khi nào chọn giao thức nào?",
+  "moreTerms": [
+   [
+    "có kết nối",
+    "bắt tay trước khi gửi",
+    "gói ack",
+    "gửi lại gói mất",
+    "đảm bảo đến nơi",
+    "reliable"
+   ],
+   [
+    "giữ đúng thứ tự gói",
+    "sắp xếp lại gói",
+    "luồng byte liên tục",
+    "điều khiển luồng",
+    "chống tắc nghẽn",
+    "sequence"
+   ],
+   [
+    "không bắt tay",
+    "không có kết nối",
+    "gửi rồi bỏ",
+    "không kiểm tra mất gói",
+    "gói riêng lẻ",
+    "nhẹ hơn tcp"
+   ],
+   [
+    "duyệt web email",
+    "cuộc gọi thoại",
+    "chơi game trực tuyến",
+    "phát video trực tiếp",
+    "livestream",
+    "tải file"
+   ],
+   [
+    "http 3 chạy trên udp",
+    "độ tin cậy trên udp",
+    "tự cài retransmit",
+    "giao thức trên udp",
+    "rtp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Độ trễ là lý do chính chọn UDP cho ứng dụng thời gian thực: gói trễ không còn giá trị nên retransmit của TCP gây head-of-line blocking, làm cả luồng bị khựng chờ một gói bị mất.",
+    "terms": [
+     "head of line blocking",
+     "thời gian thực",
+     "độ trễ thấp",
+     "gói trễ vô nghĩa",
+     "khựng chờ gói mất",
+     "real time"
+    ]
+   },
+   {
+    "text": "UDP hỗ trợ broadcast và multicast, còn TCP chỉ hỗ trợ kết nối điểm tới điểm.",
+    "terms": [
+     "multicast",
+     "broadcast",
+     "điểm tới điểm",
+     "gửi cho nhiều máy",
+     "unicast"
+    ]
+   },
+   {
+    "text": "Cả hai đều có checksum để phát hiện lỗi, nhưng chỉ TCP tự sửa lỗi bằng gửi lại; với UDP ứng dụng phải tự xử lý nếu cần.",
+    "terms": [
+     "checksum",
+     "kiểm tra lỗi",
+     "ứng dụng tự xử lý mất gói",
+     "phát hiện lỗi",
+     "sửa lỗi bằng gửi lại"
+    ]
+   },
+   {
+    "text": "Tùy ứng dụng có thể kết hợp cả hai, ví dụ DNS dùng UDP cho truy vấn nhỏ nhưng chuyển sang TCP khi phản hồi lớn, hoặc game dùng TCP cho đăng nhập và UDP cho trạng thái vị trí.",
+    "terms": [
+     "dns udp tcp",
+     "kết hợp tcp và udp",
+     "đăng nhập bằng tcp",
+     "vị trí bằng udp",
+     "dùng cả hai giao thức"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Stack và heap khác nhau thế nào trong quản lý bộ nhớ của một chương trình?",
+  "moreTerms": [
+   [
+    "vùng nhớ stack",
+    "khung ngăn xếp",
+    "ngăn xếp gọi hàm",
+    "vào sau ra trước",
+    "tự thu hồi khi hàm kết thúc",
+    "call stack"
+   ],
+   [
+    "vùng nhớ heap",
+    "cấp phát bằng new",
+    "cấp phát bằng malloc",
+    "free",
+    "delete",
+    "sống lâu hơn hàm",
+    "gc"
+   ],
+   [
+    "stack tràn",
+    "đệ quy vô hạn",
+    "stackoverflow",
+    "stack nhỏ",
+    "stack giới hạn"
+   ],
+   [
+    "leak bộ nhớ",
+    "quên free",
+    "dùng sau khi giải phóng",
+    "use after free",
+    "bộ nhớ bị phân mảnh",
+    "con trỏ lơ lửng"
+   ],
+   [
+    "stack riêng mỗi luồng",
+    "heap dùng chung",
+    "chia sẻ giữa các luồng",
+    "đồng bộ heap",
+    "truy cập đồng thời heap"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Truy cập stack nhanh vì cấp phát chỉ là dịch con trỏ stack và dữ liệu liền kề có locality tốt cho cache CPU, trong khi cấp phát heap phải tìm khối trống phù hợp.",
+    "terms": [
+     "dịch con trỏ stack",
+     "cache friendly",
+     "locality",
+     "tìm khối trống",
+     "cấp phát nhanh",
+     "thân thiện với cache"
+    ]
+   },
+   {
+    "text": "Trong ngôn ngữ có garbage collector như Java hoặc C#, đối tượng nằm trên heap còn biến tham chiếu cục bộ nằm trên stack; kiểu giá trị có thể nằm trên stack, và escape analysis có thể đưa đối tượng nhỏ về stack.",
+    "terms": [
+     "escape analysis",
+     "kiểu giá trị",
+     "value type",
+     "reference type",
+     "tham chiếu trên stack",
+     "đối tượng trên heap"
+    ]
+   },
+   {
+    "text": "Trong C++ nên dùng RAII và smart pointer (unique_ptr, shared_ptr) để quản lý bộ nhớ heap an toàn thay vì gọi new và delete thủ công.",
+    "terms": [
+     "raii",
+     "smart pointer",
+     "unique ptr",
+     "shared ptr",
+     "quản lý bộ nhớ tự động",
+     "valgrind"
+    ]
+   },
+   {
+    "text": "Không trả về con trỏ hoặc tham chiếu tới biến cục bộ trên stack vì vùng nhớ đó bị thu hồi khi hàm kết thúc, gây con trỏ treo; dữ liệu cần sống lâu hơn thì phải cấp phát trên heap.",
+    "terms": [
+     "trả về con trỏ biến cục bộ",
+     "địa chỉ biến cục bộ",
+     "vùng nhớ bị thu hồi",
+     "undefined behavior",
+     "hành vi không xác định"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "DNS là gì? Một tên miền được phân giải ra địa chỉ IP như thế nào?",
+  "moreTerms": [
+   [
+    "đổi tên miền sang ip",
+    "domain sang ip",
+    "như danh bạ điện thoại",
+    "hệ thống tên miền",
+    "phân giải tên",
+    "dns lookup"
+   ],
+   [
+    "dns resolver",
+    "máy chủ gốc",
+    "máy chủ tên miền cấp cao",
+    "máy chủ có thẩm quyền",
+    "isp resolver",
+    "bộ nhớ đệm dns"
+   ],
+   [
+    "bản ghi a",
+    "bản ghi cname",
+    "bản ghi mx",
+    "bản ghi txt",
+    "ipv6 record",
+    "bản ghi ns"
+   ],
+   [
+    "thời gian sống của bản ghi",
+    "lan truyền dns",
+    "đổi dns chậm",
+    "hạ ttl",
+    "cache dns hết hạn"
+   ],
+   [
+    "dns qua udp",
+    "dns không mã hóa",
+    "doh",
+    "nghe lén dns",
+    "dns tcp khi phản hồi lớn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có hai kiểu truy vấn: đệ quy (client nhờ resolver làm toàn bộ việc tìm kiếm) và lặp (resolver tự hỏi từng máy chủ, mỗi máy trả về nơi hỏi tiếp theo).",
+    "terms": [
+     "truy vấn đệ quy",
+     "truy vấn lặp",
+     "recursive query",
+     "iterative query",
+     "resolver hỏi từng máy chủ",
+     "trả về referral"
+    ]
+   },
+   {
+    "text": "DNS còn được dùng để cân bằng tải và điều hướng địa lý: một tên miền có thể trả nhiều IP (round-robin) hoặc IP gần người dùng nhất, như trong CDN và GeoDNS.",
+    "terms": [
+     "round robin dns",
+     "geodns",
+     "cdn",
+     "cân bằng tải bằng dns",
+     "nhiều địa chỉ ip",
+     "anycast"
+    ]
+   },
+   {
+    "text": "Các lỗi và rủi ro thường gặp: cache poisoning (giả mạo phản hồi) hay DNS spoofing; giảm thiểu bằng DNSSEC để ký số bản ghi.",
+    "terms": [
+     "dns spoofing",
+     "cache poisoning",
+     "dnssec",
+     "giả mạo dns",
+     "ký số bản ghi"
+    ]
+   },
+   {
+    "text": "Khi debug có thể dùng nslookup hoặc dig để xem từng bước và xem bản ghi trả về; file hosts của máy có thể ghi đè kết quả DNS cục bộ.",
+    "terms": [
+     "dig",
+     "nslookup",
+     "file hosts",
+     "kiểm tra dns",
+     "ghi đè dns cục bộ",
+     "dig trace"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Địa chỉ IP, địa chỉ MAC và cổng (port) khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "ip là địa chỉ logic",
+    "đổi theo mạng",
+    "32 bit và 128 bit",
+    "địa chỉ ip v4",
+    "ip dùng để định tuyến",
+    "địa chỉ mạng"
+   ],
+   [
+    "mac gắn với phần cứng",
+    "mac burned in",
+    "địa chỉ vật lý của card mạng",
+    "chỉ dùng trong lan",
+    "mac không định tuyến",
+    "ethernet address"
+   ],
+   [
+    "ứng dụng trên máy",
+    "số cổng",
+    "ip cộng port",
+    "ip và port",
+    "tcp port",
+    "tuple kết nối"
+   ],
+   [
+    "cổng http",
+    "cổng https",
+    "cổng ssh",
+    "cổng dns",
+    "well known ports",
+    "cổng mặc định"
+   ],
+   [
+    "address resolution protocol",
+    "tìm mac từ ip",
+    "arp table",
+    "mac đổi mỗi hop",
+    "ip đích không đổi",
+    "bảng arp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "IP có thể được cấp tĩnh hoặc động qua DHCP, còn MAC cố định theo phần cứng nhưng vẫn có thể bị giả mạo (MAC spoofing) hoặc ngẫu nhiên hóa trên điện thoại để bảo vệ quyền riêng tư.",
+    "terms": [
+     "dhcp",
+     "ip tĩnh",
+     "ip động",
+     "mac spoofing",
+     "ngẫu nhiên hóa mac",
+     "cấp ip tự động"
+    ]
+   },
+   {
+    "text": "Một socket được xác định bởi bộ năm (giao thức, IP nguồn, port nguồn, IP đích, port đích), nhờ đó một server cổng 443 vẫn phục vụ được hàng nghìn client cùng lúc.",
+    "terms": [
+     "bộ năm",
+     "5 tuple",
+     "ip nguồn port nguồn",
+     "một cổng nhiều client",
+     "ephemeral port",
+     "cổng tạm thời"
+    ]
+   },
+   {
+    "text": "Cổng được chia dải: 0 đến 1023 là cổng hệ thống (well-known), 1024 đến 49151 đã đăng ký, còn lại là cổng động dùng cho phía client.",
+    "terms": [
+     "0 đến 1023",
+     "1024",
+     "49152",
+     "cổng hệ thống",
+     "dải cổng",
+     "cổng động"
+    ]
+   },
+   {
+    "text": "Địa chỉ loopback 127.0.0.1 (localhost) trỏ về chính máy đang chạy, còn 0.0.0.0 khi lắng nghe nghĩa là nhận kết nối trên mọi giao diện mạng.",
+    "terms": [
+     "127.0.0.1",
+     "localhost",
+     "loopback",
+     "0.0.0.0",
+     "lắng nghe mọi giao diện",
+     "bind mọi địa chỉ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Context switch là gì? Vì sao nó có chi phí?",
+  "moreTerms": [
+   [
+    "chuyển ngữ cảnh",
+    "lưu và nạp trạng thái",
+    "process control block",
+    "thread control block",
+    "lưu thanh ghi",
+    "khôi phục trạng thái"
+   ],
+   [
+    "hết lượng tử thời gian",
+    "chờ io",
+    "ngắt phần cứng",
+    "tiến trình ưu tiên cao xuất hiện",
+    "gọi hệ thống",
+    "bị cưỡng chiếm"
+   ],
+   [
+    "tốn thời gian vô ích",
+    "cpu không làm việc hữu ích",
+    "cache bị nguội",
+    "đổ cache",
+    "xóa tlb",
+    "làm mất cache"
+   ],
+   [
+    "đổi bảng trang",
+    "chuyển giữa process tốn hơn",
+    "đổi không gian bộ nhớ",
+    "chuyển luồng rẻ hơn",
+    "cùng không gian địa chỉ"
+   ],
+   [
+    "tạo quá nhiều luồng",
+    "giảm số lần chuyển ngữ cảnh",
+    "event loop",
+    "xử lý bất đồng bộ",
+    "dùng pool luồng",
+    "hiệu năng giảm khi quá nhiều thread"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có phân biệt chuyển ngữ cảnh tự nguyện (tác vụ chủ động nhường CPU khi chờ I/O hoặc gọi sleep, yield) và không tự nguyện (bị bộ lập lịch cưỡng chiếm khi hết quantum).",
+    "terms": [
+     "tự nguyện",
+     "không tự nguyện",
+     "voluntary",
+     "involuntary",
+     "yield",
+     "nhường cpu"
+    ]
+   },
+   {
+    "text": "Chuyển từ user mode sang kernel mode khi gọi hệ thống (system call) là mode switch, rẻ hơn context switch vì không đổi sang tiến trình khác.",
+    "terms": [
+     "mode switch",
+     "user mode",
+     "kernel mode",
+     "system call",
+     "chế độ người dùng",
+     "chế độ nhân"
+    ]
+   },
+   {
+    "text": "Có thể đo số lần chuyển ngữ cảnh bằng công cụ như vmstat, pidstat hoặc perf trên Linux để phát hiện chương trình tạo quá nhiều thread.",
+    "terms": [
+     "vmstat",
+     "pidstat",
+     "perf",
+     "đo context switch",
+     "top cs"
+    ]
+   },
+   {
+    "text": "Gắn thread vào một lõi CPU (CPU affinity) hoặc dùng mô hình một thread mỗi lõi giúp giảm migrate giữa các lõi và giữ cache nóng.",
+    "terms": [
+     "cpu affinity",
+     "pinning",
+     "gắn lõi",
+     "một thread mỗi lõi",
+     "giữ cache nóng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trình bày các thuật toán lập lịch CPU (scheduling) phổ biến và ưu nhược điểm của chúng.",
+  "moreTerms": [
+   [
+    "chọn tiến trình chạy tiếp",
+    "lập lịch cpu",
+    "tận dụng cpu",
+    "công bằng giữa tiến trình",
+    "turnaround time",
+    "thời gian phản hồi"
+   ],
+   [
+    "first come first served",
+    "shortest job first",
+    "tác vụ ngắn bị chờ",
+    "hiệu ứng đoàn xe",
+    "job ngắn nhất trước",
+    "srtf"
+   ],
+   [
+    "rr",
+    "chia lát thời gian",
+    "quay vòng",
+    "quantum nhỏ",
+    "quantum lớn",
+    "time quantum"
+   ],
+   [
+    "tiến trình bị bỏ đói",
+    "tăng dần ưu tiên",
+    "ưu tiên thấp bị chờ mãi",
+    "priority scheduling",
+    "độ ưu tiên cao chạy trước"
+   ],
+   [
+    "có cưỡng chiếm",
+    "không cưỡng chiếm",
+    "hàng đợi nhiều mức",
+    "multilevel feedback queue",
+    "mlfq",
+    "cfs"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Round Robin cho thời gian phản hồi tốt nên hợp với hệ chia sẻ thời gian tương tác, còn hệ xử lý theo lô quan tâm nhiều hơn đến thông lượng nên có thể dùng FCFS hoặc SJF.",
+    "terms": [
+     "hệ chia sẻ thời gian",
+     "time sharing",
+     "xử lý theo lô",
+     "batch",
+     "hệ tương tác",
+     "interactive"
+    ]
+   },
+   {
+    "text": "Hệ thời gian thực dùng các thuật toán đảm bảo hạn chót như Earliest Deadline First hoặc Rate Monotonic, ưu tiên tính dự đoán được thay vì công bằng.",
+    "terms": [
+     "real time",
+     "earliest deadline first",
+     "edf",
+     "rate monotonic",
+     "hạn chót",
+     "thời gian thực cứng"
+    ]
+   },
+   {
+    "text": "Linux dùng Completely Fair Scheduler, chia thời gian CPU dựa trên thời gian chạy ảo (vruntime) và trọng số nice để đạt sự công bằng theo tỷ lệ.",
+    "terms": [
+     "completely fair scheduler",
+     "vruntime",
+     "nice value",
+     "linux scheduler",
+     "cây đỏ đen",
+     "trọng số"
+    ]
+   },
+   {
+    "text": "Vấn đề đảo ngược ưu tiên (priority inversion) xảy ra khi tác vụ ưu tiên thấp giữ khóa mà tác vụ ưu tiên cao cần; khắc phục bằng kế thừa ưu tiên (priority inheritance).",
+    "terms": [
+     "priority inversion",
+     "đảo ngược ưu tiên",
+     "priority inheritance",
+     "kế thừa ưu tiên",
+     "mars pathfinder"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Race condition là gì? Cho ví dụ và cách tránh.",
+  "moreTerms": [
+   [
+    "điều kiện tranh đấu",
+    "nhiều luồng ghi cùng biến",
+    "kết quả không xác định",
+    "phụ thuộc thời điểm chạy",
+    "truy cập đồng thời"
+   ],
+   [
+    "tăng biến đếm không an toàn",
+    "hai luồng cùng cộng",
+    "mất một lần tăng",
+    "đọc rồi ghi đè",
+    "số dư tài khoản sai"
+   ],
+   [
+    "đoạn găng",
+    "khóa mutex",
+    "synchronized",
+    "lock đoạn mã",
+    "chỉ một luồng vào",
+    "loại trừ tương hỗ"
+   ],
+   [
+    "thao tác nguyên tử",
+    "biến atomic",
+    "lock free",
+    "không chia sẻ trạng thái",
+    "channel",
+    "luồng bất biến",
+    "actor model"
+   ],
+   [
+    "lỗi ngẫu nhiên",
+    "chỉ xảy ra thỉnh thoảng",
+    "khó debug",
+    "tsan",
+    "không tái hiện được",
+    "lỗi đồng thời"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Một dạng phổ biến khác là check-then-act (TOCTOU): kiểm tra điều kiện rồi mới hành động nhưng giữa hai bước trạng thái đã đổi, ví dụ kiểm tra file tồn tại rồi mới tạo, hoặc kiểm tra tồn kho rồi mới trừ.",
+    "terms": [
+     "check then act",
+     "toctou",
+     "kiểm tra rồi mới hành động",
+     "kiểm tra tồn kho rồi trừ",
+     "time of check",
+     "kiểm tra rồi tạo file"
+    ]
+   },
+   {
+    "text": "Race condition cũng xảy ra ở mức hệ thống phân tán và cơ sở dữ liệu (hai request cùng đọc rồi cùng ghi); xử lý bằng transaction với khóa, optimistic locking bằng version, hoặc thao tác cập nhật nguyên tử ngay trong câu lệnh SQL.",
+    "terms": [
+     "optimistic locking",
+     "pessimistic lock",
+     "select for update",
+     "cập nhật nguyên tử trong sql",
+     "version column",
+     "hai request cùng lúc"
+    ]
+   },
+   {
+    "text": "Cần phân biệt race condition với data race: data race là truy cập không đồng bộ vào cùng ô nhớ có ghi (hành vi không xác định trong C++ hay Java memory model), còn race condition là lỗi logic phụ thuộc thứ tự.",
+    "terms": [
+     "data race",
+     "memory model",
+     "happens before",
+     "undefined behavior",
+     "phân biệt data race"
+    ]
+   },
+   {
+    "text": "Khóa chỉ nên bao phần tối thiểu cần bảo vệ và luôn lấy theo thứ tự nhất quán, vì khóa quá rộng giảm song song còn khóa lồng nhau sai thứ tự gây deadlock; có thể dùng read-write lock khi đọc nhiều hơn ghi.",
+    "terms": [
+     "read write lock",
+     "khóa tối thiểu",
+     "granularity",
+     "độ chi tiết của khóa",
+     "khóa quá rộng",
+     "đọc nhiều ghi ít"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mutex và semaphore khác nhau thế nào? Khi nào dùng cái nào?",
+  "moreTerms": [
+   [
+    "khóa độc quyền",
+    "thread nào khóa thì thread đó mở",
+    "chủ sở hữu khóa",
+    "mutual exclusion lock",
+    "khóa một chủ"
+   ],
+   [
+    "biến đếm nguyên",
+    "acquire release",
+    "giảm khi wait",
+    "tăng khi signal",
+    "dijkstra"
+   ],
+   [
+    "semaphore nhị phân",
+    "không có chủ sở hữu",
+    "luồng khác mở được",
+    "đồng bộ sự kiện",
+    "thông báo giữa luồng"
+   ],
+   [
+    "giới hạn số kết nối",
+    "producer consumer",
+    "bounded buffer",
+    "hàng đợi giới hạn",
+    "giới hạn số luồng đồng thời",
+    "nhà sản xuất người tiêu dùng"
+   ],
+   [
+    "quên mở khóa",
+    "khóa kẹt",
+    "giải phóng trong finally",
+    "scope guard",
+    "using lock",
+    "defer unlock"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Mutex thường hỗ trợ priority inheritance để tránh đảo ngược ưu tiên còn semaphore không biết ai đang giữ nên không làm được điều này.",
+    "terms": [
+     "priority inheritance",
+     "đảo ngược ưu tiên",
+     "semaphore không biết ai giữ",
+     "kế thừa ưu tiên"
+    ]
+   },
+   {
+    "text": "Có mutex đệ quy (reentrant) cho phép cùng một thread khóa nhiều lần mà không tự deadlock, nhưng chỉ nên dùng khi thật sự cần vì dễ che giấu thiết kế xấu.",
+    "terms": [
+     "reentrant",
+     "recursive mutex",
+     "khóa lồng nhau cùng thread",
+     "khóa đệ quy",
+     "tái nhập"
+    ]
+   },
+   {
+    "text": "Ngoài hai loại này còn có condition variable cho mô hình chờ điều kiện, read-write lock cho đọc nhiều ghi ít, và spinlock cho tình huống khóa ngắn.",
+    "terms": [
+     "condition variable",
+     "biến điều kiện",
+     "spinlock",
+     "read write lock",
+     "monitor",
+     "chờ điều kiện"
+    ]
+   },
+   {
+    "text": "Ví dụ: dùng mutex bảo vệ một map dùng chung; dùng semaphore với giá trị 10 để chỉ cho tối đa 10 request cùng gọi dịch vụ bên ngoài.",
+    "terms": [
+     "bảo vệ map dùng chung",
+     "tối đa 10",
+     "giới hạn request đồng thời",
+     "rate limit đồng thời",
+     "bulkhead"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bộ nhớ ảo (virtual memory) và paging hoạt động thế nào?",
+  "moreTerms": [
+   [
+    "không gian địa chỉ riêng",
+    "địa chỉ ảo sang địa chỉ vật lý",
+    "memory management unit",
+    "ảo hóa bộ nhớ",
+    "ánh xạ địa chỉ",
+    "ram vật lý"
+   ],
+   [
+    "trang và khung",
+    "kích thước trang cố định",
+    "bảng ánh xạ trang",
+    "page frame",
+    "phân trang",
+    "page number offset"
+   ],
+   [
+    "bộ đệm dịch địa chỉ",
+    "cache của page table",
+    "tra cứu nhanh ánh xạ",
+    "tlb hit",
+    "tlb miss",
+    "tránh tra bảng trang"
+   ],
+   [
+    "trang chưa nằm trong ram",
+    "nạp trang theo yêu cầu",
+    "chuyển ra đĩa",
+    "swap space",
+    "hard fault",
+    "đọc từ đĩa"
+   ],
+   [
+    "chạy chương trình lớn hơn ram",
+    "dùng chung thư viện",
+    "bảo vệ vùng nhớ",
+    "lỗi phân đoạn",
+    "segfault",
+    "quyền truy cập trang"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Page table nhiều cấp (multi-level) hoặc inverted page table được dùng để giảm bộ nhớ cần cho bảng trang, vì một page table phẳng cho không gian địa chỉ 64 bit sẽ quá lớn.",
+    "terms": [
+     "multi level page table",
+     "page table nhiều cấp",
+     "inverted page table",
+     "bảng trang đảo",
+     "bảng trang phẳng quá lớn"
+    ]
+   },
+   {
+    "text": "Copy-on-write cho phép fork tạo tiến trình con mà chưa sao chép bộ nhớ: hai tiến trình dùng chung page chỉ đọc cho đến khi một bên ghi thì mới sao chép page đó.",
+    "terms": [
+     "copy on write",
+     "cow",
+     "fork không sao chép ngay",
+     "chia sẻ page chỉ đọc",
+     "sao chép khi ghi"
+    ]
+   },
+   {
+    "text": "Memory-mapped file (mmap) ánh xạ file vào không gian địa chỉ để đọc ghi như bộ nhớ, và hệ điều hành tự nạp các page cần thiết.",
+    "terms": [
+     "mmap",
+     "memory mapped file",
+     "ánh xạ file vào bộ nhớ",
+     "file mapping",
+     "đọc file như bộ nhớ"
+    ]
+   },
+   {
+    "text": "Đánh đổi: bộ nhớ ảo tốn thêm chi phí dịch địa chỉ và page fault chậm hơn RAM hàng nghìn lần, nên cần chương trình có locality tốt và đủ RAM cho working set.",
+    "terms": [
+     "chi phí dịch địa chỉ",
+     "page fault chậm",
+     "working set",
+     "đánh đổi bộ nhớ ảo",
+     "locality tốt"
+    ]
+   },
+   {
+    "text": "Huge page (ví dụ 2 MB) giảm số mục trong TLB và giảm TLB miss cho ứng dụng dùng nhiều bộ nhớ như cơ sở dữ liệu.",
+    "terms": [
+     "huge page",
+     "trang lớn",
+     "2 mb",
+     "transparent huge pages",
+     "giảm tlb miss"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bắt tay ba bước (three-way handshake) của TCP diễn ra thế nào? Vì sao cần ba bước và kết nối được đóng ra sao?",
+  "moreTerms": [
+   [
+    "gói syn",
+    "synack",
+    "client gửi syn",
+    "server trả lời syn ack",
+    "trạng thái established",
+    "mở kết nối tcp"
+   ],
+   [
+    "số thứ tự khởi đầu",
+    "initial sequence number",
+    "hai bên đồng ý seq",
+    "đồng bộ seq",
+    "thống nhất số thứ tự"
+   ],
+   [
+    "xác nhận cả hai chiều",
+    "tránh kết nối ảo từ gói cũ",
+    "gói syn trễ",
+    "không đủ với hai bước",
+    "server cần biết client nhận được"
+   ],
+   [
+    "bốn bước đóng",
+    "gói fin",
+    "fin ack",
+    "đóng từng chiều",
+    "half close",
+    "chờ 2msl"
+   ],
+   [
+    "một vòng rtt",
+    "độ trễ bắt tay",
+    "tấn công syn",
+    "tái dùng kết nối",
+    "http keep alive",
+    "pool kết nối"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "SYN flood là tấn công gửi hàng loạt SYN mà không hoàn tất ACK để làm đầy hàng đợi kết nối nửa mở; phòng bằng SYN cookies, giới hạn tốc độ và firewall.",
+    "terms": [
+     "syn cookies",
+     "syn cookie",
+     "hàng đợi nửa mở",
+     "half open",
+     "ddos tcp",
+     "backlog"
+    ]
+   },
+   {
+    "text": "TIME_WAIT giữ cổng một thời gian để các gói muộn của kết nối cũ không lẫn vào kết nối mới; quá nhiều kết nối TIME_WAIT có thể cạn cổng tạm thời, nên cần dùng keep-alive hoặc connection pool.",
+    "terms": [
+     "cạn cổng",
+     "ephemeral port exhaustion",
+     "quá nhiều time wait",
+     "gói muộn của kết nối cũ",
+     "so reuseaddr"
+    ]
+   },
+   {
+    "text": "Có thể đóng đột ngột bằng gói RST thay vì FIN khi có lỗi hoặc cổng đóng, khi đó kết nối bị hủy ngay không qua bốn bước.",
+    "terms": [
+     "gói rst",
+     "rst",
+     "reset kết nối",
+     "connection reset",
+     "đóng đột ngột",
+     "hủy ngay"
+    ]
+   },
+   {
+    "text": "TCP Fast Open và TLS 1.3 0-RTT, hay QUIC, giảm độ trễ bắt tay bằng cách gửi dữ liệu sớm hơn.",
+    "terms": [
+     "tcp fast open",
+     "0 rtt",
+     "quic giảm bắt tay",
+     "gửi dữ liệu trong syn",
+     "giảm độ trễ khởi tạo"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Subnet, CIDR và NAT là gì? Vì sao nhiều thiết bị trong nhà dùng chung một địa chỉ IP công cộng?",
+  "moreTerms": [
+   [
+    "chia mạng con",
+    "phần host",
+    "tiền tố mạng",
+    "mặt nạ mạng con",
+    "ký hiệu gạch chéo",
+    "slash 24"
+   ],
+   [
+    "mạng 24 bit có 254 host",
+    "trừ địa chỉ broadcast",
+    "trừ địa chỉ mạng",
+    "hai địa chỉ dành riêng",
+    "số host khả dụng",
+    "công thức 2 mũ n"
+   ],
+   [
+    "dải ip nội bộ",
+    "ip riêng không ra internet",
+    "rfc 1918",
+    "mạng nội bộ",
+    "dải 192 168"
+   ],
+   [
+    "router dịch địa chỉ",
+    "ánh xạ ip riêng sang công cộng",
+    "network address translation",
+    "ghi nhớ kết nối ra ngoài",
+    "dịch cổng",
+    "masquerade"
+   ],
+   [
+    "chuyển tiếp cổng",
+    "kết nối từ internet vào bị chặn",
+    "thiếu ipv4",
+    "ipv6 không cần nat",
+    "chia sẻ ip công cộng",
+    "bị rate limit chung"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "CIDR thay thế cách chia lớp A, B, C cũ bằng tiền tố độ dài tùy ý, cho phép cấp phát địa chỉ linh hoạt hơn và gom nhiều mạng thành một tuyến (route aggregation) để bảng định tuyến gọn hơn.",
+    "terms": [
+     "classful",
+     "lớp a b c",
+     "route aggregation",
+     "gom tuyến",
+     "supernet",
+     "tiền tố độ dài tùy ý"
+    ]
+   },
+   {
+    "text": "Cách tính nhanh: mạng /n có 2^(32-n) địa chỉ, ví dụ /16 có 65536 địa chỉ và /30 chỉ có 4 địa chỉ (2 host dùng được), thường dùng cho liên kết điểm tới điểm.",
+    "terms": [
+     "65536",
+     "hai host dùng được",
+     "tính số địa chỉ",
+     "điểm tới điểm",
+     "2 mũ 32"
+    ]
+   },
+   {
+    "text": "Trong đám mây, VPC chia thành các subnet công khai và riêng tư; máy ở subnet riêng ra Internet qua NAT gateway nhưng không nhận kết nối trực tiếp từ ngoài.",
+    "terms": [
+     "vpc",
+     "public subnet",
+     "private subnet",
+     "nat gateway",
+     "subnet riêng",
+     "aws"
+    ]
+   },
+   {
+    "text": "NAT làm phức tạp một số giao thức ngang hàng như VoIP hay game, thường phải dùng kỹ thuật vượt NAT như STUN, TURN hoặc hole punching.",
+    "terms": [
+     "stun",
+     "turn",
+     "hole punching",
+     "p2p qua nat",
+     "webrtc ice",
+     "vượt nat"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Kết nối WebSocket được thiết lập và duy trì ra sao ở mức giao thức? Cần lưu ý gì khi triển khai thực tế?",
+  "moreTerms": [
+   [
+    "http upgrade",
+    "nâng cấp giao thức",
+    "chuyển giao thức",
+    "bắt tay http",
+    "sec websocket accept",
+    "mã 101"
+   ],
+   [
+    "song công",
+    "kênh hai chiều",
+    "server đẩy dữ liệu",
+    "tin nhắn dạng frame",
+    "một kết nối tcp lâu dài",
+    "không cần polling"
+   ],
+   [
+    "websocket bảo mật",
+    "wss qua tls",
+    "mã hóa websocket",
+    "proxy làm hỏng",
+    "ws không mã hóa"
+   ],
+   [
+    "gói ping",
+    "gói pong",
+    "giữ kết nối sống",
+    "keepalive",
+    "phát hiện mất kết nối",
+    "timeout im lặng"
+   ],
+   [
+    "tự kết nối lại",
+    "exponential backoff",
+    "cors không áp dụng",
+    "kiểm tra origin",
+    "đồng bộ lại sự kiện bị lỡ",
+    "xác thực khi bắt tay"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khi mở rộng nhiều server cần xử lý vấn đề trạng thái kết nối: dùng sticky session hoặc một kênh pub/sub như Redis để phát tin giữa các server, vì client có thể kết nối tới server khác nhau.",
+    "terms": [
+     "sticky session",
+     "redis pub sub",
+     "pub sub",
+     "nhiều server websocket",
+     "broadcast giữa các node",
+     "mở rộng websocket"
+    ]
+   },
+   {
+    "text": "Có các lựa chọn khác tùy bài toán: Server-Sent Events cho luồng một chiều từ server, long polling cho môi trường không hỗ trợ WebSocket, và HTTP/2 hoặc WebTransport.",
+    "terms": [
+     "server sent events",
+     "sse",
+     "long polling",
+     "webtransport",
+     "một chiều từ server",
+     "http 2"
+    ]
+   },
+   {
+    "text": "Mỗi kết nối WebSocket giữ một socket và bộ nhớ trên server nên cần giới hạn số kết nối, kích thước tin nhắn, áp dụng backpressure và rate limit để tránh quá tải.",
+    "terms": [
+     "backpressure",
+     "giới hạn số kết nối",
+     "giới hạn kích thước tin nhắn",
+     "rate limit websocket",
+     "quá tải kết nối",
+     "bộ nhớ mỗi kết nối"
+    ]
+   },
+   {
+    "text": "Dùng khi cần tương tác thời gian thực, như chat, bảng giá chứng khoán, soạn thảo cộng tác hay game; với dữ liệu ít thay đổi thì polling hoặc SSE đơn giản hơn.",
+    "terms": [
+     "chat",
+     "cổ phiếu",
+     "soạn thảo cộng tác",
+     "thông báo realtime",
+     "khi nào dùng websocket",
+     "game"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Deadlock là gì? Bốn điều kiện cần để xảy ra deadlock và cách phòng tránh?",
+  "moreTerms": [
+   [
+    "bế tắc",
+    "hai luồng chờ nhau",
+    "chờ vô hạn",
+    "mỗi bên giữ một khóa",
+    "treo vĩnh viễn",
+    "đứng im"
+   ],
+   [
+    "loại trừ tương hỗ",
+    "giữ và chờ",
+    "không bị thu hồi",
+    "chờ vòng",
+    "bốn điều kiện đồng thời"
+   ],
+   [
+    "luồng a khóa x",
+    "luồng b khóa y",
+    "khóa chéo",
+    "chuyển tiền hai tài khoản",
+    "khóa theo thứ tự ngược",
+    "dining philosophers"
+   ],
+   [
+    "khóa theo thứ tự cố định",
+    "phá vòng chờ",
+    "xin hết tài nguyên một lần",
+    "tryacquire",
+    "lock timeout",
+    "thu hồi tài nguyên"
+   ],
+   [
+    "thuật toán nhà băng",
+    "đồ thị tài nguyên",
+    "phát hiện bế tắc",
+    "hủy tiến trình",
+    "cơ sở dữ liệu rollback giao dịch",
+    "deadlock detection"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cần phân biệt deadlock với livelock (các bên liên tục phản ứng với nhau nhưng không tiến triển) và starvation (một bên không bao giờ được cấp tài nguyên).",
+    "terms": [
+     "livelock",
+     "starvation",
+     "phân biệt livelock",
+     "phản ứng liên tục không tiến triển",
+     "bị bỏ đói"
+    ]
+   },
+   {
+    "text": "Cách chẩn đoán thực tế: lấy thread dump (jstack, gdb, dotnet-dump) để xem thread nào đang chờ khóa nào, hoặc xem bảng khóa của cơ sở dữ liệu khi có giao dịch treo.",
+    "terms": [
+     "thread dump",
+     "jstack",
+     "gdb",
+     "xem thread đang chờ",
+     "chẩn đoán deadlock",
+     "innodb status"
+    ]
+   },
+   {
+    "text": "Giảm nguy cơ bằng thiết kế: giữ khóa trong thời gian ngắn, không gọi mã lạ hoặc I/O khi đang giữ khóa, ưu tiên cấu trúc không khóa hoặc message passing thay vì nhiều khóa lồng nhau.",
+    "terms": [
+     "giữ khóa ngắn",
+     "không gọi hàm lạ khi giữ khóa",
+     "lock free",
+     "tránh khóa lồng nhau",
+     "giảm số khóa",
+     "một khóa duy nhất"
+    ]
+   },
+   {
+    "text": "Trong cơ sở dữ liệu, deadlock thường xảy ra khi hai giao dịch cập nhật các hàng theo thứ tự khác nhau; cách giảm là truy cập bảng và hàng theo thứ tự nhất quán, giữ giao dịch ngắn và thử lại giao dịch bị hủy.",
+    "terms": [
+     "hai giao dịch cập nhật ngược thứ tự",
+     "thử lại giao dịch",
+     "giao dịch ngắn",
+     "deadlock trong sql",
+     "retry transaction"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mô tả ở mức ý tưởng quá trình TLS handshake. Vì sao vừa dùng mã hóa bất đối xứng vừa dùng đối xứng?",
+  "moreTerms": [
+   [
+    "bảo mật đường truyền",
+    "chống nghe lén",
+    "chống sửa đổi",
+    "xác thực server",
+    "https an toàn",
+    "tính bí mật"
+   ],
+   [
+    "client gửi danh sách thuật toán",
+    "thương lượng thuật toán",
+    "phiên bản tls",
+    "random của client",
+    "server chọn cipher",
+    "thỏa thuận tham số"
+   ],
+   [
+    "server gửi cert",
+    "ca gốc",
+    "kiểm tra chữ ký chứng chỉ",
+    "chuỗi tin cậy",
+    "chứng chỉ x509",
+    "chứng minh sở hữu khóa riêng"
+   ],
+   [
+    "ecdh",
+    "khóa tạm thời",
+    "pfs",
+    "cùng tính ra khóa chung",
+    "không gửi khóa qua mạng",
+    "khóa chia sẻ"
+   ],
+   [
+    "aes gcm",
+    "mã hóa nhanh",
+    "mã đối xứng cho dữ liệu",
+    "bất đối xứng chậm",
+    "rsa chậm",
+    "tls 1.3 nhanh hơn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Forward secrecy nghĩa là kể cả khi khóa riêng của server bị lộ sau này, kẻ tấn công đã ghi lại lưu lượng cũ vẫn không giải mã được vì khóa phiên là tạm thời và đã bị hủy.",
+    "terms": [
+     "lộ khóa riêng sau này",
+     "giải mã lưu lượng cũ",
+     "khóa phiên tạm thời",
+     "ghi lại lưu lượng",
+     "perfect forward secrecy"
+    ]
+   },
+   {
+    "text": "Chứng chỉ do CA ký liên kết khóa công khai với tên miền; nếu thiếu bước xác thực này, kẻ tấn công man-in-the-middle có thể đứng giữa trao đổi khóa.",
+    "terms": [
+     "man in the middle",
+     "mitm",
+     "tấn công xen giữa",
+     "ca ký chứng chỉ",
+     "giả mạo server",
+     "tin cậy ca"
+    ]
+   },
+   {
+    "text": "TLS 1.3 loại bỏ các thuật toán yếu (RSA key exchange, CBC, RC4), bắt buộc forward secrecy và hỗ trợ 0-RTT resumption, với đánh đổi là 0-RTT có thể bị replay.",
+    "terms": [
+     "loại bỏ rc4",
+     "session resumption",
+     "0 rtt replay",
+     "tls 1.2 và 1.3",
+     "bỏ thuật toán yếu",
+     "tls 1.3 bắt buộc"
+    ]
+   },
+   {
+    "text": "mTLS (mutual TLS) bắt cả client cũng trình chứng chỉ, thường dùng cho giao tiếp giữa các dịch vụ nội bộ hoặc API yêu cầu bảo mật cao.",
+    "terms": [
+     "mtls",
+     "mutual tls",
+     "chứng chỉ client",
+     "xác thực hai chiều",
+     "giữa các microservice",
+     "service mesh"
+    ]
+   },
+   {
+    "text": "Thực tế gặp lỗi khi chứng chỉ hết hạn, tên miền không khớp hoặc thiếu chứng chỉ trung gian; dùng Let's Encrypt gia hạn tự động và theo dõi ngày hết hạn để tránh.",
+    "terms": [
+     "let s encrypt",
+     "gia hạn tự động",
+     "chứng chỉ trung gian",
+     "chứng chỉ hết hạn",
+     "certbot"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Kiểm soát luồng (flow control) và kiểm soát tắc nghẽn (congestion control) của TCP khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "cửa sổ trượt",
+    "bên nhận quá tải",
+    "bộ đệm nhận đầy",
+    "window size",
+    "zero window",
+    "kích thước cửa sổ quảng bá"
+   ],
+   [
+    "cửa sổ tắc nghẽn",
+    "bảo vệ mạng",
+    "giảm tốc khi mất gói",
+    "min cwnd rwnd",
+    "mạng quá tải",
+    "bên gửi tự điều chỉnh"
+   ],
+   [
+    "khởi động chậm",
+    "tăng gấp đôi mỗi rtt",
+    "tăng theo hàm mũ",
+    "ngưỡng slow start",
+    "tránh tắc nghẽn",
+    "tăng thêm một mss"
+   ],
+   [
+    "additive increase multiplicative decrease",
+    "ba ack trùng",
+    "nhận ack trùng lặp",
+    "giảm một nửa cửa sổ",
+    "truyền lại nhanh",
+    "chia đều băng thông"
+   ],
+   [
+    "bottleneck bandwidth",
+    "độ trễ cao giảm thông lượng",
+    "khởi động chậm với kết nối mới",
+    "bdp băng thông nhân độ trễ",
+    "thuật toán của google",
+    "cubic"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thông lượng tối đa của một kết nối TCP xấp xỉ cửa sổ chia cho RTT, nên với đường truyền có độ trễ cao và băng thông lớn (long fat network) phải tăng kích thước cửa sổ (window scaling) mới tận dụng hết băng thông.",
+    "terms": [
+     "cửa sổ chia rtt",
+     "long fat network",
+     "window scaling",
+     "băng thông nhân độ trễ",
+     "tăng cửa sổ",
+     "thông lượng tối đa"
+    ]
+   },
+   {
+    "text": "Các biến thể thuật toán: Reno và NewReno dựa trên mất gói, CUBIC mặc định trên Linux, còn BBR dựa trên mô hình băng thông và RTT nên chịu mất gói ngẫu nhiên tốt hơn.",
+    "terms": [
+     "reno",
+     "newreno",
+     "cubic",
+     "bbr",
+     "dựa trên mất gói",
+     "mất gói ngẫu nhiên"
+    ]
+   },
+   {
+    "text": "ECN cho phép router đánh dấu thay vì bỏ gói để báo tắc nghẽn sớm, và hàng đợi quá lớn gây bufferbloat làm tăng độ trễ.",
+    "terms": [
+     "ecn",
+     "bufferbloat",
+     "đánh dấu gói",
+     "hàng đợi router quá lớn",
+     "random early detection",
+     "aqm"
+    ]
+   },
+   {
+    "text": "UDP không có cả hai cơ chế này nên ứng dụng dùng UDP phải tự kiểm soát tốc độ gửi để không gây tắc nghẽn.",
+    "terms": [
+     "udp không có kiểm soát tắc nghẽn",
+     "tự kiểm soát tốc độ",
+     "tcp friendly",
+     "udp gây tắc nghẽn",
+     "ứng dụng tự điều tốc"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi RAM đầy, hệ điều hành chọn page nào để đẩy ra? Thrashing là gì và xử lý ra sao?",
+  "moreTerms": [
+   [
+    "thiếu ram",
+    "chọn trang để đẩy ra",
+    "chính sách thay thế trang",
+    "hết khung trang",
+    "đẩy trang ra đĩa",
+    "page out"
+   ],
+   [
+    "vào trước ra trước",
+    "nghịch lý belady",
+    "thuật toán tối ưu",
+    "opt",
+    "so sánh thuật toán thay trang",
+    "nhiều frame hơn lại nhiều lỗi hơn"
+   ],
+   [
+    "least recently used",
+    "trang lâu không dùng",
+    "tính cục bộ",
+    "thuật toán đồng hồ",
+    "bit referenced",
+    "xấp xỉ lru"
+   ],
+   [
+    "hệ thống đổi trang liên tục",
+    "máy chạy rất chậm",
+    "đĩa bận liên tục",
+    "page fault liên tục",
+    "cpu nhàn rỗi",
+    "tập làm việc lớn hơn ram"
+   ],
+   [
+    "tăng ram",
+    "giảm số tiến trình chạy cùng lúc",
+    "kill process",
+    "oom killer",
+    "giới hạn bộ nhớ container",
+    "sửa rò rỉ bộ nhớ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể chọn nạn nhân theo phạm vi cục bộ (chỉ trong page của tiến trình gây lỗi) hoặc toàn cục (trong mọi page của hệ thống); thrashing dễ xảy ra hơn với thay thế toàn cục.",
+    "terms": [
+     "thay thế cục bộ",
+     "thay thế toàn cục",
+     "local replacement",
+     "global replacement",
+     "trong tiến trình gây lỗi"
+    ]
+   },
+   {
+    "text": "Page sạch (chưa bị sửa) có thể bỏ ngay, còn page bẩn (dirty bit) phải ghi xuống đĩa trước nên chi phí thay thế cao hơn.",
+    "terms": [
+     "dirty bit",
+     "page bẩn",
+     "page sạch",
+     "ghi xuống đĩa trước",
+     "modified bit"
+    ]
+   },
+   {
+    "text": "Cách phát hiện: theo dõi tỷ lệ page fault, mức swap in/out và độ chờ I/O bằng vmstat, free hoặc công cụ giám sát; swap liên tục kèm CPU thấp là dấu hiệu điển hình.",
+    "terms": [
+     "vmstat",
+     "swap in swap out",
+     "giám sát page fault",
+     "iowait cao",
+     "tỷ lệ page fault",
+     "free m"
+    ]
+   },
+   {
+    "text": "Trong container hoặc cloud, đặt giới hạn bộ nhớ và dùng OOM killer chủ động để tiến trình vi phạm bị dừng, thay vì cả máy thrashing; cũng có thể tinh chỉnh swappiness.",
+    "terms": [
+     "oom killer",
+     "swappiness",
+     "giới hạn bộ nhớ",
+     "cgroup",
+     "container hết bộ nhớ",
+     "tắt swap"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh các mô hình I/O: blocking, non-blocking, I/O multiplexing (select, epoll) và async I/O. Vì sao server như nginx hay Node.js xử lý được hàng chục nghìn kết nối?",
+  "moreTerms": [
+   [
+    "i o chặn",
+    "thread bị treo chờ dữ liệu",
+    "mỗi kết nối một luồng",
+    "luồng chờ i o",
+    "tốn bộ nhớ stack",
+    "mô hình truyền thống apache"
+   ],
+   [
+    "i o không chặn",
+    "trả về ngay",
+    "poll liên tục",
+    "thăm dò liên tục",
+    "lãng phí cpu khi hỏi",
+    "ewouldblock"
+   ],
+   [
+    "epoll linux",
+    "i o đa kênh",
+    "theo dõi nhiều socket",
+    "readiness notification",
+    "select poll epoll",
+    "iocp kqueue"
+   ],
+   [
+    "vòng lặp sự kiện",
+    "một luồng nhiều kết nối",
+    "mười nghìn kết nối",
+    "chặn event loop",
+    "tác vụ cpu nặng",
+    "libuv"
+   ],
+   [
+    "i o bất đồng bộ thật sự",
+    "kernel báo khi xong",
+    "completion queue",
+    "windows iocp",
+    "proactor",
+    "aio"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Hai mẫu thiết kế liên quan: Reactor (báo khi sẵn sàng đọc ghi, ứng dụng tự thực hiện, dùng trong epoll) và Proactor (kernel thực hiện I/O rồi báo hoàn tất, dùng trong IOCP và io_uring).",
+    "terms": [
+     "reactor",
+     "proactor",
+     "reactor pattern",
+     "mẫu reactor",
+     "báo sẵn sàng",
+     "báo hoàn tất"
+    ]
+   },
+   {
+    "text": "epoll hiệu quả hơn select và poll vì chỉ trả về các descriptor đã sẵn sàng với độ phức tạp gần O(1) theo số sự kiện, trong khi select phải quét toàn bộ tập và bị giới hạn kích thước fd_set.",
+    "terms": [
+     "fd set",
+     "quét toàn bộ descriptor",
+     "giới hạn 1024",
+     "edge triggered",
+     "level triggered",
+     "epoll o 1"
+    ]
+   },
+   {
+    "text": "Nginx dùng ít worker process (thường mỗi lõi một) mỗi cái chạy event loop; còn tác vụ chặn hoặc CPU nặng trong Node.js nên đẩy sang worker threads, thread pool hoặc tiến trình khác.",
+    "terms": [
+     "worker process",
+     "mỗi lõi một worker",
+     "worker threads",
+     "cluster",
+     "thread pool của libuv",
+     "đẩy tác vụ nặng ra ngoài"
+    ]
+   },
+   {
+    "text": "Hạn chế khác khi hàng chục nghìn kết nối: giới hạn file descriptor (ulimit), bộ nhớ đệm mỗi kết nối và cổng tạm thời, nên phải tinh chỉnh hệ điều hành.",
+    "terms": [
+     "ulimit",
+     "file descriptor",
+     "giới hạn fd",
+     "nofile",
+     "tinh chỉnh kernel",
+     "c10k c10m"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Người dùng báo không truy cập được website của bạn từ máy họ. Bạn chẩn đoán lỗi mạng từng bước thế nào?",
+  "moreTerms": [
+   [
+    "kiểm tra theo lớp",
+    "bắt đầu từ mạng cục bộ",
+    "loại trừ từng tầng",
+    "chia nhỏ vấn đề",
+    "từ lớp thấp lên lớp cao",
+    "thu hẹp nguyên nhân"
+   ],
+   [
+    "kiểm tra đường đi",
+    "mất gói",
+    "độ trễ cao",
+    "gói icmp bị chặn",
+    "ping gateway",
+    "ping 8.8.8.8"
+   ],
+   [
+    "kiểm tra phân giải tên",
+    "dns trả sai ip",
+    "đổi dns 8.8.8.8",
+    "xóa cache dns",
+    "ipconfig flushdns",
+    "tên miền không phân giải"
+   ],
+   [
+    "kết nối từ chối",
+    "hết thời gian chờ",
+    "nc z",
+    "curl v",
+    "kiểm tra cổng mở",
+    "tường lửa chặn",
+    "test port"
+   ],
+   [
+    "dịch vụ có lắng nghe không",
+    "kiểm tra log server",
+    "chứng chỉ ssl hết hạn",
+    "mã lỗi http",
+    "firewall server",
+    "nhóm bảo mật"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Bước đầu nên xác định phạm vi: chỉ một người dùng, một mạng, một khu vực hay tất cả; nếu chỉ một người thì nguyên nhân thường ở phía client (mạng, VPN, proxy, DNS cache), còn tất cả thì ở phía server hoặc hạ tầng.",
+    "terms": [
+     "xác định phạm vi",
+     "chỉ một người dùng",
+     "tất cả người dùng",
+     "phía client hay server",
+     "vpn hoặc proxy",
+     "một khu vực"
+    ]
+   },
+   {
+    "text": "Thử truy cập từ mạng khác (ví dụ 4G) hoặc công cụ kiểm tra bên ngoài để so sánh, và yêu cầu người dùng gửi ảnh chụp lỗi, mã lỗi hoặc thông báo trình duyệt cụ thể như ERR_CONNECTION_TIMED_OUT.",
+    "terms": [
+     "thử mạng khác",
+     "mạng 4g",
+     "err connection timed out",
+     "ảnh chụp lỗi",
+     "kiểm tra từ bên ngoài",
+     "downdetector"
+    ]
+   },
+   {
+    "text": "Sau khi tìm ra nguyên nhân cần kiểm tra thay đổi gần đây (deploy, đổi DNS, đổi cấu hình tường lửa hay CDN), rồi khắc phục và ghi lại để phòng ngừa, như thêm monitoring và cảnh báo.",
+    "terms": [
+     "thay đổi gần đây",
+     "monitoring",
+     "cảnh báo",
+     "postmortem",
+     "rollback cấu hình",
+     "uptime check"
+    ]
+   },
+   {
+    "text": "Dùng công cụ trình duyệt (tab Network trong DevTools) hoặc curl -v / traceroute để xem chính xác bước nào thất bại và mã HTTP; lỗi 5xx là từ phía server, còn 4xx thường do yêu cầu hoặc quyền.",
+    "terms": [
+     "devtools network",
+     "tab network",
+     "mã 5xx",
+     "mã 4xx",
+     "xem header phản hồi",
+     "502 503"
+    ]
+   }
+  ]
+ }
+]

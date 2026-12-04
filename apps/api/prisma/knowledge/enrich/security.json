@@ -1,0 +1,1910 @@
+[
+ {
+  "question": "Nguyên tắc đặc quyền tối thiểu (least privilege) là gì? Cho ví dụ áp dụng trong một hệ thống web.",
+  "moreTerms": [
+   [
+    "quyền vừa đủ",
+    "chỉ cấp quyền cần cho công việc",
+    "không cấp thừa quyền",
+    "tối thiểu quyền hạn",
+    "ít quyền nhất có thể",
+    "minimum necessary access"
+   ],
+   [
+    "hạn chế tác hại khi bị xâm nhập",
+    "tài khoản bị chiếm chỉ làm được ít việc",
+    "giảm phạm vi ảnh hưởng",
+    "chứa thiệt hại",
+    "giảm tác động của lỗi",
+    "kẻ tấn công bị giới hạn quyền"
+   ],
+   [
+    "user database chỉ select insert update",
+    "không dùng tài khoản root cho ứng dụng",
+    "không cho phép drop table",
+    "tài khoản chỉ đọc cho báo cáo",
+    "quyền trên bảng cần dùng",
+    "không dùng superuser",
+    "tách tài khoản migration"
+   ],
+   [
+    "vai trò iam chỉ một bucket",
+    "container không chạy root",
+    "người dùng thường không có quyền admin",
+    "service account riêng",
+    "phân quyền theo vai trò",
+    "rbac",
+    "token có scope hẹp"
+   ],
+   [
+    "rà soát quyền định kỳ",
+    "xóa quyền không còn dùng",
+    "quyền tích lũy",
+    "privilege creep",
+    "từ chối trước rồi cấp sau",
+    "mặc định không có quyền",
+    "access review"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nên áp dụng ở nhiều tầng: ứng dụng (phân quyền theo vai trò và theo đối tượng), cơ sở dữ liệu (tài khoản riêng theo chức năng), hệ điều hành (chạy tiến trình bằng user không đặc quyền), mạng (chỉ mở cổng cần thiết) và CI/CD (token có phạm vi hẹp).",
+    "terms": [
+     "nhiều tầng",
+     "chỉ mở cổng cần thiết",
+     "user không đặc quyền",
+     "ci cd token hẹp",
+     "phân quyền theo đối tượng",
+     "tường lửa chỉ cho phép cần thiết"
+    ]
+   },
+   {
+    "text": "Cấp quyền tạm thời theo thời gian (just-in-time access) cho thao tác nhạy cảm như truy cập production thay vì quyền thường trực, kèm ghi nhật ký kiểm toán (audit log) và phê duyệt.",
+    "terms": [
+     "just in time",
+     "quyền tạm thời",
+     "quyền thường trực",
+     "audit log",
+     "nhật ký kiểm toán",
+     "phê duyệt truy cập",
+     "truy cập khẩn cấp"
+    ]
+   },
+   {
+    "text": "Tách biệt nhiệm vụ (separation of duties) liên quan nhưng khác: không để một người hoặc một tài khoản kiểm soát toàn bộ một quy trình nhạy cảm như vừa tạo vừa duyệt thanh toán, để giảm rủi ro nội bộ và sai sót.",
+    "terms": [
+     "separation of duties",
+     "tách biệt nhiệm vụ",
+     "vừa tạo vừa duyệt",
+     "rủi ro nội bộ",
+     "hai người duyệt",
+     "four eyes"
+    ]
+   },
+   {
+    "text": "Đánh đổi là quyền quá chặt gây khó khăn vận hành và dẫn đến lối tắt nguy hiểm (dùng chung tài khoản admin), nên cần mẫu vai trò rõ ràng, quy trình xin quyền nhanh và tự động hóa cấp quyền để không bị bỏ qua.",
+    "terms": [
+     "đánh đổi vận hành",
+     "dùng chung tài khoản admin",
+     "lối tắt nguy hiểm",
+     "vai trò mẫu",
+     "quy trình xin quyền",
+     "tự động hóa cấp quyền"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao không được lưu mật khẩu dạng văn bản thô hay chỉ băm bằng MD5? Lưu mật khẩu đúng cách là thế nào?",
+  "moreTerms": [
+   [
+    "mật khẩu rõ",
+    "plain text",
+    "lưu nguyên văn",
+    "mã hóa hai chiều giải ngược được",
+    "lộ toàn bộ khi bị rò rỉ",
+    "không lưu dạng đọc được",
+    "database bị lộ"
+   ],
+   [
+    "hàm băm nhanh",
+    "thử hàng tỷ mật khẩu mỗi giây",
+    "tấn công bằng gpu",
+    "brute force offline",
+    "md5 đã lỗi thời",
+    "băm chậm có chủ đích",
+    "sha1 không phù hợp"
+   ],
+   [
+    "salt ngẫu nhiên mỗi mật khẩu",
+    "chống bảng tra cứu",
+    "bảng băm dựng sẵn",
+    "hai người trùng mật khẩu",
+    "trộn salt trước khi băm"
+   ],
+   [
+    "thuật toán băm mật khẩu chuyên dụng",
+    "chỉnh độ khó",
+    "argon2id khuyến nghị",
+    "bcrypt cost",
+    "thư viện tự sinh salt",
+    "salt lưu trong chuỗi hash",
+    "key stretching"
+   ],
+   [
+    "băm lại mật khẩu nhập vào",
+    "đối chiếu hash đã lưu",
+    "không gửi lại mật khẩu cũ",
+    "chỉ cho đặt lại mật khẩu",
+    "quên mật khẩu thì reset",
+    "link đặt lại có hạn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu hệ thống có thể gửi lại mật khẩu cũ nghĩa là mật khẩu đang lưu dạng đọc được hoặc giải mã được, đây là dấu hiệu của thiết kế sai; đặt lại mật khẩu nên dùng liên kết hoặc mã dùng một lần, có hạn ngắn và gắn với tài khoản.",
+    "terms": [
+     "gửi lại mật khẩu là dấu hiệu sai",
+     "mã dùng một lần",
+     "liên kết đặt lại có hạn",
+     "token reset ngắn hạn",
+     "dấu hiệu thiết kế sai",
+     "đặt lại mật khẩu an toàn"
+    ]
+   },
+   {
+    "text": "Có thể thêm pepper (bí mật dùng chung giữ ngoài cơ sở dữ liệu), kiểm tra mật khẩu đã xuất hiện trong các vụ lộ dữ liệu, giới hạn số lần thử và khuyến khích xác thực đa yếu tố để giảm hậu quả nếu mật khẩu bị đoán.",
+    "terms": [
+     "pepper",
+     "kiểm tra mật khẩu đã lộ",
+     "have i been pwned",
+     "giới hạn số lần thử",
+     "xác thực đa yếu tố",
+     "giảm hậu quả mật khẩu bị đoán"
+    ]
+   },
+   {
+    "text": "Mã hóa (encryption) không phù hợp để lưu mật khẩu vì khóa giải mã có thể bị lộ cùng cơ sở dữ liệu; mục tiêu là chỉ kiểm tra được mật khẩu đúng, không bao giờ khôi phục được mật khẩu gốc.",
+    "terms": [
+     "mã hóa không phù hợp lưu mật khẩu",
+     "khóa giải mã bị lộ",
+     "không khôi phục được mật khẩu gốc",
+     "chỉ cần kiểm tra đúng sai",
+     "aes cho mật khẩu là sai"
+    ]
+   },
+   {
+    "text": "Nâng cấp dần hệ thống cũ đang dùng MD5: băm lại khi người dùng đăng nhập thành công (rehash on login), hoặc bọc hash cũ trong thuật toán mạnh để di chuyển ngay mà không cần chờ người dùng đăng nhập.",
+    "terms": [
+     "rehash on login",
+     "di chuyển từ md5",
+     "bọc hash cũ",
+     "nâng cấp hash",
+     "migrate mật khẩu cũ",
+     "băm lại khi đăng nhập"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mã hóa đối xứng và bất đối xứng khác nhau thế nào? Băm (hash) khác mã hóa ra sao?",
+  "moreTerms": [
+   [
+    "một khóa chung",
+    "khóa bí mật chung",
+    "mã hóa và giải mã cùng khóa",
+    "aes gcm",
+    "nhanh cho dữ liệu lớn",
+    "symmetric encryption",
+    "chacha20"
+   ],
+   [
+    "cặp khóa",
+    "khóa công khai mã hóa khóa riêng giải mã",
+    "ecc",
+    "elliptic curve",
+    "không cần chia sẻ khóa bí mật",
+    "asymmetric encryption"
+   ],
+   [
+    "trao đổi khóa an toàn",
+    "kết hợp đối xứng và bất đối xứng",
+    "mã hóa lai",
+    "diffie hellman",
+    "thỏa thuận khóa phiên",
+    "bất đối xứng chậm"
+   ],
+   [
+    "xác minh bằng khóa công khai",
+    "không chối bỏ",
+    "chữ ký xác thực nguồn",
+    "ecdsa",
+    "ed25519",
+    "toàn vẹn và xác thực"
+   ],
+   [
+    "không có khóa",
+    "sha-256",
+    "kiểm tra tính toàn vẹn",
+    "băm là một chiều",
+    "mã hóa lấy lại được dữ liệu gốc",
+    "checksum"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ứng dụng thực tế: TLS dùng bất đối xứng khi bắt tay rồi mã hóa đối xứng cho dữ liệu, mã hóa đĩa và cơ sở dữ liệu dùng AES, và chữ ký số dùng cho cập nhật phần mềm, JWT bất đối xứng (RS256, ES256), chứng chỉ.",
+    "terms": [
+     "tls bắt tay",
+     "mã hóa đĩa",
+     "mã hóa cơ sở dữ liệu",
+     "cập nhật phần mềm ký số",
+     "rs256",
+     "chữ ký chứng chỉ",
+     "aes at rest"
+    ]
+   },
+   {
+    "text": "Mã hóa đối xứng cần quản lý khóa và phân phối khóa an toàn, chế độ hoạt động phải đúng (AES-GCM có xác thực, tránh ECB) và không tái sử dụng nonce/IV với cùng khóa.",
+    "terms": [
+     "aes ecb",
+     "aes gcm",
+     "nonce",
+     "iv",
+     "không tái sử dụng nonce",
+     "quản lý khóa",
+     "phân phối khóa"
+    ]
+   },
+   {
+    "text": "Băm cũng có biến thể có khóa là HMAC dùng để xác thực thông điệp (kiểm tra cả toàn vẹn và nguồn gốc) giữa hai bên chia sẻ khóa bí mật; băm thường để lưu mật khẩu cần thuật toán chậm chuyên dụng chứ không dùng SHA-256 thuần.",
+    "terms": [
+     "hmac",
+     "xác thực thông điệp",
+     "hash có khóa",
+     "mac",
+     "băm mật khẩu cần thuật toán chậm",
+     "chia sẻ khóa bí mật"
+    ]
+   },
+   {
+    "text": "Không tự phát minh thuật toán mật mã; dùng thư viện đã kiểm chứng và khuyến nghị hiện hành, và lưu ý rằng mật mã lượng tử đe dọa RSA và ECC nên đang có chuẩn hậu lượng tử mới.",
+    "terms": [
+     "không tự chế thuật toán mật mã",
+     "thư viện đã kiểm chứng",
+     "hậu lượng tử",
+     "post-quantum",
+     "libsodium",
+     "đừng tự cài đặt mật mã"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao phải kiểm tra (validate) đầu vào ở phía server dù giao diện đã kiểm tra rồi? Nên validate như thế nào?",
+  "moreTerms": [
+   [
+    "giao diện chỉ giúp người dùng",
+    "gọi thẳng api bằng postman",
+    "bỏ qua frontend",
+    "kẻ tấn công không đi qua giao diện",
+    "server là hàng rào thật",
+    "javascript phía trình duyệt bị sửa được"
+   ],
+   [
+    "chỉ chấp nhận những gì hợp lệ",
+    "liệt kê cái được phép",
+    "kiểu độ dài định dạng",
+    "khoảng giá trị",
+    "thay vì chặn danh sách cấm",
+    "miền giá trị cho phép"
+   ],
+   [
+    "kiểm tra theo schema",
+    "thư viện validate",
+    "từ chối ngay khi sai",
+    "bỏ trường lạ",
+    "strip unknown",
+    "chỉ nhận trường đã khai báo",
+    "pydantic",
+    "dto"
+   ],
+   [
+    "không thay thế tham số hóa",
+    "escape theo ngữ cảnh đầu ra",
+    "phòng thủ nhiều lớp",
+    "các lớp bổ sung cho nhau",
+    "validate không đủ để chống injection"
+   ],
+   [
+    "giới hạn dung lượng body",
+    "giới hạn file tải lên",
+    "tránh cạn tài nguyên",
+    "thông báo lỗi chung chung",
+    "không trả lỗi nội bộ",
+    "không lộ stack trace"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Validate ở nhiều bước theo ngữ nghĩa: cú pháp (kiểu, định dạng), ngữ nghĩa (ngày bắt đầu trước ngày kết thúc) và nghiệp vụ (số dư đủ), và chuẩn hóa dữ liệu (trim, chuẩn hóa unicode) trước khi kiểm tra để tránh bị vòng qua.",
+    "terms": [
+     "validate cú pháp",
+     "validate ngữ nghĩa",
+     "validate nghiệp vụ",
+     "chuẩn hóa unicode",
+     "trim chuẩn hóa trước khi kiểm tra",
+     "ngày bắt đầu trước ngày kết thúc"
+    ]
+   },
+   {
+    "text": "Kiểm tra file tải lên theo nội dung thật chứ không chỉ phần mở rộng hoặc Content-Type do client khai báo (magic bytes), đổi tên file, lưu ngoài thư mục chạy được và quét mã độc khi cần.",
+    "terms": [
+     "magic bytes",
+     "content type do client khai báo",
+     "phần mở rộng file",
+     "đổi tên file tải lên",
+     "lưu ngoài web root",
+     "quét mã độc file",
+     "path traversal"
+    ]
+   },
+   {
+    "text": "Phòng chống mass assignment: không ánh xạ trực tiếp toàn bộ body vào model, mà chỉ nhận các trường được phép để người dùng không tự đặt các trường như role hoặc isAdmin.",
+    "terms": [
+     "mass assignment",
+     "không gán trực tiếp body vào model",
+     "trường role",
+     "isadmin",
+     "chỉ nhận trường được phép",
+     "over-posting"
+    ]
+   },
+   {
+    "text": "Dùng chung một schema làm nguồn sự thật cho cả frontend và backend để thông báo lỗi nhất quán, nhưng backend vẫn phải validate độc lập; lỗi trả về nên có mã và danh sách theo từng trường.",
+    "terms": [
+     "schema dùng chung",
+     "nguồn sự thật",
+     "lỗi theo từng trường",
+     "400 hoặc 422",
+     "backend validate độc lập",
+     "thông báo lỗi nhất quán"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Các cờ bảo mật HttpOnly, Secure và SameSite của cookie là gì và chống lại điều gì?",
+  "moreTerms": [
+   [
+    "javascript không truy cập được cookie",
+    "chống đọc cookie bằng script",
+    "giảm tác hại xss",
+    "khó đánh cắp phiên",
+    "cờ httponly",
+    "document.cookie không thấy"
+   ],
+   [
+    "chỉ gửi trên https",
+    "tránh gửi qua http thường",
+    "không lộ trên mạng không mã hóa",
+    "chống nghe lén cookie",
+    "kết nối an toàn"
+   ],
+   [
+    "chống csrf",
+    "cookie từ trang khác",
+    "samesite lax",
+    "samesite strict",
+    "samesite none cần secure",
+    "yêu cầu cross site",
+    "điều hướng cấp cao"
+   ],
+   [
+    "thời hạn cookie",
+    "session cookie",
+    "path hẹp",
+    "host prefix",
+    "khóa cookie vào đúng host",
+    "giảm phạm vi cookie"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các cờ này là lớp giảm thiểu rủi ro chứ không thay thế việc sửa lỗi gốc: HttpOnly không ngăn XSS thực hiện hành động thay mặt người dùng ngay trong trang, và SameSite không thay thế hoàn toàn CSRF token trong mọi tình huống.",
+    "terms": [
+     "lớp giảm thiểu",
+     "không thay thế sửa lỗi gốc",
+     "xss vẫn thực hiện hành động",
+     "samesite không đủ",
+     "csrf token bổ sung",
+     "giảm thiểu không phải giải pháp"
+    ]
+   },
+   {
+    "text": "SameSite=Lax là mặc định của nhiều trình duyệt hiện đại cho cookie không khai báo; cookie cần dùng trong ngữ cảnh bên thứ ba (nhúng, đăng nhập SSO chéo site) phải đặt SameSite=None kèm Secure.",
+    "terms": [
+     "lax mặc định",
+     "cookie bên thứ ba",
+     "ngữ cảnh nhúng",
+     "sso chéo site",
+     "none kèm secure",
+     "mặc định của trình duyệt"
+    ]
+   },
+   {
+    "text": "Phiên cần được tạo lại mã định danh (session id) sau khi đăng nhập để chống session fixation, và vô hiệu hóa phía server khi đăng xuất, không chỉ xóa cookie ở client.",
+    "terms": [
+     "session fixation",
+     "tạo lại session id",
+     "đổi session id sau đăng nhập",
+     "vô hiệu phía server khi đăng xuất",
+     "xóa cookie ở client không đủ",
+     "regenerate session"
+    ]
+   },
+   {
+    "text": "Cookie phiên nên dùng tên và giá trị không tiết lộ thông tin, đủ ngẫu nhiên và độ dài (session id không đoán được); đặt thời hạn tuyệt đối và hết hạn khi không hoạt động để giảm thời gian lợi dụng nếu bị đánh cắp.",
+    "terms": [
+     "session id ngẫu nhiên",
+     "không đoán được",
+     "idle timeout",
+     "hết hạn tuyệt đối",
+     "giảm thời gian lợi dụng",
+     "entropy đủ lớn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao không được commit API key, mật khẩu database hay file .env lên Git? Quản lý bí mật (secret) đúng cách ra sao?",
+  "moreTerms": [
+   [
+    "git lưu mãi mãi",
+    "lịch sử commit còn bản sao",
+    "fork và clone giữ lại",
+    "xóa file ở commit sau vẫn còn",
+    "bí mật đã commit là đã lộ",
+    "repo public bị quét"
+   ],
+   [
+    "đọc bí mật từ biến môi trường",
+    "aws secrets manager",
+    "gitignore cho env",
+    "không để trong mã nguồn",
+    "dịch vụ quản lý bí mật",
+    "kubernetes secret"
+   ],
+   [
+    "bí mật khác nhau cho từng môi trường",
+    "không dùng khóa production ở máy dev",
+    "dev staging production tách biệt",
+    "khóa riêng mỗi môi trường",
+    "không chia sẻ khóa production"
+   ],
+   [
+    "đổi khóa định kỳ",
+    "xoay vòng khi nghi ngờ lộ",
+    "khóa theo quyền tối thiểu",
+    "hạn chế thiệt hại",
+    "rotate secret",
+    "khóa có phạm vi hẹp"
+   ],
+   [
+    "công cụ quét bí mật",
+    "hook trước khi commit",
+    "trufflehog",
+    "không in bí mật vào log",
+    "che giá trị nhạy cảm",
+    "github secret scanning"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu lỡ commit bí mật thì việc đầu tiên là thu hồi và cấp khóa mới; làm sạch lịch sử bằng git filter-repo hoặc BFG chỉ là bước phụ vì bản sao, fork hoặc cache đã có thể giữ lại giá trị cũ.",
+    "terms": [
+     "thu hồi trước làm sạch sau",
+     "git filter-repo",
+     "bfg repo cleaner",
+     "fork giữ bản sao",
+     "làm sạch lịch sử là bước phụ",
+     "force push không đủ"
+    ]
+   },
+   {
+    "text": "Có thể dùng thông tin xác thực ngắn hạn tự cấp (như IAM role, OIDC trong CI, token động từ Vault) thay vì khóa tĩnh dài hạn, để không có bí mật lâu dài nằm trong cấu hình.",
+    "terms": [
+     "credential ngắn hạn",
+     "iam role",
+     "oidc trong ci",
+     "token động",
+     "vault dynamic secrets",
+     "không dùng khóa tĩnh dài hạn"
+    ]
+   },
+   {
+    "text": "Biến môi trường và file .env vẫn có thể lộ qua log, trang lỗi hoặc dump tiến trình; bí mật trong ảnh Docker hoặc bundle frontend cũng bị lộ, nên không nhúng secret vào image hay mã phía client.",
+    "terms": [
+     "secret trong docker image",
+     "lộ qua log",
+     "dump tiến trình",
+     "bundle frontend lộ khóa",
+     "biến môi trường vẫn có thể lộ",
+     "không nhúng secret vào image"
+    ]
+   },
+   {
+    "text": "Giữ file mẫu .env.example không chứa giá trị thật để tài liệu hóa các biến cần thiết, và kiểm tra cấu hình khi khởi động để thiếu biến thì ứng dụng dừng ngay thay vì chạy với cấu hình sai.",
+    "terms": [
+     "env example",
+     "tài liệu hóa biến cần thiết",
+     "kiểm tra cấu hình khi khởi động",
+     "fail fast",
+     "thiếu biến thì dừng",
+     "file mẫu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "XSS (Cross-Site Scripting) có những loại nào? Cách phòng chống hiệu quả ở phía ứng dụng?",
+  "moreTerms": [
+   [
+    "thực thi mã script độc hại trong trình duyệt nạn nhân",
+    "tiêm javascript",
+    "dữ liệu người dùng chạy như mã",
+    "chạy dưới danh nghĩa site",
+    "script chèn vào trang",
+    "đánh cắp phiên"
+   ],
+   [
+    "xss lưu trữ",
+    "xss phản chiếu",
+    "xss dựa trên dom",
+    "lưu trong cơ sở dữ liệu rồi hiển thị",
+    "phản chiếu từ url",
+    "bình luận chứa script",
+    "tham số truy vấn phản chiếu"
+   ],
+   [
+    "mã hóa đầu ra theo ngữ cảnh",
+    "framework tự escape",
+    "escape thuộc tính",
+    "escape url",
+    "ngữ cảnh javascript",
+    "jsx tự escape"
+   ],
+   [
+    "tránh innerhtml",
+    "tránh eval",
+    "sanitizer",
+    "thư viện làm sạch",
+    "bật html có kiểm soát",
+    "dangerouslysetinnerhtml nguy hiểm"
+   ],
+   [
+    "csp hạn chế script",
+    "cookie httponly",
+    "không thay thế escape",
+    "giảm tác hại khi có lỗ hổng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Hậu quả của XSS gồm đánh cắp token hoặc phiên, thực hiện hành động thay mặt người dùng, đọc dữ liệu trong trang, chèn form giả để lấy mật khẩu hoặc phát tán mã độc; vì vậy XSS có thể vượt qua cả cờ HttpOnly để thao tác trực tiếp trong ngữ cảnh trang.",
+    "terms": [
+     "đánh cắp phiên",
+     "hành động thay mặt người dùng",
+     "form giả",
+     "keylogger",
+     "hậu quả xss",
+     "vượt qua httponly bằng thao tác trực tiếp"
+    ]
+   },
+   {
+    "text": "Phải escape theo đúng ngữ cảnh vì escape HTML không đủ cho thuộc tính, URL (javascript:), JavaScript nội tuyến hay CSS; không chèn dữ liệu người dùng vào script, style hoặc xây URL từ dữ liệu không kiểm tra giao thức.",
+    "terms": [
+     "javascript: url",
+     "ngữ cảnh thuộc tính",
+     "escape sai ngữ cảnh",
+     "không chèn dữ liệu vào script",
+     "kiểm tra giao thức url",
+     "href người dùng nhập"
+    ]
+   },
+   {
+    "text": "Trusted Types và CSP nonce là các biện pháp hiện đại cho DOM XSS: chỉ cho phép gán vào các sink nguy hiểm (innerHTML) bằng đối tượng đã được chính sách làm sạch.",
+    "terms": [
+     "trusted types",
+     "csp nonce",
+     "dom sink",
+     "sink nguy hiểm",
+     "dom xss",
+     "chính sách làm sạch"
+    ]
+   },
+   {
+    "text": "Kiểm thử bằng payload thử nghiệm, công cụ quét tự động (DAST, ZAP) và rà soát mã tìm điểm dùng innerHTML hay dangerouslySetInnerHTML, đồng thời kết hợp validate đầu vào như một lớp bổ sung chứ không phải biện pháp chính.",
+    "terms": [
+     "owasp zap",
+     "dast",
+     "payload thử nghiệm",
+     "rà soát mã",
+     "linter cấm innerhtml",
+     "validate đầu vào là lớp bổ sung"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "CSRF hoạt động thế nào và phòng chống ra sao? Vì sao API dùng Bearer token trong header ít bị CSRF hơn?",
+  "moreTerms": [
+   [
+    "trình duyệt tự đính kèm cookie",
+    "trang độc hại gửi yêu cầu",
+    "người dùng đang đăng nhập",
+    "giả mạo yêu cầu chéo trang",
+    "lợi dụng phiên đăng nhập",
+    "yêu cầu ngoài ý muốn",
+    "form ẩn tự gửi"
+   ],
+   [
+    "chuyển tiền ngoài ý muốn",
+    "đổi email hoặc mật khẩu",
+    "gây tác dụng phụ",
+    "hành động ghi"
+   ],
+   [
+    "cookie samesite",
+    "token chống csrf",
+    "token theo phiên",
+    "synchronizer token",
+    "double submit cookie",
+    "kiểm tra token ở server",
+    "csrf token ngẫu nhiên"
+   ],
+   [
+    "kiểm tra origin",
+    "kiểm tra referer",
+    "không dùng get để sửa dữ liệu",
+    "get phải an toàn",
+    "header origin khác site",
+    "yêu cầu cùng origin"
+   ],
+   [
+    "bearer token trong header",
+    "không tự động gửi",
+    "token gắn thủ công",
+    "không bị csrf cổ điển",
+    "localstorage dễ bị xss",
+    "lưu ở localstorage"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dạng khác: yêu cầu bắt buộc header tùy biến (như X-Requested-With hoặc Content-Type application/json) cùng chính sách CORS chặt khiến form cross-site thông thường không gửi được, nhưng không nên là biện pháp duy nhất.",
+    "terms": [
+     "header tùy biến",
+     "x-requested-with",
+     "content type json",
+     "cors chặt",
+     "form cross site không gửi được",
+     "custom header"
+    ]
+   },
+   {
+    "text": "Chống CSRF cần áp dụng cho mọi yêu cầu thay đổi trạng thái dùng xác thực bằng cookie (POST, PUT, PATCH, DELETE); yêu cầu GET phải an toàn và không đổi dữ liệu, kể cả liên kết thoát đăng xuất.",
+    "terms": [
+     "post put patch delete",
+     "get không đổi dữ liệu",
+     "áp dụng cho mọi yêu cầu ghi",
+     "xác thực bằng cookie",
+     "get an toàn",
+     "đăng xuất bằng get"
+    ]
+   },
+   {
+    "text": "Login CSRF và các lỗi liên quan: kẻ tấn công ép nạn nhân đăng nhập vào tài khoản của kẻ tấn công; XSS vẫn vượt qua mọi CSRF token vì script chạy cùng origin có thể đọc token, nên cần chống XSS song song.",
+    "terms": [
+     "login csrf",
+     "xss vượt qua csrf token",
+     "script cùng origin đọc token",
+     "chống xss song song",
+     "ép đăng nhập tài khoản kẻ tấn công",
+     "csrf và xss"
+    ]
+   },
+   {
+    "text": "Với single-page app dùng cookie phiên, có thể nhận CSRF token qua một endpoint riêng và gửi lại bằng header; với token trong header (Bearer) cần bảo vệ nơi lưu token trước XSS thay vì lo CSRF.",
+    "terms": [
+     "spa dùng cookie",
+     "xsrf-token",
+     "csrf token qua endpoint riêng",
+     "gửi token bằng header",
+     "bảo vệ nơi lưu token",
+     "angular xsrf"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Broken access control và IDOR là gì? Làm sao thiết kế để người dùng A không xem được dữ liệu của người dùng B?",
+  "moreTerms": [
+   [
+    "kiểm soát truy cập bị hỏng",
+    "owasp a01",
+    "không kiểm tra quyền ở server",
+    "vượt quyền",
+    "truy cập ngoài quyền hạn",
+    "leo thang đặc quyền",
+    "lỗi phân quyền"
+   ],
+   [
+    "tham chiếu đối tượng trực tiếp không an toàn",
+    "đổi số id thấy dữ liệu người khác",
+    "orders/123",
+    "không kiểm tra thuộc về ai",
+    "đoán id",
+    "bola",
+    "truy cập đối tượng trái phép"
+   ],
+   [
+    "kiểm tra quyền mỗi request",
+    "kiểm tra từng đối tượng",
+    "không dựa vào ẩn nút",
+    "url khó đoán không phải bảo mật",
+    "security through obscurity",
+    "phân quyền phía server"
+   ],
+   [
+    "lấy danh tính từ token",
+    "lọc theo chủ sở hữu",
+    "where id and user_id",
+    "không tin user id từ client",
+    "điều kiện sở hữu trong truy vấn",
+    "scoping theo người dùng",
+    "tenant id"
+   ],
+   [
+    "từ chối mặc định",
+    "tập trung phân quyền",
+    "guard",
+    "unit test quyền",
+    "rbac abac"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Id khó đoán như UUID chỉ giảm khả năng dò, không thay cho kiểm tra quyền; phải trả 403 hoặc 404 nhất quán tùy chính sách để không lộ sự tồn tại của đối tượng của người khác.",
+    "terms": [
+     "uuid không thay kiểm tra quyền",
+     "403 hay 404",
+     "không lộ sự tồn tại",
+     "id khó đoán",
+     "trả 404 cho đối tượng người khác",
+     "dò id tuần tự"
+    ]
+   },
+   {
+    "text": "Ngoài kiểm tra mức đối tượng còn cần kiểm tra mức chức năng (người dùng thường gọi endpoint admin) và mức thuộc tính (không cho sửa trường như role hay price); phải áp dụng ở mọi phương thức, kể cả PUT và DELETE.",
+    "terms": [
+     "mức chức năng",
+     "mức thuộc tính",
+     "endpoint admin",
+     "bfla",
+     "bopla",
+     "sửa trường role",
+     "áp dụng cho mọi phương thức"
+    ]
+   },
+   {
+    "text": "Trong hệ thống nhiều khách hàng (multi-tenant), mọi truy vấn phải ràng buộc theo tenant (có thể dùng row-level security của cơ sở dữ liệu) để tránh lộ dữ liệu giữa các khách hàng.",
+    "terms": [
+     "multi-tenant",
+     "row level security",
+     "ràng buộc theo tenant",
+     "lộ dữ liệu giữa khách hàng",
+     "nhiều khách hàng",
+     "tenant isolation"
+    ]
+   },
+   {
+    "text": "Ghi log các lần bị từ chối truy cập và cảnh báo khi một tài khoản liên tục thử nhiều id, đồng thời đưa kiểm thử phân quyền (truy cập chéo giữa hai người dùng) vào CI để phát hiện hồi quy.",
+    "terms": [
+     "log từ chối truy cập",
+     "cảnh báo thử nhiều id",
+     "kiểm thử truy cập chéo",
+     "phát hiện hồi quy",
+     "dò id hàng loạt",
+     "giám sát truy cập bất thường"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "SQL injection xảy ra thế nào? Vì sao truy vấn tham số hóa an toàn và còn những chỗ nào tham số hóa không giúp được?",
+  "moreTerms": [
+   [
+    "nối chuỗi vào câu sql",
+    "dữ liệu người dùng thành mã lệnh",
+    "chèn mã sql",
+    "'or 1=1",
+    "thay đổi ý nghĩa câu lệnh",
+    "tiêm sql",
+    "dữ liệu bị hiểu là cú pháp"
+   ],
+   [
+    "prepared statements",
+    "giá trị truyền riêng",
+    "câu lệnh và dữ liệu tách rời",
+    "không bị phân tích thành sql",
+    "bind parameter",
+    "placeholder ? hoặc $1",
+    "tham số hóa an toàn"
+   ],
+   [
+    "orm thường an toàn",
+    "raw query nối chuỗi vẫn lỗi",
+    "$queryrawunsafe",
+    "dùng tagged template",
+    "tham số của orm",
+    "không nối chuỗi trong orm",
+    "query builder"
+   ],
+   [
+    "tên cột không tham số hóa được",
+    "order by từ allowlist",
+    "ánh xạ tên cột cố định",
+    "tên bảng động",
+    "hướng sắp xếp asc desc",
+    "whitelist tên cột",
+    "không đưa trực tiếp vào câu sql"
+   ],
+   [
+    "tài khoản db quyền thấp",
+    "không hiển thị lỗi sql",
+    "không dựa vào escape thủ công",
+    "giảm thiệt hại",
+    "thông báo lỗi chung",
+    "ẩn lỗi cơ sở dữ liệu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các dạng SQL injection gồm in-band (dùng chính phản hồi, kể cả UNION), blind (suy luận từ đúng sai hoặc độ trễ) và out-of-band; kẻ tấn công có thể đọc dữ liệu, sửa, xóa hoặc leo thang tới thực thi lệnh trên máy chủ tùy quyền của tài khoản.",
+    "terms": [
+     "union based",
+     "blind sql injection",
+     "time based",
+     "error based",
+     "out of band",
+     "đọc dữ liệu trái phép",
+     "thực thi lệnh trên máy chủ"
+    ]
+   },
+   {
+    "text": "Câu LIKE cũng cần tham số hóa giá trị (ký tự % thuộc về giá trị), và danh sách IN động cần tạo số placeholder tương ứng thay vì nối chuỗi; stored procedure chỉ an toàn nếu bên trong không nối chuỗi động.",
+    "terms": [
+     "like với tham số",
+     "danh sách in động",
+     "số placeholder",
+     "stored procedure nối chuỗi động",
+     "exec động",
+     "ký tự % trong giá trị"
+    ]
+   },
+   {
+    "text": "Ngoài SQL còn có injection với NoSQL, LDAP, lệnh hệ điều hành và template; nguyên tắc chung là tách dữ liệu khỏi lệnh và dùng API an toàn thay vì nối chuỗi.",
+    "terms": [
+     "nosql injection",
+     "command injection",
+     "ldap injection",
+     "template injection",
+     "tách dữ liệu khỏi lệnh",
+     "$where mongodb"
+    ]
+   },
+   {
+    "text": "Phát hiện và ngăn ngừa bằng phân tích mã tĩnh (SAST), kiểm thử xâm nhập, công cụ như sqlmap trong môi trường được phép, tường lửa ứng dụng web (WAF) làm lớp bổ sung và kiểm tra mã để không có chỗ nối chuỗi vào câu SQL.",
+    "terms": [
+     "sast",
+     "sqlmap",
+     "waf",
+     "kiểm thử xâm nhập",
+     "rà soát mã tìm nối chuỗi",
+     "tường lửa ứng dụng web"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "TLS bảo vệ kết nối HTTPS như thế nào? Chứng chỉ và chuỗi tin cậy hoạt động ra sao?",
+  "moreTerms": [
+   [
+    "mã hóa đường truyền",
+    "chống nghe lén",
+    "phát hiện dữ liệu bị sửa",
+    "xác thực server",
+    "chống tấn công xen giữa",
+    "bảo mật tầng giao vận",
+    "https là http qua tls"
+   ],
+   [
+    "bắt tay tls",
+    "thỏa thuận bộ mã hóa",
+    "trao đổi khóa bất đối xứng",
+    "khóa phiên đối xứng",
+    "diffie hellman tạm thời",
+    "forward secrecy",
+    "chuyển sang mã hóa đối xứng"
+   ],
+   [
+    "ca ký chứng chỉ",
+    "kiểm tra chữ ký chứng chỉ",
+    "tên miền khớp",
+    "chứng chỉ còn hạn",
+    "khóa công khai của máy chủ",
+    "let's encrypt",
+    "x.509"
+   ],
+   [
+    "root ca trong kho tin cậy",
+    "chuỗi chứng chỉ",
+    "từ site lên root",
+    "trust store",
+    "tin cậy bắc cầu"
+   ],
+   [
+    "dùng tls 1.3",
+    "tắt phiên bản cũ",
+    "hsts buộc https",
+    "không tắt kiểm tra chứng chỉ",
+    "không dùng verify false",
+    "ssl cũ không an toàn",
+    "tls 1.2 trở lên"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chứng chỉ có hạn và có thể bị thu hồi (CRL, OCSP); nên tự động gia hạn (ACME, Let's Encrypt), giám sát hạn dùng và bật OCSP stapling để tránh sự cố hết hạn gây gián đoạn.",
+    "terms": [
+     "crl",
+     "ocsp",
+     "ocsp stapling",
+     "tự động gia hạn",
+     "acme",
+     "giám sát hạn chứng chỉ",
+     "chứng chỉ hết hạn"
+    ]
+   },
+   {
+    "text": "Với kết nối giữa các dịch vụ nội bộ có thể dùng mutual TLS (mTLS) để cả hai bên cùng xác thực bằng chứng chỉ, giúp mô hình zero trust không chỉ tin mạng nội bộ.",
+    "terms": [
+     "mutual tls",
+     "mtls",
+     "xác thực hai chiều bằng chứng chỉ",
+     "zero trust",
+     "chứng chỉ client",
+     "service mesh"
+    ]
+   },
+   {
+    "text": "Rủi ro phổ biến: chứng chỉ tự ký không được tin cậy, trộn nội dung http vào trang https (mixed content), tắt kiểm tra chứng chỉ khi gọi API trong mã (verify=false) và cấu hình bộ mã hóa yếu.",
+    "terms": [
+     "chứng chỉ tự ký",
+     "mixed content",
+     "verify false",
+     "bộ mã hóa yếu",
+     "cipher yếu",
+     "ssl strip",
+     "chứng chỉ không tin cậy"
+    ]
+   },
+   {
+    "text": "TLS chỉ bảo vệ dữ liệu khi truyền, không bảo vệ khi lưu trữ hay khi đã giải mã ở máy chủ; dữ liệu nhạy cảm vẫn cần mã hóa khi lưu và kiểm soát truy cập.",
+    "terms": [
+     "dữ liệu khi truyền",
+     "dữ liệu khi lưu",
+     "encryption at rest",
+     "không bảo vệ sau khi giải mã",
+     "tls chỉ bảo vệ đường truyền",
+     "mã hóa khi lưu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Những lỗi thường gặp khi dùng JWT là gì và cách tránh?",
+  "moreTerms": [
+   [
+    "luôn verify chữ ký",
+    "chỉ cho phép thuật toán đã định",
+    "từ chối alg none",
+    "tấn công nhầm lẫn thuật toán",
+    "hs256 và rs256 lẫn lộn",
+    "cố định thuật toán khi xác minh",
+    "không tin header alg"
+   ],
+   [
+    "payload chỉ mã hóa base64",
+    "ai cũng giải mã được",
+    "không để mật khẩu trong token",
+    "thông tin nhạy cảm trong jwt",
+    "jwt không bí mật",
+    "jws không phải jwe"
+   ],
+   [
+    "kiểm tra claim exp",
+    "kiểm tra issuer audience",
+    "khóa ký mạnh",
+    "secret quá ngắn",
+    "secret dễ đoán",
+    "claim hết hạn",
+    "hs256 secret đủ dài"
+   ],
+   [
+    "jwt không thu hồi trước hạn",
+    "token sống ngắn",
+    "danh sách thu hồi",
+    "blacklist token",
+    "thu hồi khi cần",
+    "đăng xuất không vô hiệu được jwt"
+   ],
+   [
+    "lưu trong localstorage bị xss",
+    "cookie httponly an toàn trước xss",
+    "cần chống csrf với cookie",
+    "cân nhắc nơi lưu",
+    "trade off nơi lưu token",
+    "lưu trong bộ nhớ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng JWT cho phiên người dùng trong ứng dụng đơn giản thường không cần thiết; phiên phía server (session id) dễ thu hồi hơn, và JWT hợp lý hơn khi nhiều dịch vụ cần xác minh độc lập mà không gọi trung tâm xác thực.",
+    "terms": [
+     "session phía server dễ thu hồi",
+     "jwt không phải lúc nào cũng cần",
+     "xác minh độc lập giữa dịch vụ",
+     "không gọi trung tâm xác thực",
+     "session id thay jwt",
+     "chọn jwt hay session"
+    ]
+   },
+   {
+    "text": "Kiểm tra đúng loại và đối tượng của token (aud, iss, typ) để token cấp cho dịch vụ này không bị dùng cho dịch vụ khác, và dùng key id (kid) cùng JWKS để xoay vòng khóa ký an toàn mà không hỏng token hiện hành.",
+    "terms": [
+     "jwks",
+     "kid",
+     "key id",
+     "xoay vòng khóa ký",
+     "token cho dịch vụ khác",
+     "audience đúng dịch vụ",
+     "jku"
+    ]
+   },
+   {
+    "text": "Lỗi triển khai: dùng thư viện lỗi thời, chỉ decode mà không verify, tin claim chưa xác minh (như role), đặt thời hạn quá dài, hoặc nhét quá nhiều dữ liệu vào token làm header phình to.",
+    "terms": [
+     "chỉ decode không verify",
+     "tin claim chưa xác minh",
+     "thời hạn quá dài",
+     "token quá lớn",
+     "thư viện jwt lỗi thời",
+     "jwt.decode"
+    ]
+   },
+   {
+    "text": "Với quyền hạn, nên kiểm tra lại quyền hiện hành ở server cho thao tác nhạy cảm thay vì tin hoàn toàn vào quyền ghi trong token, vì quyền có thể đã bị thu hồi trong lúc token còn hạn.",
+    "terms": [
+     "kiểm tra lại quyền ở server",
+     "quyền trong token cũ",
+     "quyền bị thu hồi khi token còn hạn",
+     "thao tác nhạy cảm kiểm tra lại",
+     "claim role cũ",
+     "đồng bộ quyền"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao chống tấn công dò mật khẩu (brute force) và credential stuffing ở chức năng đăng nhập?",
+  "moreTerms": [
+   [
+    "dò nhiều mật khẩu cho một tài khoản",
+    "thử mật khẩu liên tục",
+    "dùng danh sách email mật khẩu bị lộ",
+    "người dùng dùng chung mật khẩu",
+    "tấn công tự động",
+    "botnet",
+    "password spraying"
+   ],
+   [
+    "giới hạn tần suất đăng nhập",
+    "theo ip và theo tài khoản",
+    "trả 429",
+    "chậm dần sau mỗi lần sai",
+    "giới hạn số lần thử"
+   ],
+   [
+    "khóa tài khoản tạm thời",
+    "khóa cứng bị lạm dụng",
+    "kẻ xấu cố ý khóa người khác",
+    "captcha khi nghi ngờ",
+    "tấn công từ chối dịch vụ tài khoản",
+    "khóa mềm"
+   ],
+   [
+    "mfa chống lộ mật khẩu",
+    "mã otp",
+    "xác thực hai bước",
+    "passkey",
+    "webauthn",
+    "chặn mật khẩu đã lộ",
+    "kiểm tra mật khẩu bị rò rỉ"
+   ],
+   [
+    "email hoặc mật khẩu không đúng",
+    "không tiết lộ tài khoản tồn tại",
+    "cảnh báo đăng nhập lạ",
+    "ghi log đăng nhập thất bại",
+    "thông báo chung cho cả hai trường hợp",
+    "chống dò tài khoản"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phát hiện bất thường bằng tín hiệu như nhiều đăng nhập sai từ một IP, từ nhiều IP trong thời gian ngắn, vị trí hoặc thiết bị lạ, tốc độ thao tác phi người; kèm thông báo cho người dùng và buộc xác minh thêm khi rủi ro cao.",
+    "terms": [
+     "đăng nhập từ vị trí lạ",
+     "thiết bị lạ",
+     "xác thực thích ứng",
+     "risk based",
+     "phát hiện bot",
+     "tốc độ phi người",
+     "thông báo cho người dùng"
+    ]
+   },
+   {
+    "text": "Phân biệt password spraying (thử một vài mật khẩu phổ biến trên rất nhiều tài khoản để né giới hạn theo tài khoản) với brute force; nên giới hạn cả theo IP, theo tài khoản và toàn hệ thống.",
+    "terms": [
+     "password spraying",
+     "né giới hạn theo tài khoản",
+     "mật khẩu phổ biến trên nhiều tài khoản",
+     "giới hạn toàn hệ thống",
+     "thử ít mật khẩu nhiều tài khoản",
+     "giới hạn nhiều chiều"
+    ]
+   },
+   {
+    "text": "Cần chống thời gian phản hồi lộ thông tin: đăng nhập sai tài khoản và sai mật khẩu nên có thời gian xử lý tương đương (vẫn băm một giá trị giả), cũng như cùng nội dung phản hồi cho cả đăng ký, quên mật khẩu.",
+    "terms": [
+     "timing attack đăng nhập",
+     "thời gian phản hồi tương đương",
+     "băm giá trị giả",
+     "dò tài khoản qua thời gian",
+     "quên mật khẩu không lộ tài khoản",
+     "user enumeration"
+    ]
+   },
+   {
+    "text": "Hạ tầng hỗ trợ: WAF hoặc bot management ở CDN, kiểm tra reputation IP, proxy ẩn danh, và chính sách mật khẩu hiện đại (độ dài, không ép đổi định kỳ vô nghĩa) cùng băm mật khẩu bằng Argon2id.",
+    "terms": [
+     "bot management",
+     "waf",
+     "reputation ip",
+     "danh sách mật khẩu phổ biến",
+     "chính sách mật khẩu hiện đại",
+     "cloudflare",
+     "argon2id"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Những cấu hình CORS sai nào gây rủi ro bảo mật? CORS có thay thế được xác thực không?",
+  "moreTerms": [
+   [
+    "chính sách của trình duyệt",
+    "nới lỏng same origin",
+    "không chặn curl",
+    "không ngăn máy chủ khác gọi",
+    "không thay thế xác thực và phân quyền",
+    "chỉ trình duyệt thực thi",
+    "không phải rào bảo mật phía server"
+   ],
+   [
+    "echo origin",
+    "cho phép mọi origin",
+    "access control allow origin tự động theo origin",
+    "không kiểm tra danh sách",
+    "tương đương dấu sao"
+   ],
+   [
+    "allow credentials true",
+    "cookie gửi kèm cross origin",
+    "origin quá rộng",
+    "dấu sao với credentials bị cấm",
+    "trang độc hại đọc dữ liệu riêng",
+    "credentials với wildcard"
+   ],
+   [
+    "regex thiếu neo",
+    "endswith tên miền",
+    "tên miền kẻ tấn công",
+    "so sánh chuỗi lỏng",
+    "subdomain giả mạo",
+    "example.com.evil.com"
+   ],
+   [
+    "danh sách origin rõ ràng",
+    "chỉ mở method cần thiết",
+    "chỉ mở header cần thiết",
+    "vary origin",
+    "cache trộn lẫn",
+    "preflight"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Preflight (OPTIONS) chỉ áp dụng cho yêu cầu không đơn giản; yêu cầu đơn giản như form POST vẫn được gửi đi dù CORS không cho đọc phản hồi, nên CORS không thay cho chống CSRF.",
+    "terms": [
+     "preflight options",
+     "yêu cầu đơn giản",
+     "form post vẫn gửi",
+     "cors không chống csrf",
+     "chỉ chặn đọc phản hồi",
+     "simple request"
+    ]
+   },
+   {
+    "text": "Không dùng CORS mở rộng cho API nội bộ chạy trong mạng riêng hoặc localhost vì trang web bên ngoài vẫn có thể gọi tới thông qua trình duyệt của người dùng (tấn công vào mạng nội bộ); cần xác thực và kiểm tra Origin phía server.",
+    "terms": [
+     "api nội bộ localhost",
+     "tấn công qua trình duyệt vào mạng nội bộ",
+     "dns rebinding",
+     "private network access",
+     "không dựa vào mạng nội bộ",
+     "kiểm tra origin phía server"
+    ]
+   },
+   {
+    "text": "Nên bật CORS ở lớp cấu hình tập trung (gateway hoặc middleware) theo từng môi trường, chặt ở production và chỉ nới ở dev, và kiểm thử cấu hình bằng cách gửi Origin lạ để xem có bị phản chiếu không.",
+    "terms": [
+     "cấu hình cors theo môi trường",
+     "middleware cors",
+     "gateway cors",
+     "gửi origin lạ để kiểm thử",
+     "chặt ở production",
+     "kiểm thử cors"
+    ]
+   },
+   {
+    "text": "Access-Control-Allow-Origin với ký tự * hợp lệ cho tài nguyên công khai không cần credentials như CDN hay API mở, nhưng không dùng cho API cần xác thực bằng cookie.",
+    "terms": [
+     "wildcard cho tài nguyên công khai",
+     "api mở",
+     "cdn công khai",
+     "không dùng * với cookie",
+     "allow origin sao",
+     "tài nguyên không cần credentials"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "SSRF (Server-Side Request Forgery) là gì? Thiết kế phòng thủ cho tính năng cho người dùng nhập URL để server tải về.",
+  "moreTerms": [
+   [
+    "server gửi yêu cầu theo địa chỉ kẻ tấn công",
+    "giả mạo yêu cầu phía máy chủ",
+    "chạm tới dịch vụ nội bộ",
+    "tài nguyên không tiếp cận từ ngoài",
+    "máy chủ làm trung gian",
+    "url do người dùng nhập",
+    "tải ảnh từ url"
+   ],
+   [
+    "metadata của cloud",
+    "credential của instance",
+    "admin panel nội bộ",
+    "redis hoặc database nội bộ",
+    "dịch vụ trong vpc"
+   ],
+   [
+    "danh sách tên miền cho phép",
+    "allowlist đích",
+    "blacklist dễ bị vòng qua",
+    "ip dạng thập phân",
+    "ip dạng hex",
+    "ipv6",
+    "nhiều cách viết địa chỉ"
+   ],
+   [
+    "phân giải dns rồi kiểm tra ip",
+    "chặn ip riêng 10.0.0.0",
+    "dải 192.168",
+    "loopback 127.0.0.1",
+    "link local",
+    "kết nối đúng ip đã kiểm tra",
+    "toctou"
+   ],
+   [
+    "chỉ cho http và https",
+    "chặn file:// gopher",
+    "kiểm tra từng redirect",
+    "tắt tự động theo redirect",
+    "giới hạn timeout",
+    "giới hạn dung lượng phản hồi",
+    "giới hạn số lần chuyển hướng"
+   ],
+   [
+    "egress filter",
+    "vùng mạng cô lập",
+    "imdsv2 yêu cầu token",
+    "chặn đi ra internal",
+    "tường lửa đầu ra",
+    "giảm tác hại khi lỗi",
+    "proxy tải riêng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Không trả nguyên văn phản hồi của đích cho người dùng và không trả thông tin lỗi chi tiết (blind SSRF vẫn có thể dò mạng nội bộ qua thời gian hoặc lỗi), chỉ xử lý nội dung đúng loại mong đợi như ảnh.",
+    "terms": [
+     "blind ssrf",
+     "không trả nguyên phản hồi",
+     "dò mạng nội bộ qua thời gian",
+     "kiểm tra content type",
+     "chỉ xử lý ảnh",
+     "lỗi chi tiết lộ thông tin"
+    ]
+   },
+   {
+    "text": "Nếu có thể, tránh nhận URL mà thay bằng định danh (ví dụ chọn từ danh sách tích hợp sẵn) hoặc cho client tải trực tiếp; với webhook do người dùng đăng ký cũng áp dụng cùng kiểm tra và xác minh quyền sở hữu đích.",
+    "terms": [
+     "tránh nhận url trực tiếp",
+     "định danh thay url",
+     "webhook người dùng đăng ký",
+     "xác minh quyền sở hữu đích",
+     "client tải trực tiếp",
+     "danh sách tích hợp sẵn"
+    ]
+   },
+   {
+    "text": "Chạy thao tác tải ở dịch vụ riêng với quyền tối thiểu, không có thông tin xác thực nhạy cảm và không có đường tới mạng quản trị; dùng thư viện hoặc proxy chuyên dụng (như Smokescreen) áp chính sách đích tập trung.",
+    "terms": [
+     "dịch vụ tải riêng",
+     "quyền tối thiểu cho dịch vụ tải",
+     "smokescreen",
+     "proxy chính sách đích",
+     "không có đường tới mạng quản trị",
+     "cô lập dịch vụ"
+    ]
+   },
+   {
+    "text": "SSRF nằm trong OWASP Top 10 và gặp ở tính năng xem trước liên kết, nhập ảnh từ URL, webhook, xuất PDF từ HTML và trình phân tích XML (XXE); nên kiểm thử bằng cách cho URL trỏ tới địa chỉ nội bộ hoặc dịch vụ hứng của người kiểm thử.",
+    "terms": [
+     "xem trước liên kết",
+     "xuất pdf từ html",
+     "xxe",
+     "owasp top 10",
+     "kiểm thử ssrf",
+     "webhook gọi ra ngoài"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Chọn và tinh chỉnh thuật toán băm mật khẩu: Argon2id, bcrypt, scrypt, PBKDF2 khác nhau thế nào? Salt khác pepper ra sao và nâng cấp hash cũ thế nào?",
+  "moreTerms": [
+   [
+    "băm chậm có chủ đích",
+    "chi phí chỉnh được",
+    "điều chỉnh theo phần cứng",
+    "thời gian băm khoảng vài trăm ms",
+    "tốn bộ nhớ và cpu",
+    "làm chậm kẻ dò",
+    "tăng tham số theo thời gian"
+   ],
+   [
+    "memory hard chống gpu",
+    "chống asic",
+    "argon2id lựa chọn đầu tiên",
+    "scrypt tốn bộ nhớ",
+    "khuyến nghị owasp",
+    "chống song song hóa"
+   ],
+   [
+    "bcrypt kiểm chứng lâu năm",
+    "bcrypt không tốn bộ nhớ",
+    "giới hạn 72 byte",
+    "pbkdf2 chỉ tốn cpu",
+    "pbkdf2 cho fips",
+    "tuân thủ chuẩn",
+    "số vòng lặp pbkdf2"
+   ],
+   [
+    "salt riêng mỗi người dùng",
+    "salt không cần bí mật",
+    "lưu salt cạnh hash",
+    "pepper bí mật dùng chung",
+    "pepper giữ ngoài database",
+    "tấn công offline khi lộ db"
+   ],
+   [
+    "rehash khi đăng nhập",
+    "lưu thuật toán và tham số",
+    "nâng cấp dần",
+    "không cần biết mật khẩu gốc",
+    "đổi tham số cost",
+    "di chuyển hash cũ",
+    "kiểm tra tham số cũ"
+   ],
+   [
+    "so sánh thời gian hằng số",
+    "chống timing attack",
+    "tránh lạm dụng cpu",
+    "độ dài tối đa hợp lý",
+    "hàm verify của thư viện"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tham số Argon2id cần đặt theo bộ nhớ, số lần lặp và độ song song phù hợp phần cứng và ngân sách thời gian (ví dụ khuyến nghị OWASP đưa ra các tổ hợp tối thiểu); đo trên máy thật để mỗi lần băm mất cỡ vài trăm mili giây.",
+    "terms": [
+     "bộ nhớ số lần lặp độ song song",
+     "tham số argon2id",
+     "khuyến nghị owasp",
+     "đo trên máy thật",
+     "vài trăm mili giây",
+     "ngân sách thời gian"
+    ]
+   },
+   {
+    "text": "Để tránh tấn công từ chối dịch vụ do băm tốn tài nguyên, kết hợp giới hạn tần suất đăng nhập, giới hạn độ dài đầu vào và có thể tách việc băm sang nhóm worker riêng để không làm nghẽn tiến trình chính.",
+    "terms": [
+     "dos do băm tốn tài nguyên",
+     "giới hạn tần suất đăng nhập",
+     "worker riêng cho băm",
+     "không chặn event loop",
+     "băm bất đồng bộ",
+     "nghẽn tiến trình chính"
+    ]
+   },
+   {
+    "text": "Bcrypt cắt mật khẩu ở 72 byte và có vấn đề với byte NUL, nên đôi khi người ta băm trước bằng SHA-256 rồi mã hóa base64 trước khi đưa vào bcrypt; việc này phải làm cẩn thận để không tạo ra lỗ hổng mới.",
+    "terms": [
+     "72 byte bị cắt",
+     "byte nul",
+     "băm trước bằng sha-256",
+     "prehash",
+     "base64 trước bcrypt",
+     "lỗ hổng prehash"
+    ]
+   },
+   {
+    "text": "Chọn thuật toán còn dựa vào môi trường: hạ tầng hạn chế bộ nhớ (thiết bị nhúng) thiên về bcrypt hoặc PBKDF2 với số vòng lớn, còn máy chủ hiện đại ưu tiên Argon2id; tuân thủ quy định như FIPS có thể bắt buộc PBKDF2.",
+    "terms": [
+     "thiết bị hạn chế bộ nhớ",
+     "pbkdf2 với số vòng lớn",
+     "fips 140",
+     "quy định tuân thủ",
+     "môi trường hạn chế",
+     "chọn thuật toán theo môi trường"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế luồng access token ngắn hạn kèm refresh token cho ứng dụng web. Làm sao xoay vòng refresh token và phát hiện bị đánh cắp?",
+  "moreTerms": [
+   [
+    "access token vài phút",
+    "giới hạn thiệt hại khi lộ",
+    "refresh token sống lâu",
+    "chỉ gửi tới endpoint refresh",
+    "không gửi mọi request",
+    "xin access token mới",
+    "thời hạn ngắn"
+   ],
+   [
+    "cookie httponly cho refresh token",
+    "samesite và secure",
+    "giới hạn path",
+    "chống csrf cho endpoint refresh",
+    "không để trong localstorage",
+    "bảo vệ refresh token"
+   ],
+   [
+    "lưu hash refresh token",
+    "thông tin thiết bị",
+    "đăng xuất xóa phiên",
+    "đổi mật khẩu thu hồi",
+    "danh sách phiên theo thiết bị",
+    "bảng phiên"
+   ],
+   [
+    "xoay vòng refresh token",
+    "mỗi token dùng một lần",
+    "token mới mỗi lần làm mới",
+    "token cũ bị vô hiệu",
+    "refresh token rotation",
+    "cấp lại cặp token"
+   ],
+   [
+    "phát hiện dùng lại token cũ",
+    "nghi bị đánh cắp",
+    "thu hồi cả chuỗi",
+    "yêu cầu đăng nhập lại",
+    "phát hiện tái sử dụng"
+   ],
+   [
+    "hai yêu cầu làm mới đồng thời",
+    "khoảng ân hạn ngắn",
+    "mạng chậm gửi trùng",
+    "không đăng xuất oan",
+    "hạn tuyệt đối cho phiên",
+    "hết hạn tuyệt đối",
+    "grace window"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phía client cần làm mới token theo cách tuần tự hóa: khi access token hết hạn, chỉ một lời gọi refresh được chạy và các yêu cầu khác chờ kết quả, để tránh nhiều yêu cầu cùng dùng một refresh token và kích hoạt phát hiện tái sử dụng.",
+    "terms": [
+     "tuần tự hóa refresh",
+     "một lời gọi refresh",
+     "hàng đợi yêu cầu chờ token",
+     "interceptor làm mới token",
+     "tránh nhiều refresh đồng thời",
+     "single flight refresh"
+    ]
+   },
+   {
+    "text": "Đặt hạn tuyệt đối cho phiên (ví dụ 30 ngày) bên cạnh hạn không hoạt động (idle timeout) để refresh token không sống mãi, và buộc xác thực lại cho thao tác nhạy cảm như đổi mật khẩu.",
+    "terms": [
+     "idle timeout",
+     "hạn không hoạt động",
+     "hạn tuyệt đối 30 ngày",
+     "xác thực lại thao tác nhạy cảm",
+     "step up authentication",
+     "phiên không sống mãi"
+    ]
+   },
+   {
+    "text": "Ghi lại thiết bị, IP, thời điểm sử dụng cuối để người dùng xem và thu hồi phiên, và cảnh báo khi làm mới từ vị trí lạ; đổi mật khẩu hoặc phát hiện xâm nhập thì thu hồi toàn bộ refresh token.",
+    "terms": [
+     "thiết bị ip lần dùng cuối",
+     "người dùng tự thu hồi phiên",
+     "cảnh báo vị trí lạ",
+     "thu hồi toàn bộ khi đổi mật khẩu",
+     "quản lý phiên",
+     "đăng xuất mọi thiết bị"
+    ]
+   },
+   {
+    "text": "Phương án thay thế là phiên phía server với session id trong cookie HttpOnly lưu ở Redis hoặc cơ sở dữ liệu: đơn giản, thu hồi tức thì, nhưng cần kho phiên dùng chung giữa các instance; với SPA và mobile thì mô hình access và refresh token phổ biến hơn.",
+    "terms": [
+     "session id trong redis",
+     "thu hồi tức thì",
+     "kho phiên dùng chung",
+     "phiên phía server",
+     "spa và mobile",
+     "chọn session hay token"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bạn phát hiện một API key production bị commit lên repo công khai. Xử lý sự cố thế nào và làm sao để không lặp lại?",
+  "moreTerms": [
+   [
+    "coi như đã lộ",
+    "thu hồi khóa ngay",
+    "vô hiệu hóa khóa",
+    "tạo khóa mới",
+    "triển khai lại với khóa mới",
+    "bot quét github rất nhanh",
+    "xóa commit không đủ"
+   ],
+   [
+    "xác định phạm vi lộ",
+    "khóa có quyền gì",
+    "lộ từ khi nào",
+    "xem log truy cập",
+    "kiểm tra hóa đơn bất thường",
+    "dấu hiệu bị lạm dụng",
+    "truy vết hoạt động của khóa"
+   ],
+   [
+    "đổi các bí mật liên quan",
+    "đánh giá thiệt hại",
+    "thông báo bên liên quan",
+    "thông báo vi phạm dữ liệu cá nhân",
+    "đội bảo mật",
+    "quy trình ứng phó sự cố",
+    "phạm vi dữ liệu bị truy cập"
+   ],
+   [
+    "viết lại lịch sử git",
+    "git filter-repo",
+    "bfg repo cleaner",
+    "fork vẫn còn bản sao",
+    "chỉ là bước dọn dẹp",
+    "không thay cho việc thu hồi"
+   ],
+   [
+    "quét bí mật trong ci",
+    "pre-commit hook",
+    "khóa ngắn hạn quyền tối thiểu",
+    "tự động hóa thay khóa",
+    "chặn push có bí mật"
+   ],
+   [
+    "viết postmortem",
+    "không đổ lỗi cá nhân",
+    "blameless postmortem",
+    "cải thiện quy trình và công cụ",
+    "bài học kinh nghiệm",
+    "hành động khắc phục"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thứ tự ưu tiên khi ứng phó: ngăn chặn (thu hồi ngay) rồi mới điều tra và dọn dẹp; không nên mất thời gian xóa khỏi lịch sử Git trước khi khóa được vô hiệu hóa, và nên ghi lại dòng thời gian sự cố để phục vụ đánh giá sau này.",
+    "terms": [
+     "ngăn chặn trước điều tra sau",
+     "thứ tự ưu tiên ứng phó",
+     "dòng thời gian sự cố",
+     "incident timeline",
+     "containment",
+     "thu hồi trước khi dọn dẹp"
+    ]
+   },
+   {
+    "text": "Nhiều nhà cung cấp (GitHub, AWS) có quét tự động bí mật lộ công khai và có thể tự thu hồi hoặc báo; nên bật push protection để chặn commit chứa bí mật ngay từ lúc đẩy lên.",
+    "terms": [
+     "push protection",
+     "github secret scanning",
+     "aws tự động báo khóa lộ",
+     "quét bí mật công khai",
+     "chặn commit chứa bí mật",
+     "nhà cung cấp tự thu hồi"
+    ]
+   },
+   {
+    "text": "Chuyển repo sang private hoặc xóa repo cũng không đủ vì bản sao, cache và kho lưu trữ của bên thứ ba có thể đã có dữ liệu; luôn xử lý như bí mật đã bị đánh cắp.",
+    "terms": [
+     "chuyển repo sang private không đủ",
+     "xóa repo không đủ",
+     "cache của bên thứ ba",
+     "kho lưu trữ web",
+     "bản sao đã tồn tại",
+     "xem như bị đánh cắp"
+    ]
+   },
+   {
+    "text": "Về lâu dài giảm rủi ro bằng cách không dùng khóa tĩnh: ưu tiên thông tin xác thực tạm thời qua vai trò, OIDC hoặc token ngắn hạn, và giới hạn khóa theo IP hoặc phạm vi để khóa bị lộ cũng ít giá trị.",
+    "terms": [
+     "không dùng khóa tĩnh",
+     "oidc",
+     "token tạm thời",
+     "giới hạn khóa theo ip",
+     "khóa theo phạm vi",
+     "vai trò thay khóa"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao giảm rủi ro bảo mật từ các thư viện bên thứ ba (supply chain) trong một dự án Node.js hay web?",
+  "moreTerms": [
+   [
+    "gói của gói",
+    "lỗ hổng trong thư viện",
+    "gói độc hại",
+    "tấn công chuỗi cung ứng",
+    "phần lớn mã là của bên thứ ba",
+    "node_modules"
+   ],
+   [
+    "package-lock.json",
+    "đúng phiên bản đã khóa",
+    "pnpm frozen lockfile",
+    "bản build lặp lại được",
+    "không nhận bản mới ngoài ý muốn"
+   ],
+   [
+    "renovate",
+    "quét lỗ hổng trong ci",
+    "cập nhật phụ thuộc đều đặn",
+    "cve đã biết"
+   ],
+   [
+    "ít phụ thuộc hơn",
+    "gỡ gói không dùng",
+    "chọn gói có người bảo trì",
+    "đánh giá gói trước khi thêm",
+    "gói nhỏ không cần thiết",
+    "left-pad",
+    "bề mặt tấn công"
+   ],
+   [
+    "typosquatting gói giả tên",
+    "postinstall script",
+    "ignore scripts",
+    "tắt script cài đặt",
+    "chiếm tài khoản maintainer",
+    "xác minh nguồn gốc gói",
+    "npm provenance"
+   ],
+   [
+    "quyền tối thiểu cho ci",
+    "không đưa khóa production vào bước cài",
+    "tạo sbom",
+    "cyclonedx",
+    "spdx",
+    "biết mình đang dùng gì"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ghim phiên bản chính xác hoặc dùng dải phiên bản có kiểm soát, đồng thời đọc ghi chú phát hành và changelog khi nâng cấp, và dùng bản cập nhật có phân loại mức độ nghiêm trọng để ưu tiên vá lỗ hổng nghiêm trọng trước.",
+    "terms": [
+     "ghim phiên bản",
+     "pin version",
+     "dải phiên bản semver",
+     "đọc changelog khi nâng cấp",
+     "ưu tiên vá lỗ hổng nghiêm trọng",
+     "cvss"
+    ]
+   },
+   {
+    "text": "Sử dụng sandbox và kiểm tra hành vi: chạy bước build trong môi trường cô lập, hạn chế quyền mạng, và xem xét cẩn thận các thay đổi lớn của lockfile trong pull request vì mã độc có thể được chèn qua đó.",
+    "terms": [
+     "môi trường build cô lập",
+     "hạn chế quyền mạng khi build",
+     "xem xét thay đổi lockfile",
+     "review lockfile trong pull request",
+     "sandbox khi cài đặt",
+     "chèn mã độc qua lockfile"
+    ]
+   },
+   {
+    "text": "Xác minh tính toàn vẹn: lockfile ghi băm (integrity hash) của từng gói, có thể dùng chữ ký và provenance (SLSA, sigstore) để biết gói được build từ đâu; nên dùng registry hoặc proxy nội bộ để khóa nguồn gói.",
+    "terms": [
+     "integrity hash",
+     "slsa",
+     "sigstore",
+     "provenance",
+     "nguồn build của gói",
+     "proxy registry nội bộ"
+    ]
+   },
+   {
+    "text": "Có kế hoạch ứng phó khi gói bị lộ lỗ hổng: SBOM giúp tìm nhanh dự án bị ảnh hưởng, có thể thay thế hoặc fork gói không còn bảo trì, và dùng cơ chế override để vá phụ thuộc gián tiếp trong lúc chờ bản sửa chính thức.",
+    "terms": [
+     "sbom tìm dự án bị ảnh hưởng",
+     "fork gói không bảo trì",
+     "override phụ thuộc gián tiếp",
+     "kế hoạch ứng phó lỗ hổng",
+     "pnpm overrides",
+     "thay thế gói"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Content Security Policy (CSP) và các security header khác bảo vệ trang web ra sao? Triển khai CSP nghiêm ngặt cho ứng dụng đang chạy thế nào?",
+  "moreTerms": [
+   [
+    "chính sách nguồn nội dung",
+    "khai báo nguồn script được phép",
+    "hạn chế nguồn tải tài nguyên",
+    "chặn script chèn vào",
+    "giảm tác hại của xss",
+    "kiểm soát kết nối ra ngoài",
+    "default-src"
+   ],
+   [
+    "không dùng unsafe inline",
+    "không dùng unsafe eval",
+    "nonce theo từng phản hồi",
+    "hash cho script nội tuyến",
+    "strict dynamic",
+    "danh sách tên miền dễ bị vòng qua",
+    "csp nghiêm ngặt"
+   ],
+   [
+    "report only trước",
+    "content security policy report only",
+    "thu thập báo cáo vi phạm",
+    "triển khai từng bước",
+    "sửa vi phạm rồi bật thực thi",
+    "chế độ chỉ báo cáo",
+    "report to"
+   ],
+   [
+    "chống clickjacking",
+    "chặn nhúng iframe",
+    "frame ancestors none",
+    "x frame options deny",
+    "kiểm soát ai được nhúng trang",
+    "giao diện bị che"
+   ],
+   [
+    "strict transport security",
+    "buộc dùng https",
+    "chặn đoán kiểu nội dung",
+    "referrer policy",
+    "permissions policy",
+    "header bảo mật khác"
+   ],
+   [
+    "phòng thủ chiều sâu",
+    "không thay thế escape",
+    "sửa lỗi gốc",
+    "kiểm tra quyền vẫn cần",
+    "không phải giải pháp duy nhất"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chính sách nên bắt đầu chặt với default-src 'self', cho phép từng nguồn cần thiết, thêm object-src 'none', base-uri 'self' và form-action để giới hạn nơi form gửi dữ liệu; tránh nới quá rộng bằng ký tự đại diện.",
+    "terms": [
+     "default-src self",
+     "object-src none",
+     "base-uri",
+     "form-action",
+     "tránh ký tự đại diện",
+     "nguồn cần thiết"
+    ]
+   },
+   {
+    "text": "Với ứng dụng cũ nhiều script nội tuyến, di chuyển dần: chuyển script và style nội tuyến thành file riêng hoặc dùng nonce, loại bỏ eval và thư viện đòi unsafe-eval, kiểm tra các thư viện bên thứ ba (analytics, quảng cáo) và quản lý nguồn của chúng.",
+    "terms": [
+     "script nội tuyến",
+     "chuyển sang file riêng",
+     "loại bỏ eval",
+     "thư viện bên thứ ba",
+     "analytics và quảng cáo",
+     "di chuyển dần"
+    ]
+   },
+   {
+    "text": "Nonce phải ngẫu nhiên khó đoán và tạo mới cho mỗi phản hồi; nonce tĩnh hay dùng lại làm CSP vô nghĩa, và trang được cache cần cách sinh nonce phù hợp (hash hoặc xử lý ở edge).",
+    "terms": [
+     "nonce ngẫu nhiên mỗi phản hồi",
+     "nonce tĩnh vô nghĩa",
+     "trang được cache",
+     "sinh nonce ở edge",
+     "nonce khó đoán",
+     "csp và cache"
+    ]
+   },
+   {
+    "text": "Kiểm tra bằng công cụ đánh giá header (như securityheaders, CSP Evaluator), theo dõi báo cáo vi phạm thực tế, và bổ sung các header như Cross-Origin-Opener-Policy hay Cross-Origin-Resource-Policy cho cô lập nguồn gốc.",
+    "terms": [
+     "csp evaluator",
+     "securityheaders",
+     "cross-origin-opener-policy",
+     "cross-origin-resource-policy",
+     "cô lập nguồn gốc",
+     "đánh giá header bảo mật"
+    ]
+   },
+   {
+    "text": "Trusted Types phối hợp với CSP để chặn DOM XSS ở mức API; header chỉ có tác dụng khi trình duyệt hỗ trợ nên không thay thế escape, validate và sanitize ở phía ứng dụng.",
+    "terms": [
+     "trusted types",
+     "require-trusted-types-for",
+     "dom xss",
+     "trình duyệt hỗ trợ",
+     "sanitize ở ứng dụng",
+     "phòng thủ nhiều lớp"
+    ]
+   }
+  ]
+ }
+]

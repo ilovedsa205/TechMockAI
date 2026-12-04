@@ -9,6 +9,7 @@ export const PROMPT_PURPOSES = [
   'CV',
   'QUESTIONNAIRE_ANALYSIS',
   'ASSISTANT',
+  'GRADING',
 ] as const;
 
 export type PromptPurposeName = (typeof PROMPT_PURPOSES)[number];
@@ -26,6 +27,7 @@ export const PURPOSE_LABELS: Record<PromptPurposeName, string> = {
   CV: 'Phân tích CV',
   QUESTIONNAIRE_ANALYSIS: 'Phân tích bảng khảo sát',
   ASSISTANT: 'Trợ lý hỏi đáp về hệ thống',
+  GRADING: 'Chấm câu trả lời theo ý',
 };
 
 /** Variables each purpose may reference. The interview core fills exactly these names. */
@@ -39,6 +41,7 @@ export const PURPOSE_VARIABLES: Record<PromptPurposeName, readonly string[]> = {
   CV: ['cv'],
   QUESTIONNAIRE_ANALYSIS: ['answers'],
   ASSISTANT: ['project', 'question'],
+  GRADING: ['topic', 'question', 'answer', 'ideas', 'reference'],
 };
 
 /** Content that looks like a credential must never be stored in a prompt or an AI configuration. */
@@ -80,6 +83,7 @@ const SAMPLE_VALUES: Record<string, string> = {
   request: 'Một bài về bảng băm cho người mới.',
   problem: 'Tiêu đề: Two Sum\nĐề bài: Tìm hai số có tổng bằng target.',
   answers: 'Câu 1: Tôi muốn học thuật toán. Câu 2: Tôi có 2 giờ mỗi ngày.',
+  ideas: 'C1. Dùng bảng băm để tra cứu trung bình O(1)\nC2. Xử lý va chạm bằng chaining hoặc open addressing\nE1. Có thể sắp xếp rồi dùng hai con trỏ nếu không được dùng thêm bộ nhớ',
   project: '## Gói dịch vụ\nGói Miễn phí: 5 lượt phỏng vấn và 3 lượt gợi ý.',
 };
 

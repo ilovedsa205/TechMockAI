@@ -1,0 +1,867 @@
+[
+ {
+  "question": "Tìm kiếm nhị phân (binary search) hoạt động thế nào? Điều kiện để áp dụng và độ phức tạp là gì?",
+  "moreTerms": [
+   [
+    "mảng có thứ tự",
+    "mảng tăng dần",
+    "danh sách đã sort",
+    "phải sort trước",
+    "hàm đơn điệu",
+    "truy cập theo chỉ số o(1)"
+   ],
+   [
+    "so sánh với giữa",
+    "bỏ đi nửa không chứa",
+    "thu hẹp khoảng",
+    "cập nhật lo và hi",
+    "chia đôi mảng",
+    "nhảy vào giữa"
+   ],
+   [
+    "độ phức tạp logarit",
+    "log2 n bước",
+    "ít bộ nhớ",
+    "không cần bộ nhớ phụ",
+    "tốc độ o log n",
+    "hằng số bộ nhớ"
+   ],
+   [
+    "tìm tuần tự",
+    "duyệt hết mảng",
+    "linear search",
+    "mảng nhỏ thì tuần tự cũng nhanh",
+    "sort một lần tìm nhiều lần",
+    "đánh đổi chi phí sắp xếp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có hai cách cài đặt: lặp (O(1) bộ nhớ) và đệ quy (tốn O(log n) ngăn xếp); phiên bản lặp được ưa chuộng vì không có chi phí gọi hàm và không lo tràn stack.",
+    "terms": [
+     "cài đặt lặp",
+     "cài đặt đệ quy",
+     "tốn ngăn xếp log n",
+     "vòng while",
+     "phiên bản đệ quy"
+    ]
+   },
+   {
+    "text": "Tìm nhị phân không chỉ dùng với mảng: áp dụng được cho mọi tập có thứ tự và truy cập ngẫu nhiên, và với danh sách liên kết thì không hiệu quả vì không truy cập giữa trong O(1); cây tìm kiếm nhị phân hay chỉ mục của cơ sở dữ liệu là dạng cấu trúc tương tự.",
+    "terms": [
+     "danh sách liên kết không hợp",
+     "cây tìm kiếm nhị phân",
+     "chỉ mục cơ sở dữ liệu",
+     "b tree",
+     "bst",
+     "tập có thứ tự"
+    ]
+   },
+   {
+    "text": "Các hàm thư viện sẵn có như bisect trong Python, Arrays.binarySearch trong Java, std::lower_bound và std::binary_search trong C++ giúp tránh tự cài đặt sai.",
+    "terms": [
+     "bisect",
+     "arrays binarysearch",
+     "std binary search",
+     "collections binarysearch",
+     "hàm thư viện",
+     "lower_bound"
+    ]
+   },
+   {
+    "text": "Mảng xoay vòng (rotated sorted array) hoặc mảng có đỉnh vẫn có thể áp dụng nhị phân bằng cách xác định nửa nào còn đơn điệu ở mỗi bước, chỉ cần có tính chất loại được một nửa.",
+    "terms": [
+     "mảng xoay vòng",
+     "rotated sorted array",
+     "tìm trong mảng xoay",
+     "nửa còn đơn điệu",
+     "peak element",
+     "mảng có đỉnh"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Một thuật toán sắp xếp ổn định (stable) là gì? Cho ví dụ cần tới tính ổn định và nêu các thuật toán ổn định hoặc không.",
+  "moreTerms": [
+   [
+    "giữ thứ tự ban đầu của phần tử bằng nhau",
+    "hai phần tử cùng khóa",
+    "không đảo vị trí khi bằng nhau",
+    "thứ tự gốc được bảo toàn",
+    "bằng nhau không bị đảo",
+    "tính ổn định"
+   ],
+   [
+    "sắp theo nhiều cột",
+    "sắp theo điểm rồi theo tên",
+    "bảng tính sắp xếp nhiều cấp",
+    "sắp xếp bản ghi theo hai trường",
+    "sắp theo khóa phụ trước",
+    "order by hai cột"
+   ],
+   [
+    "trộn",
+    "sắp xếp chèn",
+    "sắp xếp nổi bọt",
+    "sắp xếp đếm",
+    "tim sort",
+    "radix sort ổn định"
+   ],
+   [
+    "sắp xếp nhanh",
+    "sắp xếp vun đống",
+    "sắp xếp chọn",
+    "không bảo toàn thứ tự",
+    "dễ đảo vị trí phần tử bằng nhau",
+    "thuật toán không ổn định"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tính ổn định chỉ có ý nghĩa khi phần tử có nhiều thuộc tính ngoài khóa so sánh (bản ghi, đối tượng); với số nguyên thuần thì hai phần tử bằng nhau không phân biệt được nên không quan trọng.",
+    "terms": [
+     "số nguyên thuần",
+     "không phân biệt được hai phần tử bằng nhau",
+     "bản ghi có nhiều thuộc tính",
+     "đối tượng có nhiều trường",
+     "chỉ quan trọng khi có dữ liệu kèm theo"
+    ]
+   },
+   {
+    "text": "Có thể biến thuật toán không ổn định thành ổn định bằng cách thêm chỉ số ban đầu làm khóa phụ khi so sánh, đánh đổi bằng bộ nhớ O(n) và phép so sánh phức tạp hơn.",
+    "terms": [
+     "thêm chỉ số ban đầu",
+     "khóa phụ là vị trí gốc",
+     "biến thành ổn định",
+     "decorate sort",
+     "ghép khóa với chỉ số",
+     "tuple chỉ số"
+    ]
+   },
+   {
+    "text": "Thư viện chuẩn khác nhau chọn khác nhau: sort trong Python và sort của Java cho đối tượng ổn định (Timsort), còn std::sort của C++ không đảm bảo, phải dùng std::stable_sort nếu cần.",
+    "terms": [
+     "std stable_sort",
+     "std::stable_sort",
+     "list sort của python ổn định",
+     "arrays sort đối tượng",
+     "std sort không ổn định",
+     "javascript sort ổn định"
+    ]
+   },
+   {
+    "text": "Radix sort dựa vào tính ổn định của sắp xếp từng chữ số: nếu bước con không ổn định thì kết quả các chữ số trước đó bị phá hỏng.",
+    "terms": [
+     "radix cần tính ổn định",
+     "sắp từng chữ số",
+     "lượt sau phá thứ tự lượt trước",
+     "lsd radix",
+     "bước con ổn định"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh các thuật toán sắp xếp cơ bản bubble sort, selection sort và insertion sort: độ phức tạp và khi nào nên dùng?",
+  "moreTerms": [
+   [
+    "bình phương thời gian",
+    "hai vòng lặp lồng nhau",
+    "chạy chậm khi dữ liệu lớn",
+    "sắp xếp tại chỗ",
+    "không cần mảng phụ",
+    "độ phức tạp n bình phương"
+   ],
+   [
+    "gần như có thứ tự thì rất nhanh",
+    "dữ liệu nhỏ",
+    "ít phần tử",
+    "thích nghi với dữ liệu gần sắp xếp",
+    "chèn vào đúng vị trí",
+    "tốt cho mảng ngắn"
+   ],
+   [
+    "chọn phần tử nhỏ nhất",
+    "tìm min rồi đổi chỗ",
+    "số lần swap ít",
+    "ít ghi bộ nhớ",
+    "luôn n bình phương so sánh"
+   ],
+   [
+    "đổi chỗ các cặp kề nhau",
+    "cờ báo đã sắp xếp",
+    "dừng khi không đổi chỗ",
+    "ít khi dùng thực tế",
+    "chỉ để học",
+    "dùng n log n cho dữ liệu lớn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Insertion sort là ổn định và online (có thể sắp xếp khi dữ liệu đến dần), và nó được dùng làm bước cuối trong các thuật toán lai như Timsort và introsort để xử lý các đoạn nhỏ.",
+    "terms": [
+     "online",
+     "dữ liệu đến dần",
+     "xử lý đoạn nhỏ",
+     "bước cuối của timsort",
+     "ngưỡng chuyển sang insertion",
+     "thuật toán lai"
+    ]
+   },
+   {
+    "text": "Selection sort không ổn định (với cài đặt hoán đổi thông thường) và luôn chạy O(n^2) kể cả khi mảng đã sắp xếp; hữu ích khi chi phí ghi (hoán đổi) cao như bộ nhớ flash.",
+    "terms": [
+     "selection không ổn định",
+     "kể cả mảng đã sắp xếp",
+     "chi phí ghi cao",
+     "bộ nhớ flash",
+     "ít phép ghi",
+     "số lần hoán đổi tối thiểu"
+    ]
+   },
+   {
+    "text": "Bubble sort tối ưu có cờ dừng sớm đạt O(n) trên mảng đã sắp xếp; nhưng thực tế chậm hơn insertion sort do nhiều phép hoán đổi hơn nên hiếm dùng ngoài mục đích giảng dạy.",
+    "terms": [
+     "cờ dừng sớm",
+     "bubble chậm hơn insertion",
+     "nhiều phép hoán đổi hơn",
+     "mục đích giảng dạy",
+     "tối ưu bubble",
+     "mảng đã sắp xếp thì o n"
+    ]
+   },
+   {
+    "text": "Shell sort là cải tiến của insertion sort bằng cách so sánh các phần tử cách nhau một khoảng (gap) giảm dần, đạt hiệu năng tốt hơn O(n^2) trong thực tế, tuỳ dãy gap.",
+    "terms": [
+     "shell sort",
+     "gap giảm dần",
+     "khoảng cách giảm dần",
+     "cải tiến insertion",
+     "sắp xếp shell",
+     "dãy gap"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh merge sort, quick sort và heap sort: độ phức tạp thời gian, bộ nhớ, tính ổn định và khi nào chọn thuật toán nào?",
+  "moreTerms": [
+   [
+    "chia đôi rồi trộn",
+    "chia để trị",
+    "luôn n log n",
+    "cần mảng phụ",
+    "bộ nhớ thêm o(n)",
+    "giữ thứ tự phần tử bằng nhau"
+   ],
+   [
+    "chọn pivot",
+    "trường hợp xấu o(n^2)",
+    "nhanh trong thực tế",
+    "chia mảng quanh pivot",
+    "hằng số nhỏ",
+    "đảo thứ tự phần tử bằng nhau"
+   ],
+   [
+    "dùng heap",
+    "xây max heap",
+    "sắp xếp tại chỗ",
+    "không cần bộ nhớ phụ",
+    "cache kém",
+    "truy cập nhảy cóc"
+   ],
+   [
+    "sắp xếp linked list",
+    "dữ liệu lớn trên đĩa",
+    "đảm bảo thời gian xấu nhất",
+    "bộ nhớ hạn chế",
+    "yêu cầu giữ thứ tự",
+    "mảng trong ram dùng quick sort"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Merge sort có thể được dùng cho sắp xếp ngoài (dữ liệu trên đĩa) và dễ song song hóa, trong khi quick sort tận dụng bộ nhớ đệm CPU tốt hơn nhờ truy cập tuần tự trên mảng.",
+    "terms": [
+     "sắp xếp ngoài",
+     "song song hóa merge sort",
+     "truy cập tuần tự",
+     "cache friendly",
+     "dữ liệu trên đĩa",
+     "parallel sort"
+    ]
+   },
+   {
+    "text": "Quick sort tránh trường hợp xấu bằng pivot ngẫu nhiên hoặc median-of-three, và biến thể introsort chuyển sang heap sort khi đệ quy quá sâu để đảm bảo O(n log n).",
+    "terms": [
+     "pivot ngẫu nhiên",
+     "median of three",
+     "introsort",
+     "chuyển sang heap sort",
+     "đệ quy quá sâu",
+     "tránh trường hợp xấu"
+    ]
+   },
+   {
+    "text": "Thư viện chuẩn thường dùng thuật toán lai: Timsort (Python, Java đối tượng) kết hợp merge và insertion sort, introsort (C++), dual-pivot quicksort (Java với kiểu nguyên thủy), thay vì một thuật toán thuần.",
+    "terms": [
+     "timsort",
+     "dual pivot quicksort",
+     "introsort",
+     "thuật toán lai",
+     "thư viện chuẩn",
+     "pdqsort"
+    ]
+   },
+   {
+    "text": "Heap sort cũng là nền tảng của cấu trúc hàng đợi ưu tiên; nếu chỉ cần k phần tử lớn nhất thì dùng heap kích thước k hoặc quickselect nhanh hơn sắp xếp toàn bộ.",
+    "terms": [
+     "k phần tử lớn nhất",
+     "heap kích thước k",
+     "quickselect",
+     "hàng đợi ưu tiên",
+     "top k",
+     "không cần sắp xếp toàn bộ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Những lỗi thường gặp khi cài đặt tìm kiếm nhị phân là gì và cách tránh? Phân biệt lower bound và upper bound khi có giá trị trùng.",
+  "moreTerms": [
+   [
+    "lo cộng hi vượt int",
+    "mid bị tràn",
+    "tính mid an toàn",
+    "tính mid từ lo và chênh lệch",
+    "dùng dịch bit không dấu",
+    "lỗi tràn của java binarysearch"
+   ],
+   [
+    "vòng lặp không dừng",
+    "lệch một đơn vị",
+    "sai khoảng đóng mở",
+    "khoảng nửa mở",
+    "quên cộng một cho mid",
+    "chọn lo nhỏ hơn hoặc bằng hi"
+   ],
+   [
+    "vị trí đầu tiên không nhỏ hơn x",
+    "vị trí đầu tiên lớn hơn x",
+    "cận dưới cận trên",
+    "first greater or equal",
+    "first greater",
+    "bisect left bisect right"
+   ],
+   [
+    "đếm số phần tử bằng x",
+    "tìm vị trí chèn",
+    "vị trí đầu và cuối của giá trị",
+    "khoảng chứa giá trị trùng",
+    "chèn mà vẫn giữ thứ tự",
+    "hiệu hai cận"
+   ],
+   [
+    "thử mảng rỗng",
+    "thử một phần tử",
+    "x nhỏ hơn mọi phần tử",
+    "x lớn hơn mọi phần tử",
+    "unit test biên",
+    "thử giá trị trùng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nên chọn một quy ước nhất quán cho khoảng tìm kiếm (đóng [lo, hi] hoặc nửa mở [lo, hi)) và giữ bất biến của vòng lặp, ví dụ đáp án luôn nằm trong khoảng hiện tại, để dễ chứng minh đúng.",
+    "terms": [
+     "bất biến vòng lặp",
+     "invariant",
+     "khoảng đóng hoặc nửa mở",
+     "quy ước nhất quán",
+     "đáp án luôn nằm trong khoảng",
+     "chứng minh đúng đắn"
+    ]
+   },
+   {
+    "text": "Với tìm kiếm trên số thực hoặc không gian liên tục, lặp một số lần cố định (ví dụ 100 lần) hoặc đến khi hi - lo nhỏ hơn epsilon thay vì so sánh bằng chính xác.",
+    "terms": [
+     "số thực",
+     "epsilon",
+     "lặp số lần cố định",
+     "so sánh số thực",
+     "nhị phân trên số thực",
+     "sai số cho phép"
+    ]
+   },
+   {
+    "text": "Lỗi tràn số khi tính trung điểm từng tồn tại trong thư viện chuẩn của Java và nhiều nơi khác trong nhiều năm, cho thấy ngay cả thuật toán đơn giản cũng dễ sai khi cài đặt.",
+    "terms": [
+     "lỗi tràn trong java",
+     "lỗi tồn tại nhiều năm",
+     "joshua bloch",
+     "thư viện chuẩn từng sai",
+     "thuật toán đơn giản vẫn dễ sai"
+    ]
+   },
+   {
+    "text": "Dùng hàm thư viện (bisect_left, lower_bound) thay vì tự viết khi có thể; khi cần biến thể (tìm giá trị gần nhất, phần tử nhỏ nhất thỏa điều kiện) thì quy về tìm vị trí đầu tiên mà predicate đúng.",
+    "terms": [
+     "phần tử gần nhất",
+     "predicate đầu tiên đúng",
+     "tìm vị trí đầu tiên thỏa điều kiện",
+     "dùng hàm thư viện",
+     "first true",
+     "tránh tự cài đặt"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Tìm kiếm nhị phân trên đáp án (binary search on answer) là gì? Khi nào áp dụng được? Cho ví dụ.",
+  "moreTerms": [
+   [
+    "nhị phân giá trị",
+    "tìm đáp án bằng nhị phân",
+    "nhị phân trên kết quả",
+    "đoán đáp án rồi kiểm tra",
+    "thu hẹp miền đáp án",
+    "không tìm trong mảng"
+   ],
+   [
+    "nếu x thỏa thì x lớn hơn cũng thỏa",
+    "tính chất đơn điệu của đáp án",
+    "kiểm tra đúng sai",
+    "hàm bool đơn điệu",
+    "đúng hết rồi sai hết",
+    "predicate"
+   ],
+   [
+    "chia mảng thành k đoạn",
+    "minimize maximum",
+    "tốc độ tối thiểu",
+    "tàu vận chuyển hàng",
+    "ship packages",
+    "cắt dây thành k đoạn"
+   ],
+   [
+    "số bước nhị phân nhân chi phí kiểm tra",
+    "mỗi lần kiểm tra duyệt mảng",
+    "o(n log tổng)",
+    "kiểm tra bằng tham lam",
+    "độ phức tạp log của khoảng đáp án"
+   ],
+   [
+    "chọn cận dưới cận trên",
+    "tìm giá trị nhỏ nhất thỏa",
+    "tìm giá trị lớn nhất thỏa",
+    "lo lên sau mid",
+    "tránh lặp vô hạn",
+    "hi bằng mid"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dấu hiệu nhận biết trong đề: cụm từ như tối thiểu hóa giá trị lớn nhất, tối đa hóa giá trị nhỏ nhất, hoặc đáp án nhỏ nhất sao cho điều kiện thỏa, nhất là khi kiểm tra một giá trị cụ thể dễ hơn tìm trực tiếp.",
+    "terms": [
+     "tối thiểu hóa giá trị lớn nhất",
+     "tối đa hóa giá trị nhỏ nhất",
+     "minimax",
+     "maximin",
+     "dấu hiệu nhận biết",
+     "kiểm tra một giá trị dễ hơn"
+    ]
+   },
+   {
+    "text": "Ví dụ khác: tìm căn bậc hai nguyên của n, khoảng cách tối thiểu lớn nhất giữa các con bò (aggressive cows), số ngày tối thiểu để làm xong công việc, hoặc tìm k-th trong ma trận có hàng cột đã sắp xếp.",
+    "terms": [
+     "căn bậc hai nguyên",
+     "aggressive cows",
+     "khoảng cách tối thiểu lớn nhất",
+     "kth trong ma trận",
+     "số ngày tối thiểu",
+     "sqrt x"
+    ]
+   },
+   {
+    "text": "Khi đáp án là số thực thì lặp một số bước cố định hoặc đến khi đạt sai số epsilon; khi là số nguyên thì cẩn thận cách chọn mid (làm tròn lên hay xuống) để tránh vòng lặp vô hạn.",
+    "terms": [
+     "đáp án số thực",
+     "sai số epsilon",
+     "mid làm tròn lên",
+     "mid làm tròn xuống",
+     "tránh vòng lặp vô hạn",
+     "lặp cố định"
+    ]
+   },
+   {
+    "text": "Cần chứng minh được hàm kiểm tra đơn điệu; nếu không đơn điệu thì nhị phân cho kết quả sai, khi đó cần cách khác như ternary search (cho hàm lồi) hoặc quy hoạch động.",
+    "terms": [
+     "ternary search",
+     "tìm kiếm tam phân",
+     "hàm lồi",
+     "không đơn điệu thì sai",
+     "chứng minh tính đơn điệu",
+     "hàm unimodal"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Counting sort, radix sort và bucket sort hoạt động ra sao? Khi nào chúng đạt O(n) và hạn chế là gì?",
+  "moreTerms": [
+   [
+    "mảng tần suất",
+    "đếm rồi cộng dồn",
+    "prefix sum của mảng đếm",
+    "dựng lại mảng từ số đếm",
+    "khoảng giá trị nhỏ",
+    "phù hợp số nguyên nhỏ"
+   ],
+   [
+    "lsd radix",
+    "sắp từng hàng đơn vị chục trăm",
+    "từ chữ số thấp đến cao",
+    "sắp xếp theo từng chữ số",
+    "dùng counting sort mỗi lượt",
+    "chữ số cuối trước"
+   ],
+   [
+    "chia vào các thùng",
+    "sắp xếp từng thùng",
+    "dữ liệu đều trong khoảng",
+    "số thực trong 0 đến 1",
+    "thùng bằng insertion sort",
+    "phân phối đều"
+   ],
+   [
+    "k quá lớn thì tốn bộ nhớ",
+    "chỉ dùng cho số nguyên",
+    "phụ thuộc khoảng giá trị",
+    "cần bộ nhớ phụ",
+    "không dùng cho khóa tùy ý",
+    "không phù hợp số thực bất kỳ"
+   ],
+   [
+    "không dùng phép so sánh",
+    "vượt giới hạn n log n",
+    "tuyến tính trong điều kiện",
+    "phi so sánh",
+    "thuật toán không so sánh"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Counting sort ổn định khi duyệt mảng gốc từ cuối về đầu để đặt phần tử vào mảng kết quả theo mảng đếm cộng dồn; tính ổn định này là điều kiện để dùng nó làm bước con của radix sort.",
+    "terms": [
+     "duyệt từ cuối về đầu",
+     "mảng đếm cộng dồn",
+     "counting sort ổn định",
+     "làm bước con của radix",
+     "đặt vào mảng kết quả"
+    ]
+   },
+   {
+    "text": "Với số nguyên có dấu hoặc khoảng giá trị bắt đầu khác 0 thì cần dịch (offset) giá trị về khoảng không âm trước; với chuỗi cùng độ dài dùng radix theo từng ký tự (MSD hoặc LSD).",
+    "terms": [
+     "dịch giá trị về không âm",
+     "offset",
+     "số âm",
+     "radix cho chuỗi",
+     "msd radix",
+     "xử lý số nguyên có dấu"
+    ]
+   },
+   {
+    "text": "Radix sort có độ phức tạp O(d(n + b)) với d là số chữ số và b là cơ số; chọn cơ số lớn (ví dụ 256) giảm số lượt nhưng tăng kích thước mảng đếm, nên cần cân bằng.",
+    "terms": [
+     "số chữ số d",
+     "cơ số b",
+     "chọn cơ số 256",
+     "cân bằng số lượt",
+     "kích thước mảng đếm",
+     "độ phức tạp theo số chữ số"
+    ]
+   },
+   {
+    "text": "Ứng dụng thực tế: sắp xếp điểm số, tuổi, mã bưu chính, địa chỉ IP, hoặc dữ liệu có miền giá trị nhỏ như đếm tần suất ký tự; không dùng khi miền giá trị cỡ lớn hơn nhiều so với số phần tử.",
+    "terms": [
+     "sắp xếp điểm số",
+     "sắp xếp theo tuổi",
+     "đếm tần suất ký tự",
+     "mã bưu chính",
+     "miền giá trị lớn hơn số phần tử",
+     "địa chỉ ip"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Quick sort: chọn pivot ra sao, trường hợp xấu nhất xảy ra khi nào và cách khắc phục? Quickselect liên quan thế nào?",
+  "moreTerms": [
+   [
+    "chia mảng thành hai phần quanh pivot",
+    "đưa pivot về đúng chỗ",
+    "phân hoạch lomuto",
+    "phân hoạch hoare",
+    "sắp xếp hai phía bằng đệ quy",
+    "trung bình n log n"
+   ],
+   [
+    "pivot lệch",
+    "mảng đã sắp xếp chọn phần tử đầu",
+    "mọi phần tử bằng nhau",
+    "cây đệ quy lệch",
+    "độ sâu n",
+    "bình phương trường hợp xấu"
+   ],
+   [
+    "pivot random",
+    "trung vị của đầu giữa cuối",
+    "chia ba vùng",
+    "cờ hà lan",
+    "ba phân vùng",
+    "xáo trộn mảng trước"
+   ],
+   [
+    "chuyển sang heap sort khi quá sâu",
+    "đệ quy phần nhỏ trước",
+    "độ sâu ngăn xếp log n",
+    "tối ưu đệ quy đuôi",
+    "giới hạn độ sâu",
+    "sort lai quick và heap"
+   ],
+   [
+    "tìm phần tử lớn thứ k",
+    "chỉ đi một nhánh",
+    "selection algorithm",
+    "trung bình tuyến tính",
+    "trung vị của các trung vị",
+    "k nhỏ nhất"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khi có nhiều phần tử trùng, phân hoạch hai phần kiểu Lomuto cơ bản có thể suy biến thành O(n^2) vì các phần tử bằng pivot dồn về một phía; phân hoạch ba phần (hoặc Hoare chia đều phần tử bằng) khắc phục được.",
+    "terms": [
+     "lomuto suy biến",
+     "phần tử bằng pivot dồn một phía",
+     "nhiều phần tử trùng",
+     "hoare partition",
+     "phân hoạch ba phần tránh trùng",
+     "dutch national flag"
+    ]
+   },
+   {
+    "text": "Quick sort sắp xếp tại chỗ nhưng không ổn định và cần O(log n) bộ nhớ ngăn xếp (nếu luôn đệ quy phần nhỏ hơn trước); thường nhanh hơn merge sort trên mảng nhờ truy cập bộ nhớ cục bộ.",
+    "terms": [
+     "tại chỗ",
+     "không ổn định",
+     "bộ nhớ stack log n",
+     "truy cập cục bộ",
+     "nhanh hơn merge sort trên mảng",
+     "cache locality"
+    ]
+   },
+   {
+    "text": "Quickselect dùng để tìm trung vị, phần tử lớn thứ k hoặc k phần tử nhỏ nhất mà không cần sắp xếp toàn bộ; trung bình O(n), còn dùng median of medians để đảm bảo O(n) trong trường hợp xấu nhất nhưng hằng số lớn.",
+    "terms": [
+     "tìm trung vị",
+     "k phần tử nhỏ nhất",
+     "kth largest",
+     "median of medians",
+     "không sắp xếp toàn bộ",
+     "nth element"
+    ]
+   },
+   {
+    "text": "Với mảng nhỏ (dưới khoảng 10-16 phần tử) thực tế chuyển sang insertion sort vì chi phí đệ quy lớn hơn lợi ích chia đôi.",
+    "terms": [
+     "mảng nhỏ chuyển sang insertion",
+     "ngưỡng cutoff",
+     "dưới 16 phần tử",
+     "chi phí đệ quy",
+     "tối ưu cho mảng nhỏ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cần sắp xếp một tệp dữ liệu lớn hơn nhiều so với bộ nhớ RAM. Bạn sẽ thiết kế sắp xếp ngoài (external sort) như thế nào?",
+  "moreTerms": [
+   [
+    "chia tệp thành các phần nhỏ",
+    "đọc từng phần vào ram",
+    "sắp xếp từng phần",
+    "ghi ra đĩa",
+    "đoạn đã sắp xếp",
+    "sorted runs"
+   ],
+   [
+    "trộn nhiều run cùng lúc",
+    "min heap giữ phần tử đầu của mỗi run",
+    "lấy phần tử nhỏ nhất",
+    "k đường",
+    "multiway merge",
+    "priority queue"
+   ],
+   [
+    "hạn chế truy cập đĩa",
+    "đọc ghi tuần tự",
+    "bộ đệm lớn",
+    "giảm số lần đọc ghi",
+    "chi phí chủ yếu là io",
+    "tránh truy cập ngẫu nhiên"
+   ],
+   [
+    "trộn nhiều lượt",
+    "nhiều pass",
+    "tăng số đường trộn",
+    "run dài gấp đôi bộ nhớ",
+    "tạo run dài hơn",
+    "giảm số run"
+   ],
+   [
+    "song song hóa",
+    "mapreduce",
+    "chia dải giá trị",
+    "phân tán nhiều máy",
+    "sort trên cụm",
+    "độ phức tạp i o"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng chia theo khoảng giá trị (sample sort, phân vùng theo phân vị) rồi sắp xếp từng phân vùng độc lập và nối lại, phù hợp cho sắp xếp phân tán trên nhiều máy như MapReduce hoặc Spark.",
+    "terms": [
+     "sample sort",
+     "phân vùng theo khoảng giá trị",
+     "sắp xếp phân tán",
+     "mapreduce",
+     "spark",
+     "terasort"
+    ]
+   },
+   {
+    "text": "Tối ưu thực tế: nén dữ liệu, chỉ sắp xếp khóa kèm con trỏ tới bản ghi thay vì cả bản ghi lớn, và dùng I/O không đồng bộ hoặc nhiều đĩa để chồng lấp đọc và tính toán.",
+    "terms": [
+     "chỉ sắp xếp khóa và con trỏ",
+     "nén dữ liệu",
+     "i o không đồng bộ",
+     "chồng lấp đọc và tính",
+     "nhiều đĩa",
+     "double buffering"
+    ]
+   },
+   {
+    "text": "Cơ sở dữ liệu và công cụ như lệnh sort của Unix hay ORDER BY với dữ liệu lớn đều dùng cách này (spill ra đĩa khi vượt bộ nhớ làm việc), nên thường có tham số giới hạn bộ nhớ.",
+    "terms": [
+     "lệnh sort của unix",
+     "order by dữ liệu lớn",
+     "spill ra đĩa",
+     "work mem",
+     "bộ nhớ làm việc",
+     "tham số giới hạn bộ nhớ"
+    ]
+   },
+   {
+    "text": "Nếu dữ liệu chỉ cần top k phần tử thì không cần sắp xếp toàn bộ: dùng heap kích thước k khi quét một lượt, tốn O(k) bộ nhớ.",
+    "terms": [
+     "top k",
+     "heap kích thước k",
+     "quét một lượt",
+     "không cần sắp xếp toàn bộ",
+     "chỉ cần k phần tử"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao sắp xếp dựa trên so sánh không thể nhanh hơn Ω(n log n)? Điều đó có mâu thuẫn với counting sort hay không, và thư viện chuẩn thực tế dùng gì?",
+  "moreTerms": [
+   [
+    "mô hình cây quyết định nhị phân",
+    "mỗi so sánh có hai kết quả",
+    "n giai thừa kết quả có thể",
+    "mỗi lá là một hoán vị",
+    "cây phải có đủ lá"
+   ],
+   [
+    "chiều cao ít nhất log n giai thừa",
+    "xấp xỉ stirling",
+    "log của n giai thừa",
+    "theta n log n",
+    "cận dưới n log n",
+    "số so sánh tối thiểu"
+   ],
+   [
+    "chỉ áp dụng cho so sánh",
+    "counting sort không so sánh",
+    "dùng đặc tính của khóa",
+    "khóa là số nguyên nhỏ",
+    "không vi phạm cận dưới",
+    "radix không so sánh"
+   ],
+   [
+    "merge sort tối ưu tiệm cận",
+    "heap sort tối ưu tiệm cận",
+    "đạt cận dưới",
+    "n log n là tối ưu",
+    "tối ưu theo so sánh"
+   ],
+   [
+    "thuật toán hybrid",
+    "tim sort",
+    "intro sort",
+    "python dùng timsort",
+    "std sort của cpp",
+    "pdq sort"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cận dưới n log n là trong trường hợp xấu nhất và trung bình (với mọi thuật toán so sánh); trong trường hợp tốt nhất, thuật toán thích nghi như insertion sort hay Timsort có thể chạy O(n) trên dữ liệu gần sắp xếp.",
+    "terms": [
+     "thuật toán thích nghi",
+     "adaptive",
+     "dữ liệu gần sắp xếp chạy tuyến tính",
+     "trường hợp tốt nhất",
+     "trung bình cũng n log n",
+     "timsort chạy nhanh trên đoạn có sẵn"
+    ]
+   },
+   {
+    "text": "Cận dưới này cũng không áp dụng khi mô hình tính toán khác: ví dụ trên máy RAM với khóa nguyên w bit có thuật toán gần tuyến tính (như O(n sqrt(log log n))), nhưng không thực tế bằng sắp xếp so sánh cho dữ liệu thông thường.",
+    "terms": [
+     "mô hình tính toán khác",
+     "word ram",
+     "khóa nguyên w bit",
+     "mô hình so sánh",
+     "gần tuyến tính",
+     "lý thuyết thuật toán"
+    ]
+   },
+   {
+    "text": "Cận dưới tương tự suy ra từ lập luận thông tin (information-theoretic): cần ít nhất log2(n!) bit thông tin để xác định một hoán vị, và mỗi phép so sánh chỉ cho tối đa một bit.",
+    "terms": [
+     "lập luận thông tin",
+     "information theoretic",
+     "mỗi so sánh một bit",
+     "log2 n giai thừa bit",
+     "lượng thông tin cần thiết"
+    ]
+   },
+   {
+    "text": "Trong thực tế khi sắp xếp ít phần tử hoặc chuỗi, hằng số và hành vi cache quan trọng không kém độ phức tạp tiệm cận, nên thư viện tinh chỉnh bằng thuật toán lai và chọn tùy kiểu dữ liệu (kiểu nguyên thủy hay đối tượng).",
+    "terms": [
+     "hằng số quan trọng",
+     "hành vi cache",
+     "tinh chỉnh theo kiểu dữ liệu",
+     "kiểu nguyên thủy hay đối tượng",
+     "độ phức tạp tiệm cận chưa đủ",
+     "benchmark thực tế"
+    ]
+   }
+  ]
+ }
+]

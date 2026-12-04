@@ -8,7 +8,7 @@ import { BuiltinEngine } from './builtin/builtin-engine.js';
 /** The provider name of the engine that runs inside the project, with no external model. */
 export const BUILTIN_PROVIDER = 'builtin';
 
-// A hint is read while the interview clock runs: past this wait, asking again costs less than waiting for the model.
+// A hint or the idea check of an answer happens while the interview clock runs: past this wait, asking again (or falling back to keywords) costs less than waiting for the model.
 const HINT_TIMEOUT_MS = 40_000;
 
 // The API version the current Claude documentation uses; AI_ANTHROPIC_VERSION overrides it if Anthropic changes it again.
@@ -147,7 +147,7 @@ export class AiService {
     });
     const parameters = (version.aiConfiguration.parameters ?? {}) as Record<string, unknown>;
     const configuredTimeoutMs = Number(this.config.get<string>('AI_TIMEOUT_MS') ?? '60000');
-    const timeoutMs = purpose === 'HINT' ? Math.min(configuredTimeoutMs, HINT_TIMEOUT_MS) : configuredTimeoutMs;
+    const timeoutMs = purpose === 'HINT' || purpose === 'GRADING' ? Math.min(configuredTimeoutMs, HINT_TIMEOUT_MS) : configuredTimeoutMs;
     const task = 'Thực hiện nhiệm vụ theo hướng dẫn ở trên.';
 
     let response: Response;

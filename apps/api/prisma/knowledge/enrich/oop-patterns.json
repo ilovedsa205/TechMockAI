@@ -1,0 +1,1701 @@
+[
+ {
+  "question": "Bốn tính chất của lập trình hướng đối tượng (OOP) là gì? Mỗi tính chất giải quyết vấn đề gì?",
+  "moreTerms": [
+   [
+    "gom dữ liệu và hành vi vào một đối tượng",
+    "giấu trạng thái nội bộ",
+    "chỉ lộ giao diện công khai",
+    "bao bọc dữ liệu",
+    "không cho truy cập trực tiếp vào thuộc tính"
+   ],
+   [
+    "chỉ hiển thị những gì cần thiết",
+    "giấu cài đặt phức tạp",
+    "người dùng không cần biết bên trong",
+    "mô hình hóa ở mức khái niệm",
+    "che giấu độ phức tạp"
+   ],
+   [
+    "lớp con thừa hưởng từ lớp cha",
+    "tái sử dụng code",
+    "mở rộng lớp có sẵn",
+    "quan hệ cha con",
+    "lớp dẫn xuất",
+    "base class derived class"
+   ],
+   [
+    "một lời gọi nhiều hành vi",
+    "tùy kiểu đối tượng thực tế",
+    "ghi đè phương thức",
+    "nhiều dạng",
+    "gọi qua kiểu cha chạy hành vi của con",
+    "cùng interface khác cài đặt"
+   ],
+   [
+    "dễ bảo trì",
+    "giảm trùng lặp code",
+    "thay đổi ít ảnh hưởng nơi khác",
+    "mô-đun hóa",
+    "code dễ mở rộng",
+    "dễ đọc dễ sửa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể nói thêm rằng OOP không phải duy nhất: lập trình hàm hay thủ tục cũng giải quyết được bài toán, và OOP dùng sai (kế thừa quá sâu, class làm quá nhiều việc) lại làm code khó bảo trì.",
+    "terms": [
+     "lập trình hàm",
+     "functional programming",
+     "lập trình thủ tục",
+     "kế thừa quá sâu",
+     "lạm dụng oop",
+     "không phải viên đạn bạc"
+    ]
+   },
+   {
+    "text": "Đa hình có nhiều dạng: đa hình theo kiểu con (qua kế thừa/interface), đa hình tham số (generics) và đa hình ad hoc (nạp chồng); mỗi dạng giải quyết vấn đề tái sử dụng ở mức khác nhau.",
+    "terms": [
+     "generics",
+     "đa hình tham số",
+     "subtype polymorphism",
+     "ad hoc polymorphism",
+     "nạp chồng",
+     "kiểu tổng quát"
+    ]
+   },
+   {
+    "text": "Ví dụ thực tế: lớp Animal có phương thức speak(), Dog và Cat override, và hàm nhận Animal gọi speak() mà không cần biết con vật cụ thể; hoặc hệ thống thanh toán với nhiều cổng thanh toán cùng interface.",
+    "terms": [
+     "animal dog cat",
+     "ví dụ con vật",
+     "hình học shape",
+     "hệ thống thanh toán nhiều cổng",
+     "speak",
+     "area của shape"
+    ]
+   },
+   {
+    "text": "Đóng gói giúp giữ bất biến (invariant) của đối tượng: số dư tài khoản không âm được đảm bảo vì chỉ có phương thức rút tiền kiểm tra mới sửa được số dư.",
+    "terms": [
+     "số dư tài khoản",
+     "bất biến của đối tượng",
+     "invariant",
+     "tài khoản ngân hàng",
+     "chỉ sửa qua phương thức",
+     "kiểm tra điều kiện"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Class và object (instance) khác nhau thế nào? Constructor dùng để làm gì?",
+  "moreTerms": [
+   [
+    "class mô tả cấu trúc",
+    "khuôn tạo ra object",
+    "object là bản thể cụ thể",
+    "đối tượng được tạo từ lớp",
+    "bản vẽ và sản phẩm",
+    "cái khuôn và cái bánh"
+   ],
+   [
+    "mỗi đối tượng có dữ liệu riêng",
+    "trạng thái không chia sẻ giữa các object",
+    "giá trị thuộc tính khác nhau",
+    "hai đối tượng độc lập",
+    "object khác nhau giữ giá trị khác nhau"
+   ],
+   [
+    "hàm dựng",
+    "chạy khi tạo đối tượng",
+    "gán giá trị ban đầu",
+    "khởi tạo trạng thái hợp lệ",
+    "tạo ra object ở trạng thái đúng",
+    "constructor overload"
+   ],
+   [
+    "thành viên tĩnh",
+    "thuộc về lớp không thuộc đối tượng",
+    "biến static dùng chung cho mọi object",
+    "gọi qua tên lớp",
+    "phương thức static",
+    "không cần tạo object"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Constructor có thể được nạp chồng, có constructor mặc định, constructor sao chép; từ khóa this/self dùng để tham chiếu tới đối tượng hiện tại và gọi constructor khác.",
+    "terms": [
+     "constructor mặc định",
+     "default constructor",
+     "copy constructor",
+     "constructor sao chép",
+     "từ khóa this",
+     "gọi constructor khác"
+    ]
+   },
+   {
+    "text": "Constructor nên đảm bảo đối tượng ở trạng thái hợp lệ ngay khi tạo (fail fast), thay vì để người dùng gọi thêm hàm init sau, để tránh đối tượng nửa vời.",
+    "terms": [
+     "fail fast",
+     "đối tượng nửa vời",
+     "hàm init",
+     "trạng thái hợp lệ ngay khi tạo",
+     "ném lỗi khi tham số sai",
+     "tránh two phase init"
+    ]
+   },
+   {
+    "text": "Có thể dùng static factory method đặt tên (fromJson, createEmpty) thay cho constructor khi cần tên rõ nghĩa hoặc có logic tạo phức tạp.",
+    "terms": [
+     "static factory method",
+     "phương thức tạo có tên",
+     "named constructor",
+     "factory tĩnh",
+     "createempty",
+     "fromjson"
+    ]
+   },
+   {
+    "text": "Vòng đời đối tượng gồm tạo, sử dụng và hủy; ngôn ngữ có garbage collector (Java, C#) dọn tự động còn C++ có destructor và RAII, và cần chú ý giải phóng tài nguyên ngoài bộ nhớ.",
+    "terms": [
+     "garbage collector",
+     "destructor",
+     "vòng đời đối tượng",
+     "dọn rác",
+     "giải phóng tài nguyên",
+     "dispose"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Đóng gói và trừu tượng khác nhau thế nào? Access modifier (private, protected, public) giúp gì?",
+  "moreTerms": [
+   [
+    "bảo vệ trạng thái",
+    "hạn chế truy cập từ bên ngoài",
+    "che dữ liệu nội bộ",
+    "kiểm soát việc đọc ghi dữ liệu",
+    "chặn sửa trực tiếp thuộc tính"
+   ],
+   [
+    "giao diện gọn gàng",
+    "giấu cách làm",
+    "chỉ cần biết dùng thế nào",
+    "giấu độ phức tạp",
+    "mức khái niệm",
+    "che chi tiết cài đặt"
+   ],
+   [
+    "từ khóa private",
+    "từ khóa public",
+    "quyền truy cập thành viên",
+    "mức độ hiển thị",
+    "internal package private"
+   ],
+   [
+    "hàm lấy giá trị",
+    "hàm gán giá trị",
+    "kiểm tra giá trị hợp lệ",
+    "bảo toàn bất biến",
+    "thuộc tính private truy cập qua phương thức",
+    "property"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Đóng gói là cơ chế (làm thế nào giấu) còn trừu tượng là cách thiết kế (giấu cái gì và phơi bày cái gì); đóng gói thường là phương tiện để đạt trừu tượng.",
+    "terms": [
+     "đóng gói là cơ chế",
+     "trừu tượng là thiết kế",
+     "giấu cái gì",
+     "phương tiện để đạt trừu tượng",
+     "ở mức thiết kế"
+    ]
+   },
+   {
+    "text": "Getter/setter vô tội vạ cho mọi thuộc tính thực chất làm lộ cấu trúc nội bộ và phá đóng gói; nên cung cấp hành vi có ý nghĩa nghiệp vụ (deposit, withdraw) thay vì setBalance.",
+    "terms": [
+     "getter setter vô tội vạ",
+     "lộ cấu trúc nội bộ",
+     "hành vi nghiệp vụ",
+     "tell don't ask",
+     "tell dont ask",
+     "setbalance"
+    ]
+   },
+   {
+    "text": "protected cho phép lớp con truy cập, nhưng làm lớp con phụ thuộc chi tiết cài đặt lớp cha nên cũng làm yếu đóng gói; trong nhiều ngôn ngữ còn có mức package/internal.",
+    "terms": [
+     "protected cho lớp con",
+     "lớp con phụ thuộc cài đặt",
+     "làm yếu đóng gói",
+     "mức package",
+     "phạm vi trong cùng module"
+    ]
+   },
+   {
+    "text": "Trong JavaScript/Python private chỉ là quy ước hoặc dùng cú pháp riêng (#field, _name, __name), không bảo vệ tuyệt đối như Java hay C#; cần phân biệt khi phỏng vấn.",
+    "terms": [
+     "#field",
+     "quy ước gạch dưới",
+     "private trong javascript",
+     "private trong python",
+     "name mangling",
+     "không bảo vệ tuyệt đối"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Overloading và overriding khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "nhiều hàm cùng tên",
+    "khác kiểu tham số",
+    "khác số lượng tham số",
+    "nạp chồng phương thức",
+    "trong cùng lớp"
+   ],
+   [
+    "lớp con viết lại phương thức của cha",
+    "giữ nguyên chữ ký",
+    "thay đổi hành vi kế thừa",
+    "ghi đè phương thức lớp cha",
+    "từ khóa override",
+    "virtual"
+   ],
+   [
+    "quyết định lúc biên dịch",
+    "quyết định lúc chạy",
+    "static binding",
+    "dynamic binding",
+    "ràng buộc tĩnh",
+    "ràng buộc động",
+    "chọn theo kiểu thực của đối tượng"
+   ],
+   [
+    "javascript không có nạp chồng",
+    "kiểm tra số lượng đối số",
+    "tham số mặc định",
+    "tham số rest",
+    "typeof kiểm tra kiểu",
+    "python không overload"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Overloading chọn phiên bản theo kiểu khai báo (tĩnh) của đối số, nên với kiểu tham chiếu cha có thể gọi nhầm phiên bản không mong đợi; overriding mới chọn theo kiểu thực tế.",
+    "terms": [
+     "kiểu khai báo",
+     "kiểu tĩnh của đối số",
+     "gọi nhầm phiên bản",
+     "chọn overload theo kiểu biên dịch",
+     "kiểu thực tế"
+    ]
+   },
+   {
+    "text": "Khi override cần giữ đúng hợp đồng (không thu hẹp tham số, không ném thêm ngoại lệ rộng hơn) theo nguyên tắc Liskov, và nên dùng chú thích @Override/override để compiler bắt lỗi sai chữ ký.",
+    "terms": [
+     "@override",
+     "liskov",
+     "giữ hợp đồng",
+     "sai chữ ký",
+     "không thu hẹp tham số",
+     "annotation override"
+    ]
+   },
+   {
+    "text": "Overriding không áp dụng cho phương thức private, static hoặc final; phương thức static bị che (hiding) chứ không phải ghi đè.",
+    "terms": [
+     "phương thức static không override",
+     "final không ghi đè",
+     "method hiding",
+     "che phương thức",
+     "private không override"
+    ]
+   },
+   {
+    "text": "Kiểu trả về không đủ để phân biệt overload, nhưng override cho phép kiểu trả về hẹp hơn (covariant return type) ở nhiều ngôn ngữ như Java, C++.",
+    "terms": [
+     "covariant return type",
+     "kiểu trả về hiệp biến",
+     "kiểu trả về không phân biệt overload",
+     "trả về lớp con",
+     "return type"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Interface và abstract class khác nhau thế nào? Khi nào chọn cái nào?",
+  "moreTerms": [
+   [
+    "hợp đồng không có cài đặt",
+    "chỉ khai báo phương thức",
+    "lớp trừu tượng có thể có cài đặt",
+    "abstract class chứa trạng thái",
+    "phương thức đã cài sẵn"
+   ],
+   [
+    "cài đặt nhiều interface",
+    "chỉ kế thừa một lớp",
+    "implements nhiều",
+    "không đa kế thừa lớp"
+   ],
+   [
+    "khả năng của đối tượng",
+    "quan hệ is a",
+    "lớp là một loại",
+    "interface thể hiện năng lực",
+    "comparable serializable",
+    "chia sẻ code gốc"
+   ],
+   [
+    "dễ mock",
+    "dễ thay thế cài đặt",
+    "tách biệt giữa nơi dùng và cài đặt",
+    "chia sẻ cài đặt chung",
+    "trạng thái chung giữa lớp con",
+    "lỏng lẻo hơn kế thừa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Từ Java 8 interface có thể có default method và C# 8 có default interface method, làm ranh giới với abstract class mờ đi nhưng interface vẫn không có trạng thái thể hiện (instance field).",
+    "terms": [
+     "default method",
+     "default interface method",
+     "java 8",
+     "không có instance field",
+     "không giữ trạng thái",
+     "interface có thể có cài đặt"
+    ]
+   },
+   {
+    "text": "Abstract class phù hợp với mẫu Template Method: lớp cha định khung thuật toán, lớp con điền các bước; interface phù hợp khi muốn nhiều lớp không liên quan cùng tuân thủ một hợp đồng.",
+    "terms": [
+     "template method",
+     "khung thuật toán",
+     "lớp không liên quan",
+     "các bước do lớp con điền",
+     "hook method"
+    ]
+   },
+   {
+    "text": "Thêm phương thức mới vào interface đã phát hành có thể làm hỏng mọi lớp đang cài đặt, còn abstract class thêm phương thức có cài đặt sẵn thì không phá vỡ lớp con; đây là cân nhắc về tiến hóa API.",
+    "terms": [
+     "tiến hóa api",
+     "phá vỡ lớp cài đặt",
+     "thêm phương thức mới vào interface",
+     "tương thích ngược",
+     "breaking change"
+    ]
+   },
+   {
+    "text": "Trong TypeScript/Go interface mang tính cấu trúc (duck typing): chỉ cần có đủ phương thức là thỏa interface mà không cần khai báo implements; Python dùng ABC hoặc Protocol.",
+    "terms": [
+     "duck typing",
+     "interface cấu trúc",
+     "structural typing",
+     "protocol",
+     "abc",
+     "go interface"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Coupling và cohesion là gì? Vì sao nên hướng tới low coupling và high cohesion?",
+  "moreTerms": [
+   [
+    "mức độ phụ thuộc lẫn nhau",
+    "module này biết nhiều về module kia",
+    "sửa một chỗ hỏng chỗ khác",
+    "phụ thuộc chặt",
+    "dính chặt vào nhau"
+   ],
+   [
+    "các phần trong module liên quan nhau",
+    "tập trung một mục đích",
+    "module làm một việc",
+    "mỗi lớp một nhiệm vụ rõ ràng",
+    "liên kết nội bộ chặt"
+   ],
+   [
+    "phụ thuộc lỏng",
+    "cohesion cao",
+    "coupling thấp",
+    "giao tiếp qua interface",
+    "mỗi module một nhiệm vụ",
+    "phụ thuộc qua hợp đồng"
+   ],
+   [
+    "dễ hiểu hơn",
+    "dễ test từng phần",
+    "thay đổi cục bộ",
+    "dễ thay thế module",
+    "giảm lỗi lan truyền",
+    "dễ tái sử dụng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các dạng coupling từ thấp đến cao: data coupling (truyền dữ liệu qua tham số), control coupling, common/global coupling (dùng chung biến toàn cục) và content coupling (truy cập vào nội bộ module khác).",
+    "terms": [
+     "data coupling",
+     "control coupling",
+     "content coupling",
+     "common coupling",
+     "biến toàn cục",
+     "truy cập nội bộ module khác"
+    ]
+   },
+   {
+    "text": "Cohesion thấp biểu hiện ở lớp tiện ích Utils/Manager làm đủ thứ không liên quan; high cohesion nghĩa là các phương thức đều xoay quanh cùng dữ liệu hoặc cùng một khái niệm.",
+    "terms": [
+     "lớp utils",
+     "lớp manager",
+     "làm đủ thứ",
+     "cùng một khái niệm",
+     "low cohesion",
+     "lớp tạp nham"
+    ]
+   },
+   {
+    "text": "Luật Demeter (law of Demeter, chỉ nói chuyện với bạn bè trực tiếp) và việc tránh gọi chuỗi a.b.c.d giúp giảm coupling.",
+    "terms": [
+     "law of demeter",
+     "luật demeter",
+     "chuỗi lời gọi a.b.c",
+     "nói chuyện với bạn trực tiếp",
+     "train wreck",
+     "ít biết nhất"
+    ]
+   },
+   {
+    "text": "Giảm coupling quá mức bằng nhiều lớp trung gian cũng có giá: thêm gián tiếp và độ phức tạp; cần cân bằng, không tách rời mọi thứ một cách máy móc.",
+    "terms": [
+     "quá nhiều lớp trung gian",
+     "gián tiếp thừa",
+     "cân bằng",
+     "tách quá mức",
+     "over abstraction",
+     "chi phí của trừu tượng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Nguyên tắc SOLID gồm những gì? Giải thích ngắn gọn từng chữ cái.",
+  "moreTerms": [
+   [
+    "một class một trách nhiệm",
+    "chỉ có một lý do để thay đổi",
+    "tách trách nhiệm",
+    "mỗi lớp làm một việc"
+   ],
+   [
+    "thêm tính năng bằng cách mở rộng",
+    "không sửa code đã chạy",
+    "mở để mở rộng đóng để sửa",
+    "mở rộng qua đa hình"
+   ],
+   [
+    "lớp con thay được lớp cha",
+    "không phá vỡ hành vi",
+    "tuân thủ hợp đồng lớp cha",
+    "kiểu con dùng ở nơi kiểu cha"
+   ],
+   [
+    "interface nhỏ gọn",
+    "đừng ép cài đặt phương thức không dùng",
+    "tách interface to",
+    "client chỉ phụ thuộc cái cần",
+    "fat interface"
+   ],
+   [
+    "phụ thuộc vào interface",
+    "không phụ thuộc cài đặt cụ thể",
+    "cấp cao không phụ thuộc cấp thấp",
+    "tiêm phụ thuộc"
+   ],
+   [
+    "không phải luật cứng",
+    "áp dụng có chừng mực",
+    "tránh quá thiết kế",
+    "nguyên tắc hướng dẫn",
+    "cân nhắc ngữ cảnh",
+    "phức tạp không cần thiết"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ví dụ SRP: tách lớp Report thành ReportData, ReportFormatter và ReportSaver vì thay đổi định dạng và thay đổi nơi lưu là hai lý do thay đổi khác nhau.",
+    "terms": [
+     "report formatter",
+     "tách lớp report",
+     "hai lý do thay đổi",
+     "tách lưu trữ và định dạng",
+     "ví dụ srp"
+    ]
+   },
+   {
+    "text": "Ví dụ ISP: interface Worker có work() và eat() ép Robot cài đặt eat(); nên tách thành Workable và Eatable.",
+    "terms": [
+     "worker robot",
+     "workable eatable",
+     "ép cài đặt phương thức thừa",
+     "ví dụ isp",
+     "máy in đa năng"
+    ]
+   },
+   {
+    "text": "Ví dụ OCP/DIP: hàm tính giá nhận một interface Discount thay vì if/else theo loại khách hàng; thêm loại giảm giá mới chỉ thêm lớp mới.",
+    "terms": [
+     "interface discount",
+     "giảm giá",
+     "thêm lớp mới",
+     "if else theo loại",
+     "ví dụ ocp"
+    ]
+   },
+   {
+    "text": "Kết hợp với tư duy khác như DRY, KISS, YAGNI; SOLID áp dụng cho hướng đối tượng nhưng ý tưởng cũng dùng được ở mức module, hàm và microservice.",
+    "terms": [
+     "dry",
+     "kiss",
+     "yagni",
+     "mức module",
+     "microservice",
+     "nguyên tắc thiết kế khác"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Composition và inheritance khác nhau thế nào? Vì sao nhiều người khuyên \"ưu tiên composition over inheritance\"?",
+  "moreTerms": [
+   [
+    "quan hệ là một",
+    "quan hệ có một",
+    "ủy quyền cho đối tượng khác",
+    "chứa đối tượng thành viên",
+    "kế thừa lớp cha"
+   ],
+   [
+    "lớp cha mong manh",
+    "thay đổi lớp cha vỡ lớp con",
+    "lớp con phụ thuộc cài đặt cha",
+    "phụ thuộc chặt vào cha",
+    "phá vỡ đóng gói"
+   ],
+   [
+    "đổi hành vi lúc chạy",
+    "phân cấp kế thừa sâu",
+    "cây kế thừa phình to",
+    "hoán đổi thành phần",
+    "linh hoạt hơn",
+    "bùng nổ số lớp"
+   ],
+   [
+    "thay thành phần bằng mock",
+    "dễ test hơn",
+    "ghép các hành vi nhỏ",
+    "lắp ráp hành vi",
+    "tái sử dụng theo module nhỏ",
+    "stub thành phần"
+   ],
+   [
+    "quan hệ is a ổn định",
+    "lớp con tuân thủ hợp đồng",
+    "kế thừa hợp lý",
+    "khi cần đa hình thật sự",
+    "framework yêu cầu kế thừa",
+    "vẫn dùng kế thừa khi phù hợp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ví dụ kinh điển: kế thừa ArrayList để đếm số phần tử thêm vào (InstrumentedHashSet) sai khi addAll gọi add nội bộ làm đếm hai lần; dùng composition bọc Set thì tránh được.",
+    "terms": [
+     "instrumentedhashset",
+     "effective java",
+     "addall gọi add",
+     "đếm hai lần",
+     "bọc set",
+     "ví dụ kế thừa sai"
+    ]
+   },
+   {
+    "text": "Với kế thừa, thay đổi cây phân cấp (ví dụ thêm một chiều thay đổi như Xe + Động cơ) dẫn tới bùng nổ tổ hợp lớp con; composition với Strategy giải quyết bằng cách ghép thành phần độc lập.",
+    "terms": [
+     "bùng nổ tổ hợp",
+     "nhiều chiều thay đổi",
+     "bridge pattern",
+     "strategy",
+     "ghép thành phần độc lập",
+     "lớp con theo tổ hợp"
+    ]
+   },
+   {
+    "text": "Nhiều ngôn ngữ hỗ trợ mixin, trait hoặc default method để chia sẻ hành vi mà không cần kế thừa đơn dòng; Go chọn embedding thay vì kế thừa.",
+    "terms": [
+     "mixin",
+     "trait",
+     "embedding",
+     "default method",
+     "go không có kế thừa",
+     "chia sẻ hành vi"
+    ]
+   },
+   {
+    "text": "Composition có chi phí: phải viết code ủy quyền (boilerplate) và nhiều đối tượng nhỏ hơn; kế thừa có thể gọn hơn khi hệ phân cấp nhỏ và ổn định.",
+    "terms": [
+     "boilerplate",
+     "code ủy quyền",
+     "nhiều đối tượng nhỏ",
+     "kế thừa gọn hơn",
+     "chi phí của composition"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Dependency Injection (DI) là gì? Lợi ích và các cách tiêm phụ thuộc?",
+  "moreTerms": [
+   [
+    "phụ thuộc đưa từ ngoài vào",
+    "không new bên trong",
+    "đối tượng nhận dependency",
+    "cung cấp dependency từ bên ngoài",
+    "không tự khởi tạo dịch vụ",
+    "truyền phụ thuộc qua tham số"
+   ],
+   [
+    "tiêm qua constructor",
+    "tiêm qua setter",
+    "tiêm qua phương thức",
+    "phụ thuộc bắt buộc rõ ràng",
+    "constructor injection được ưu tiên",
+    "property injection"
+   ],
+   [
+    "giảm phụ thuộc chặt",
+    "lớp chỉ biết interface",
+    "dễ thay cài đặt",
+    "không biết cài đặt cụ thể",
+    "phụ thuộc lỏng"
+   ],
+   [
+    "tiêm mock",
+    "tiêm fake",
+    "thay database thật bằng giả",
+    "unit test không cần hạ tầng",
+    "dễ viết test",
+    "test cô lập"
+   ],
+   [
+    "thư viện ioc",
+    "tự nối thủ công",
+    "pure di",
+    "spring nestjs .net",
+    "quản lý vòng đời singleton scoped transient",
+    "dự án nhỏ không cần container"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "DI giúp lộ rõ phụ thuộc của lớp ngay ở chữ ký constructor; nếu constructor cần quá nhiều dependency thì đó là dấu hiệu lớp làm quá nhiều việc (vi phạm SRP).",
+    "terms": [
+     "constructor quá nhiều tham số",
+     "dấu hiệu vi phạm srp",
+     "lộ rõ phụ thuộc",
+     "quá nhiều dependency",
+     "lớp làm nhiều việc"
+    ]
+   },
+   {
+    "text": "Vòng đời đăng ký trong container: singleton (một thể hiện cho cả ứng dụng), scoped (mỗi request) và transient (mỗi lần yêu cầu); chọn sai vòng đời (ví dụ singleton giữ scoped) gây lỗi khó tìm.",
+    "terms": [
+     "singleton scoped transient",
+     "vòng đời đăng ký",
+     "mỗi request một thể hiện",
+     "captive dependency",
+     "chọn sai vòng đời"
+    ]
+   },
+   {
+    "text": "Anti-pattern liên quan là Service Locator: lấy dependency từ một registry toàn cục bên trong lớp, làm phụ thuộc ngầm và khó test hơn so với constructor injection.",
+    "terms": [
+     "service locator",
+     "registry toàn cục",
+     "phụ thuộc ngầm",
+     "lấy dependency bên trong",
+     "anti pattern"
+    ]
+   },
+   {
+    "text": "Phụ thuộc vòng (A cần B, B cần A) làm container không khởi tạo được; thường là dấu hiệu thiết kế sai và nên tách logic chung ra lớp thứ ba hoặc dùng sự kiện.",
+    "terms": [
+     "phụ thuộc vòng",
+     "circular dependency",
+     "a cần b b cần a",
+     "tách lớp thứ ba",
+     "container không khởi tạo được"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Factory pattern dùng để làm gì? Phân biệt Simple Factory, Factory Method và Abstract Factory.",
+  "moreTerms": [
+   [
+    "đóng gói việc khởi tạo",
+    "tách việc tạo khỏi việc dùng",
+    "không cần biết lớp cụ thể",
+    "creational pattern",
+    "nhóm khởi tạo",
+    "che giấu new"
+   ],
+   [
+    "hàm tạo đối tượng theo tham số",
+    "if else hoặc switch chọn loại",
+    "thêm loại phải sửa factory",
+    "static factory",
+    "hàm trả về đối tượng theo loại"
+   ],
+   [
+    "lớp con chọn đối tượng tạo ra",
+    "phương thức factory được override",
+    "hoãn việc tạo cho lớp con",
+    "creator",
+    "phương thức trừu tượng tạo sản phẩm"
+   ],
+   [
+    "tạo nhóm đối tượng liên quan",
+    "bộ sản phẩm cùng họ",
+    "giao diện theo hệ điều hành",
+    "không chỉ định lớp cụ thể",
+    "họ đối tượng đồng bộ",
+    "dark theme light theme"
+   ],
+   [
+    "giảm phụ thuộc lớp cụ thể",
+    "gom logic khởi tạo một chỗ",
+    "thừa nếu chỉ một loại",
+    "quá thiết kế",
+    "đối tượng đơn giản dùng new là đủ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khác biệt then chốt: Factory Method dùng kế thừa (lớp con quyết định), Abstract Factory dùng composition (đối tượng factory được truyền vào) và đảm bảo các sản phẩm trong cùng họ tương thích.",
+    "terms": [
+     "factory method dùng kế thừa",
+     "abstract factory dùng composition",
+     "sản phẩm tương thích",
+     "truyền factory vào",
+     "đảm bảo cùng họ"
+    ]
+   },
+   {
+    "text": "Factory thường kết hợp với DI container và registry: đăng ký ánh xạ loại -> cài đặt để thêm loại mới mà không sửa factory (tuân thủ Open/Closed).",
+    "terms": [
+     "registry",
+     "ánh xạ loại",
+     "đăng ký cài đặt",
+     "open closed",
+     "map loại tới hàm tạo"
+    ]
+   },
+   {
+    "text": "Ví dụ thực tế: tạo đối tượng kết nối database theo cấu hình (MySQL, PostgreSQL), tạo document parser theo định dạng file, hoặc tạo UI widget theo nền tảng.",
+    "terms": [
+     "kết nối database theo cấu hình",
+     "parser theo định dạng",
+     "ui widget",
+     "mysql postgresql",
+     "ví dụ thực tế factory"
+    ]
+   },
+   {
+    "text": "Lưu ý: factory tạo ra nhiều lớp trung gian; ở ngôn ngữ có hàm bậc cao hay có hàm khởi tạo đủ linh hoạt thì một hàm đơn giản trả về đối tượng thường là đủ.",
+    "terms": [
+     "hàm đơn giản trả về đối tượng",
+     "hàm bậc cao",
+     "nhiều lớp trung gian",
+     "đủ dùng",
+     "không cần class factory"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Strategy pattern là gì? Cho ví dụ và so sánh với một chuỗi if/else hoặc switch.",
+  "moreTerms": [
+   [
+    "họ thuật toán hoán đổi được",
+    "đóng gói từng thuật toán",
+    "cùng interface nhiều cài đặt",
+    "chọn thuật toán lúc chạy",
+    "behavioral pattern"
+   ],
+   [
+    "context giữ strategy",
+    "ủy quyền cho strategy",
+    "đổi strategy khi chạy",
+    "set strategy",
+    "context không biết chi tiết thuật toán"
+   ],
+   [
+    "tính phí vận chuyển",
+    "phương thức thanh toán",
+    "thuật toán nén",
+    "thuật toán sắp xếp khác nhau",
+    "chiến lược giảm giá",
+    "chiến lược định tuyến"
+   ],
+   [
+    "thêm lớp mới thay vì sửa",
+    "tuân thủ open closed",
+    "thay cho khối if else dài",
+    "bỏ switch case",
+    "không đụng code cũ",
+    "dễ thêm cách mới"
+   ],
+   [
+    "truyền hàm thay vì class",
+    "lambda callback",
+    "ít nhánh đơn giản thì if else đủ",
+    "first class function",
+    "tránh quá thiết kế"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Strategy khác State: Strategy do client chọn từ bên ngoài và các strategy độc lập nhau, còn State tự đổi trạng thái nội bộ và các trạng thái biết nhau để chuyển đổi.",
+    "terms": [
+     "khác state pattern",
+     "state pattern",
+     "client chọn strategy",
+     "trạng thái tự chuyển",
+     "strategy độc lập",
+     "state thay đổi nội bộ"
+    ]
+   },
+   {
+    "text": "Strategy tăng số lượng lớp/đối tượng và client phải biết có những strategy nào để chọn; cần factory hay DI để tránh lộ việc chọn khắp nơi.",
+    "terms": [
+     "tăng số lượng lớp",
+     "client phải biết strategy",
+     "factory chọn strategy",
+     "di chọn strategy",
+     "đánh đổi của strategy"
+    ]
+   },
+   {
+    "text": "Strategy dễ kiểm thử: mỗi thuật toán test độc lập và context test với strategy giả, thay vì test một hàm khổng lồ có nhiều nhánh.",
+    "terms": [
+     "test độc lập từng thuật toán",
+     "strategy giả",
+     "hàm khổng lồ nhiều nhánh",
+     "dễ unit test",
+     "cyclomatic complexity"
+    ]
+   },
+   {
+    "text": "Ví dụ trong thư viện: Comparator của Java truyền vào sort, passport strategy trong Passport.js cho xác thực, hoặc hàm key trong sorted của Python.",
+    "terms": [
+     "comparator",
+     "passport strategy",
+     "sorted key",
+     "java comparator",
+     "thư viện thực tế"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Observer pattern hoạt động thế nào? Cho ví dụ thực tế và các rủi ro cần chú ý.",
+  "moreTerms": [
+   [
+    "quan hệ một nhiều",
+    "subject thông báo cho observer",
+    "danh sách observer",
+    "publish subscribe",
+    "đăng ký nhận thông báo",
+    "khi trạng thái đổi thì báo"
+   ],
+   [
+    "biết nhau qua interface",
+    "đăng ký và hủy đăng ký",
+    "thêm bớt observer lúc chạy",
+    "coupling thấp giữa subject và observer",
+    "attach detach",
+    "addlistener removelistener"
+   ],
+   [
+    "trình nghe sự kiện",
+    "sự kiện click",
+    "cập nhật giá cổ phiếu",
+    "gửi email khi tạo đơn",
+    "ui cập nhật khi model đổi",
+    "mvc",
+    "rxjs"
+   ],
+   [
+    "quên hủy đăng ký rò rỉ bộ nhớ",
+    "lapsed listener",
+    "thứ tự thông báo không đảm bảo",
+    "lỗi ở một observer ảnh hưởng chung",
+    "notification storm",
+    "vòng lặp cập nhật vô hạn"
+   ],
+   [
+    "đồng bộ làm chậm subject",
+    "dùng message queue",
+    "kafka rabbitmq",
+    "xử lý bất đồng bộ",
+    "event bus",
+    "tách rời bằng broker"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có hai mô hình: push (subject gửi luôn dữ liệu mới) và pull (observer tự hỏi lại subject lấy dữ liệu); push gọn nhưng ràng buộc định dạng, pull linh hoạt hơn nhưng tốn thêm lời gọi.",
+    "terms": [
+     "push model",
+     "pull model",
+     "subject gửi dữ liệu",
+     "observer tự lấy dữ liệu",
+     "đánh đổi push pull"
+    ]
+   },
+   {
+    "text": "Observer khác Pub/Sub: trong Observer subject biết trực tiếp các observer, còn Pub/Sub có bên trung gian (broker/event bus) nên publisher và subscriber hoàn toàn không biết nhau.",
+    "terms": [
+     "observer khác pub sub",
+     "bên trung gian",
+     "event bus",
+     "publisher subscriber không biết nhau",
+     "broker"
+    ]
+   },
+   {
+    "text": "Vòng thông báo vô hạn xảy ra khi observer thay đổi lại subject trong lúc xử lý; cần cờ chặn hoặc so sánh trạng thái đổi thật sự trước khi thông báo.",
+    "terms": [
+     "vòng thông báo vô hạn",
+     "observer sửa subject",
+     "chặn thông báo lặp",
+     "so sánh trạng thái trước khi thông báo",
+     "vòng lặp cập nhật"
+    ]
+   },
+   {
+    "text": "Lập trình phản ứng (reactive: RxJS, Reactor, Combine) là mở rộng của Observer với luồng dữ liệu, toán tử biến đổi và xử lý bất đồng bộ, backpressure.",
+    "terms": [
+     "reactive programming",
+     "rxjs",
+     "observable",
+     "backpressure",
+     "luồng dữ liệu",
+     "reactor"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Builder pattern giải quyết vấn đề gì? Khi nào nên dùng thay cho constructor nhiều tham số?",
+  "moreTerms": [
+   [
+    "dựng đối tượng theo từng bước",
+    "đối tượng nhiều thành phần",
+    "cấu hình dần rồi tạo",
+    "tách quá trình dựng khỏi biểu diễn",
+    "tạo đối tượng phức tạp",
+    "creational"
+   ],
+   [
+    "quá nhiều tham số",
+    "dễ nhầm thứ tự tham số",
+    "telescoping constructor",
+    "khó đọc lời gọi",
+    "nhiều tham số tùy chọn"
+   ],
+   [
+    "fluent builder",
+    "gọi nối tiếp",
+    "tên rõ cho từng tham số",
+    "setter trả về this",
+    "with prefix"
+   ],
+   [
+    "gọi build cuối cùng",
+    "kiểm tra hợp lệ trước khi tạo",
+    "object không đổi sau khi build",
+    "immutable object",
+    "validate toàn bộ cấu hình"
+   ],
+   [
+    "giá trị mặc định tham số",
+    "kotlin python",
+    "object literal",
+    "ít tham số thì builder thừa",
+    "spread options object"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với đối tượng bất biến có nhiều trường tùy chọn, Builder tránh được việc tạo nhiều constructor tổ hợp và tránh để đối tượng ở trạng thái nửa cấu hình như khi dùng nhiều setter.",
+    "terms": [
+     "trạng thái nửa cấu hình",
+     "nhiều setter",
+     "constructor tổ hợp",
+     "bất biến nhiều trường tùy chọn",
+     "tránh javabeans"
+    ]
+   },
+   {
+    "text": "Một dạng Builder cổ điển (GoF) có Director điều phối các bước dựng để tạo nhiều biểu diễn khác nhau (ví dụ HTML, PDF) từ cùng một quy trình.",
+    "terms": [
+     "director",
+     "gof builder",
+     "nhiều biểu diễn",
+     "html pdf",
+     "quy trình dựng"
+    ]
+   },
+   {
+    "text": "Ví dụ thực tế: StringBuilder, HttpRequest.newBuilder, Lombok @Builder, query builder (Knex, SQLAlchemy), hay cấu hình HTTP client.",
+    "terms": [
+     "stringbuilder",
+     "lombok",
+     "query builder",
+     "httprequest builder",
+     "knex"
+    ]
+   },
+   {
+    "text": "Builder không thread-safe thường là mặc định; mỗi luồng nên dùng builder riêng, còn sản phẩm cuối nếu bất biến thì chia sẻ an toàn.",
+    "terms": [
+     "builder không thread safe",
+     "mỗi luồng một builder",
+     "chia sẻ sản phẩm bất biến",
+     "thread safety của builder",
+     "dùng một lần"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Adapter và Decorator khác nhau thế nào? Khi nào dùng mỗi pattern?",
+  "moreTerms": [
+   [
+    "chuyển đổi giao diện",
+    "làm hai interface không tương thích khớp nhau",
+    "wrapper đổi interface",
+    "bộ chuyển đổi",
+    "client mong đợi interface khác",
+    "lớp trung gian chuyển đổi"
+   ],
+   [
+    "bọc thư viện bên ngoài",
+    "phụ thuộc interface của mình",
+    "hệ thống legacy",
+    "tích hợp api cũ",
+    "cách ly thư viện",
+    "adapter cho sdk bên thứ ba"
+   ],
+   [
+    "bọc để thêm hành vi",
+    "interface không đổi",
+    "xếp nhiều lớp decorator",
+    "thêm tính năng linh hoạt",
+    "trang trí đối tượng",
+    "cùng interface với đối tượng được bọc"
+   ],
+   [
+    "thêm logging",
+    "thêm cache",
+    "nén hoặc mã hóa",
+    "middleware bọc handler",
+    "đo thời gian",
+    "retry timeout",
+    "java io bufferedreader"
+   ],
+   [
+    "adapter đổi giao diện decorator đổi hành vi",
+    "decorator thay cho kế thừa",
+    "ghép hành vi tùy chọn",
+    "tổ hợp động",
+    "tránh bùng nổ lớp con"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Adapter có hai dạng: object adapter (composition, bọc đối tượng) và class adapter (đa kế thừa); trong hầu hết ngôn ngữ nên dùng object adapter vì linh hoạt hơn.",
+    "terms": [
+     "object adapter",
+     "class adapter",
+     "adapter bằng composition",
+     "đa kế thừa",
+     "hai dạng adapter"
+    ]
+   },
+   {
+    "text": "Decorator khác Proxy: Proxy kiểm soát truy cập tới đối tượng (lazy load, bảo vệ, remote) thường tự quản lý vòng đời đối tượng, còn Decorator thêm trách nhiệm do client lắp ráp.",
+    "terms": [
+     "decorator khác proxy",
+     "proxy kiểm soát truy cập",
+     "lazy loading",
+     "remote proxy",
+     "protection proxy"
+    ]
+   },
+   {
+    "text": "Decorator trong ngôn ngữ: Python có cú pháp @decorator cho hàm, TypeScript/Java có annotation/decorator; khái niệm tương tự nhưng cú pháp ngôn ngữ không phải lúc nào cũng cài đúng pattern GoF.",
+    "terms": [
+     "python decorator",
+     "@decorator",
+     "typescript decorator",
+     "annotation",
+     "khác pattern gof"
+    ]
+   },
+   {
+    "text": "Nhược điểm Decorator: nhiều lớp nhỏ giống nhau khó debug, thứ tự xếp chồng ảnh hưởng kết quả (ví dụ nén rồi mã hóa khác mã hóa rồi nén).",
+    "terms": [
+     "khó debug",
+     "thứ tự xếp chồng",
+     "nén rồi mã hóa",
+     "nhiều lớp nhỏ",
+     "thứ tự decorator"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Singleton pattern là gì? Vì sao nhiều người coi nó là anti-pattern và cách thay thế?",
+  "moreTerms": [
+   [
+    "chỉ một instance",
+    "đảm bảo duy nhất một đối tượng",
+    "điểm truy cập toàn cục",
+    "một thể hiện cho cả chương trình",
+    "private constructor getinstance"
+   ],
+   [
+    "phụ thuộc ẩn",
+    "khó thấy luồng dữ liệu",
+    "global variable trá hình",
+    "khó suy luận",
+    "che giấu phụ thuộc"
+   ],
+   [
+    "test ảnh hưởng lẫn nhau",
+    "trạng thái rò giữa các test",
+    "không thay bằng mock",
+    "khó cô lập",
+    "reset singleton giữa các test"
+   ],
+   [
+    "an toàn đa luồng",
+    "double checked locking",
+    "khởi tạo lười",
+    "lazy initialization",
+    "eager initialization",
+    "enum singleton",
+    "race condition khi tạo"
+   ],
+   [
+    "tiêm một instance từ composition root",
+    "container quản lý singleton",
+    "scope singleton",
+    "dependency injection thay singleton",
+    "truyền instance vào"
+   ],
+   [
+    "cấu hình chỉ đọc",
+    "thread pool",
+    "cache dùng chung",
+    "pool kết nối",
+    "tài nguyên dùng chung duy nhất"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Singleton vi phạm Single Responsibility vì vừa làm việc nghiệp vụ vừa tự quản lý vòng đời và tính duy nhất của chính nó.",
+    "terms": [
+     "vi phạm srp",
+     "quản lý vòng đời của chính nó",
+     "hai trách nhiệm",
+     "tính duy nhất",
+     "vừa nghiệp vụ vừa vòng đời"
+    ]
+   },
+   {
+    "text": "Trong hệ thống phân tán nhiều tiến trình/máy, singleton chỉ duy nhất trong một tiến trình; nếu cần duy nhất toàn cục phải dùng khóa phân tán hay dịch vụ ngoài.",
+    "terms": [
+     "nhiều tiến trình",
+     "hệ thống phân tán",
+     "khóa phân tán",
+     "duy nhất trong một process",
+     "nhiều instance ứng dụng"
+    ]
+   },
+   {
+    "text": "Singleton có thể bị phá bởi reflection, serialization hay classloader khác nhau; ở Java dùng enum singleton là cách an toàn nhất, ở Python module-level object là singleton tự nhiên.",
+    "terms": [
+     "reflection",
+     "serialization",
+     "enum singleton",
+     "module là singleton",
+     "classloader"
+    ]
+   },
+   {
+    "text": "Monostate hoặc dùng module/hàm tiện ích tĩnh là cách khác, nhưng đều là trạng thái toàn cục; lựa chọn tốt hơn thường là truyền đối tượng dùng chung rõ ràng.",
+    "terms": [
+     "monostate",
+     "static class",
+     "module tiện ích tĩnh",
+     "truyền dependency rõ ràng",
+     "trạng thái dùng chung tường minh"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Nguyên tắc Liskov Substitution là gì? Cho ví dụ vi phạm và cách nhận biết.",
+  "moreTerms": [
+   [
+    "thay thế kiểu cha bằng kiểu con",
+    "chương trình vẫn đúng",
+    "không cần biết kiểu cụ thể",
+    "nguyên tắc thay thế liskov",
+    "hành vi giữ nguyên khi thay"
+   ],
+   [
+    "không siết điều kiện đầu vào",
+    "không làm yếu điều kiện đầu ra",
+    "tiền điều kiện",
+    "hậu điều kiện",
+    "bất biến phải được bảo toàn",
+    "design by contract"
+   ],
+   [
+    "hình vuông kế thừa hình chữ nhật",
+    "đổi chiều rộng làm đổi chiều cao",
+    "phá kỳ vọng của code dùng rectangle",
+    "setwidth setheight",
+    "ví dụ vi phạm liskov"
+   ],
+   [
+    "lớp con ném not supported",
+    "kiểm tra instanceof ở client",
+    "downcast",
+    "lớp con từ chối hành vi của cha",
+    "unsupportedoperationexception"
+   ],
+   [
+    "tách interface nhỏ",
+    "dùng composition",
+    "thiết kế lại hệ phân cấp",
+    "bỏ kế thừa gượng ép",
+    "tách interface chỉ đọc",
+    "quan hệ is a không đúng hành vi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ví dụ khác: lớp Bird có fly(), Penguin kế thừa Bird nhưng không bay được nên ném lỗi; nên tách FlyingBird hay dùng interface Flyable thay vì ép Penguin là Bird biết bay.",
+    "terms": [
+     "bird penguin",
+     "flyable",
+     "chim cánh cụt",
+     "fly ném lỗi",
+     "flyingbird"
+    ]
+   },
+   {
+    "text": "Quy tắc kiểu: tham số phương thức của lớp con là phản biến (contravariant, rộng hơn hoặc bằng) và kiểu trả về là hiệp biến (covariant, hẹp hơn hoặc bằng) so với lớp cha.",
+    "terms": [
+     "contravariant",
+     "covariant",
+     "phản biến",
+     "hiệp biến",
+     "quy tắc kiểu liskov"
+    ]
+   },
+   {
+    "text": "Có thể phát hiện vi phạm bằng cách chạy bộ test của lớp cha trên mọi lớp con (contract test); nếu test của cha fail với con thì vi phạm LSP.",
+    "terms": [
+     "contract test",
+     "chạy test lớp cha trên lớp con",
+     "bộ test chung",
+     "phát hiện vi phạm bằng test",
+     "test hợp đồng"
+    ]
+   },
+   {
+    "text": "Quan hệ is-a trong mô hình toán học khác quan hệ hành vi: Square về mặt toán là Rectangle, nhưng với đối tượng có thể thay đổi (mutable) thì không còn thay thế được; bất biến (immutable) làm giảm vấn đề này.",
+    "terms": [
+     "mutable",
+     "immutable",
+     "toán học khác hành vi",
+     "đối tượng bất biến giảm vấn đề",
+     "thay đổi được"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân biệt Dependency Inversion Principle, Dependency Injection và IoC container. Chúng liên quan thế nào?",
+  "moreTerms": [
+   [
+    "dip là nguyên tắc",
+    "module cấp cao",
+    "module cấp thấp",
+    "cùng phụ thuộc trừu tượng",
+    "không phụ thuộc cài đặt chi tiết",
+    "nguyên tắc d trong solid"
+   ],
+   [
+    "interface thuộc về phía cấp cao",
+    "cấp thấp cài đặt theo interface",
+    "hướng phụ thuộc bị đảo ngược",
+    "ports and adapters",
+    "phía dùng định nghĩa interface"
+   ],
+   [
+    "di là kỹ thuật",
+    "tiêm cài đặt từ ngoài",
+    "tiêm qua constructor",
+    "cách hiện thực dip",
+    "truyền dependency vào",
+    "pattern thực hiện dip"
+   ],
+   [
+    "ioc là nguyên lý rộng",
+    "framework gọi code của bạn",
+    "đảo ngược quyền điều khiển luồng",
+    "đừng gọi chúng tôi",
+    "hollywood principle",
+    "container tạo đối tượng"
+   ],
+   [
+    "dotnet di",
+    "tự tạo và nối đối tượng",
+    "có thể dùng di không cần container",
+    "autofac guice",
+    "công cụ hỗ trợ di"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ba khái niệm theo thứ bậc: DIP là nguyên tắc (nên làm gì), DI là mẫu hiện thực (làm thế nào), IoC container là công cụ tự động hóa; nhầm lẫn thường là coi DI = container.",
+    "terms": [
+     "thứ bậc ba khái niệm",
+     "nguyên tắc kỹ thuật công cụ",
+     "nhầm di với container",
+     "nguyên tắc mẫu công cụ",
+     "khác biệt ba khái niệm"
+    ]
+   },
+   {
+    "text": "Có DI mà vẫn vi phạm DIP: tiêm lớp cụ thể (không phải interface) vào constructor vẫn là phụ thuộc trực tiếp vào cài đặt cụ thể.",
+    "terms": [
+     "tiêm lớp cụ thể",
+     "di nhưng vẫn vi phạm dip",
+     "phụ thuộc cài đặt",
+     "constructor nhận lớp cụ thể",
+     "không có abstraction"
+    ]
+   },
+   {
+    "text": "Trong kiến trúc sạch/hexagonal, DIP quyết định hướng phụ thuộc: tầng domain định nghĩa port (interface), tầng hạ tầng (database, API) cài đặt adapter.",
+    "terms": [
+     "clean architecture",
+     "hexagonal",
+     "port adapter",
+     "tầng domain",
+     "tầng hạ tầng",
+     "onion architecture"
+    ]
+   },
+   {
+    "text": "IoC cũng có dạng khác ngoài DI như template method, event callback, plugin; bản chất là code người dùng được framework gọi chứ không tự gọi.",
+    "terms": [
+     "template method",
+     "event callback",
+     "plugin",
+     "framework gọi code người dùng",
+     "dạng khác của ioc"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Repository pattern là gì? Lợi ích, rủi ro và khác với DAO hay gọi trực tiếp ORM thế nào?",
+  "moreTerms": [
+   [
+    "giao diện như tập hợp đối tượng",
+    "add get find",
+    "ẩn chi tiết truy cập dữ liệu",
+    "tầng domain không biết sql",
+    "lưu trữ đối tượng miền",
+    "collection like interface"
+   ],
+   [
+    "nghiệp vụ không phụ thuộc cách lưu",
+    "dễ đổi cơ sở dữ liệu",
+    "repository giả trong bộ nhớ",
+    "dễ test",
+    "in memory repository",
+    "fake repository"
+   ],
+   [
+    "một repository một aggregate",
+    "ngôn ngữ nghiệp vụ",
+    "dao gần bảng hơn",
+    "domain driven design",
+    "khác dao",
+    "tập trung vào đối tượng miền"
+   ],
+   [
+    "orm đã là trừu tượng",
+    "lớp bọc thừa",
+    "chỉ chuyển tiếp lời gọi",
+    "bọc prisma",
+    "bọc hibernate",
+    "bọc entity framework",
+    "wrapper không giá trị"
+   ],
+   [
+    "lộ chi tiết truy vấn",
+    "repository phình to",
+    "quá nhiều hàm find",
+    "che mất tối ưu truy vấn",
+    "query chậm do trừu tượng",
+    "leaky"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Repository thường đi kèm Unit of Work để gom nhiều thay đổi vào một transaction; ORM như Hibernate hay Entity Framework DbContext đã cài sẵn hai pattern này.",
+    "terms": [
+     "unit of work",
+     "transaction",
+     "dbcontext",
+     "gom thay đổi",
+     "session hibernate"
+    ]
+   },
+   {
+    "text": "Thay vì nhiều hàm findByX, có thể dùng Specification pattern hoặc query object để biểu diễn điều kiện tìm kiếm, tránh repository phình to.",
+    "terms": [
+     "specification pattern",
+     "query object",
+     "findby",
+     "điều kiện tìm kiếm",
+     "tránh phình repository"
+    ]
+   },
+   {
+    "text": "Với đọc dữ liệu phức tạp (báo cáo, danh sách tối ưu), nhiều thiết kế tách đường đọc (CQRS) khỏi repository của aggregate để truy vấn trực tiếp mà không qua đối tượng miền.",
+    "terms": [
+     "cqrs",
+     "đường đọc",
+     "báo cáo",
+     "read model",
+     "truy vấn trực tiếp"
+    ]
+   },
+   {
+    "text": "Kiểm thử bằng repository giả chạy nhanh nhưng không bắt được lỗi SQL hay hành vi thật của database, nên vẫn cần integration test với database thật cho phần truy vấn.",
+    "terms": [
+     "integration test",
+     "database thật",
+     "lỗi sql",
+     "fake không bắt lỗi truy vấn",
+     "testcontainers"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Kể một số anti-pattern thường gặp trong OOP (God object, anemic domain model, spaghetti code...). Khi nào KHÔNG nên áp dụng design pattern?",
+  "moreTerms": [
+   [
+    "class làm quá nhiều việc",
+    "biết quá nhiều",
+    "lớp thần thánh",
+    "vi phạm trách nhiệm đơn",
+    "file hàng nghìn dòng"
+   ],
+   [
+    "domain model thiếu máu",
+    "class chỉ chứa getter setter",
+    "transaction script",
+    "đối tượng chỉ là túi dữ liệu"
+   ],
+   [
+    "code rối như mì ý",
+    "luồng điều khiển rối",
+    "sao chép dán",
+    "goto",
+    "code khó đọc khó sửa"
+   ],
+   [
+    "búa vàng",
+    "dùng pattern vô nghĩa",
+    "lạm dụng pattern",
+    "phức tạp hóa",
+    "áp dụng pattern cho mọi bài toán"
+   ],
+   [
+    "bắt đầu đơn giản",
+    "refactor khi thấy cần",
+    "chưa cần thì chưa làm",
+    "rule of three ba lần mới trừu tượng",
+    "kiss",
+    "bài toán chưa rõ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Một số anti-pattern khác: Singleton lạm dụng, Copy-paste programming, Magic numbers/strings, Shotgun surgery (một thay đổi phải sửa nhiều nơi), Feature envy (phương thức dùng dữ liệu của lớp khác nhiều hơn của lớp mình).",
+    "terms": [
+     "shotgun surgery",
+     "feature envy",
+     "magic number",
+     "copy paste programming",
+     "code smell",
+     "lava flow"
+    ]
+   },
+   {
+    "text": "Pattern là giải pháp cho vấn đề lặp lại trong ngữ cảnh cụ thể; nên bắt đầu từ vấn đề (code smell, thay đổi thường xuyên) rồi mới chọn pattern, không phải chọn pattern trước rồi tìm chỗ gắn vào.",
+    "terms": [
+     "bắt đầu từ vấn đề",
+     "code smell",
+     "không chọn pattern trước",
+     "ngữ cảnh cụ thể",
+     "thay đổi thường xuyên"
+    ]
+   },
+   {
+    "text": "Anemic domain model không phải lúc nào cũng sai: ở ứng dụng CRUD đơn giản hoặc kiến trúc hàm, tách dữ liệu khỏi logic có thể phù hợp; vấn đề là khi nghiệp vụ phức tạp mà mọi quy tắc rải ở service.",
+    "terms": [
+     "crud đơn giản",
+     "tách dữ liệu và logic",
+     "nghiệp vụ phức tạp",
+     "quy tắc rải ở service",
+     "không phải lúc nào cũng sai"
+    ]
+   },
+   {
+    "text": "Một số pattern GoF trở nên không cần thiết trong ngôn ngữ hiện đại có hàm bậc cao, closure, generics (ví dụ Strategy, Command, Iterator, Singleton có thể thay bằng hàm, module hoặc tính năng ngôn ngữ).",
+    "terms": [
+     "hàm bậc cao thay pattern",
+     "closure",
+     "tính năng ngôn ngữ",
+     "pattern bị ngôn ngữ hấp thụ",
+     "command thành hàm",
+     "iterator có sẵn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Đoạn code xử lý thanh toán có một khối switch dài theo loại thanh toán (thẻ, ví điện tử, chuyển khoản) và liên tục phải thêm loại mới. Bạn sẽ refactor thế nào và cân nhắc gì?",
+  "moreTerms": [
+   [
+    "vi phạm open closed",
+    "thêm loại phải sửa code cũ",
+    "dễ gây lỗi hồi quy",
+    "khối switch dài",
+    "nhiều trách nhiệm một chỗ",
+    "code khó mở rộng"
+   ],
+   [
+    "pattern strategy",
+    "interface phương thức thanh toán",
+    "mỗi phương thức một lớp",
+    "creditcardpayment",
+    "walletpayment",
+    "đa hình thay switch"
+   ],
+   [
+    "factory chọn cài đặt",
+    "registry ánh xạ loại tới strategy",
+    "map loại thanh toán",
+    "điểm chọn duy nhất",
+    "tra cứu theo khóa",
+    "đăng ký strategy"
+   ],
+   [
+    "viết test trước",
+    "characterization test",
+    "bảo vệ hành vi hiện tại",
+    "refactor từng nhánh",
+    "chuyển dần",
+    "an toàn khi tái cấu trúc",
+    "test hồi quy"
+   ],
+   [
+    "switch vẫn ổn khi ít loại",
+    "ít thay đổi thì giữ nguyên",
+    "đừng quá thiết kế sớm",
+    "quá nhiều lớp nhỏ",
+    "chọn theo mức độ thay đổi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng bảng ánh xạ loại -> hàm (map of functions) thay cho class khi mỗi cách xử lý chỉ là một hàm nhỏ không có trạng thái; đơn giản hơn mà vẫn đạt Open/Closed.",
+    "terms": [
+     "map of functions",
+     "bảng ánh xạ hàm",
+     "hàm thay cho class",
+     "không có trạng thái",
+     "dictionary dispatch"
+    ]
+   },
+   {
+    "text": "Với loại thanh toán chưa biết (khóa lạ), phải xử lý rõ ràng: ném lỗi có ý nghĩa hoặc báo không hỗ trợ, thay vì rơi vào nhánh mặc định im lặng.",
+    "terms": [
+     "loại không hỗ trợ",
+     "khóa lạ",
+     "ném lỗi rõ ràng",
+     "nhánh mặc định im lặng",
+     "xử lý loại chưa biết"
+    ]
+   },
+   {
+    "text": "Phần thanh toán thật có tính chất quan trọng (tiền): cần giữ tính idempotent, ghi log, xử lý lỗi và hoàn tiền; refactor phải đảm bảo không đổi hành vi bên ngoài và nên triển khai dần qua feature flag.",
+    "terms": [
+     "idempotent",
+     "feature flag",
+     "hoàn tiền",
+     "ghi log giao dịch",
+     "triển khai dần",
+     "không đổi hành vi bên ngoài"
+    ]
+   },
+   {
+    "text": "Phần dùng chung của các cách thanh toán (xác thực số tiền, ghi nhận giao dịch) nên tách ra bằng Template Method hoặc hàm chung, tránh lặp lại ở từng strategy.",
+    "terms": [
+     "template method",
+     "logic chung",
+     "tránh lặp lại",
+     "xác thực số tiền",
+     "tách phần chung"
+    ]
+   }
+  ]
+ }
+]

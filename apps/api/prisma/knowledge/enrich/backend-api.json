@@ -1,0 +1,2039 @@
+[
+ {
+  "question": "Bạn thiết kế các endpoint cho chức năng quản lý đơn hàng như thế nào? Quy ước đặt tên URL ra sao?",
+  "moreTerms": [
+   [
+    "tên tài nguyên",
+    "đường dẫn danh từ",
+    "không dùng động từ trong url",
+    "phương thức http thể hiện hành động",
+    "restful"
+   ],
+   [
+    "lấy danh sách đơn hàng",
+    "tạo đơn hàng mới",
+    "cập nhật một phần",
+    "xóa đơn hàng",
+    "get post patch delete",
+    "get /orders/{id}"
+   ],
+   [
+    "không lồng quá sâu",
+    "tối đa hai cấp",
+    "/orders/{id}/items/{itemId}",
+    "tài nguyên con của đơn hàng",
+    "url quá dài"
+   ],
+   [
+    "phân trang",
+    "page+limit",
+    "cursor",
+    "?status=",
+    "tham số truy vấn",
+    "tìm kiếm qua query"
+   ],
+   [
+    "201",
+    "mã trạng thái đúng",
+    "chữ thường",
+    "gạch ngang",
+    "đặt tên thống nhất",
+    "404 không tìm thấy"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Không dùng động từ trong URL như /createOrder hay /getOrders; hành động đặc biệt không khớp CRUD có thể mô hình hóa thành tài nguyên con hoặc sub-resource, ví dụ POST /orders/{id}/cancel hoặc đổi trạng thái bằng PATCH.",
+    "terms": [
+     "post /orders/{id}/cancel",
+     "hành động đặc biệt",
+     "không dùng động từ",
+     "/createorder",
+     "/getorders",
+     "hủy đơn hàng",
+     "đổi trạng thái"
+    ]
+   },
+   {
+    "text": "Phân trang nên dùng cursor (keyset) cho danh sách lớn hoặc thay đổi liên tục vì ổn định và nhanh hơn offset; phản hồi nên kèm tổng số hoặc liên kết trang kế tiếp.",
+    "terms": [
+     "cursor pagination",
+     "keyset",
+     "phân trang offset",
+     "trang kế tiếp",
+     "next cursor",
+     "tổng số bản ghi"
+    ]
+   },
+   {
+    "text": "Phương thức PUT thay thế toàn bộ tài nguyên còn PATCH sửa một phần; GET phải an toàn và idempotent, DELETE và PUT idempotent, còn POST thì không.",
+    "terms": [
+     "put thay thế toàn bộ",
+     "patch sửa một phần",
+     "get an toàn",
+     "delete idempotent",
+     "put idempotent",
+     "post không idempotent"
+    ]
+   },
+   {
+    "text": "Mã trạng thái cần đúng ngữ nghĩa: 201 kèm header Location khi tạo, 204 khi xóa thành công không có nội dung, 404 khi không có tài nguyên, 409 khi xung đột trạng thái, và có thể dùng 403 để phân biệt với đơn hàng của người khác.",
+    "terms": [
+     "201+location",
+     "header location",
+     "204 no content",
+     "409 conflict",
+     "404 not found",
+     "403 forbidden"
+    ]
+   },
+   {
+    "text": "Phải kiểm tra quyền sở hữu ở mỗi endpoint, ví dụ người dùng chỉ xem được đơn của mình, để tránh lỗi truy cập đối tượng không đúng quyền (IDOR) khi chỉ cần đổi id trong URL.",
+    "terms": [
+     "idor",
+     "quyền sở hữu",
+     "đơn hàng của người khác",
+     "đổi id trong url",
+     "kiểm tra quyền",
+     "authorization theo tài nguyên"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao backend phải kiểm tra (validate) dữ liệu đầu vào dù frontend đã kiểm tra rồi? Bạn làm việc đó ở đâu?",
+  "moreTerms": [
+   [
+    "bỏ qua giao diện",
+    "gọi thẳng api",
+    "request giả",
+    "không thể tin dữ liệu từ người dùng",
+    "không tin giao diện",
+    "client có thể bị sửa"
+   ],
+   [
+    "kiểm tra kiểu",
+    "định dạng email",
+    "khoảng giá trị",
+    "trường bắt buộc",
+    "thư viện validate",
+    "yup",
+    "class transformer",
+    "pydantic"
+   ],
+   [
+    "tầng ngoài cùng",
+    "validation pipe",
+    "trước tầng nghiệp vụ",
+    "chặn dữ liệu sai sớm",
+    "lớp validate riêng",
+    "đầu vào ở biên"
+   ],
+   [
+    "http 400",
+    "mã 422",
+    "unprocessable entity",
+    "bad request",
+    "lỗi từng field",
+    "thông báo lỗi chi tiết",
+    "kiểm tra nghiệp vụ"
+   ],
+   [
+    "truy vấn tham số hóa",
+    "sql injection",
+    "xss",
+    "escape đầu ra",
+    "loại bỏ trường thừa",
+    "strip unknown",
+    "lớp phòng thủ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nên dùng danh sách cho phép (allowlist) thay vì danh sách cấm: chỉ chấp nhận các trường, giá trị và định dạng đã biết, từ chối hoặc loại bỏ mọi thứ còn lại.",
+    "terms": [
+     "allowlist",
+     "danh sách cho phép",
+     "whitelist",
+     "danh sách cấm",
+     "denylist",
+     "chỉ chấp nhận trường đã biết"
+    ]
+   },
+   {
+    "text": "Validate cần chuẩn hóa và giới hạn kích thước đầu vào, như độ dài chuỗi tối đa, kích thước body, số phần tử trong mảng, kích thước và loại file tải lên, để tránh bị lạm dụng làm cạn tài nguyên.",
+    "terms": [
+     "giới hạn kích thước body",
+     "độ dài tối đa",
+     "kích thước file",
+     "loại file tải lên",
+     "mime type",
+     "giới hạn số phần tử"
+    ]
+   },
+   {
+    "text": "Nên dùng chung một schema làm nguồn sự thật cho kiểu dữ liệu và validate (ví dụ suy ra kiểu TypeScript từ schema zod, hoặc tài liệu OpenAPI), để frontend và backend không lệch nhau, nhưng backend vẫn phải validate độc lập.",
+    "terms": [
+     "một schema dùng chung",
+     "z.infer",
+     "openapi schema",
+     "nguồn sự thật",
+     "suy ra kiểu",
+     "schema first"
+    ]
+   },
+   {
+    "text": "Phân biệt validate cú pháp (đúng kiểu, định dạng) với validate nghiệp vụ (email chưa tồn tại, số dư đủ); điều kiện phụ thuộc trạng thái phải kiểm tra trong cùng transaction để tránh race condition.",
+    "terms": [
+     "validate cú pháp",
+     "validate nghiệp vụ",
+     "email đã tồn tại",
+     "số dư đủ",
+     "kiểm tra trong transaction",
+     "ràng buộc unique ở db"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Middleware trong một framework backend như Express là gì? Cho ví dụ ứng dụng thực tế.",
+  "moreTerms": [
+   [
+    "hàm chen giữa",
+    "xử lý trước handler",
+    "nhận req res next",
+    "next function",
+    "hàm xen giữa request và response"
+   ],
+   [
+    "chạy lần lượt",
+    "app.use",
+    "thứ tự khai báo",
+    "chuỗi xử lý",
+    "chain",
+    "đăng ký sau chạy sau"
+   ],
+   [
+    "body parser",
+    "express.json",
+    "helmet",
+    "morgan",
+    "kiểm tra quyền",
+    "xác thực jwt",
+    "nén gzip",
+    "tách logic dùng chung"
+   ],
+   [
+    "trả 401",
+    "dừng yêu cầu",
+    "res.status",
+    "không chuyển tiếp",
+    "từ chối request",
+    "không đến handler"
+   ],
+   [
+    "next(err)",
+    "bốn tham số",
+    "err req res next",
+    "bắt lỗi chung",
+    "trả lỗi 500",
+    "errorhandler"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Middleware bất đồng bộ cần chuyển lỗi vào next hoặc dùng cơ chế bắt promise rejected (Express 5 tự làm điều này); lỗi ném trong callback bất đồng bộ nếu không bắt có thể làm sập tiến trình hoặc treo yêu cầu.",
+    "terms": [
+     "async error",
+     "promise rejected",
+     "express 5",
+     "try catch async",
+     "lỗi bất đồng bộ",
+     "treo yêu cầu",
+     "unhandled rejection"
+    ]
+   },
+   {
+    "text": "Mỗi yêu cầu phải kết thúc bằng đúng một response; quên gọi next hoặc gọi cả next lẫn gửi response sẽ gây treo hoặc lỗi gửi header hai lần.",
+    "terms": [
+     "quên gọi next",
+     "treo request",
+     "gửi response hai lần",
+     "headers already sent",
+     "cannot set headers",
+     "kết thúc một lần"
+    ]
+   },
+   {
+    "text": "Middleware có thể gắn ở phạm vi toàn cục, theo router hoặc theo từng route, ví dụ chỉ áp xác thực cho nhóm /admin; đặt middleware chung như CORS và log trước các route.",
+    "terms": [
+     "middleware toàn cục",
+     "theo router",
+     "theo từng route",
+     "phạm vi áp dụng",
+     "chỉ nhóm admin",
+     "cors trước route"
+    ]
+   },
+   {
+    "text": "Middleware có thể gắn dữ liệu vào đối tượng request (như req.user sau khi xác thực, request id) để các bước sau dùng lại, nhưng cần khai báo kiểu rõ ràng khi dùng TypeScript.",
+    "terms": [
+     "req.user",
+     "gắn dữ liệu vào request",
+     "request id",
+     "res.locals",
+     "context của request",
+     "khai báo kiểu mở rộng"
+    ]
+   },
+   {
+    "text": "Khái niệm tương tự có ở các framework khác: filter, guard, interceptor, pipe trong NestJS, hoặc filter, handler trong ASP.NET Core và Gin, đều tạo thành pipeline xử lý yêu cầu.",
+    "terms": [
+     "nestjs guard",
+     "interceptor",
+     "asp.net core middleware",
+     "pipeline xử lý",
+     "gin middleware",
+     "filter chain"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Ở tầng backend, cách lưu và kiểm tra mật khẩu bằng bcrypt hoặc Argon2 với salt riêng cho từng người dùng đúng chuẩn là gì?",
+  "moreTerms": [
+   [
+    "không lưu mật khẩu gốc",
+    "mã hóa hai chiều",
+    "giá trị băm",
+    "không thể giải ngược",
+    "không dùng aes cho mật khẩu"
+   ],
+   [
+    "argon2id",
+    "thuật toán chuyên dụng",
+    "hàm băm nhanh",
+    "dễ bị dò",
+    "key derivation",
+    "pbkdf2",
+    "không dùng md5"
+   ],
+   [
+    "salt ngẫu nhiên",
+    "muối riêng",
+    "cùng mật khẩu hash khác nhau",
+    "chống rainbow",
+    "salt nằm trong chuỗi hash",
+    "tự sinh salt"
+   ],
+   [
+    "bcrypt.compare",
+    "băm lại mật khẩu nhập",
+    "đối chiếu hash",
+    "so sánh an toàn",
+    "timing attack",
+    "argon2.verify"
+   ],
+   [
+    "độ khó băm",
+    "tăng cost",
+    "số vòng",
+    "chống dò mật khẩu",
+    "rate limit đăng nhập",
+    "khóa tài khoản tạm",
+    "nâng cost khi đăng nhập"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể thêm pepper, là bí mật dùng chung lưu ngoài cơ sở dữ liệu (ví dụ trong secret manager), trộn vào mật khẩu hoặc hash để kẻ chỉ lấy được DB khó dò hơn; pepper không thay cho salt.",
+    "terms": [
+     "pepper",
+     "bí mật ngoài db",
+     "secret manager",
+     "hmac mật khẩu",
+     "không thay salt",
+     "trộn thêm bí mật"
+    ]
+   },
+   {
+    "text": "Nên nâng cấp hash theo thời gian: lưu kèm tham số trong chuỗi hash, và khi người dùng đăng nhập thành công mà hash dùng tham số cũ thì băm lại bằng cost mới hoặc thuật toán mới.",
+    "terms": [
+     "rehash",
+     "nâng cấp hash",
+     "tham số trong chuỗi hash",
+     "đăng nhập thành công băm lại",
+     "migrate thuật toán",
+     "cost mới"
+    ]
+   },
+   {
+    "text": "Bcrypt chỉ xử lý tối đa 72 byte đầu của mật khẩu và cắt phần dư; mật khẩu quá dài cần được xử lý có chủ đích, và cũng nên giới hạn độ dài tối đa để tránh bị tấn công làm cạn CPU.",
+    "terms": [
+     "72 byte",
+     "giới hạn độ dài mật khẩu",
+     "cắt mật khẩu dài",
+     "dos băm",
+     "độ dài tối đa mật khẩu",
+     "bcrypt giới hạn"
+    ]
+   },
+   {
+    "text": "Ngoài băm, cần chính sách mật khẩu hợp lý theo hướng dẫn hiện đại (độ dài tối thiểu, kiểm tra mật khẩu đã lộ, không ép đổi định kỳ vô nghĩa) và hỗ trợ xác thực hai yếu tố.",
+    "terms": [
+     "nist",
+     "mật khẩu đã bị lộ",
+     "have i been pwned",
+     "xác thực hai yếu tố",
+     "2fa",
+     "độ dài tối thiểu",
+     "chính sách mật khẩu"
+    ]
+   },
+   {
+    "text": "Argon2id ưu tiên cho dự án mới vì tốn bộ nhớ nên chống tấn công bằng GPU và ASIC tốt hơn; bcrypt vẫn chấp nhận được và được hỗ trợ rộng rãi; tham số phải đo trên phần cứng thật để mỗi lần băm mất khoảng vài trăm mili giây.",
+    "terms": [
+     "tốn bộ nhớ",
+     "memory hard",
+     "chống gpu",
+     "tham số theo phần cứng",
+     "vài trăm mili giây",
+     "owasp khuyến nghị argon2id"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế định dạng phản hồi lỗi của API như thế nào để phía client xử lý dễ dàng?",
+  "moreTerms": [
+   [
+    "json lỗi thống nhất",
+    "định dạng lỗi chung",
+    "code message details",
+    "mã lỗi riêng của ứng dụng",
+    "một schema lỗi"
+   ],
+   [
+    "application/problem+json",
+    "type title status detail",
+    "chuẩn lỗi http api",
+    "trường instance",
+    "rfc problem details"
+   ],
+   [
+    "mã http phù hợp",
+    "4xx lỗi client",
+    "5xx lỗi server",
+    "không trả 200 kèm lỗi",
+    "status không thay body",
+    "phản ánh đúng lỗi"
+   ],
+   [
+    "danh sách lỗi theo trường",
+    "errors mảng",
+    "lý do từng field",
+    "không so khớp chuỗi thông báo",
+    "mã lỗi không đổi",
+    "i18n thông báo"
+   ],
+   [
+    "không lộ stack trace",
+    "ẩn lỗi nội bộ",
+    "câu sql lỗi",
+    "đường dẫn file",
+    "lỗi chi tiết chỉ ghi log",
+    "mã tham chiếu",
+    "trace id"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thông điệp lỗi hướng tới người dùng nên tách khỏi mã lỗi kỹ thuật, để client có thể địa phương hóa (i18n) theo mã lỗi thay vì hiển thị thẳng chuỗi từ server.",
+    "terms": [
+     "địa phương hóa",
+     "đa ngôn ngữ",
+     "thông điệp cho người dùng",
+     "tách mã lỗi và thông điệp",
+     "dịch thông báo lỗi",
+     "i18n"
+    ]
+   },
+   {
+    "text": "Phân biệt các mã trạng thái cho đúng: 400 hoặc 422 cho dữ liệu sai, 401 chưa xác thực, 403 không đủ quyền, 404 không tồn tại, 409 xung đột, 429 vượt giới hạn, 500 lỗi chưa lường trước, 503 dịch vụ tạm thời không khả dụng.",
+    "terms": [
+     "401 chưa xác thực",
+     "403 không đủ quyền",
+     "409 xung đột",
+     "429 vượt giới hạn",
+     "500 lỗi máy chủ",
+     "503 không khả dụng",
+     "phân biệt 401 và 403"
+    ]
+   },
+   {
+    "text": "Xử lý lỗi tập trung ở một nơi (error handler, exception filter) để mọi lỗi, kể cả lỗi không lường trước, đều được chuyển thành cùng định dạng và được ghi log một lần.",
+    "terms": [
+     "error handler tập trung",
+     "exception filter",
+     "global exception",
+     "ghi log một lần",
+     "lỗi không lường trước",
+     "bắt lỗi toàn cục"
+    ]
+   },
+   {
+    "text": "Với lỗi xác thực không nên tiết lộ quá nhiều, ví dụ đăng nhập sai chỉ báo chung chung 'email hoặc mật khẩu không đúng' để không cho kẻ tấn công dò tài khoản tồn tại; có thể kèm Retry-After cho lỗi tạm thời hoặc giới hạn tần suất.",
+    "terms": [
+     "email hoặc mật khẩu không đúng",
+     "dò tài khoản",
+     "user enumeration",
+     "thông báo chung chung",
+     "không tiết lộ tài khoản",
+     "retry-after"
+    ]
+   },
+   {
+    "text": "Ghi log có cấu trúc kèm request id hoặc trace id để đối chiếu giữa phản hồi lỗi của client và log phía server, và đưa vào tài liệu OpenAPI các lỗi có thể xảy ra của từng endpoint.",
+    "terms": [
+     "log có cấu trúc",
+     "structured logging",
+     "correlation id",
+     "đối chiếu log",
+     "tài liệu openapi",
+     "lỗi có thể xảy ra"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao không nên đặt cấu hình và khóa bí mật trực tiếp trong mã nguồn? Bạn quản lý chúng thế nào?",
+  "moreTerms": [
+   [
+    "hardcode mật khẩu",
+    "khóa lộ trong repo",
+    "commit nhầm secret",
+    "ai cũng đọc được mã",
+    "lịch sử commit còn lưu",
+    "bị lộ công khai"
+   ],
+   [
+    "process.env",
+    "cấu hình theo môi trường",
+    "tách cấu hình khỏi mã",
+    "dev staging production",
+    "12 factor app",
+    "dotenv",
+    "config tách code"
+   ],
+   [
+    "không commit .env",
+    "bỏ qua trong gitignore",
+    "env example",
+    "không chứa giá trị thật",
+    "env.local"
+   ],
+   [
+    "aws secrets manager",
+    "hashicorp vault",
+    "azure key vault",
+    "github actions secrets",
+    "kho bí mật",
+    "nhật ký truy cập",
+    "quyền tối thiểu"
+   ],
+   [
+    "thiếu biến thì dừng",
+    "kiểm tra cấu hình lúc khởi động",
+    "validate biến môi trường",
+    "đổi khóa",
+    "thu hồi khóa",
+    "xóa khỏi lịch sử git",
+    "rotate khóa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nên quét tự động để phát hiện secret bị commit nhầm bằng công cụ như gitleaks, trufflehog hay secret scanning của GitHub, chạy ở pre-commit hook và CI.",
+    "terms": [
+     "gitleaks",
+     "trufflehog",
+     "secret scanning",
+     "pre-commit hook",
+     "quét secret",
+     "phát hiện khóa lộ"
+    ]
+   },
+   {
+    "text": "Mỗi môi trường và mỗi dịch vụ nên có secret riêng với quyền tối thiểu, để lộ khóa ở dev không ảnh hưởng production và có thể thu hồi từng khóa độc lập.",
+    "terms": [
+     "secret riêng mỗi môi trường",
+     "nguyên tắc quyền tối thiểu",
+     "least privilege",
+     "thu hồi độc lập",
+     "không dùng chung khóa",
+     "khóa theo dịch vụ"
+    ]
+   },
+   {
+    "text": "Biến môi trường không hoàn toàn an toàn: có thể lộ qua log, trang debug, tiến trình con hay dump bộ nhớ; không in cấu hình nhạy cảm ra log và cân nhắc mount secret như file hoặc dùng secret manager tải lúc chạy.",
+    "terms": [
+     "lộ qua log",
+     "trang debug",
+     "mount secret như file",
+     "docker secrets",
+     "kubernetes secret",
+     "không in secret ra log"
+    ]
+   },
+   {
+    "text": "Khóa phía client như biến NEXT_PUBLIC_ hoặc VITE_ bị nhúng vào bundle và ai cũng đọc được, nên không bao giờ đặt secret thật vào cấu hình frontend.",
+    "terms": [
+     "next_public",
+     "vite_",
+     "bundle frontend",
+     "lộ ở trình duyệt",
+     "secret trong frontend",
+     "khóa công khai"
+    ]
+   },
+   {
+    "text": "Khi secret bị lộ phải coi là đã bị xâm phạm: thu hồi và tạo khóa mới, rà soát log truy cập để xem có bị lạm dụng không, rồi mới làm sạch lịch sử Git; chỉ xóa khỏi lịch sử là không đủ.",
+    "terms": [
+     "coi như đã bị lộ",
+     "rà soát log truy cập",
+     "làm sạch lịch sử git",
+     "git filter-repo",
+     "bfg",
+     "ứng phó sự cố",
+     "tạo khóa mới"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bạn xử lý versioning cho API như thế nào? Thay đổi nào được coi là breaking change?",
+  "moreTerms": [
+   [
+    "thay đổi phá vỡ",
+    "làm hỏng client cũ",
+    "đổi tên trường",
+    "xóa endpoint",
+    "đổi ý nghĩa",
+    "thêm trường mới không phá vỡ",
+    "tham số bắt buộc mới"
+   ],
+   [
+    "version trong đường dẫn",
+    "header phiên bản",
+    "content negotiation",
+    "accept version",
+    "api-version",
+    "query ?version",
+    "phiên bản theo url"
+   ],
+   [
+    "không phá vỡ",
+    "chỉ thêm không bỏ",
+    "mở rộng tương thích",
+    "hạn chế phiên bản mới",
+    "chi phí duy trì nhiều phiên bản",
+    "backward compatibility"
+   ],
+   [
+    "bỏ qua trường chưa biết",
+    "client không lỗi khi có trường mới",
+    "không phụ thuộc thứ tự trường",
+    "additive change",
+    "thêm trường an toàn"
+   ],
+   [
+    "header sunset",
+    "header deprecation",
+    "thông báo ngừng hỗ trợ",
+    "thời hạn rõ ràng",
+    "theo dõi lưu lượng bản cũ",
+    "hướng dẫn di chuyển",
+    "migration guide"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thêm giá trị mới vào enum hoặc thay đổi chặt hơn quy tắc validate cũng có thể là breaking change với client cũ; đổi mã lỗi, thứ tự mặc định, định dạng ngày hay độ chính xác số đều cần được xem là thay đổi giao diện.",
+    "terms": [
+     "thêm giá trị enum",
+     "thắt chặt validate",
+     "đổi định dạng ngày",
+     "đổi mã lỗi",
+     "thay đổi thứ tự mặc định",
+     "độ chính xác số"
+    ]
+   },
+   {
+    "text": "Phiên bản trong URL tiện dùng và dễ cache, còn header hoặc media type giữ URL ổn định theo đúng tinh thần REST nhưng khó thử bằng trình duyệt hơn; chọn một cách và dùng nhất quán.",
+    "terms": [
+     "url dễ cache",
+     "media type vendor",
+     "khó thử trên trình duyệt",
+     "giữ url ổn định",
+     "chọn một cách nhất quán",
+     "application/vnd"
+    ]
+   },
+   {
+    "text": "Dùng kiểm thử hợp đồng (contract test) hoặc so sánh tài liệu OpenAPI trong CI để phát hiện breaking change trước khi phát hành.",
+    "terms": [
+     "contract test",
+     "pact",
+     "so sánh openapi",
+     "oasdiff",
+     "phát hiện breaking change trong ci",
+     "kiểm thử hợp đồng"
+    ]
+   },
+   {
+    "text": "Với client không kiểm soát được như mobile app cũ hoặc đối tác bên thứ ba, cần giữ phiên bản cũ lâu hơn, có chính sách hỗ trợ công bố trước và ép nâng cấp tối thiểu khi bắt buộc.",
+    "terms": [
+     "mobile app cũ",
+     "đối tác bên thứ ba",
+     "chính sách hỗ trợ phiên bản",
+     "ép nâng cấp",
+     "không kiểm soát client",
+     "force update"
+    ]
+   },
+   {
+    "text": "Với GraphQL có thể tiến hóa schema liên tục bằng cách đánh dấu trường deprecated thay vì tạo phiên bản mới, còn gRPC và Protobuf thì giữ tương thích bằng cách không đổi số hiệu trường.",
+    "terms": [
+     "graphql deprecated",
+     "không phiên bản hóa graphql",
+     "protobuf field number",
+     "số hiệu trường",
+     "grpc tương thích",
+     "tiến hóa schema"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vấn đề N+1 query là gì? Cách phát hiện và khắc phục?",
+  "moreTerms": [
+   [
+    "truy vấn lặp theo từng phần tử",
+    "một câu lấy danh sách cộng n câu",
+    "câu sql trong vòng for",
+    "truy vấn con cho mỗi dòng"
+   ],
+   [
+    "tải lười",
+    "lazy load",
+    "gọi db trong for",
+    "mỗi lần đi về mạng",
+    "chậm khi dữ liệu tăng",
+    "vòng lặp gọi db"
+   ],
+   [
+    "bật log sql",
+    "số câu truy vấn mỗi request",
+    "công cụ giám sát",
+    "đếm truy vấn",
+    "explain",
+    "kiểm thử số lượng truy vấn",
+    "new relic"
+   ],
+   [
+    "tải trước",
+    "eager load",
+    "include quan hệ",
+    "prefetch related",
+    "select_related",
+    "join fetch",
+    "in danh sách id",
+    "gộp thành một truy vấn"
+   ],
+   [
+    "resolver graphql",
+    "gom và loại trùng",
+    "join nhiều bảng chậm",
+    "kéo quá nhiều dữ liệu",
+    "đo trước khi tối ưu",
+    "batching"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chỉ chọn các cột thực sự cần (select projection) và phân trang kết quả để giảm lượng dữ liệu truyền về, đặc biệt khi dùng JOIN trên quan hệ một-nhiều gây nhân bản dòng.",
+    "terms": [
+     "chỉ chọn cột cần",
+     "projection",
+     "phân trang kết quả",
+     "nhân bản dòng",
+     "quan hệ một nhiều",
+     "giảm lượng dữ liệu"
+    ]
+   },
+   {
+    "text": "Cần có chỉ mục (index) trên cột khóa ngoại và cột dùng để lọc theo lô, nếu không truy vấn WHERE id IN hoặc JOIN vẫn có thể chậm do quét toàn bảng.",
+    "terms": [
+     "index khóa ngoại",
+     "chỉ mục cột join",
+     "quét toàn bảng",
+     "full table scan",
+     "explain analyze",
+     "đánh chỉ mục"
+    ]
+   },
+   {
+    "text": "Có thể giải quyết ở tầng khác: truy vấn tổng hợp bằng GROUP BY và COUNT thay vì đếm trong vòng lặp, dùng view hoặc cột denormalized, hoặc cache dữ liệu quan hệ ít thay đổi.",
+    "terms": [
+     "group by thay vòng lặp",
+     "count một truy vấn",
+     "denormalize",
+     "view tổng hợp",
+     "cache dữ liệu quan hệ",
+     "đếm trong vòng lặp"
+    ]
+   },
+   {
+    "text": "Phát hiện sớm bằng test tự động khẳng định số câu truy vấn tối đa cho một endpoint, hoặc cảnh báo trong môi trường phát triển (ví dụ bullet cho Rails, nplusone cho Django), để tránh hồi quy khi thêm trường mới.",
+    "terms": [
+     "bullet gem",
+     "nplusone",
+     "assert số truy vấn",
+     "cảnh báo môi trường dev",
+     "hồi quy hiệu năng",
+     "django debug toolbar"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bạn dùng cache phía server (ví dụ Redis) như thế nào? Mô tả mẫu cache-aside và vấn đề làm mất hiệu lực cache.",
+  "moreTerms": [
+   [
+    "lookaside cache",
+    "kiểm tra cache trước khi vào db",
+    "đọc db khi cache trượt",
+    "ghi vào cache sau khi đọc",
+    "trượt thì đọc db",
+    "lazy loading cache"
+   ],
+   [
+    "dữ liệu ít đổi",
+    "giảm tải cho db",
+    "tăng tốc độ phản hồi",
+    "truy vấn nặng",
+    "không hợp dữ liệu thay đổi liên tục",
+    "dữ liệu chính xác tuyệt đối"
+   ],
+   [
+    "time to live",
+    "đặt hạn cho khóa",
+    "tự hết hạn",
+    "chấp nhận dữ liệu cũ",
+    "độ tươi của dữ liệu",
+    "expire key"
+   ],
+   [
+    "xóa khóa khi cập nhật",
+    "invalidate cache",
+    "làm mới cache",
+    "cache cũ",
+    "cập nhật db trước rồi xóa cache",
+    "khóa cache đơn giản",
+    "hai việc khó nhất"
+   ],
+   [
+    "key theo người dùng",
+    "key theo ngôn ngữ",
+    "không trả nhầm người dùng",
+    "dự phòng khi redis lỗi",
+    "cache không khả dụng",
+    "tiền tố khóa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ngoài cache-aside còn có write-through (ghi cache và DB cùng lúc), write-behind (ghi cache trước rồi ghi DB bất đồng bộ) và read-through; mỗi mẫu đánh đổi giữa độ nhất quán, độ phức tạp và nguy cơ mất dữ liệu.",
+    "terms": [
+     "write-through",
+     "write-behind",
+     "write-back",
+     "read-through",
+     "đánh đổi nhất quán",
+     "mẫu ghi cache",
+     "mất dữ liệu khi cache chết"
+    ]
+   },
+   {
+    "text": "Redis cần chính sách loại bỏ khi đầy bộ nhớ (eviction, ví dụ LRU hoặc LFU) và giới hạn bộ nhớ; không coi Redis là nơi lưu bền duy nhất trừ khi đã cấu hình lưu trữ (RDB, AOF).",
+    "terms": [
+     "eviction",
+     "lru",
+     "lfu",
+     "maxmemory",
+     "aof",
+     "rdb",
+     "bộ nhớ đầy"
+    ]
+   },
+   {
+    "text": "Có thể chọn nhiều tầng cache: cache cục bộ trong tiến trình cho dữ liệu rất nóng, Redis dùng chung giữa các instance, cùng CDN và cache HTTP phía trình duyệt; mỗi tầng có thời hạn và cách vô hiệu hóa riêng.",
+    "terms": [
+     "cache nhiều tầng",
+     "cache trong tiến trình",
+     "local cache",
+     "cdn",
+     "cache http",
+     "etag",
+     "cache control"
+    ]
+   },
+   {
+    "text": "Phải đo tỷ lệ trúng cache (hit ratio), độ trễ và số lần trượt để chứng minh cache có ích; cache dữ liệu cá nhân hoặc nhạy cảm cần cẩn thận về quyền và thời gian sống.",
+    "terms": [
+     "hit ratio",
+     "tỷ lệ trúng",
+     "đo hiệu quả cache",
+     "giám sát cache",
+     "cache dữ liệu nhạy cảm",
+     "metrics cache"
+    ]
+   },
+   {
+    "text": "Tránh cache stampede khi khóa nóng hết hạn bằng khóa tính lại, jitter cho TTL hoặc làm mới sớm trong nền, và cache cả kết quả rỗng để tránh dồn lên DB.",
+    "terms": [
+     "cache stampede",
+     "jitter ttl",
+     "khóa tính lại",
+     "làm mới sớm",
+     "cache kết quả rỗng",
+     "single flight"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi nào dùng hàng đợi (job queue, message queue) và xử lý nền? Ví dụ gửi email xác nhận sau khi đặt hàng.",
+  "moreTerms": [
+   [
+    "job nền",
+    "tác vụ không cần kết quả ngay",
+    "message broker",
+    "rabbitmq",
+    "kafka",
+    "bullmq",
+    "celery",
+    "gửi email bất đồng bộ"
+   ],
+   [
+    "tách người gửi và người nhận",
+    "chịu tải đột biến",
+    "hàng đợi làm đệm",
+    "tăng số worker",
+    "mở rộng theo chiều ngang",
+    "giảm phụ thuộc",
+    "tải dồn lại"
+   ],
+   [
+    "thử lại có giới hạn",
+    "exponential backoff",
+    "hàng đợi thư chết",
+    "job lỗi liên tục",
+    "không chặn hàng đợi",
+    "poison message"
+   ],
+   [
+    "giao ít nhất một lần",
+    "chạy trùng",
+    "xử lý idempotent",
+    "kiểm tra đã gửi chưa",
+    "khử trùng theo id",
+    "at least once"
+   ],
+   [
+    "giám sát hàng đợi",
+    "độ trễ xử lý",
+    "số job lỗi",
+    "nhất quán cuối cùng",
+    "kết quả đến sau",
+    "đo độ dài queue"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chọn hàng đợi tác vụ (task queue như BullMQ, Celery, Sidekiq) cho việc nền đơn giản, và message broker/event streaming (RabbitMQ, Kafka) khi cần nhiều consumer, phát lại sự kiện hoặc thứ tự theo phân vùng; chọn theo yêu cầu chứ không phải xu hướng.",
+    "terms": [
+     "task queue",
+     "event streaming",
+     "kafka partition",
+     "phát lại sự kiện",
+     "nhiều consumer",
+     "pub sub",
+     "sidekiq"
+    ]
+   },
+   {
+    "text": "Không nên đưa vào hàng đợi việc cần kết quả ngay cho người dùng hoặc cần nhất quán mạnh trong cùng yêu cầu; hàng đợi thêm độ phức tạp vận hành nên chỉ dùng khi lợi ích rõ ràng.",
+    "terms": [
+     "cần kết quả ngay",
+     "nhất quán mạnh",
+     "thêm độ phức tạp vận hành",
+     "khi nào không nên dùng queue",
+     "đồng bộ cho việc nhỏ",
+     "không lạm dụng hàng đợi"
+    ]
+   },
+   {
+    "text": "Backpressure và giới hạn: cần giới hạn số job đồng thời mỗi worker, độ ưu tiên giữa các hàng đợi và giới hạn tần suất gọi dịch vụ bên ngoài để hàng đợi dồn lại không làm sập hệ thống phía sau.",
+    "terms": [
+     "backpressure",
+     "giới hạn đồng thời",
+     "độ ưu tiên hàng đợi",
+     "concurrency worker",
+     "giới hạn gọi dịch vụ ngoài",
+     "hàng đợi đầy"
+    ]
+   },
+   {
+    "text": "Đảm bảo job được tạo cùng lúc với dữ liệu: nếu tạo job ngay sau khi commit có thể mất job khi lỗi giữa chừng, nên dùng transactional outbox hoặc enqueue trong cùng transaction.",
+    "terms": [
+     "enqueue sau commit",
+     "mất job",
+     "transactional outbox",
+     "enqueue trong transaction",
+     "job trước khi commit",
+     "đảm bảo tạo job"
+    ]
+   },
+   {
+    "text": "Job nên mang ít dữ liệu, thường chỉ định danh (như orderId) rồi worker đọc dữ liệu mới nhất, và payload phải có phiên bản để triển khai mới không làm hỏng job cũ đang chờ.",
+    "terms": [
+     "chỉ truyền id",
+     "payload nhỏ",
+     "đọc dữ liệu mới nhất",
+     "phiên bản payload",
+     "job cũ đang chờ",
+     "orderid"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Giao dịch (transaction) trong backend dùng để làm gì? Cho ví dụ chuyển tiền giữa hai tài khoản và những điều cần lưu ý khi dùng.",
+  "moreTerms": [
+   [
+    "đơn vị công việc nguyên tử",
+    "tất cả cùng thành công hoặc cùng thất bại",
+    "begin commit rollback",
+    "không để lại trạng thái dở",
+    "toàn vẹn dữ liệu",
+    "không bị dở dang"
+   ],
+   [
+    "trừ tài khoản a",
+    "cộng tài khoản b",
+    "ghi lịch sử giao dịch",
+    "lỗi giữa chừng mất tiền",
+    "hai bước phải đi cùng nhau",
+    "nhân đôi tiền",
+    "chuyển khoản"
+   ],
+   [
+    "cùng một kết nối",
+    "prisma $transaction",
+    "transaction callback",
+    "dùng chung transaction manager",
+    "truy vấn nằm ngoài transaction",
+    "session cùng transaction",
+    "không dùng client gốc"
+   ],
+   [
+    "giữ transaction ngắn",
+    "không gọi dịch vụ ngoài trong transaction",
+    "khóa giữ lâu",
+    "tranh chấp khóa",
+    "cạn pool kết nối",
+    "nghẽn hệ thống",
+    "đừng chờ người dùng"
+   ],
+   [
+    "hành động bù",
+    "gửi email không hoàn tác",
+    "cổng thanh toán",
+    "isolation",
+    "read committed",
+    "serializable"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Transaction cung cấp tính ACID: nguyên tử, nhất quán, cô lập và bền vững; mức cô lập cao hơn tránh các hiện tượng như đọc bẩn, đọc không lặp lại và phantom nhưng giảm thông lượng và có thể gây lỗi serialization phải thử lại.",
+    "terms": [
+     "acid",
+     "dirty read",
+     "non-repeatable read",
+     "phantom read",
+     "lỗi serialization",
+     "thử lại transaction",
+     "atomicity consistency isolation durability"
+    ]
+   },
+   {
+    "text": "Khi chuyển tiền cần chống deadlock bằng cách khóa các tài khoản theo thứ tự nhất quán (ví dụ theo id tăng dần) và chống đua bằng UPDATE có điều kiện số dư hoặc SELECT FOR UPDATE.",
+    "terms": [
+     "deadlock",
+     "khóa theo thứ tự id",
+     "select for update",
+     "update có điều kiện số dư",
+     "chống đua",
+     "số dư âm"
+    ]
+   },
+   {
+    "text": "Nên có ràng buộc ở tầng cơ sở dữ liệu (CHECK số dư không âm, khóa ngoại, unique) làm lưới an toàn cuối cùng, vì logic ứng dụng có thể bị bỏ sót hoặc chạy đồng thời.",
+    "terms": [
+     "check constraint",
+     "ràng buộc db",
+     "unique constraint",
+     "khóa ngoại",
+     "lưới an toàn",
+     "số dư không âm"
+    ]
+   },
+   {
+    "text": "Xử lý lỗi đúng cách: rollback khi có ngoại lệ, không nuốt lỗi bên trong transaction, và thao tác phụ như gửi email nên thực hiện sau khi commit thành công hoặc qua outbox.",
+    "terms": [
+     "rollback khi ngoại lệ",
+     "không nuốt lỗi",
+     "gửi email sau commit",
+     "after commit",
+     "outbox",
+     "try catch finally"
+    ]
+   },
+   {
+    "text": "Transaction lồng nhau hoặc phạm vi lan truyền (propagation) cần hiểu rõ: nhiều ORM dùng savepoint cho transaction con, nên rollback con không nhất thiết hủy toàn bộ.",
+    "terms": [
+     "savepoint",
+     "transaction lồng nhau",
+     "propagation",
+     "phạm vi transaction",
+     "rollback một phần",
+     "transaction con"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế phiên đăng nhập bằng access token và refresh token như thế nào? Đăng xuất và thu hồi ra sao?",
+  "moreTerms": [
+   [
+    "token ngắn hạn",
+    "vài phút",
+    "gửi trong header authorization",
+    "bearer token",
+    "bị đánh cắp thì thiệt hại hạn chế",
+    "jwt truy cập"
+   ],
+   [
+    "token dài hạn",
+    "chỉ để lấy access token mới",
+    "cookie httponly",
+    "không gửi kèm mọi request",
+    "endpoint làm mới token",
+    "làm mới phiên"
+   ],
+   [
+    "lưu refresh token trong db",
+    "băm refresh token",
+    "thu hồi từng phiên",
+    "đăng xuất xóa token",
+    "phiên theo thiết bị",
+    "đổi mật khẩu hủy phiên",
+    "revoke token"
+   ],
+   [
+    "refresh token rotation",
+    "cấp token mới mỗi lần",
+    "vô hiệu token cũ",
+    "phát hiện dùng lại",
+    "hủy cả chuỗi",
+    "token family",
+    "phát hiện bị đánh cắp"
+   ],
+   [
+    "jwt không thu hồi được",
+    "kiểm tra phiên ở server",
+    "danh sách thu hồi",
+    "stateless đổi lấy thu hồi",
+    "đánh đổi",
+    "jti"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nơi lưu token ở trình duyệt là đánh đổi bảo mật: cookie HttpOnly chống bị JavaScript đọc (giảm rủi ro XSS) nhưng cần chống CSRF bằng SameSite và token chống CSRF, còn lưu ở localStorage dễ bị đánh cắp khi có XSS.",
+    "terms": [
+     "localstorage",
+     "httponly cookie",
+     "samesite",
+     "chống csrf",
+     "xss đánh cắp token",
+     "nơi lưu token",
+     "secure cookie"
+    ]
+   },
+   {
+    "text": "Có thể dùng phiên phía server (session id lưu trong Redis hoặc DB) thay cho JWT khi cần thu hồi tức thì và đơn giản; JWT có lợi khi nhiều dịch vụ cần xác minh độc lập, nên chọn theo yêu cầu thay vì mặc định dùng JWT.",
+    "terms": [
+     "session phía server",
+     "session id",
+     "redis session",
+     "jwt hay session",
+     "xác minh độc lập",
+     "thu hồi tức thì đơn giản"
+    ]
+   },
+   {
+    "text": "Ký JWT bằng thuật toán và khóa mạnh (HS256 với bí mật đủ dài, hoặc RS256/ES256 với cặp khóa), kiểm tra các claim exp, iss, aud và thuật toán khi xác minh, và không chấp nhận alg none.",
+    "terms": [
+     "rs256",
+     "hs256",
+     "alg none",
+     "claim exp",
+     "iss aud",
+     "xác minh chữ ký",
+     "cặp khóa bất đối xứng"
+    ]
+   },
+   {
+    "text": "Không đặt dữ liệu nhạy cảm vào payload JWT vì nó chỉ được mã hóa base64 chứ không được mã hóa bảo mật; chỉ chứa thông tin tối thiểu như id người dùng và quyền.",
+    "terms": [
+     "payload chỉ base64",
+     "không mã hóa",
+     "thông tin nhạy cảm trong jwt",
+     "chỉ chứa id",
+     "claim tối thiểu",
+     "jwt đọc được"
+    ]
+   },
+   {
+    "text": "Đăng xuất toàn bộ thiết bị và các sự kiện nhạy cảm (đổi mật khẩu, phát hiện bất thường) nên thu hồi tất cả refresh token của người dùng, kèm ghi nhận thiết bị, IP và thời điểm để người dùng quản lý phiên.",
+    "terms": [
+     "đăng xuất mọi thiết bị",
+     "quản lý phiên",
+     "thu hồi tất cả token",
+     "thiết bị đăng nhập",
+     "phát hiện bất thường",
+     "danh sách phiên"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi API của bạn gọi một dịch vụ bên ngoài hay một service khác, bạn xử lý timeout và thử lại (retry) thế nào cho an toàn?",
+  "moreTerms": [
+   [
+    "thời gian chờ tối đa",
+    "treo yêu cầu",
+    "cạn luồng",
+    "cạn kết nối",
+    "không đặt timeout thì treo",
+    "lỗi dây chuyền"
+   ],
+   [
+    "lỗi thoáng qua",
+    "chỉ thử lại lỗi tạm thời",
+    "502 503 504",
+    "không thử lại lỗi 400",
+    "lỗi mạng thì thử lại",
+    "lỗi client thử lại vẫn sai"
+   ],
+   [
+    "lùi theo cấp số nhân",
+    "backoff tăng dần",
+    "jitter ngẫu nhiên",
+    "giới hạn số lần thử",
+    "tránh dồn đồng loạt",
+    "retry storm",
+    "retry budget"
+   ],
+   [
+    "thao tác idempotent",
+    "idempotency key",
+    "tránh trùng lệnh thanh toán",
+    "post không idempotent",
+    "thử lại an toàn",
+    "tác dụng kép"
+   ],
+   [
+    "trạng thái mở",
+    "half-open",
+    "giá trị mặc định",
+    "cache dự phòng",
+    "resilience4j",
+    "polly"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phân biệt các loại timeout: timeout kết nối, timeout đọc và tổng thời hạn của cả yêu cầu; nên đặt deadline tổng và truyền xuống các lời gọi con để retry không vượt quá thời gian người dùng chờ.",
+    "terms": [
+     "connect timeout",
+     "read timeout",
+     "deadline tổng",
+     "truyền deadline",
+     "timeout tổng thể",
+     "thời gian chờ của người dùng"
+    ]
+   },
+   {
+    "text": "Bulkhead cô lập tài nguyên (pool luồng hoặc kết nối riêng cho từng dịch vụ phụ thuộc) để một dịch vụ chậm không làm cạn tài nguyên của cả ứng dụng.",
+    "terms": [
+     "bulkhead",
+     "cô lập tài nguyên",
+     "pool riêng cho từng dịch vụ",
+     "vách ngăn",
+     "dịch vụ phụ thuộc chậm",
+     "giới hạn đồng thời"
+    ]
+   },
+   {
+    "text": "Retry xếp chồng ở nhiều tầng gây khuếch đại tải (retry storm): nên retry ở một tầng nhất định, có ngân sách retry, và tôn trọng header Retry-After mà dịch vụ trả về.",
+    "terms": [
+     "khuếch đại tải",
+     "retry nhiều tầng",
+     "retry storm",
+     "retry-after",
+     "ngân sách retry",
+     "thử lại chồng chéo"
+    ]
+   },
+   {
+    "text": "Với thao tác không thể retry an toàn hoặc cần chắc chắn, nên chuyển sang bất đồng bộ qua hàng đợi và có job đối soát, thay vì thử lại trực tiếp trong yêu cầu của người dùng.",
+    "terms": [
+     "chuyển sang hàng đợi",
+     "job đối soát",
+     "reconciliation",
+     "bất đồng bộ thay vì retry",
+     "không retry trong yêu cầu người dùng",
+     "đối chiếu trạng thái"
+    ]
+   },
+   {
+    "text": "Cần ghi log và metric cho timeout, số lần retry và trạng thái circuit breaker để phát hiện sớm dịch vụ phụ thuộc đang suy giảm, kèm health check và cảnh báo.",
+    "terms": [
+     "metric retry",
+     "trạng thái circuit breaker",
+     "giám sát phụ thuộc",
+     "cảnh báo",
+     "health check",
+     "log timeout"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Connection pool cơ sở dữ liệu là gì? Vì sao backend cần và cấu hình kích thước thế nào?",
+  "moreTerms": [
+   [
+    "bắt tay tcp",
+    "xác thực mỗi lần kết nối",
+    "tốn tài nguyên khi mở kết nối",
+    "tái sử dụng kết nối",
+    "kết nối dùng lại"
+   ],
+   [
+    "mượn kết nối",
+    "trả kết nối về pool",
+    "không release",
+    "treo toàn bộ hệ thống",
+    "finally trả kết nối"
+   ],
+   [
+    "max_connections",
+    "giới hạn kết nối của db",
+    "nhân số instance",
+    "pool càng lớn càng tốt là sai",
+    "tranh chấp tài nguyên db",
+    "tổng kết nối của mọi instance"
+   ],
+   [
+    "hàng đợi chờ kết nối",
+    "timeout lấy kết nối",
+    "lỗi nhanh",
+    "đo theo tải thực tế",
+    "kích thước hợp lý",
+    "không đoán",
+    "connection timeout"
+   ],
+   [
+    "lambda",
+    "rds proxy",
+    "connection pooler",
+    "nhiều instance ngắn hạn",
+    "cạn kết nối"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Công thức khởi đầu thường được trích dẫn cho kích thước pool là số lõi CPU của DB nhân hai cộng số ổ đĩa quay; thực tế kích thước nhỏ vừa phải thường nhanh hơn pool lớn vì CPU và đĩa của DB là giới hạn thật, nên đo và tinh chỉnh.",
+    "terms": [
+     "số lõi nhân hai",
+     "công thức kích thước pool",
+     "pool nhỏ nhanh hơn",
+     "giới hạn cpu của db",
+     "hikaricp",
+     "tinh chỉnh bằng đo đạc"
+    ]
+   },
+   {
+    "text": "Cần kiểm tra kết nối còn sống (health check, validation query), thời gian sống tối đa và timeout nhàn rỗi để loại bỏ kết nối chết do firewall hoặc DB khởi động lại.",
+    "terms": [
+     "validation query",
+     "idle timeout",
+     "max lifetime",
+     "kết nối chết",
+     "firewall ngắt kết nối",
+     "kiểm tra kết nối còn sống"
+    ]
+   },
+   {
+    "text": "Phân biệt các chế độ pooler: pooling theo transaction giúp dùng ít kết nối nhưng không hỗ trợ một số tính năng cấp phiên như prepared statement hoặc advisory lock tùy cấu hình; pooling theo phiên giữ nguyên ngữ nghĩa.",
+    "terms": [
+     "transaction pooling",
+     "session pooling",
+     "prepared statement",
+     "advisory lock",
+     "tính năng cấp phiên",
+     "chế độ pooler"
+    ]
+   },
+   {
+    "text": "Giữ kết nối quá lâu trong lúc làm việc khác (chờ API ngoài, xử lý nặng) làm cạn pool; nên lấy kết nối muộn nhất và trả sớm nhất, và giám sát số kết nối đang dùng, đang chờ.",
+    "terms": [
+     "lấy muộn trả sớm",
+     "giữ kết nối khi gọi api ngoài",
+     "số kết nối đang chờ",
+     "giám sát pool",
+     "pool exhaustion",
+     "kết nối đang dùng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hai người cùng đặt chiếc vé cuối cùng hoặc cùng sửa một bản ghi: giải thích race condition, lost update và cách xử lý bằng optimistic và pessimistic locking.",
+  "moreTerms": [
+   [
+    "hai yêu cầu cùng đọc",
+    "ghi đè lẫn nhau",
+    "mất cập nhật",
+    "bán quá số lượng",
+    "chen ngang",
+    "điều kiện tranh đua",
+    "đọc sửa ghi không an toàn",
+    "oversell"
+   ],
+   [
+    "khóa bi quan",
+    "khóa dòng khi đọc",
+    "yêu cầu khác phải chờ",
+    "giảm thông lượng",
+    "nguy cơ deadlock",
+    "lock row"
+   ],
+   [
+    "khóa lạc quan",
+    "so sánh phiên bản",
+    "timestamp cập nhật",
+    "không có dòng nào cập nhật",
+    "báo xung đột",
+    "thử lại khi xung đột",
+    "compare and swap"
+   ],
+   [
+    "cập nhật nguyên tử",
+    "trừ tồn kho một câu lệnh",
+    "kiểm tra affected rows",
+    "số dòng bị ảnh hưởng",
+    "update có điều kiện",
+    "giảm lượng tồn nguyên tử",
+    "không đọc rồi ghi ở ứng dụng"
+   ],
+   [
+    "xung đột ít dùng optimistic",
+    "tranh chấp cao dùng pessimistic",
+    "412 precondition failed",
+    "khóa trong bộ nhớ không đủ",
+    "nhiều tiến trình"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chỉ cần ràng buộc ở tầng cơ sở dữ liệu (unique, CHECK như số lượng không âm) cũng ngăn được nhiều dạng trùng lặp; đây là lớp bảo vệ cuối cùng bên cạnh khóa ở tầng ứng dụng.",
+    "terms": [
+     "unique constraint",
+     "check số lượng không âm",
+     "ràng buộc db chặn trùng",
+     "lớp bảo vệ cuối",
+     "chống đặt trùng ghế",
+     "unique ghế và suất chiếu"
+    ]
+   },
+   {
+    "text": "Mức cô lập transaction như REPEATABLE READ hoặc SERIALIZABLE có thể phát hiện xung đột và buộc một bên thử lại, thay cho khóa thủ công, nhưng cần xử lý lỗi serialization và thử lại.",
+    "terms": [
+     "serializable",
+     "repeatable read",
+     "lỗi serialization",
+     "thử lại transaction",
+     "mức cô lập",
+     "phát hiện xung đột"
+    ]
+   },
+   {
+    "text": "Với tài nguyên có hạn như vé hoặc ghế có thể dùng giữ chỗ tạm thời (reservation) với hạn giữ, hoặc khóa phân tán qua Redis có TTL khi nhiều dịch vụ cùng ghi, và cần xử lý khóa hết hạn khi tiến trình chết.",
+    "terms": [
+     "giữ chỗ tạm",
+     "reservation",
+     "hạn giữ chỗ",
+     "khóa phân tán",
+     "redlock",
+     "khóa có ttl",
+     "hết hạn khóa"
+    ]
+   },
+   {
+    "text": "Dùng hàng đợi tuần tự hóa các yêu cầu cho cùng một tài nguyên (một người xử lý cho mỗi khóa) là cách khác để tránh đồng thời, đổi lại giảm thông lượng và tăng độ trễ.",
+    "terms": [
+     "tuần tự hóa yêu cầu",
+     "hàng đợi theo khóa",
+     "một worker mỗi tài nguyên",
+     "xử lý tuần tự",
+     "partition theo id",
+     "giảm thông lượng"
+    ]
+   },
+   {
+    "text": "Khi dùng pessimistic locking phải giữ transaction ngắn, khóa theo thứ tự nhất quán để tránh deadlock, và cân nhắc SKIP LOCKED hoặc NOWAIT khi không muốn chờ.",
+    "terms": [
+     "skip locked",
+     "nowait",
+     "khóa theo thứ tự nhất quán",
+     "tránh deadlock",
+     "giữ transaction ngắn",
+     "lock timeout"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hãy mô tả cách bạn cài đặt cơ chế Idempotency-Key cho API tạo thanh toán, kể cả khi hai yêu cầu trùng khóa đến cùng lúc.",
+  "moreTerms": [
+   [
+    "khóa idempotency",
+    "uuid do client sinh",
+    "header idempotency",
+    "mỗi ý định một khóa",
+    "cùng khóa cùng thao tác",
+    "thử lại cùng khóa"
+   ],
+   [
+    "lưu kết quả theo khóa",
+    "hash nội dung yêu cầu",
+    "trả lại phản hồi cũ",
+    "không xử lý lại",
+    "bảng idempotency",
+    "fingerprint request",
+    "lưu trạng thái và phản hồi"
+   ],
+   [
+    "khác nội dung cùng khóa",
+    "lỗi 422",
+    "lỗi 409",
+    "không trả kết quả cũ",
+    "tái sử dụng khóa sai",
+    "từ chối body khác"
+   ],
+   [
+    "chèn bản ghi khóa trước",
+    "ràng buộc unique",
+    "redis set nx",
+    "trạng thái processing",
+    "yêu cầu đến sau",
+    "trả 409 conflict",
+    "chờ yêu cầu đầu hoàn tất",
+    "hai yêu cầu song song"
+   ],
+   [
+    "hết hạn khóa",
+    "ttl khóa idempotency",
+    "server sập giữa chừng",
+    "khôi phục khóa treo",
+    "stripe idempotency",
+    "chuyển khóa cho cổng thanh toán",
+    "khóa có thời hạn lưu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chỉ lưu phản hồi cuối cùng sau khi xử lý xong, kể cả phản hồi lỗi nghiệp vụ; với lỗi tạm thời (5xx) thì không nên đánh dấu hoàn tất vì client cần được thử lại thật sự.",
+    "terms": [
+     "lưu cả phản hồi lỗi",
+     "không lưu lỗi 5xx",
+     "đánh dấu hoàn tất",
+     "lỗi tạm thời thử lại",
+     "phản hồi cuối cùng",
+     "lỗi nghiệp vụ cũng lưu"
+    ]
+   },
+   {
+    "text": "Phạm vi khóa nên gắn với người dùng hoặc tài khoản (khóa duy nhất theo cặp người dùng và khóa) để tránh người này đụng khóa của người kia và tránh bị dò khóa.",
+    "terms": [
+     "khóa theo người dùng",
+     "cặp user và key",
+     "phạm vi khóa",
+     "đụng khóa",
+     "tránh dò khóa",
+     "scope idempotency"
+    ]
+   },
+   {
+    "text": "Ghi bản ghi khóa và thao tác nghiệp vụ trong cùng transaction nếu cùng cơ sở dữ liệu, để không có trạng thái đã thực hiện mà chưa ghi khóa hoặc ngược lại; thao tác phụ ở hệ thống ngoài phải có khóa idempotency riêng.",
+    "terms": [
+     "cùng transaction với nghiệp vụ",
+     "ghi khóa và dữ liệu nguyên tử",
+     "không lệch trạng thái",
+     "khóa cho hệ thống ngoài",
+     "atomic với nghiệp vụ",
+     "đồng bộ khóa và kết quả"
+    ]
+   },
+   {
+    "text": "Idempotency tự nhiên cũng nên tận dụng: dùng PUT thay vì POST khi client biết id tài nguyên, hoặc ràng buộc unique trên mã đơn hàng, để thao tác lặp lại không tạo bản ghi mới.",
+    "terms": [
+     "put idempotent",
+     "unique mã đơn hàng",
+     "idempotent tự nhiên",
+     "client sinh id",
+     "upsert",
+     "chống tạo trùng"
+    ]
+   },
+   {
+    "text": "Cần dọn dẹp định kỳ các bản ghi khóa đã hết hạn và giám sát tỷ lệ yêu cầu trùng khóa để phát hiện client lỗi hoặc sự cố mạng; khóa hết hạn rồi thì thử lại sẽ bị coi là thao tác mới.",
+    "terms": [
+     "dọn khóa hết hạn",
+     "giám sát yêu cầu trùng",
+     "tỷ lệ trùng khóa",
+     "job dọn dẹp",
+     "khóa quá hạn coi là mới",
+     "retention khóa"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế rate limiting cho API chạy trên nhiều instance: chọn khóa giới hạn, thuật toán, nơi lưu bộ đếm và phản hồi khi vượt giới hạn.",
+  "moreTerms": [
+   [
+    "giới hạn theo user",
+    "giới hạn theo api key",
+    "giới hạn theo địa chỉ ip",
+    "ip sau nat",
+    "nhiều người cùng ip",
+    "chặn oan",
+    "kết hợp nhiều khóa"
+   ],
+   [
+    "cửa sổ cố định",
+    "cửa sổ trượt",
+    "gấp đôi ở ranh giới",
+    "thùng token",
+    "thùng rò",
+    "cho phép bùng nổ có kiểm soát",
+    "sliding log"
+   ],
+   [
+    "bộ đếm dùng chung",
+    "redis incr",
+    "lua script",
+    "thao tác nguyên tử",
+    "không lưu đếm trong bộ nhớ từng máy",
+    "đếm sai khi đồng thời",
+    "trạng thái chia sẻ"
+   ],
+   [
+    "http 429",
+    "header retry-after",
+    "x-ratelimit-remaining",
+    "x-ratelimit-limit",
+    "số request còn lại",
+    "client tự điều chỉnh"
+   ],
+   [
+    "khi redis lỗi vẫn cho qua",
+    "chặt hơn cho đăng nhập",
+    "endpoint tốn kém",
+    "api gateway",
+    "nginx limit",
+    "cloudflare",
+    "chặn trước khi vào ứng dụng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phân biệt rate limiting (giới hạn tần suất) với quota (hạn mức theo ngày hoặc tháng gắn với gói dịch vụ) và throttling (làm chậm thay vì từ chối); nhiều hệ thống dùng cả ba cho các mục đích khác nhau.",
+    "terms": [
+     "quota",
+     "hạn mức theo tháng",
+     "throttling",
+     "làm chậm thay vì từ chối",
+     "gói dịch vụ",
+     "rate limit và quota khác nhau"
+    ]
+   },
+   {
+    "text": "Có thể giới hạn theo trọng số (chi phí) của yêu cầu thay vì đếm đều, ví dụ truy vấn đắt tính nhiều điểm hơn, và giới hạn số yêu cầu đồng thời (concurrency limit) bên cạnh tần suất.",
+    "terms": [
+     "giới hạn theo chi phí",
+     "trọng số yêu cầu",
+     "concurrency limit",
+     "yêu cầu đồng thời",
+     "điểm cho truy vấn đắt",
+     "cost based limit"
+    ]
+   },
+   {
+    "text": "Chống brute force cho đăng nhập cần giới hạn riêng theo tài khoản và theo IP, kèm tăng dần thời gian chờ hoặc captcha, vì chỉ giới hạn theo IP dễ bị vượt bằng nhiều địa chỉ.",
+    "terms": [
+     "brute force đăng nhập",
+     "giới hạn theo tài khoản",
+     "captcha",
+     "tăng dần thời gian chờ",
+     "nhiều địa chỉ ip",
+     "credential stuffing"
+    ]
+   },
+   {
+    "text": "Sliding window dùng sorted set của Redis tốn bộ nhớ theo số yêu cầu, còn sliding window counter xấp xỉ bằng hai cửa sổ liền kề tiết kiệm hơn; chọn đánh đổi giữa độ chính xác và chi phí.",
+    "terms": [
+     "sorted set",
+     "sliding window counter",
+     "xấp xỉ hai cửa sổ",
+     "tốn bộ nhớ",
+     "độ chính xác và chi phí",
+     "zadd"
+    ]
+   },
+   {
+    "text": "Phải lấy đúng IP thật của client phía sau proxy hoặc load balancer (X-Forwarded-For) và chỉ tin header do proxy đáng tin gắn vào, nếu không kẻ tấn công giả header để né giới hạn.",
+    "terms": [
+     "x-forwarded-for",
+     "ip thật của client",
+     "sau proxy",
+     "trust proxy",
+     "giả header",
+     "load balancer"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao đảm bảo vừa ghi cơ sở dữ liệu vừa gửi sự kiện lên message broker mà không bị lệch? Nói về dual write và transactional outbox.",
+  "moreTerms": [
+   [
+    "ghi kép",
+    "ghi db rồi gửi message",
+    "lỗi một trong hai bước",
+    "lệch dữ liệu và sự kiện",
+    "không có transaction chung",
+    "sự kiện bị mất",
+    "db và broker không cùng transaction"
+   ],
+   [
+    "ghi sự kiện cùng transaction",
+    "atomic hai việc",
+    "nhất quán giữa dữ liệu và sự kiện",
+    "hoặc cả hai hoặc không",
+    "bảng sự kiện chờ gửi"
+   ],
+   [
+    "tiến trình relay",
+    "polling bảng outbox",
+    "debezium",
+    "đọc log db",
+    "xuất bản lên broker",
+    "outbox processor"
+   ],
+   [
+    "gửi lặp",
+    "publish hơn một lần",
+    "chết trước khi đánh dấu",
+    "khử trùng bằng event id",
+    "bảng đã xử lý",
+    "inbox pattern"
+   ],
+   [
+    "hàng đợi thư chết",
+    "giám sát độ trễ outbox",
+    "thứ tự theo khóa phân vùng",
+    "nhất quán cuối cùng",
+    "eventual",
+    "sự kiện lỗi kéo dài"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thay vì bảng outbox có thể dùng Change Data Capture trực tiếp từ log giao dịch của DB (ví dụ Debezium) để phát sự kiện mà không cần poll, đổi lại phải vận hành thêm hạ tầng CDC.",
+    "terms": [
+     "change data capture",
+     "cdc",
+     "debezium",
+     "log giao dịch",
+     "wal",
+     "không cần poll",
+     "vận hành hạ tầng thêm"
+    ]
+   },
+   {
+    "text": "Event sourcing là cách khác: sự kiện chính là nguồn sự thật được lưu, trạng thái được suy ra từ các sự kiện, nên không còn bài toán ghi hai nơi, nhưng độ phức tạp cao hơn nhiều.",
+    "terms": [
+     "event sourcing",
+     "sự kiện là nguồn sự thật",
+     "suy ra trạng thái từ sự kiện",
+     "event store",
+     "độ phức tạp cao",
+     "cqrs"
+    ]
+   },
+   {
+    "text": "Nếu chỉ ghi vào broker trước rồi consumer ghi DB (hoặc ngược lại) vẫn có lỗi một phía; không nên dùng hai pha commit phân tán (2PC/XA) cho hệ thống lớn vì chậm và khó vận hành, mà ưu tiên outbox và saga.",
+    "terms": [
+     "two phase commit",
+     "2pc",
+     "xa transaction",
+     "saga",
+     "giao dịch phân tán",
+     "chậm và khó vận hành"
+    ]
+   },
+   {
+    "text": "Sự kiện nên được thiết kế có id duy nhất, thời điểm, phiên bản schema và đủ dữ liệu cần thiết để consumer xử lý độc lập, kèm khóa phân vùng theo thực thể để giữ thứ tự cho cùng một đối tượng.",
+    "terms": [
+     "event id",
+     "phiên bản schema",
+     "khóa phân vùng theo thực thể",
+     "schema registry",
+     "giữ thứ tự theo đối tượng",
+     "thiết kế sự kiện"
+    ]
+   },
+   {
+    "text": "Nếu sự kiện gửi thất bại sau commit, bảng outbox giữ lại để relay thử lại chứ không mất; cần dọn bảng outbox định kỳ các bản ghi đã gửi để bảng không phình to.",
+    "terms": [
+     "dọn bảng outbox",
+     "bảng phình to",
+     "thử lại từ outbox",
+     "không mất sự kiện",
+     "xóa bản ghi đã gửi",
+     "retention outbox"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cache stampede (thundering herd) là gì? Bạn ngăn nó xảy ra khi một khóa cache nóng hết hạn như thế nào?",
+  "moreTerms": [
+   [
+    "khóa nóng hết hạn",
+    "hàng loạt request cùng trượt",
+    "đổ về cơ sở dữ liệu",
+    "db quá tải",
+    "sập db khi hết hạn cache",
+    "dồn dập tính lại"
+   ],
+   [
+    "một yêu cầu tính lại",
+    "khóa phân tán khi tính lại",
+    "setnx mutex",
+    "các yêu cầu khác chờ",
+    "gộp yêu cầu giống nhau",
+    "singleflight",
+    "request coalescing"
+   ],
+   [
+    "thêm ngẫu nhiên vào ttl",
+    "ttl lệch nhau",
+    "tránh hết hạn đồng loạt",
+    "random ttl",
+    "phân tán thời điểm hết hạn",
+    "không cùng lúc"
+   ],
+   [
+    "trả dữ liệu cũ khi làm mới",
+    "làm mới ngầm",
+    "làm mới trước khi hết hạn",
+    "stale if error",
+    "chấp nhận cũ ít phút",
+    "refresh in background"
+   ],
+   [
+    "cache rỗng ttl ngắn",
+    "khóa không có thật",
+    "giới hạn tải db",
+    "khởi động lại cache"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Làm nóng cache (cache warming) trước khi mở lưu lượng, ví dụ sau khi triển khai hoặc khởi động lại Redis, để tránh để cache nguội làm DB phải gánh toàn bộ tải.",
+    "terms": [
+     "cache warming",
+     "làm nóng cache",
+     "cache nguội sau triển khai",
+     "nạp trước dữ liệu nóng",
+     "redis khởi động lại",
+     "cache lạnh"
+    ]
+   },
+   {
+    "text": "Dùng TTL logic: lưu kèm thời điểm hết hạn mềm bên trong giá trị, khi quá hạn mềm thì một yêu cầu làm mới trong khi các yêu cầu khác tiếp tục dùng bản hiện có; khóa vật lý vẫn sống lâu hơn.",
+    "terms": [
+     "ttl logic",
+     "hết hạn mềm",
+     "soft expiry",
+     "hết hạn vật lý",
+     "xác suất làm mới sớm",
+     "probabilistic early expiration"
+    ]
+   },
+   {
+    "text": "Khóa tính lại phải có thời hạn (lock TTL) để nếu tiến trình giữ khóa chết thì khóa tự nhả, và người chờ nên có timeout rồi tự tính hoặc trả dữ liệu cũ thay vì chờ vô hạn.",
+    "terms": [
+     "lock ttl",
+     "tiến trình giữ khóa chết",
+     "timeout chờ khóa",
+     "nhả khóa tự động",
+     "chờ vô hạn",
+     "trả bản cũ khi chờ"
+    ]
+   },
+   {
+    "text": "Cache avalanche là hiện tượng nhiều khóa hết hạn cùng lúc hoặc cache chết hoàn toàn; giải pháp gồm jitter TTL, nhiều bản sao cache (replica, cluster), và giới hạn tải hoặc ngắt mạch bảo vệ DB.",
+    "terms": [
+     "cache avalanche",
+     "nhiều khóa hết hạn cùng lúc",
+     "redis cluster",
+     "replica cache",
+     "ngắt mạch bảo vệ db",
+     "giới hạn tải"
+    ]
+   },
+   {
+    "text": "Hot key có thể được giảm tải bằng cache nhiều tầng (cache cục bộ trong tiến trình ngắn hạn phía trước Redis) hoặc nhân bản khóa nóng ra nhiều khóa con.",
+    "terms": [
+     "hot key",
+     "cache cục bộ phía trước redis",
+     "nhân bản khóa nóng",
+     "nhiều tầng cache",
+     "khóa con",
+     "giảm tải redis"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế API cho tác vụ chạy lâu, ví dụ xuất báo cáo lớn hoặc xử lý video. Client nhận kết quả bằng cách nào?",
+  "moreTerms": [
+   [
+    "không giữ kết nối chờ",
+    "http 202",
+    "trả job id",
+    "timeout của proxy",
+    "url trạng thái",
+    "location header",
+    "trả lời ngay"
+   ],
+   [
+    "worker xử lý nền",
+    "qua hàng đợi",
+    "queued running succeeded failed",
+    "lưu trạng thái bền",
+    "bảng job",
+    "tra cứu trạng thái"
+   ],
+   [
+    "gọi lại định kỳ",
+    "get /jobs/{id}",
+    "phần trăm tiến độ",
+    "retry-after gợi ý",
+    "chuyển hướng đến kết quả",
+    "303 see other",
+    "long polling"
+   ],
+   [
+    "gọi webhook",
+    "chữ ký hmac",
+    "server-sent events",
+    "đẩy thông báo",
+    "retry webhook",
+    "nhận trùng thông báo"
+   ],
+   [
+    "delete /jobs/{id}",
+    "giới hạn thời gian chạy",
+    "idempotency khi tạo job",
+    "dọn kết quả hết hạn",
+    "link tải có hạn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Kết quả lớn như file báo cáo nên lưu ở object storage và trả URL tải có chữ ký và có thời hạn (pre-signed URL), thay vì trả cả nội dung qua API.",
+    "terms": [
+     "pre-signed url",
+     "object storage",
+     "s3",
+     "link tải có chữ ký",
+     "url có thời hạn",
+     "file kết quả lớn"
+    ]
+   },
+   {
+    "text": "Thiết kế trạng thái job rõ ràng và có thể truy vấn (chờ, đang chạy, thành công, thất bại, đã hủy) kèm thông tin lỗi dễ hiểu và thời điểm tạo, bắt đầu, kết thúc, để người dùng và vận hành theo dõi được.",
+    "terms": [
+     "máy trạng thái job",
+     "thông tin lỗi của job",
+     "thời điểm bắt đầu kết thúc",
+     "đã hủy",
+     "lịch sử job",
+     "theo dõi job"
+    ]
+   },
+   {
+    "text": "Với yêu cầu đồng bộ ngắn thì trả luôn, chỉ dùng mô hình bất đồng bộ khi thời gian xử lý vượt ngưỡng; có thể hỗ trợ cả hai (Prefer: respond-async) hoặc tự chọn theo kích thước dữ liệu.",
+    "terms": [
+     "prefer respond-async",
+     "đồng bộ cho việc ngắn",
+     "ngưỡng thời gian xử lý",
+     "hỗ trợ cả hai chế độ",
+     "chọn theo kích thước",
+     "async chỉ khi cần"
+    ]
+   },
+   {
+    "text": "Job chạy lâu cần chịu lỗi: ghi điểm kiểm tra (checkpoint) để tiếp tục khi worker chết, thử lại có backoff, và giới hạn số job đồng thời mỗi người dùng để tránh một người chiếm hết tài nguyên.",
+    "terms": [
+     "checkpoint",
+     "tiếp tục khi worker chết",
+     "giới hạn job mỗi người dùng",
+     "công bằng tài nguyên",
+     "heartbeat worker",
+     "job treo"
+    ]
+   }
+  ]
+ }
+]

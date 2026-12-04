@@ -7,7 +7,8 @@ export type PromptPurpose =
   | 'CONTENT'
   | 'CV'
   | 'QUESTIONNAIRE_ANALYSIS'
-  | 'ASSISTANT';
+  | 'ASSISTANT'
+  | 'GRADING';
 
 /** Stable error codes stored in `ma_loi` columns when an AI task fails. */
 export class AiError extends Error {

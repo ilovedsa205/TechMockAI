@@ -6,11 +6,37 @@ export type ReferencePoint = {
   terms: string[];
 };
 
-/** What a question is graded against; frozen on the question row when it is asked. */
+/** What a question is graded against; frozen on the question row when it is asked. `extra` holds further valid ideas of another kind. */
 export type ReferenceSnapshot = {
   points: ReferencePoint[];
+  extra?: ReferencePoint[];
   answer: string;
 };
+
+/** What a model judged the answer to contain; indexes point into the key points (core) and the further ideas (extra). */
+export type JudgedIdeas = { core: number[]; extra: number[]; offTopic: boolean };
+
+export type Coverage = {
+  /** Key points the answer touched. */
+  covered: string[];
+  /** Key points it did not touch. */
+  missing: string[];
+  /** Further valid ideas the answer touched: another correct way to answer. */
+  also: string[];
+  /** Ideas that count: a valid idea of another kind stands in for a key point that was not named, up to the number of key points. */
+  credited: number;
+};
+
+function isIndexes(value: unknown): value is number[] {
+  return Array.isArray(value) && value.every((item) => Number.isInteger(item));
+}
+
+/** Read a stored idea check back; anything that is not the expected shape is ignored (keywords decide then). */
+export function readJudged(value: unknown): JudgedIdeas | null {
+  const row = value as { core?: unknown; extra?: unknown; offTopic?: unknown } | null;
+
+  return row && isIndexes(row.core) && isIndexes(row.extra) && typeof row.offTopic === 'boolean' ? { core: row.core, extra: row.extra, offTopic: row.offTopic } : null;
+}
 
 const NO_REFERENCE = 'Không có tài liệu tham chiếu cho câu hỏi này.';
 
@@ -36,25 +62,39 @@ function termMatches(raw: string, normalizedAnswer: string, term: string): boole
   });
 }
 
-/** Split the key points into the ones the answer touches and the ones it does not. */
-export function checkCoverage(snapshot: ReferenceSnapshot, answer: string): { covered: string[]; missing: string[] } {
+/**
+ * Split the ideas of the reference into the ones the answer touches and the ones it does not. An idea counts when a keyword
+ * matches or the model that judged the answer found it expressed in other words; a model that found the whole answer off
+ * topic vetoes every keyword hit, because a term said about another subject proves nothing.
+ */
+export function checkCoverage(snapshot: ReferenceSnapshot, answer: string, judged?: JudgedIdeas | null): Coverage {
   const raw = answer.toLowerCase();
   const text = normalize(answer);
-  const covered: string[] = [];
-  const missing: string[] = [];
+  const extra = snapshot.extra ?? [];
+  const hits = (points: ReferencePoint[], fromModel: number[] | undefined) =>
+    points.map((point, index) => !judged?.offTopic && (point.terms.some((term) => termMatches(raw, text, term)) || Boolean(fromModel?.includes(index))));
+  const core = hits(snapshot.points, judged?.core);
+  const more = hits(extra, judged?.extra);
+  const covered = snapshot.points.filter((_, index) => core[index]).map((point) => point.text);
 
-  for (const point of snapshot.points) {
-    (point.terms.some((term) => termMatches(raw, text, term)) ? covered : missing).push(point.text);
-  }
-
-  return { covered, missing };
+  return {
+    covered,
+    missing: snapshot.points.filter((_, index) => !core[index]).map((point) => point.text),
+    also: extra.filter((_, index) => more[index]).map((point) => point.text),
+    credited: Math.min(snapshot.points.length, covered.length + more.filter(Boolean).length),
+  };
 }
 
 const bullets = (items: string[], empty: string) => (items.length ? items.map((item) => `- ${item}`).join('\n') : empty);
 
 /** Build the snapshot stored on a question from a knowledge item; terms are aligned with key points by index. */
-export function buildSnapshot(item: { keyPoints: string[]; keyPointTerms: unknown; referenceAnswer: string }): ReferenceSnapshot {
+export function buildSnapshot(item: { keyPoints: string[]; keyPointTerms: unknown; extraPoints?: unknown; referenceAnswer: string }): ReferenceSnapshot {
   const terms = Array.isArray(item.keyPointTerms) ? (item.keyPointTerms as unknown[]) : [];
+  const extra = (Array.isArray(item.extraPoints) ? (item.extraPoints as unknown[]) : []).flatMap((row) => {
+    const point = row as { text?: unknown; terms?: unknown } | null;
+
+    return typeof point?.text === 'string' && Array.isArray(point.terms) ? [{ text: point.text, terms: point.terms.filter((term): term is string => typeof term === 'string') }] : [];
+  });
 
   return {
     points: item.keyPoints.map((text, index) => {
@@ -62,6 +102,7 @@ export function buildSnapshot(item: { keyPoints: string[]; keyPointTerms: unknow
 
       return { text, terms: Array.isArray(row) ? row.filter((term): term is string => typeof term === 'string') : [] };
     }),
+    ...(extra.length ? { extra } : {}),
     answer: item.referenceAnswer,
   };
 }
@@ -76,18 +117,19 @@ export function readSnapshot(value: unknown): ReferenceSnapshot | null {
 }
 
 /** FEEDBACK: the server's coverage check of the answer plus the reference answer. */
-export function feedbackReference(value: unknown, answer: string): string {
+export function feedbackReference(value: unknown, answer: string, judged?: JudgedIdeas | null): string {
   const snapshot = readSnapshot(value);
 
   if (!snapshot) {
     return NO_REFERENCE;
   }
 
-  const { covered, missing } = checkCoverage(snapshot, answer);
+  const { covered, missing, also } = checkCoverage(snapshot, answer, judged);
 
   return [
     'Ý chính ứng viên ĐÃ nêu (kết quả đối chiếu tự động, đáng tin cậy):',
     bullets(covered, '(chưa có ý nào)'),
+    ...(also.length ? ['Ý hợp lệ khác ứng viên đã nêu (cách trả lời khác vẫn đúng):', bullets(also, '')] : []),
     'Ý chính ứng viên CHƯA nêu:',
     bullets(missing, '(không có)'),
     `Đáp án tham chiếu: ${snapshot.answer}`,
@@ -95,16 +137,23 @@ export function feedbackReference(value: unknown, answer: string): string {
 }
 
 /** FEEDBACK body written by the server itself: what the answer covered and what it missed. Null when the question has no reference. */
-export function feedbackSections(value: unknown, answer: string): string | null {
+export function feedbackSections(value: unknown, answer: string, judged?: JudgedIdeas | null): string | null {
   const snapshot = readSnapshot(value);
 
   if (!snapshot) {
     return null;
   }
 
-  const { covered, missing } = checkCoverage(snapshot, answer);
+  const { covered, missing, also, credited } = checkCoverage(snapshot, answer, judged);
 
-  return [`Ý chính đã nêu (${covered.length}/${snapshot.points.length}):`, bullets(covered, '- chưa có ý nào'), 'Ý chính còn thiếu:', bullets(missing, '- không có')].join('\n');
+  return [
+    ...(judged?.offTopic ? ['Câu trả lời chưa đi đúng trọng tâm của câu hỏi nên chưa tính ý nào.'] : []),
+    `Ý chính đã nêu (${credited}/${snapshot.points.length}):`,
+    bullets(covered, '- chưa có ý nào'),
+    ...(also.length ? ['Ý hợp lệ khác bạn đã nêu (cách trả lời khác vẫn đúng):', bullets(also, '')] : []),
+    'Ý chính còn thiếu:',
+    bullets(missing, '- không có'),
+  ].join('\n');
 }
 
 /** HINT: the points still missing, so the hint steers there without stating them. */
@@ -171,8 +220,10 @@ export function hintGivesAway(value: unknown, hint: string, level: number, quest
   return added.length > (level >= 3 ? 2 : 1);
 }
 
-/** Coverage of the candidate's last answer for each discussion question that has a reference. */
-export function discussionCoverage(entries: LoadedEntry[]): { question: string; snapshot: ReferenceSnapshot; answered: boolean; covered: string[]; missing: string[] }[] {
+export type QuestionCoverage = Coverage & { question: string; snapshot: ReferenceSnapshot; answered: boolean };
+
+/** Coverage of the candidate's last answer for each discussion question that has a reference; the stored idea check of that answer is honoured. */
+export function discussionCoverage(entries: LoadedEntry[]): QuestionCoverage[] {
   return entries.flatMap((entry) => {
     const snapshot = entry.type === 'QUESTION' ? readSnapshot(entry.question?.referenceSnapshot) : null;
 
@@ -180,19 +231,21 @@ export function discussionCoverage(entries: LoadedEntry[]): { question: string; 
       return [];
     }
 
-    const answerText = entries.findLast((candidate) => candidate.type === 'ANSWER' && candidate.answer?.questionId === entry.id)?.answer?.content?.trim();
-    const { covered, missing } = answerText ? checkCoverage(snapshot, answerText) : { covered: [], missing: snapshot.points.map((point) => point.text) };
+    const answerEntry = entries.findLast((candidate) => candidate.type === 'ANSWER' && candidate.answer?.questionId === entry.id);
+    const answerText = answerEntry?.answer?.content?.trim();
+    const judged = answerEntry ? readJudged(entries.find((candidate) => candidate.type === 'FEEDBACK' && candidate.feedback?.answerId === answerEntry.id)?.feedback?.judgedIdeas) : null;
+    const coverage = answerText ? checkCoverage(snapshot, answerText, judged) : { covered: [], missing: snapshot.points.map((point) => point.text), also: [], credited: 0 };
 
-    return [{ question: entry.question.content, snapshot, answered: Boolean(answerText), covered, missing }];
+    return [{ question: entry.question.content, snapshot, answered: Boolean(answerText), ...coverage }];
   });
 }
 
-/** Share of key points covered over all discussion questions that have a reference (unanswered ones count as zero); null without any. */
+/** Share of the ideas credited over all discussion questions that have a reference (unanswered ones count as zero); null without any. */
 export function coverageRatio(entries: LoadedEntry[]): number | null {
   const items = discussionCoverage(entries);
   const total = items.reduce((sum, item) => sum + item.snapshot.points.length, 0);
 
-  return total ? items.reduce((sum, item) => sum + item.covered.length, 0) / total : null;
+  return total ? items.reduce((sum, item) => sum + item.credited, 0) / total : null;
 }
 
 /** EVALUATION: for every discussion question, the coverage of the candidate's last answer. */
@@ -206,8 +259,9 @@ export function evaluationReference(entries: LoadedEntry[]): string {
 
     return [
       head,
-      `Đã nêu ${item.covered.length}/${item.snapshot.points.length} ý chính (đối chiếu tự động, đáng tin cậy):`,
+      `Đã nêu ${item.credited}/${item.snapshot.points.length} ý chính (đối chiếu tự động, đáng tin cậy):`,
       bullets(item.covered, '(chưa có ý nào)'),
+      ...(item.also.length ? ['Ý hợp lệ khác đã nêu (cách trả lời khác vẫn đúng):', bullets(item.also, '')] : []),
       'Chưa nêu:',
       bullets(item.missing, '(không có)'),
       `Đáp án tham chiếu: ${item.snapshot.answer}`,

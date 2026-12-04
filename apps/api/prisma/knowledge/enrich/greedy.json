@@ -1,0 +1,1062 @@
+[
+ {
+  "question": "Thuật toán tham lam (greedy) là gì? Nó khác gì với vét cạn và quy hoạch động? Cho ví dụ.",
+  "moreTerms": [
+   [
+    "chọn tốt nhất ở từng bước",
+    "quyết định cục bộ",
+    "không đổi ý",
+    "không backtrack",
+    "lựa chọn hiện tại tốt nhất",
+    "chọn mà không nhìn trước",
+    "tham lam là gì"
+   ],
+   [
+    "không đảm bảo tối ưu",
+    "có thể sai",
+    "cần chứng minh",
+    "tối ưu cục bộ khác toàn cục",
+    "phản ví dụ",
+    "chứng minh tính đúng",
+    "không phải bài nào cũng tham lam được"
+   ],
+   [
+    "thử toàn bộ khả năng",
+    "duyệt hết",
+    "dp xét mọi bài toán con",
+    "ghi nhớ bài toán con",
+    "tham lam chỉ chọn một nhánh",
+    "không xét các nhánh còn lại",
+    "đệ quy vét cạn"
+   ],
+   [
+    "độ phức tạp n log n",
+    "chi phí sắp xếp",
+    "dùng priority queue",
+    "chạy nhanh",
+    "đơn giản dễ cài",
+    "thường tuyến tính sau khi sort",
+    "sort rồi duyệt"
+   ],
+   [
+    "cây khung nhỏ nhất",
+    "đường đi ngắn nhất dijkstra",
+    "mã huffman",
+    "interval scheduling",
+    "fractional knapsack",
+    "túi phân số",
+    "lập lịch công việc",
+    "gas station"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tham lam chỉ đúng khi bài có cấu trúc đặc biệt như matroid hoặc thỏa tính chất lựa chọn tham lam; nếu không thì phải dùng quy hoạch động hoặc phương pháp khác.",
+    "terms": [
+     "matroid",
+     "cấu trúc đặc biệt",
+     "hệ độc lập",
+     "bài toán có matroid",
+     "tham lam đúng",
+     "tính chất trao đổi"
+    ]
+   },
+   {
+    "text": "Dấu hiệu nhận biết: bài hỏi giá trị nhỏ nhất hoặc lớn nhất, có thứ tự sắp xếp tự nhiên, và thử vài ví dụ nhỏ thấy lựa chọn cục bộ không bị hối tiếc.",
+    "terms": [
+     "dấu hiệu",
+     "tối thiểu tối đa",
+     "sắp xếp tự nhiên",
+     "ví dụ nhỏ",
+     "trực giác",
+     "thử vài trường hợp"
+    ]
+   },
+   {
+    "text": "Dijkstra là tham lam nhưng chỉ đúng khi mọi cạnh không âm; với cạnh âm phải dùng Bellman-Ford.",
+    "terms": [
+     "cạnh âm",
+     "trọng số âm",
+     "dijkstra sai",
+     "bellman ford",
+     "không đúng khi có cạnh âm",
+     "cạnh không âm"
+    ]
+   },
+   {
+    "text": "Tham lam có thể dùng làm thuật toán xấp xỉ cho bài NP-khó, ví dụ phủ tập hợp (set cover) cho nghiệm gần tối ưu với hệ số xấp xỉ chứng minh được.",
+    "terms": [
+     "xấp xỉ",
+     "heuristic",
+     "np khó",
+     "set cover",
+     "phủ tập hợp",
+     "nghiệm gần tối ưu"
+    ]
+   },
+   {
+    "text": "Ví dụ tham lam thất bại: người bán hàng du lịch (TSP) đi tới thành phố gần nhất không đảm bảo đường đi ngắn nhất.",
+    "terms": [
+     "người bán hàng",
+     "tsp",
+     "láng giềng gần nhất",
+     "nearest neighbor",
+     "không tối ưu",
+     "đường đi ngắn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài toán đổi tiền: khi nào chiến lược \"luôn lấy tờ lớn nhất có thể\" đúng và khi nào sai? Cho phản ví dụ.",
+  "moreTerms": [
+   [
+    "lấy tờ mệnh giá cao nhất",
+    "trừ dần tiền còn lại",
+    "lặp lại với số tiền còn lại",
+    "chọn tờ lớn nhất không quá",
+    "coin change greedy",
+    "đổi từ lớn đến nhỏ",
+    "chia lấy phần nguyên cho mệnh giá"
+   ],
+   [
+    "hệ tiền tệ thực tế",
+    "mệnh giá chuẩn như 1 5 10",
+    "1 2 5 10 20 50",
+    "mỗi mệnh giá là bội của mệnh giá nhỏ hơn",
+    "tham lam tối ưu",
+    "tiền xu mỹ"
+   ],
+   [
+    "mệnh giá 1 3 4",
+    "đổi 6",
+    "4 cộng 1 cộng 1",
+    "3 cộng 3",
+    "tham lam ra 3 tờ",
+    "tối ưu là 2 tờ",
+    "ví dụ tham lam thất bại"
+   ],
+   [
+    "dp số tờ ít nhất",
+    "min của dp x trừ c cộng 1",
+    "duyệt mọi mệnh giá",
+    "o x nhân số mệnh giá",
+    "coin change dp",
+    "bottom up",
+    "bảng dp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Bài đếm số cách đổi tiền khác bài số tờ ít nhất: tham lam không áp dụng, cần quy hoạch động đếm (coin change 2).",
+    "terms": [
+     "đếm số cách",
+     "tổ hợp tiền",
+     "coin change 2",
+     "số cách đổi",
+     "dp đếm",
+     "thứ tự mệnh giá"
+    ]
+   },
+   {
+    "text": "Để kiểm tra một hệ mệnh giá có tham lam đúng hay không, so sánh với quy hoạch động cho mọi số tiền nhỏ; theo Kozen - Zaks, nếu có phản ví dụ thì có phản ví dụ nhỏ hơn tổng hai mệnh giá lớn nhất.",
+    "terms": [
+     "kiểm tra hệ chuẩn",
+     "so sánh với dp",
+     "kozen zaks",
+     "tổng hai mệnh giá lớn nhất",
+     "thử mọi số tiền nhỏ",
+     "hệ có đúng tham lam không"
+    ]
+   },
+   {
+    "text": "Nếu số lượng mỗi mệnh giá bị giới hạn (hết tờ), chiến lược tham lam có thể sai ngay cả với hệ chuẩn.",
+    "terms": [
+     "giới hạn số lượng",
+     "số tờ có hạn",
+     "không đủ tờ",
+     "hết tờ",
+     "mỗi mệnh giá có hạn",
+     "kho tiền"
+    ]
+   },
+   {
+    "text": "Cần xử lý trường hợp không đổi được (ví dụ không có mệnh giá 1 hoặc dư tiền lẻ): tham lam có thể kẹt trong khi quy hoạch động báo vô nghiệm rõ ràng.",
+    "terms": [
+     "không đổi được",
+     "vô nghiệm",
+     "không có mệnh giá 1",
+     "trả về âm một",
+     "dư tiền lẻ"
+    ]
+   },
+   {
+    "text": "Độ phức tạp: tham lam chỉ O(số mệnh giá) nhờ phép chia lấy nguyên, còn quy hoạch động O(số tiền * số mệnh giá).",
+    "terms": [
+     "o số mệnh giá",
+     "chia lấy phần nguyên",
+     "phép chia",
+     "o x nhân",
+     "độ phức tạp tham lam",
+     "so sánh độ phức tạp"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài chọn nhiều hoạt động không chồng nhau nhất (activity selection): bạn sắp xếp theo tiêu chí nào và vì sao?",
+  "moreTerms": [
+   [
+    "sort theo thời điểm kết thúc",
+    "end tăng dần",
+    "kết thúc sớm nhất trước",
+    "sắp theo finish",
+    "sắp xếp theo mốc kết thúc",
+    "giờ kết thúc nhỏ nhất",
+    "thứ tự kết thúc"
+   ],
+   [
+    "start lớn hơn hoặc bằng end đã chọn",
+    "chọn hoạt động đầu tiên rồi duyệt",
+    "bỏ qua hoạt động chồng",
+    "cập nhật mốc kết thúc cuối",
+    "biến last end",
+    "hoạt động tương thích",
+    "không giao nhau",
+    "đếm số hoạt động chọn"
+   ],
+   [
+    "chừa nhiều thời gian nhất",
+    "giải phóng tài nguyên sớm",
+    "để dành chỗ cho các hoạt động sau",
+    "kết thúc sớm giúp chọn thêm",
+    "không tệ hơn nghiệm tối ưu",
+    "chứng minh bằng hoán đổi",
+    "greedy stays ahead"
+   ],
+   [
+    "sắp theo giờ bắt đầu sai",
+    "hoạt động dài chiếm hết",
+    "hoạt động ngắn có thể chặn hai hoạt động",
+    "phản ví dụ độ dài ngắn nhất",
+    "ít xung đột nhất cũng sai",
+    "earliest start first sai",
+    "sắp theo độ dài"
+   ],
+   [
+    "o n log n",
+    "sắp xếp chiếm chi phí chính",
+    "duyệt tuyến tính o n",
+    "độ phức tạp thời gian n log n",
+    "sort một lần",
+    "phần duyệt chỉ một lượt"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Biến thể xóa ít khoảng nhất để các khoảng còn lại không chồng nhau: đáp án bằng n trừ số hoạt động tối đa chọn được (Non-overlapping Intervals).",
+    "terms": [
+     "non overlapping intervals",
+     "xóa ít khoảng nhất",
+     "n trừ số khoảng giữ lại",
+     "khoảng chồng nhau",
+     "leetcode 435",
+     "loại bỏ khoảng"
+    ]
+   },
+   {
+    "text": "Với phiên bản có trọng số (weighted interval scheduling), tham lam theo thời điểm kết thúc không còn đúng, phải dùng quy hoạch động kết hợp tìm kiếm nhị phân.",
+    "terms": [
+     "có trọng số",
+     "weighted interval scheduling",
+     "lợi nhuận mỗi hoạt động",
+     "dp và tìm kiếm nhị phân",
+     "tham lam không đúng",
+     "dp theo trọng số"
+    ]
+   },
+   {
+    "text": "Cần thống nhất quy ước biên: hoạt động kết thúc tại t và hoạt động bắt đầu tại t được coi là không chồng (nửa khoảng) hay chồng, theo đề bài.",
+    "terms": [
+     "nửa khoảng",
+     "kết thúc bằng bắt đầu",
+     "chạm đầu",
+     "quy ước biên",
+     "không chồng",
+     "đóng mở"
+    ]
+   },
+   {
+    "text": "Ứng dụng: xếp lịch cho một tài nguyên (một phòng họp, một máy); với nhiều tài nguyên thì chuyển sang bài số phòng tối thiểu (interval partitioning).",
+    "terms": [
+     "phòng họp",
+     "một tài nguyên",
+     "xếp lịch",
+     "nhiều phòng",
+     "interval partitioning",
+     "một máy"
+    ]
+   },
+   {
+    "text": "Bài đối ngẫu: số mũi tên ít nhất bắn hết các bóng (khoảng) cũng sắp theo điểm cuối và đặt mũi tên tại điểm cuối.",
+    "terms": [
+     "số mũi tên ít nhất",
+     "bắn bóng bay",
+     "minimum arrows",
+     "đâm thủng",
+     "điểm cuối",
+     "phủ khoảng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi nào một chiến lược tham lam được coi là đúng? Giải thích tính chất lựa chọn tham lam và cấu trúc con tối ưu, và cách chứng minh bằng lập luận hoán đổi (exchange argument).",
+  "moreTerms": [
+   [
+    "luôn có một nghiệm tối ưu chứa lựa chọn tham lam",
+    "chọn đầu tiên không làm mất tối ưu",
+    "tính chất greedy choice",
+    "lựa chọn đầu an toàn",
+    "safe choice",
+    "bước đầu không loại nghiệm tối ưu"
+   ],
+   [
+    "bài toán con còn lại",
+    "nghiệm con tối ưu",
+    "ghép nghiệm",
+    "sau khi chọn còn bài toán nhỏ hơn",
+    "đệ quy cùng dạng",
+    "tối ưu của phần còn lại",
+    "substructure"
+   ],
+   [
+    "lập luận hoán đổi",
+    "thay phần tử bằng lựa chọn tham lam",
+    "nghiệm mới không tệ hơn",
+    "biến đổi nghiệm tối ưu thành nghiệm tham lam",
+    "đổi chỗ từng bước",
+    "swap argument",
+    "hoán đổi dần"
+   ],
+   [
+    "greedy stays ahead",
+    "luôn dẫn trước",
+    "so sánh từng bước với nghiệm tối ưu",
+    "quy nạp trên số bước",
+    "chứng minh quy nạp",
+    "bất biến vòng lặp",
+    "loop invariant"
+   ],
+   [
+    "tìm phản ví dụ",
+    "thử bằng tay trường hợp nhỏ",
+    "so sánh với brute force",
+    "kiểm thử ngẫu nhiên",
+    "stress test",
+    "đối chiếu vét cạn",
+    "random test"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chứng minh bằng lý thuyết matroid: với hệ độc lập có tính chất trao đổi, tham lam theo trọng số luôn cho nghiệm tối ưu.",
+    "terms": [
+     "matroid",
+     "hệ độc lập",
+     "tính chất trao đổi",
+     "matroid greedy",
+     "trọng số lớn nhất",
+     "lý thuyết matroid"
+    ]
+   },
+   {
+    "text": "Nghiệm tối ưu có thể không duy nhất; chỉ cần chứng minh tồn tại một nghiệm tối ưu chứa lựa chọn tham lam, không cần mọi nghiệm tối ưu đều chứa nó.",
+    "terms": [
+     "nghiệm tối ưu không duy nhất",
+     "nhiều nghiệm tối ưu",
+     "chỉ cần tồn tại",
+     "một trong các nghiệm tối ưu",
+     "không cần duy nhất"
+    ]
+   },
+   {
+    "text": "Minh họa với chọn hoạt động: thay hoạt động đầu tiên của nghiệm tối ưu bằng hoạt động kết thúc sớm nhất vẫn hợp lệ và không giảm số hoạt động.",
+    "terms": [
+     "ví dụ chọn hoạt động",
+     "kết thúc sớm nhất",
+     "thay hoạt động đầu",
+     "vẫn không chồng",
+     "hoạt động đầu tiên",
+     "minh họa hoán đổi"
+    ]
+   },
+   {
+    "text": "Chứng minh phải bao quát cả trường hợp hòa và trường hợp biên (các phần tử bằng nhau, tập rỗng), không chỉ trường hợp thông thường.",
+    "terms": [
+     "trường hợp hòa",
+     "các phần tử bằng nhau",
+     "trường hợp biên",
+     "mọi trường hợp",
+     "tie break",
+     "thứ tự khi bằng nhau"
+    ]
+   },
+   {
+    "text": "Đổi tiền với hệ {1, 3, 4} là ví dụ kinh điển cho thấy thiếu tính chất lựa chọn tham lam, tương tự knapsack 0/1.",
+    "terms": [
+     "đối ví dụ kinh điển",
+     "đổi tiền thất bại",
+     "thiếu tính chất",
+     "knapsack 0 1",
+     "hệ 1 3 4",
+     "tham lam thất bại"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Heap (hàng đợi ưu tiên) thường xuất hiện trong các bài tham lam. Cho ví dụ và giải thích vì sao chỉ sắp xếp một lần chưa đủ.",
+  "moreTerms": [
+   [
+    "min heap",
+    "max heap",
+    "lấy phần tử nhỏ nhất nhanh",
+    "push pop o log n",
+    "cấu trúc heap",
+    "hàng đợi ưu tiên nhị phân",
+    "top của heap"
+   ],
+   [
+    "tập ứng viên thay đổi",
+    "thêm phần tử trong lúc chạy",
+    "sắp xếp một lần không đủ",
+    "kết quả gộp phải chèn lại",
+    "phần tử mới sinh ra",
+    "tập động",
+    "cần lấy cực trị liên tục"
+   ],
+   [
+    "ghép hai que nhỏ nhất",
+    "nối dây chi phí nhỏ nhất",
+    "connect ropes",
+    "gộp hai nhỏ nhất rồi đẩy lại",
+    "cây huffman",
+    "chi phí nối que",
+    "min cost to connect sticks"
+   ],
+   [
+    "đổ xăng ít lần nhất",
+    "refuel stops",
+    "chọn trạm xăng lớn nhất đã đi qua",
+    "hoãn quyết định",
+    "hủy việc ít lợi nhất",
+    "schedule với hạn chót",
+    "hoàn thành khóa học",
+    "course schedule"
+   ],
+   [
+    "o n log n",
+    "mỗi thao tác log n",
+    "chèn vào mảng đã sort tốn n",
+    "sort lại mỗi bước quá chậm",
+    "n lần thao tác heap",
+    "chèn tốn tuyến tính"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Trong Dijkstra và Prim, heap dùng để lấy ra đỉnh có khoảng cách hoặc cạnh nhỏ nhất; thường dùng xóa lười (lazy deletion) thay vì giảm khóa.",
+    "terms": [
+     "dijkstra",
+     "prim",
+     "lazy deletion",
+     "xóa lười",
+     "trì hoãn xóa",
+     "đỉnh nhỏ nhất"
+    ]
+   },
+   {
+    "text": "Hai heap (max-heap và min-heap) giữ trung vị của luồng dữ liệu; heap kích thước k giữ k phần tử lớn nhất.",
+    "terms": [
+     "hai heap",
+     "trung vị",
+     "median",
+     "dòng dữ liệu",
+     "k lớn nhất",
+     "top k",
+     "heap kích thước k"
+    ]
+   },
+   {
+    "text": "Xóa phần tử bất kỳ khỏi heap khó; dùng xóa lười hoặc cấu trúc cây cân bằng như multiset khi cần.",
+    "terms": [
+     "xóa lười",
+     "multiset",
+     "treemap",
+     "cây cân bằng",
+     "xóa phần tử bất kỳ",
+     "lazy"
+    ]
+   },
+   {
+    "text": "Khi cần lấy cả nhỏ nhất lẫn lớn nhất của tập thay đổi, dùng multiset, cây cân bằng hoặc hai heap có xóa lười thay vì một heap.",
+    "terms": [
+     "cả nhỏ nhất và lớn nhất",
+     "hai đầu",
+     "deque đơn điệu",
+     "sliding window",
+     "cây cân bằng",
+     "cực trị hai phía"
+    ]
+   },
+   {
+    "text": "Heap có thể xây dựng từ mảng trong O(n) bằng heapify, nhanh hơn n lần chèn O(n log n).",
+    "terms": [
+     "heapify",
+     "xây heap o n",
+     "build heap",
+     "make heap",
+     "khởi tạo heap",
+     "nhanh hơn chèn từng phần tử"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài số phòng họp tối thiểu: nêu hai cách giải, cách xử lý các cuộc họp chạm đầu nhau và độ phức tạp.",
+  "moreTerms": [
+   [
+    "số cuộc họp đồng thời lớn nhất",
+    "số lần chồng lấp cao nhất",
+    "đỉnh của số cuộc họp đang diễn ra",
+    "độ sâu chồng lấp",
+    "max overlap",
+    "số phòng bằng mức độ chồng nhau",
+    "interval partitioning",
+    "lúc đông nhất"
+   ],
+   [
+    "sort theo start",
+    "min heap lưu end",
+    "phòng kết thúc sớm nhất",
+    "so sánh với đỉnh heap",
+    "pop nếu trống",
+    "push giờ kết thúc",
+    "kích thước heap là số phòng",
+    "meeting rooms ii"
+   ],
+   [
+    "mảng start và mảng end riêng",
+    "con trỏ i và j",
+    "sự kiện bắt đầu cộng 1",
+    "sự kiện kết thúc trừ 1",
+    "đếm đang diễn ra",
+    "quét theo thời gian",
+    "line sweep"
+   ],
+   [
+    "kết thúc trước bắt đầu",
+    "nửa khoảng đóng mở",
+    "chạm đầu không tính chồng",
+    "end bằng start thì dùng lại phòng",
+    "sắp sự kiện cùng thời điểm",
+    "thứ tự ưu tiên sự kiện",
+    "tie break"
+   ],
+   [
+    "n log n do sort",
+    "heap tối đa n phần tử",
+    "bộ nhớ o n",
+    "hai cách cùng độ phức tạp",
+    "sort hai mảng",
+    "độ phức tạp thời gian như nhau"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khi giá trị thời gian nhỏ, dùng mảng hiệu: cộng 1 tại giờ bắt đầu, trừ 1 tại giờ kết thúc rồi lấy tổng tiền tố để tìm số cuộc họp đồng thời lớn nhất.",
+    "terms": [
+     "mảng hiệu",
+     "prefix sum",
+     "thời gian nhỏ",
+     "cộng một trừ một",
+     "o t",
+     "tổng tiền tố"
+    ]
+   },
+   {
+    "text": "Nếu cần chỉ rõ cuộc họp nào dùng phòng nào, heap lưu cặp (giờ kết thúc, mã phòng) hoặc dùng thêm heap các phòng đang trống.",
+    "terms": [
+     "gán phòng",
+     "id phòng",
+     "phòng nào",
+     "heap cặp",
+     "lưu chỉ số phòng",
+     "cặp end và id"
+    ]
+   },
+   {
+    "text": "Bài một phòng duy nhất (Meeting Rooms I) chỉ cần sắp xếp theo giờ bắt đầu và kiểm tra hai cuộc họp liên tiếp có chồng nhau hay không.",
+    "terms": [
+     "meeting rooms i",
+     "dự tất cả cuộc họp",
+     "kiểm tra chồng nhau",
+     "sắp xếp và so sánh kề nhau",
+     "một phòng đủ không",
+     "một người dự"
+    ]
+   },
+   {
+    "text": "Đây là bài tô màu đồ thị khoảng (interval graph): số màu cần bằng độ chồng lớn nhất, áp dụng cho gán CPU, đường băng, kênh tần số.",
+    "terms": [
+     "tô màu đồ thị khoảng",
+     "interval graph",
+     "gán tài nguyên",
+     "số cpu",
+     "đường băng",
+     "đồ thị khoảng"
+    ]
+   },
+   {
+    "text": "Không giả định đầu vào đã sắp xếp; cần xử lý các trường hợp rỗng, một cuộc họp, độ dài bằng 0.",
+    "terms": [
+     "chưa sắp xếp",
+     "đầu vào không có thứ tự",
+     "độ dài 0",
+     "không giả định đã sắp xếp",
+     "trường hợp rỗng",
+     "một cuộc họp"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài nhảy trên mảng (jump game): làm sao kiểm tra đến được ô cuối và tìm số lần nhảy tối thiểu bằng tham lam? So sánh với quy hoạch động.",
+  "moreTerms": [
+   [
+    "vị trí xa nhất đến được",
+    "cập nhật xa nhất mỗi ô",
+    "nếu i lớn hơn xa nhất thì kẹt",
+    "i cộng a i",
+    "duyệt từ trái sang phải",
+    "tham lam đến được"
+   ],
+   [
+    "tầm với hiện tại",
+    "đầu mút vùng hiện tại",
+    "số lần nhảy ít nhất",
+    "jump game ii",
+    "xa nhất trong vùng",
+    "cập nhật tầm xa",
+    "mốc kết thúc của lần nhảy"
+   ],
+   [
+    "mỗi tầng một lần nhảy",
+    "chạm mốc thì nhảy",
+    "đặt mốc mới bằng xa nhất",
+    "bfs ngầm",
+    "các ô cùng số lần nhảy",
+    "level order",
+    "không cần hàng đợi"
+   ],
+   [
+    "một lượt duyệt",
+    "không dùng mảng phụ",
+    "bộ nhớ hằng số",
+    "thời gian tuyến tính",
+    "o n thời gian",
+    "không cần dp"
+   ],
+   [
+    "dp o n bình phương",
+    "dp i bằng min dp j cộng 1",
+    "với mọi j có thể nhảy tới i",
+    "chậm với n lớn",
+    "n 10^5 dp bị quá thời gian",
+    "dp cải thiện bằng segment tree",
+    "bảng dp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Biến thể Jump Game III: từ ô i nhảy tới i cộng hoặc trừ a[i], tìm xem có tới được ô giá trị 0 không; cần BFS hoặc DFS vì nhảy lùi, tham lam một chiều không đủ.",
+    "terms": [
+     "jump game iii",
+     "bfs",
+     "nhảy hai chiều",
+     "nhảy hai chiều trên mảng",
+     "nhảy tới chỉ số có giá trị 0",
+     "bfs đồ thị"
+    ]
+   },
+   {
+    "text": "Phải đọc kỹ đề: a[i] là khoảng nhảy tối đa hay đúng a[i] bước; nếu bắt buộc nhảy đúng a[i] thì tham lam không áp dụng được, cần DP hoặc BFS.",
+    "terms": [
+     "nhảy chính xác",
+     "đúng a i bước",
+     "khác với nhảy tối đa",
+     "đọc kỹ đề",
+     "dp hoặc bfs",
+     "a i là tối đa hay đúng"
+    ]
+   },
+   {
+    "text": "Trường hợp biên: mảng một phần tử cần 0 lần nhảy; ô có a[i] bằng 0 có thể chặn đường nếu nó nằm đúng ở biên xa nhất.",
+    "terms": [
+     "một phần tử",
+     "không cần nhảy",
+     "số 0 chặn",
+     "kẹt tại ô 0",
+     "mảng rỗng",
+     "hai phần tử"
+    ]
+   },
+   {
+    "text": "Để in đường nhảy thật, lưu ô có tầm xa nhất trong mỗi tầng hoặc mảng cha rồi truy vết lại.",
+    "terms": [
+     "in đường đi",
+     "ô tốt nhất mỗi tầng",
+     "truy vết",
+     "lưu chỉ số",
+     "dựng lại đường nhảy",
+     "parent"
+    ]
+   },
+   {
+    "text": "Tham lam đúng vì tập các ô đến được luôn là một đoạn liên tục từ đầu, nên chỉ cần theo dõi ô xa nhất.",
+    "terms": [
+     "đoạn liên tục",
+     "mọi ô trước ô xa nhất đều đến được",
+     "tính liên tục",
+     "tập đến được là một đoạn",
+     "chứng minh tính đúng của jump game",
+     "tiền tố liên tục"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mã hóa Huffman và bài nối cọc gỗ chi phí nhỏ nhất: thuật toán là gì và vì sao nó tối ưu?",
+  "moreTerms": [
+   [
+    "lấy hai nhỏ nhất",
+    "gộp hai trọng số nhỏ nhất",
+    "đẩy tổng vào heap",
+    "lặp đến còn một phần tử",
+    "tạo nút cha",
+    "kết hợp hai cây nhỏ nhất",
+    "xây cây từ dưới lên"
+   ],
+   [
+    "tổng trọng số nhân độ sâu",
+    "độ dài mã",
+    "độ sâu lá",
+    "chi phí gộp",
+    "tần suất lớn thì mã ngắn",
+    "phần tử nhỏ nằm sâu",
+    "trọng số lớn nằm nông",
+    "chi phí bằng tổng các lần gộp"
+   ],
+   [
+    "hai lá nhỏ nhất là anh em",
+    "hai nút sâu nhất",
+    "đổi chỗ không tăng chi phí",
+    "nghiệm tối ưu có hai nhỏ nhất ở tầng sâu nhất",
+    "hoán đổi lá nông với lá nhỏ",
+    "sibling leaves",
+    "không làm tăng tổng"
+   ],
+   [
+    "còn n trừ 1 phần tử",
+    "gộp xong bài toán nhỏ hơn",
+    "quy nạp theo n",
+    "nút gộp coi như một phần tử",
+    "bài toán con cùng dạng",
+    "chứng minh quy nạp",
+    "trọng số nút mới là tổng"
+   ],
+   [
+    "không nhập nhằng",
+    "giải mã duy nhất",
+    "nén không mất mát",
+    "lossless",
+    "mã độ dài thay đổi",
+    "tần số xuất hiện ký tự",
+    "gần entropy",
+    "o n log n với heap"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Quy ước thường dùng: nhánh trái gán 0, nhánh phải gán 1; khi giải mã cần cây hoặc bảng tần suất, hoặc dùng canonical Huffman để chỉ lưu độ dài mã.",
+    "terms": [
+     "nhánh trái 0",
+     "nhánh phải 1",
+     "lưu cây",
+     "bảng mã",
+     "canonical huffman",
+     "giải mã duyệt cây"
+    ]
+   },
+   {
+    "text": "Huffman tối ưu trong các mã tiền tố gán mã nguyên số bit cho từng ký hiệu, nhưng mã số học có thể nén tốt hơn vì không bị ràng buộc bởi số bit nguyên.",
+    "terms": [
+     "arithmetic coding",
+     "mã số học",
+     "không đạt entropy",
+     "mã tiền tố nguyên số bit",
+     "lũy thừa của một nửa",
+     "hiệu quả nén"
+    ]
+   },
+   {
+    "text": "Bài nối cọc: chi phí mỗi lần nối bằng tổng độ dài hai cọc, nên tổng chi phí bằng tổng giá trị của mọi nút trong của cây gộp.",
+    "terms": [
+     "chi phí mỗi lần nối",
+     "tổng độ dài hai cọc",
+     "nút trong",
+     "tổng các nút trong",
+     "nối que",
+     "minimum cost to connect sticks"
+    ]
+   },
+   {
+    "text": "Dùng kiểu 64 bit cho tổng chi phí vì trọng số lớn và nhiều lần gộp có thể làm tràn int.",
+    "terms": [
+     "64 bit",
+     "tràn số",
+     "tổng lớn",
+     "long long",
+     "int64",
+     "tràn int"
+    ]
+   },
+   {
+    "text": "Nếu đã sắp xếp sẵn trọng số, dùng hai hàng đợi (một chứa phần tử gốc, một chứa các tổng đã gộp, vì tổng gộp tăng dần) để đạt O(n) sau khi sắp xếp, không cần heap.",
+    "terms": [
+     "hai hàng đợi",
+     "two queue",
+     "sort sẵn",
+     "o n sau khi sort",
+     "tổng gộp tăng dần",
+     "không cần heap"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hai bài lập lịch có hạn chót: (a) giảm độ trễ lớn nhất khi các việc có thời lượng và (b) chọn việc có lợi nhuận, mỗi việc 1 đơn vị thời gian, tối đa tổng lợi nhuận. Chiến lược tham lam của từng bài là gì?",
+  "moreTerms": [
+   [
+    "deadline tăng dần",
+    "hạn chót sớm nhất trước",
+    "độ trễ lớn nhất nhỏ nhất",
+    "minimize maximum lateness",
+    "lập lịch không bỏ trống",
+    "không để thời gian rảnh",
+    "làm việc gấp trước"
+   ],
+   [
+    "hai việc liền kề đảo thứ tự",
+    "nghịch thế hạn chót",
+    "đổi chỗ không làm xấu hơn",
+    "độ trễ tối đa không tăng",
+    "hoán đổi kề nhau",
+    "việc có hạn chót muộn hơn đứng trước",
+    "adjacent swap"
+   ],
+   [
+    "sắp theo deadline",
+    "min heap lợi nhuận",
+    "job sequencing",
+    "số việc không vượt hạn chót",
+    "loại việc lãi ít nhất",
+    "thêm việc vào heap",
+    "kích thước heap không vượt hạn chót"
+   ],
+   [
+    "sắp theo lợi nhuận giảm dần",
+    "xếp vào ô muộn nhất",
+    "slot trống gần hạn chót nhất",
+    "union find tìm ô trống",
+    "dsu cha trỏ về ô trống trước",
+    "mảng slot",
+    "job sequencing with deadlines"
+   ],
+   [
+    "tập việc khả thi là matroid",
+    "matroid lập lịch",
+    "tham lam theo trọng số",
+    "o n log n",
+    "hệ độc lập",
+    "tính chất trao đổi",
+    "đúng nhờ matroid"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nếu bài (a) thêm thời điểm sẵn sàng (release time) cho mỗi việc thì EDF không còn đúng và bài trở nên NP-khó.",
+    "terms": [
+     "thời điểm sẵn sàng",
+     "release time",
+     "np khó",
+     "ràng buộc thêm",
+     "không còn đúng",
+     "ngày bắt đầu"
+    ]
+   },
+   {
+    "text": "Khác với EDF (tối thiểu độ trễ lớn nhất), sắp theo thời gian xử lý ngắn nhất trước (SPT/SJF) tối thiểu tổng hoặc trung bình thời gian hoàn thành.",
+    "terms": [
+     "spt",
+     "thời gian xử lý ngắn nhất trước",
+     "tổng thời gian hoàn thành",
+     "thời gian chờ trung bình",
+     "shortest job first",
+     "sjf"
+    ]
+   },
+   {
+    "text": "Nếu các việc có thời lượng khác nhau và muốn số việc đúng hạn nhiều nhất thì dùng thuật toán Moore - Hodgson: sắp theo hạn chót, thêm việc, nếu tổng vượt hạn thì bỏ việc dài nhất (max-heap).",
+    "terms": [
+     "moore hodgson",
+     "bỏ việc dài nhất",
+     "max heap",
+     "số việc đúng hạn",
+     "course schedule iii",
+     "thời lượng"
+    ]
+   },
+   {
+    "text": "Khi cài bài (b) bằng mảng ô thời gian, cắt hạn chót bằng min(hạn chót, n) vì không cần ô nào vượt quá số việc.",
+    "terms": [
+     "cắt hạn chót",
+     "min deadline n",
+     "kích thước mảng ô",
+     "hạn chót lớn",
+     "giới hạn mảng",
+     "deadline lớn hơn n"
+    ]
+   },
+   {
+    "text": "Độ trễ của một việc là max(0, thời điểm hoàn thành trừ hạn chót), nên việc làm đúng hạn có độ trễ bằng 0 chứ không âm.",
+    "terms": [
+     "độ trễ bằng 0",
+     "max 0",
+     "hoàn thành trừ hạn chót",
+     "việc đúng hạn",
+     "không âm",
+     "định nghĩa độ trễ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bài cái túi (knapsack): vì sao tham lam theo tỉ lệ giá trị trên trọng lượng đúng với túi phân số nhưng sai với túi 0/1? Khi đó dùng gì?",
+  "moreTerms": [
+   [
+    "lấy một phần món",
+    "chia nhỏ vật phẩm",
+    "sort theo giá trị trên cân nặng",
+    "đơn giá cao nhất trước",
+    "value weight ratio",
+    "lấy đầy túi",
+    "fractional knapsack",
+    "món cuối lấy một phần"
+   ],
+   [
+    "thay phần có tỉ lệ thấp bằng phần tỉ lệ cao",
+    "tỉ lệ cao luôn tốt hơn trên mỗi đơn vị dung lượng",
+    "mỗi đơn vị dung lượng",
+    "lập luận hoán đổi",
+    "giá trị mỗi kg",
+    "dung lượng được dùng hết",
+    "chứng minh đúng"
+   ],
+   [
+    "hai món đầu 160",
+    "hai món sau 220",
+    "sức chứa 50",
+    "tham lam lấy 10kg 60 và 20kg 100",
+    "tỉ lệ 6 5 4",
+    "phản ví dụ knapsack",
+    "tối ưu 220"
+   ],
+   [
+    "không thể chia nhỏ món",
+    "dung lượng còn thừa bị bỏ phí",
+    "chọn tổ hợp",
+    "lấy món tỉ lệ cao có thể chặn món tốt",
+    "bỏ trống chỗ",
+    "lãng phí sức chứa",
+    "tính đúng đắn bị phá"
+   ],
+   [
+    "dp knapsack",
+    "o n nhân w",
+    "np complete",
+    "nhánh cận",
+    "branch and bound",
+    "meet in the middle",
+    "np hard"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với túi 0/1, tham lam theo tỉ lệ kết hợp với việc so sánh món có giá trị lớn nhất lấy riêng một mình cho nghiệm xấp xỉ có hệ số 1/2.",
+    "terms": [
+     "xấp xỉ hai",
+     "1 2 approximation",
+     "lấy món lớn nhất",
+     "giá trị đơn lẻ lớn nhất",
+     "heuristic",
+     "nghiệm gần đúng"
+    ]
+   },
+   {
+    "text": "Nghiệm túi phân số là cận trên của túi 0/1 nên được dùng làm cận trong nhánh cận (branch and bound).",
+    "terms": [
+     "cận trên",
+     "relaxation",
+     "nới lỏng",
+     "fractional làm cận",
+     "bound",
+     "cận cho nhánh cận"
+    ]
+   },
+   {
+    "text": "Chọn thuật toán theo kích thước: dung lượng W nhỏ thì DP theo dung lượng, giá trị nhỏ thì DP theo giá trị, số món n nhỏ (khoảng 40) thì meet in the middle.",
+    "terms": [
+     "dp theo giá trị",
+     "dp theo dung lượng",
+     "meet in the middle",
+     "n khoảng 40",
+     "chia đôi tập món",
+     "2^20"
+    ]
+   },
+   {
+    "text": "Tối ưu bộ nhớ DP 0/1: dùng một mảng một chiều theo dung lượng và duyệt dung lượng từ lớn xuống nhỏ để mỗi món chỉ được dùng một lần.",
+    "terms": [
+     "mảng một chiều",
+     "duyệt ngược",
+     "từ lớn đến nhỏ",
+     "tối ưu bộ nhớ dp",
+     "o w bộ nhớ",
+     "rolling array"
+    ]
+   },
+   {
+    "text": "Ví dụ túi phân số trong thực tế: hàng rời chia được như vàng bụi, bột, chất lỏng.",
+    "terms": [
+     "hàng rời",
+     "vàng bụi",
+     "chất lỏng",
+     "chia được",
+     "hàng hóa chia nhỏ"
+    ]
+   }
+  ]
+ }
+]
