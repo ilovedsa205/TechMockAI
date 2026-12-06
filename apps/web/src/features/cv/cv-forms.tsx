@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 
 import { FormErrors } from "@/features/auth/form-errors";
 import {
@@ -16,38 +16,135 @@ import type { CvAnalysis } from "@/types/interview";
 const initial: CvState = {};
 const MAX_CV_BYTES = 5 * 1024 * 1024;
 
+function formatSize(bytes: number): string {
+  return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+/** Why a file cannot be a CV, or null when it can; the API checks the content again, this only saves a round trip. */
+function fileProblem(file: File): string | null {
+  const name = file.name.toLowerCase();
+
+  if (!name.endsWith(".pdf") && !name.endsWith(".docx")) {
+    return "Chỉ nhận tệp PDF hoặc DOCX. Tệp .doc cũ hãy lưu lại thành DOCX hoặc PDF.";
+  }
+
+  if (file.size === 0) {
+    return "Tệp rỗng. Hãy chọn lại tệp CV.";
+  }
+
+  return file.size > MAX_CV_BYTES ? `Tệp ${formatSize(file.size)} vượt quá giới hạn 5 MB.` : null;
+}
+
 export function UploadForm() {
   const [state, action, pending] = useActionState(uploadResumeAction, initial);
+  // Controlled, because React clears an uncontrolled form after an action that returned errors and the chosen file would be lost.
+  const [file, setFile] = useState<File | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+
+  function choose(next: File | undefined) {
+    if (!next) return;
+
+    const found = fileProblem(next);
+
+    setProblem(found);
+    setFile(found ? null : next);
+  }
+
+  function clear() {
+    setFile(null);
+    setProblem(null);
+
+    if (input.current) input.current.value = "";
+  }
+
+  const ready = file !== null && consent && !pending;
+  const extension = file?.name.toLowerCase().endsWith(".pdf") ? "PDF" : "DOCX";
 
   return (
-    <form action={action} className="panel max-w-xl space-y-4 p-5">
-      <FormErrors errors={state.errors} />
-      <div>
-        <label htmlFor="file" className="field-label">Tệp CV</label>
-        <input
-          id="file"
-          name="file"
-          type="file"
-          required
-          accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-          className="field h-auto py-2"
-          disabled={pending}
-          onChange={(event) => {
-            const file = event.currentTarget.files?.[0];
+    <form
+      action={(form) => {
+        if (!file) return;
 
-            // The browser blocks submission with this message; a larger body would be rejected before the action runs.
-            event.currentTarget.setCustomValidity(file && file.size > MAX_CV_BYTES ? "Tệp CV vượt quá 5 MB." : "");
-          }}
-        />
-        <p className="field-hint">PDF hoặc DOCX, tối đa 5 MB. Tệp được lưu riêng tư và không công khai.</p>
+        form.set("file", file, file.name);
+        action(form);
+      }}
+      className="panel max-w-xl space-y-4 p-5"
+    >
+      <FormErrors errors={state.errors} />
+
+      <div>
+        <p className="field-label">Tệp CV</p>
+        {file ? (
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-muted p-3">
+            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-md bg-primary text-xs font-semibold text-primary-foreground">
+              {extension}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium" title={file.name}>{file.name}</p>
+              <p className="text-xs text-muted-foreground">{formatSize(file.size)}</p>
+            </div>
+            <button type="button" className="btn btn-quiet btn-sm" onClick={clear} disabled={pending}>
+              Đổi tệp
+            </button>
+          </div>
+        ) : (
+          <label
+            htmlFor="file"
+            onDragOver={(event) => {
+              event.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setDragging(false);
+              choose(event.dataTransfer.files[0]);
+            }}
+            className={`flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--link)] ${
+              dragging ? "border-[var(--link)] bg-muted" : "border-border hover:bg-muted"
+            }`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-8 text-muted-foreground" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 16V4m0 0-4 4m4-4 4 4" />
+              <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+            </svg>
+            <span className="text-sm font-medium">{dragging ? "Thả tệp vào đây" : "Kéo thả CV vào đây hoặc bấm để chọn tệp"}</span>
+            <span className="text-xs text-muted-foreground">PDF hoặc DOCX, tối đa 5 MB</span>
+            <input
+              ref={input}
+              id="file"
+              type="file"
+              accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              className="sr-only"
+              disabled={pending}
+              onChange={(event) => choose(event.currentTarget.files?.[0])}
+            />
+          </label>
+        )}
+        {problem && <p role="alert" className="mt-2 text-sm text-destructive">{problem}</p>}
+        <p className="field-hint">Tệp được lưu riêng tư, không công khai, và bạn xóa được bất cứ lúc nào.</p>
       </div>
-      <label className="flex items-start gap-3 text-sm leading-6">
-        <input type="checkbox" name="consent" required className="mt-1 size-4 accent-[var(--link)]" disabled={pending} />
-        <span>Tôi đồng ý để TechMock AI đọc CV này và gửi phần văn bản cần thiết tới dịch vụ AI nhằm tạo tóm tắt kỹ năng. Tôi có thể xóa tệp bất cứ lúc nào.</span>
+
+      <label className="flex items-start gap-3 rounded-lg border border-border p-3 text-sm leading-6">
+        <input
+          type="checkbox"
+          name="consent"
+          checked={consent}
+          onChange={(event) => setConsent(event.target.checked)}
+          className="mt-1 size-4 shrink-0 accent-[var(--link)]"
+          disabled={pending}
+        />
+        <span>Tôi đồng ý để TechMock AI đọc CV này và gửi phần văn bản cần thiết tới dịch vụ AI nhằm tạo tóm tắt kỹ năng.</span>
       </label>
-      <button type="submit" className="btn btn-primary" disabled={pending}>
+
+      <button type="submit" className="btn btn-primary w-full" disabled={!ready}>
         {pending ? "Đang tải lên và phân tích..." : "Tải lên và phân tích"}
       </button>
+      {!file && !pending && <p className="text-center text-xs text-muted-foreground">Chọn tệp CV và đồng ý ở trên để tiếp tục.</p>}
+      {file && !consent && !pending && <p className="text-center text-xs text-muted-foreground">Tick ô đồng ý để bấm tải lên.</p>}
     </form>
   );
 }
