@@ -24,7 +24,9 @@ import {
 } from './interview.common.js';
 import type { CreateSessionDto, ListSessionsDto, RequestHintDto, SubmitAnswerDto, SubmitSessionDto } from './interview.dto.js';
 import { IdeaJudgeService } from './idea-judge.service.js';
-import { buildSnapshot, codingHintReference, feedbackReference, feedbackSections, hintGivesAway, hintReference, readSnapshot, singleHint, withoutFalseClaims } from './knowledge-reference.js';
+import { discussionHint } from '../ai/builtin/coaching.js';
+import { outlineHint } from './question-form.js';
+import { buildSnapshot, checkCoverage, codingHintReference, feedbackReference, feedbackSections, hintGivesAway, hintReference, readSnapshot, repeatsEarlierHint, singleHint, withoutFalseClaims } from './knowledge-reference.js';
 import { personalizeQuestion, type ProfileFacts } from './personalization.js';
 import { InterviewReportService } from './interview-report.service.js';
 import { InterviewRunService, type RunView } from './interview-run.service.js';
@@ -831,10 +833,17 @@ export class InterviewSessionService {
 
     try {
       // A coding question has no key points: its reference is the problem's own ladder, pitfalls and what the latest run showed.
-      const reference = pending.question.problem
+      const earlier = session.entries.flatMap((entry) => (entry.type === 'HINT' && entry.hint?.questionId === pending.id ? [entry.hint.content] : []));
+      const base = pending.question.problem
         ? await this.codeHintReference(pending.question.problem.id, pending.id, used + 1)
-        : hintReference(pending.question.referenceSnapshot, dto.draft ?? '');
+        : hintReference(pending.question.referenceSnapshot, dto.draft ?? '', used + 1, pending.question.content);
+      const reference = earlier.length ? `${base}\nCác gợi ý đã đưa cho câu này (không lặp lại, hãy đi tới một ý khác):\n${earlier.map((text) => `- ${text}`).join('\n')}` : base;
       let accepted: { text: string; promptVersionId: string } | null = null;
+
+      // A discussion question with nothing written yet has nothing to steer from: how that kind of question is answered is the hint, no model needed.
+      if (!pending.question.problem && used === 0 && (dto.draft ?? '').trim() === '') {
+        accepted = { text: outlineHint(pending.question.content), promptVersionId: (await this.ai.getPromptVersion('HINT')).id };
+      }
 
       // A small model sometimes writes a hint that fails the checks below; one more try usually passes and costs the candidate no hint.
       for (let attempt = 0; attempt < 2 && !accepted; attempt += 1) {
@@ -855,12 +864,21 @@ export class InterviewSessionService {
         }
 
         // A small model may write every level at once: only the level asked for is kept.
-        const text = withoutFalseClaims(singleHint(result.content, used + 1), dto.draft ?? '');
+        const text = withoutFalseClaims(singleHint(result.content, used + 1), dto.draft ?? '', pending.question.content);
 
         // Output that is empty, a refusal, a full solution, or a recital of the reference is dropped: nothing is stored and no hint is used up.
-        if (isUsableHint(text) && !hintGivesAway(pending.question.referenceSnapshot, text, used + 1, pending.question.content)) {
+        if (isUsableHint(text) && !repeatsEarlierHint(text, earlier) && !hintGivesAway(pending.question.referenceSnapshot, text, used + 1, pending.question.content)) {
           accepted = { text, promptVersionId: result.promptVersionId };
         }
+      }
+
+      // The model failed twice (or only repeated itself): a discussion question still gets the deterministic hint of its level, built from the key points not yet covered.
+      const snapshot = pending.question.problem ? null : readSnapshot(pending.question.referenceSnapshot);
+
+      if (!accepted && snapshot) {
+        const missing = checkCoverage(snapshot, dto.draft ?? '').missing;
+
+        accepted = { text: discussionHint(missing, used + 1, pending.question.content, dto.draft ?? ''), promptVersionId: (await this.ai.getPromptVersion('HINT')).id };
       }
 
       if (!accepted) {

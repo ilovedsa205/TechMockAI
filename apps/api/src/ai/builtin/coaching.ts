@@ -1,3 +1,5 @@
+import { formCoaching, outlineHint, questionParts } from '../../interview/question-form.js';
+
 /** Lines "- text" that follow a header line, up to the first line that is not a bullet. */
 export function bulletsAfter(text: string, header: string): string[] {
   const lines = text.split('\n');
@@ -34,7 +36,7 @@ const FALLBACK_HINT =
  * A hint for a discussion question, steering to the points still missing and giving more away with each hint:
  * the first only names the area, the second names the idea, the third states it.
  */
-export function discussionHint(missing: string[], hintNumber: number): string {
+export function discussionHint(missing: string[], hintNumber: number, question = '', draft = ''): string {
   const [first, second] = missing;
 
   if (!first) {
@@ -42,14 +44,28 @@ export function discussionHint(missing: string[], hintNumber: number): string {
   }
 
   if (hintNumber <= 1) {
-    return `Bạn còn ${missing.length} ý chính chưa nêu. Thử nghĩ thêm về khía cạnh bắt đầu bằng "${words(first, 5)}...".`;
+    // The first hint names no idea. With nothing written it is an outline; otherwise it says how this kind of question is answered.
+    if (draft.trim() === '') {
+      return outlineHint(question);
+    }
+
+    const parts = questionParts(question);
+    const how = formCoaching(question)[0];
+
+    return [
+      `Bạn còn ${missing.length} ý chính chưa nêu.`,
+      how ?? 'Đọc lại câu hỏi và thử nghĩ thêm một khía cạnh bạn chưa nói tới.',
+      parts.length ? `Câu hỏi có ${parts.length} phần, hãy trả lời lần lượt từng phần.` : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
 
   if (hintNumber === 2) {
     return `Hãy bổ sung ý liên quan đến: ${clause(first)}${second ? `. Sau đó còn một ý nữa về: ${clause(second)}` : ''}.`;
   }
 
-  return `Ý quan trọng chưa nêu là: ${first}${second ? ` Và: ${second}` : ''}`;
+  return `Ý quan trọng bạn chưa nêu: ${first}`;
 }
 
 /** A hint for a coding problem from the bank: the stored ladder in order, then its usual pitfalls one by one; the last one repeats after that. */

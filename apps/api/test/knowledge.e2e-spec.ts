@@ -59,11 +59,24 @@ describe('Knowledge bank: key-point coverage', () => {
   it('steers hints at the points still missing and says nothing without a reference', () => {
     const item = items.find((entry) => entry.question.startsWith('Làm thế nào để kiểm tra một chuỗi có phải là palindrome'))!;
     const snapshot = buildSnapshot(item);
-    const hint = hintReference(snapshot, 'Em dùng hai con trỏ ở đầu và cuối.');
+    const hint = hintReference(snapshot, 'Em dùng hai con trỏ ở đầu và cuối.', 1, item.question);
 
     expect(hint).not.toContain('Dùng hai con trỏ');
     expect(hint).toContain('chuẩn hóa chữ hoa thường');
-    expect(hintReference(null, '')).toContain('Không có tài liệu tham chiếu');
+    expect(hintReference(null, '', 1, 'Closure là gì?')).toContain('Không có tài liệu tham chiếu');
+  });
+
+  it('coaches a hint by the kind of question and keeps coding words out of a discussion hint', () => {
+    const compare = 'Khác biệt giữa == và === trong JavaScript là gì? Khi nào nên dùng từng loại?';
+    const blank = hintReference(null, '', 1, compare);
+
+    expect(blank).toContain('Đây là câu so sánh');
+    expect(blank).toContain('Đây là câu hỏi chọn lựa');
+    expect(blank).toContain('Câu hỏi gồm 2 phần');
+    expect(blank).toContain('Ứng viên chưa viết gì');
+    expect(blank).toContain('không phải câu lập trình');
+    expect(hintReference(null, 'Em nghĩ khác nhau ở ép kiểu', 2, 'Tại sao cần dùng index trong CSDL?')).toContain('Đây là câu hỏi lý do');
+    expect(hintReference(null, 'x', 3, 'Closure là gì?')).toContain('Gọi tên khái niệm');
   });
 });
 

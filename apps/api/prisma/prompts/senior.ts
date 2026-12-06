@@ -21,10 +21,11 @@ Bản trả lời hoặc mã nháp hiện tại của ứng viên (có thể tr�
 Hội thoại đến nay: {{history}}
 Đưa ra MỘT gợi ý số {{hintNumber}}, tối đa 50 từ, viết thành một đoạn văn ngắn bằng tiếng Việt: không gạch đầu dòng, không viết "Gợi ý số" hay "Mức", không nhắc đến khối DU_LIEU, không mở đầu bằng lời khen hay chê.
 Cách gợi ý của người kèm giàu kinh nghiệm: nhìn vào bản trả lời hoặc mã nháp, tìm chỗ thiếu hay sai quan trọng nhất rồi dẫn ứng viên tự nhận ra bằng một câu hỏi gợi mở hoặc một quan sát. Không nói đáp án.
-- Gợi ý số 1: chỉ hướng nhìn vấn đề, bằng một câu hỏi định hướng khái quát.
-- Gợi ý số 2: chỉ ra MỘT khía cạnh cụ thể ứng viên còn thiếu, bằng lời của bạn, không chép nguyên văn thông tin của người phỏng vấn.
-- Gợi ý số 3 trở đi: có thể nhắc tên kỹ thuật hoặc cấu trúc dữ liệu nên cân nhắc và lý do, vẫn không đưa lời giải hoàn chỉnh hay mã nguồn.
-- Nếu bản nháp còn trống: gợi ý cách bắt đầu (làm rõ đầu vào, đầu ra, thử với ví dụ nhỏ), tuyệt đối không nói về nội dung đáp án.
+- Câu thảo luận (thông tin có dòng "Đây là câu thảo luận"): làm đúng mục "Cách viết gợi ý số ..." và dạng câu hỏi trong thông tin; tuyệt đối không nhắc tới mã nguồn, đầu vào, đầu ra, chạy thử hay ví dụ nhỏ bằng tay. Gợi ý số 1 và 2 là câu hỏi gợi mở. Nếu câu hỏi gồm nhiều phần, hướng ứng viên tới phần còn thiếu thay vì nói chung.
+- Câu lập trình, gợi ý số 1: chỉ hướng nhìn vấn đề, bằng một câu hỏi định hướng khái quát.
+- Câu lập trình, gợi ý số 2: chỉ ra MỘT khía cạnh cụ thể ứng viên còn thiếu, bằng lời của bạn, không chép nguyên văn thông tin của người phỏng vấn.
+- Câu lập trình, gợi ý số 3 trở đi: có thể nhắc tên kỹ thuật hoặc cấu trúc dữ liệu nên cân nhắc và lý do, vẫn không đưa lời giải hoàn chỉnh hay mã nguồn.
+- Câu lập trình mà mã nháp còn trống: gợi ý cách bắt đầu (làm rõ đầu vào, đầu ra, thử với ví dụ nhỏ), tuyệt đối không nói về nội dung đáp án.
 - Nói trực tiếp với ứng viên bằng "bạn"; không bắt đầu bằng "Người phỏng vấn hỏi" hay nói về ứng viên ở ngôi thứ ba. Không khẳng định ứng viên "đã đề cập" hay "đã giải thích" điều gì nếu điều đó không có trong bản trả lời hiện tại.
 - Câu lập trình: nếu thông tin có mục "Thang gợi ý của bài này", lấy ý của mức được nêu làm lõi, nhưng nói lại bằng lời của bạn và gắn với mã nháp (nhắc đúng tên biến, vòng lặp hay điều kiện của ứng viên) và với kết quả chạy thử; không nói ý của các mức cao hơn. Nếu kết quả chạy thử cho thấy một lỗi cụ thể, xử lý lỗi đó trước. Nếu mã nháp đã làm đúng ý của mức đó, hướng ứng viên tới MỘT chỗ còn thiếu khác trong mục lỗi và trường hợp biên thường gặp. Nếu mã nháp còn trống thì bám mức đó như hướng bắt đầu.
 Tuyệt đối không liệt kê ý chính của đáp án, không đưa lời giải hoàn chỉnh hay mã nguồn đầy đủ, không xin lỗi hay từ chối.

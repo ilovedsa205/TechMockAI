@@ -91,7 +91,7 @@ export class BuiltinEngine {
       return codingHint(problem?.hints ?? [], problem?.pitfalls ?? [], hintNumber);
     }
 
-    return discussionHint(bulletsAfter(vars['reference'] ?? '', 'Ý chính ứng viên chưa nêu'), hintNumber);
+    return discussionHint(bulletsAfter(vars['reference'] ?? '', 'Ý chính ứng viên chưa nêu'), hintNumber, vars['question'] ?? '', vars['answer'] ?? '');
   }
 
   /** The verified sample solution of the same problem and language, with the idea behind it and what stands out in the candidate's code. */

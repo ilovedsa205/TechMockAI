@@ -1,4 +1,5 @@
 import type { LoadedEntry } from './interview.common.js';
+import { discussionLevelGuide, formCoaching, questionParts } from './question-form.js';
 
 /** One key point of a curated question and the terms that show a candidate covered it. */
 export type ReferencePoint = {
@@ -156,15 +157,23 @@ export function feedbackSections(value: unknown, answer: string, judged?: Judged
   ].join('\n');
 }
 
-/** HINT: the points still missing, so the hint steers there without stating them. */
-export function hintReference(value: unknown, draft: string): string {
+/**
+ * HINT for a discussion question: what kind of answer the question asks for, its parts, what hint number `level` has to do,
+ * and the points still missing, so the hint steers there without stating them.
+ */
+export function hintReference(value: unknown, draft: string, level: number, question: string): string {
   const snapshot = readSnapshot(value);
+  const parts = questionParts(question);
 
-  if (!snapshot) {
-    return NO_REFERENCE;
-  }
-
-  return ['Ý chính ứng viên chưa nêu (định hướng gợi ý vào đây, không nêu thẳng):', bullets(checkCoverage(snapshot, draft).missing, '(không có)')].join('\n');
+  return [
+    'Đây là câu thảo luận, không phải câu lập trình: không nhắc tới mã nguồn, đầu vào, đầu ra hay chạy thử.',
+    ...formCoaching(question),
+    ...(parts.length ? [`Câu hỏi gồm ${parts.length} phần:\n${bullets(parts, '')}`] : []),
+    `Cách viết gợi ý số ${level}: ${discussionLevelGuide(level, draft.trim() === '')}`,
+    ...(snapshot
+      ? ['Ý chính ứng viên chưa nêu (định hướng gợi ý vào đây, không nêu thẳng):', bullets(checkCoverage(snapshot, draft).missing, '(không có)')]
+      : [NO_REFERENCE]),
+  ].join('\n');
 }
 
 /**
@@ -204,21 +213,43 @@ export function singleHint(text: string, level: number): string {
 }
 
 /**
- * With a blank draft the candidate has said nothing, so "Bạn đã nói / đề cập / giải thích ..." is a false claim a small model
- * likes to open with. Those sentences are dropped and the rest of the hint is kept; an empty result means the hint is unusable.
+ * "Bạn đã nói / đề cập / giải thích ..." is a claim about the draft that a small model likes to make up. With a blank draft every
+ * such sentence is dropped; with a draft, those that say something the draft does not contain. The rest of the hint is kept;
+ * an empty result means the hint is unusable.
  */
-export function withoutFalseClaims(text: string, draft: string): string {
-  if (draft.trim() !== '') {
-    return text;
-  }
+export function withoutFalseClaims(text: string, draft: string, question = ''): string {
+  const claim = /^Bạn\s+(?:(?:đã|vừa|có)\s+(?:nói|đề cập|giải thích|nêu|trình bày|mô tả|viết|nhắc)|đã\s+(?:làm rõ|thể hiện|chỉ ra|cho thấy|dùng|sử dụng|đưa ra))/i;
+  const said = normalize(draft);
+  const asked = normalize(question);
+  // With a draft, a claim stands when what it says the candidate wrote (beyond the question's own words) is mostly in the draft.
+  const grounded = (sentence: string) => {
+    const claimed = [...new Set(normalize(sentence.replace(claim, '')).trim().split(' ').filter((word) => word.length >= 3 && !asked.includes(` ${word} `)))];
 
-  const claim = /^Bạn\s+(?:đã|vừa|có)\s+(?:nói|đề cập|giải thích|nêu|trình bày|mô tả|viết|nhắc)/i;
+    return draft.trim() !== '' && (claimed.length === 0 || claimed.filter((word) => said.includes(` ${word} `)).length * 2 >= claimed.length);
+  };
 
   return text
     .split(/(?<=[.!?])\s+/)
-    .filter((sentence) => !claim.test(sentence.trim()))
+    .filter((sentence) => !claim.test(sentence.trim()) || grounded(sentence))
     .join(' ')
     .trim();
+}
+
+/** Content words of a text: 3 letters or more, no diacritics. */
+function contentWords(text: string): Set<string> {
+  return new Set(normalize(text).trim().split(' ').filter((word) => word.length >= 3));
+}
+
+/** A hint that says what an earlier hint of the same question already said helps nobody: it shares most of its words with one of them. */
+export function repeatsEarlierHint(hint: string, earlier: string[]): boolean {
+  const words = contentWords(hint);
+
+  return earlier.some((previous) => {
+    const other = contentWords(previous);
+    const shared = [...words].filter((word) => other.has(word)).length;
+
+    return Math.min(words.size, other.size) > 0 && shared / Math.min(words.size, other.size) >= 0.7;
+  });
 }
 
 /**

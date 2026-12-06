@@ -152,8 +152,8 @@ describe('Built-in engine: no external AI at all', () => {
 
     const first = (await state()).pendingQuestionId as string;
 
-    // Discussion hint: steered by the key points the draft has not covered; the first one only points at the area.
-    expect(await hint(first)).toContain('Bạn còn 2 ý chính chưa nêu');
+    // Discussion hint with nothing written: an outline of how to answer, naming no idea.
+    expect(await hint(first)).toContain('phác dàn ý');
 
     await answer(first, { content: 'Stack hoạt động kiểu LIFO.' });
 
@@ -317,11 +317,24 @@ describe('Built-in engine: rules', () => {
   it('gives more away with each hint and never claims a point that was already made', () => {
     const missing = ['Stack là LIFO, vào sau ra trước', 'Queue là FIFO'];
 
-    expect(discussionHint(missing, 1)).toContain('Bạn còn 2 ý chính');
-    expect(discussionHint(missing, 1)).not.toContain('vào sau ra trước');
+    expect(discussionHint(missing, 1, '', 'Stack dùng để lưu lịch sử.')).toContain('Bạn còn 2 ý chính');
+    expect(discussionHint(missing, 1, '', 'Stack dùng để lưu lịch sử.')).not.toContain('vào sau ra trước');
     expect(discussionHint(missing, 2)).toContain('Stack là LIFO');
     expect(discussionHint(missing, 3)).toContain('Stack là LIFO, vào sau ra trước');
     expect(discussionHint([], 1)).toContain('đã nêu đủ');
+  });
+
+  it('opens a discussion hint with how the question is answered, part by part, without naming an idea', () => {
+    const missing = ['Stack là LIFO, vào sau ra trước'];
+    const question = 'Stack khác queue thế nào? Khi nào nên dùng từng loại?';
+    const outline = discussionHint(missing, 1, question, '');
+    const steered = discussionHint(missing, 1, question, 'Stack lưu lịch sử.');
+
+    expect(outline).toContain('phác dàn ý');
+    expect(outline).toContain('Câu hỏi có 2 phần');
+    expect(steered).toContain('Đây là câu so sánh');
+    expect(`${outline} ${steered}`).not.toContain('LIFO');
+    expect(discussionHint(missing, 1, 'Stack là gì?', 'Là một cấu trúc.')).toContain('Đây là câu định nghĩa');
   });
 
   it('scores from measurements: full tests but partial coverage keeps communication below full', () => {

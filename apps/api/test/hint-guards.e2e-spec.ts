@@ -1,4 +1,4 @@
-import { hintGivesAway, singleHint, withoutFalseClaims } from '../src/interview/knowledge-reference.js';
+import { hintGivesAway, repeatsEarlierHint, singleHint, withoutFalseClaims } from '../src/interview/knowledge-reference.js';
 
 const snapshot = {
   points: [
@@ -21,14 +21,27 @@ describe('Hint guards for small models', () => {
     expect(singleHint('  Bạn đã nghĩ tới trường hợp biên chưa?  ', 1)).toBe('Bạn đã nghĩ tới trường hợp biên chưa?');
   });
 
-  it('drops "you already said ..." sentences when the draft is blank, and only then', () => {
+  it('drops "you already said ..." sentences when the draft is blank or does not contain what they claim', () => {
     const reply = 'Bạn đã nói về call stack và điều kiện dừng. Bạn có nghĩ tới việc giới hạn độ sâu đệ quy không?';
 
     expect(withoutFalseClaims(reply, '')).toBe('Bạn có nghĩ tới việc giới hạn độ sâu đệ quy không?');
     expect(withoutFalseClaims(reply, '   ')).toBe('Bạn có nghĩ tới việc giới hạn độ sâu đệ quy không?');
-    expect(withoutFalseClaims(reply, 'Mỗi lời gọi đẩy một khung lên stack.')).toBe(reply);
+    expect(withoutFalseClaims(reply, 'Em nói về call stack và điều kiện dừng.')).toBe(reply);
+    // A draft that never mentions what the claim says does not back it up.
+    expect(withoutFalseClaims(reply, 'Mỗi lời gọi đẩy một khung lên stack.')).toBe('Bạn có nghĩ tới việc giới hạn độ sâu đệ quy không?');
+    // The question's own words do not count as claimed content.
+    expect(withoutFalseClaims('Bạn đã nói về đệ quy và hai con trỏ.', 'Em dùng đệ quy.', 'Đệ quy là gì?')).toBe('');
     // Nothing left after stripping means the hint is unusable (the caller rejects an empty hint).
     expect(withoutFalseClaims('Bạn đã giải thích cách hoạt động.', '')).toBe('');
+  });
+
+  it('drops a hint that says again what an earlier hint of the question said', () => {
+    const earlier = ['Bạn có thử phân biệt phạm vi sử dụng của var, let và const chưa?'];
+
+    expect(repeatsEarlierHint('Bạn có thử phân biệt về phạm vi sử dụng của var, let và const chưa?', earlier)).toBe(true);
+    expect(repeatsEarlierHint('Hoisting ảnh hưởng thế nào tới việc dùng biến trước khi khai báo?', earlier)).toBe(false);
+    expect(repeatsEarlierHint('Bạn nghĩ sao?', [])).toBe(false);
+    expect(withoutFalseClaims('Bạn đã làm rõ bảng băm dùng nhiều. Bạn nói rõ cơ chế băm được không?', 'Em thấy cái này hay.')).toBe('Bạn nói rõ cơ chế băm được không?');
   });
 
   it('rejects a hint that recites several key points, with a looser limit from level 3', () => {

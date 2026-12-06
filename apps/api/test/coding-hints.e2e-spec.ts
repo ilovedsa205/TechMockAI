@@ -22,6 +22,16 @@ const LADDER = [
 ];
 const PITFALLS = [`PITFALL-A-${runId} mảng rỗng`, `PITFALL-B-${runId} phần tử trùng nhau`];
 
+/** Distinct replies, so a hint is never a repeat of the one before it. */
+const REPLIES = [
+  'Bạn thử viết ra một ví dụ nhỏ và xem hai con trỏ di chuyển thế nào ở mỗi bước nhé?',
+  'Điều gì xảy ra với phần tử cuối cùng khi vòng lặp kết thúc sớm?',
+  'Hãy tự hỏi mảng rỗng hoặc chỉ một phần tử sẽ chạy ra sao.',
+  'Thử đổi cấu trúc lưu trữ để việc tra cứu không cần duyệt lại từ đầu xem sao?',
+  'Kiểm tra lại điều kiện dừng của vòng lặp ngoài so với dữ liệu mẫu.',
+  'Giá trị lớn nhất có thể làm tràn kiểu số nguyên không, bạn đã cân nhắc chưa?',
+];
+
 /** The prompts the AI server received, in order. */
 const prompts: string[] = [];
 
@@ -58,7 +68,7 @@ describe('Hints of a coding question follow the problem: its ladder, pitfalls an
         prompts.push(system);
 
         if (system.includes('MỘT gợi ý số')) {
-          res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ choices: [{ message: { content: 'Bạn thử viết ra một ví dụ nhỏ và xem hai con trỏ di chuyển thế nào ở mỗi bước nhé?' } }] }));
+          res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ choices: [{ message: { content: REPLIES[prompts.length % REPLIES.length] } }] }));
 
           return;
         }
