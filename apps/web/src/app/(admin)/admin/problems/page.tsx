@@ -149,8 +149,8 @@ export default async function AdminProblemsPage({ searchParams }: { searchParams
                       <p className={problem.sampleCount === 0 ? "text-warning" : "text-muted-foreground"}>{problem.sampleCount === 0 ? "Chưa có mẫu" : `${problem.sampleCount} mẫu`}</p>
                     </td>
                     <td className="num whitespace-nowrap">{formatDateTime(problem.updatedAt)}</td>
-                    <td>
-                      <div className="flex flex-wrap items-center justify-end gap-2">
+                    <td className="whitespace-nowrap">
+                      <div className="flex items-center justify-end gap-2">
                         <Link href={`/admin/problems/${problem.id}`} className="btn btn-secondary btn-sm" aria-label={`Sửa bài toán ${problem.title}`}>Sửa</Link>
                         <ProblemLifecycle mode="list" problem={{ id: problem.id, title: problem.title, status: problem.status, updatedAt: problem.updatedAt }} />
                       </div>

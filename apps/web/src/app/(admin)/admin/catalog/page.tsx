@@ -2,6 +2,7 @@ import { BriefcaseBusiness, Layers, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { PageHeader } from "@/components/app/page-header";
 import { ErrorState } from "@/components/app/states";
 import { CatalogEditor } from "@/features/admin/catalog/catalog-editor";
 import type { CatalogRow } from "@/features/admin/catalog/types";
@@ -50,17 +51,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <header className="mb-6 rounded-2xl border border-border bg-card px-5 py-6 sm:px-7">
-        <div className="flex items-center gap-4">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-            <Layers aria-hidden="true" className="size-5" />
-          </div>
-          <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Quản lý danh mục</h1>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">Tổ chức chủ đề và vị trí dùng trong bài toán và phiên phỏng vấn.</p>
-          </div>
-        </div>
-      </header>
+      <PageHeader title="Quản lý danh mục" description="Tổ chức chủ đề và vị trí dùng trong bài toán và phiên phỏng vấn." />
       <nav aria-label="Loại danh mục" className="mb-3 inline-flex max-w-full flex-wrap gap-1 rounded-xl border border-border bg-card p-1">
         {tab("topics", "Chủ đề")}
         {tab("positions", "Vị trí")}

@@ -64,35 +64,37 @@ export default async function InterviewHistoryPage({ searchParams }: { searchPar
     <>
       <PageHeader title="Phỏng vấn" description="Các phiên bạn đã tạo. Bắt đầu phiên sẵn sàng, tiếp tục phiên đang diễn ra hoặc mở phiên đã kết thúc để xem hội thoại và báo cáo." actions={newButton} />
 
-      <form method="get" action="/interview" className="panel mb-4 flex flex-wrap items-end gap-4 p-4" aria-label="Lọc lịch sử phiên">
-        <div>
-          <label htmlFor="status" className="field-label">Trạng thái</label>
-          <select id="status" name="status" className="field w-44" defaultValue={status ?? ""}>
-            <option value="">Tất cả</option>
-            {(Object.keys(STATUS) as SessionStatus[]).map((key) => (
-              <option key={key} value={key}>{STATUS[key].text}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="from" className="field-label">Từ ngày</label>
-          <input id="from" name="from" type="date" lang="vi" className="field w-44" defaultValue={from ?? ""} />
-        </div>
-        <div>
-          <label htmlFor="to" className="field-label">Đến ngày</label>
-          <input id="to" name="to" type="date" lang="vi" className="field w-44" defaultValue={to ?? ""} />
-        </div>
-        <div className="flex gap-2">
-          <button type="submit" className="btn btn-secondary">Lọc</button>
-          {filtered && <Link href="/interview" className="btn btn-quiet">Xóa bộ lọc</Link>}
-        </div>
-      </form>
+      {(filtered || result.total > 0) && (
+        <form method="get" action="/interview" className="panel mb-4 flex flex-wrap items-end gap-4 p-4" aria-label="Lọc lịch sử phiên">
+          <div>
+            <label htmlFor="status" className="field-label">Trạng thái</label>
+            <select id="status" name="status" className="field w-44" defaultValue={status ?? ""}>
+              <option value="">Tất cả</option>
+              {(Object.keys(STATUS) as SessionStatus[]).map((key) => (
+                <option key={key} value={key}>{STATUS[key].text}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="from" className="field-label">Từ ngày</label>
+            <input id="from" name="from" type="date" lang="vi" className="field w-44" defaultValue={from ?? ""} />
+          </div>
+          <div>
+            <label htmlFor="to" className="field-label">Đến ngày</label>
+            <input id="to" name="to" type="date" lang="vi" className="field w-44" defaultValue={to ?? ""} />
+          </div>
+          <div className="flex gap-2">
+            <button type="submit" className="btn btn-secondary">Lọc</button>
+            {filtered && <Link href="/interview" className="btn btn-quiet">Xóa bộ lọc</Link>}
+          </div>
+        </form>
+      )}
 
       {result.items.length === 0 ? (
         filtered ? (
           <EmptyState title="Không có phiên nào khớp bộ lọc" description="Đổi hoặc xóa bộ lọc để xem các phiên khác." action={<Link href="/interview" className="btn btn-secondary">Xóa bộ lọc</Link>} />
         ) : (
-          <EmptyState title="Bạn chưa có phiên phỏng vấn nào" description="Chọn vị trí và chủ đề để bắt đầu buổi phỏng vấn đầu tiên." action={newButton} />
+          <EmptyState title="Bạn chưa có phiên phỏng vấn nào" description="Bấm Phiên mới ở góc trên để chọn vị trí, chủ đề và bắt đầu buổi phỏng vấn đầu tiên." />
         )
       ) : (
         <div className="panel overflow-x-auto">

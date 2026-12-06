@@ -1,8 +1,9 @@
-import { Search, UsersRound } from "lucide-react";
+import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { PageHeader } from "@/components/app/page-header";
 import { EmptyState, ErrorState } from "@/components/app/states";
 import type { AdminPlan } from "@/features/admin/plans/types";
 import { UsersTable } from "@/features/admin/users-table";
@@ -49,15 +50,10 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
 
   return (
     <>
-      <header className="mb-6 flex items-center gap-4 rounded-2xl border border-border bg-card px-5 py-6 sm:px-7">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-          <UsersRound aria-hidden="true" className="size-5" />
-        </div>
-        <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Quản lý tài khoản</h1>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">Tìm người dùng, kiểm soát quyền truy cập và cấp gói dịch vụ. Quản trị viên không xem hay đặt lại mật khẩu của người dùng; người dùng tự đổi hoặc dùng Quên mật khẩu.</p>
-        </div>
-      </header>
+      <PageHeader
+        title="Quản lý tài khoản"
+        description="Tìm người dùng, kiểm soát quyền truy cập và cấp gói dịch vụ. Quản trị viên không xem hay đặt lại mật khẩu của người dùng."
+      />
       <form action="/admin/users" className="panel mb-6 flex flex-wrap items-end gap-3 p-4" aria-label="Lọc tài khoản">
         <div className="min-w-0 basis-full sm:basis-56 sm:flex-1">
           <label htmlFor="user-search" className="field-label">Tên hoặc email</label>

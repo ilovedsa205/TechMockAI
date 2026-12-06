@@ -96,26 +96,9 @@ export function FeedbackForm({
       <input type="hidden" name="requestKey" value={requestKey} />
       <FormErrors errors={[...notices, ...(state.errors ?? [])]} />
 
-      <fieldset disabled={pending} className="space-y-1">
-        <legend className="field-label">Loại phản hồi</legend>
-        {available.map((option) => (
-          <label key={option} className="flex cursor-pointer items-start gap-3 rounded-md px-2 py-2 hover:bg-muted">
-            <input
-              type="radio"
-              name="type"
-              value={option}
-              checked={type === option}
-              onChange={() => setType(option)}
-              className="mt-1 size-4 accent-primary"
-            />
-            <span>
-              <span className="block text-sm font-medium">{typeLabels[option]}</span>
-              <span className="block text-sm text-muted-foreground">{typeHints[option]}</span>
-            </span>
-          </label>
-        ))}
-        {typeError && <p className="text-sm text-destructive">{typeError}</p>}
-        {available.length === 1 && (
+      {available.length === 1 ? (
+        <>
+          <input type="hidden" name="type" value={type} />
           <p className="field-hint">
             Muốn báo lỗi một bài toán? Mở bài toán trong{" "}
             <Link href="/problems" className="link">
@@ -123,8 +106,29 @@ export function FeedbackForm({
             </Link>{" "}
             và chọn Báo lỗi bài toán.
           </p>
-        )}
-      </fieldset>
+        </>
+      ) : (
+        <fieldset disabled={pending} className="space-y-1">
+          <legend className="field-label">Loại phản hồi</legend>
+          {available.map((option) => (
+            <label key={option} className="flex cursor-pointer items-start gap-3 rounded-md px-2 py-2 hover:bg-muted">
+              <input
+                type="radio"
+                name="type"
+                value={option}
+                checked={type === option}
+                onChange={() => setType(option)}
+                className="mt-1 size-4 accent-primary"
+              />
+              <span>
+                <span className="block text-sm font-medium">{typeLabels[option]}</span>
+                <span className="block text-sm text-muted-foreground">{typeHints[option]}</span>
+              </span>
+            </label>
+          ))}
+          {typeError && <p className="text-sm text-destructive">{typeError}</p>}
+        </fieldset>
+      )}
 
       {type === "PROBLEM" && context.problem && (
         <div className="border-l-2 border-border pl-3 text-sm">

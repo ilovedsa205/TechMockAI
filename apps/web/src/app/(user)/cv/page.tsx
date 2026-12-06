@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageHeader } from "@/components/app/page-header";
-import { EmptyState, ErrorState } from "@/components/app/states";
+import { ErrorState } from "@/components/app/states";
 import { UploadForm } from "@/features/cv/cv-forms";
 import { api, ApiError } from "@/lib/api";
 import type { ResumeSummary } from "@/types/interview";
@@ -34,11 +34,9 @@ export default async function CvPage() {
         description="Tải CV để AI đặt câu hỏi sát với kinh nghiệm của bạn. Bước này không bắt buộc."
         actions={<Link href="/survey" className="btn btn-secondary">Chưa có CV? Điền phiếu khảo sát</Link>}
       />
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+      <div className={resumes.length > 0 ? "grid items-start gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]" : ""}>
       <UploadForm />
-      {resumes.length === 0 ? (
-        <EmptyState title="Chưa có CV nào" description="Tải một tệp PDF hoặc DOCX để bắt đầu." />
-      ) : (
+      {resumes.length > 0 && (
         <div className="panel overflow-x-auto">
           <table className="data-table">
             <caption>Danh sách CV đã tải lên</caption>

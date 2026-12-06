@@ -18,7 +18,7 @@ const date = new Intl.DateTimeFormat("vi-VN", { dateStyle: "long", timeZone: "As
 
 export default async function SubscriptionPage() {
   await requireUser("USER");
-  let plans: ServicePlan[];
+  let forSale: ServicePlan[];
   let orders: PlanOrder[];
   let current: EntitlementSummary | null;
   let inUse: string[];
@@ -29,7 +29,8 @@ export default async function SubscriptionPage() {
       api<{ current: EntitlementSummary | null }>("/interview/entitlement", { auth: true }),
       api<{ planIds: string[] }>("/orders/active-plans", { auth: true }),
     ]);
-    plans = catalog;
+    // The default plan is granted at sign-up; "Gói đang dùng" above already describes it.
+    forSale = catalog.filter((plan) => !plan.isDefault && Number(plan.publishedPrice) > 0);
     orders = mine;
     current = entitlement.current;
     inUse = active.planIds;
@@ -72,24 +73,22 @@ export default async function SubscriptionPage() {
 
         <section aria-labelledby="plan-catalog">
           <h2 id="plan-catalog" className="mb-4 font-semibold">Các gói đang bán</h2>
-          {plans.length === 0 ? (
+          {forSale.length === 0 ? (
             <EmptyState title="Chưa có gói nào được công khai" description="Vui lòng quay lại sau." />
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {plans.map((plan) => (
+            <div className="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))]">
+              {forSale.map((plan) => (
                 <article key={plan.id} className="panel flex flex-col p-6">
                   <h3 className="font-medium">{plan.name}</h3>
                   <p className="num mt-3 text-3xl font-semibold tracking-tight">{formatMoney(plan.publishedPrice, plan.currencyCode)}</p>
-                  <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{plan.benefits}</p>
+                  <p className="mt-3 flex-1 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{plan.benefits}</p>
                   <dl className="mt-5 space-y-2 border-t border-border pt-4 text-sm">
                     <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Lượt phỏng vấn</dt><dd className="num">{limitText(plan.sessionLimit, "lượt")}</dd></div>
                     <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Gợi ý mỗi phiên</dt><dd className="num">{limitText(plan.hintLimit, "gợi ý")}</dd></div>
                     <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Thời hạn</dt><dd className="num">{limitText(plan.durationDays, "ngày")}</dd></div>
                   </dl>
                   <div className="mt-auto">
-                    {plan.isDefault || Number(plan.publishedPrice) <= 0 ? (
-                      <p className="mt-6 text-sm text-muted-foreground">Gói mặc định, được cấp khi đăng ký tài khoản.</p>
-                    ) : inUse.includes(plan.id) ? (
+                    {inUse.includes(plan.id) ? (
                       <p role="status" className="mt-6 rounded-md bg-success-soft px-4 py-2.5 text-center text-sm font-medium text-success">Đang sử dụng. Mua lại khi hết hạn hoặc hết lượt.</p>
                     ) : (
                       <BuyPlanForm planId={plan.id} planName={plan.name} />

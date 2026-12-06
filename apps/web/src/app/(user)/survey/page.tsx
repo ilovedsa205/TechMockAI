@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageHeader } from "@/components/app/page-header";
-import { EmptyState, ErrorState } from "@/components/app/states";
+import { ErrorState } from "@/components/app/states";
 import { LEVEL_LABELS, STATUS_PILLS } from "@/features/questionnaire/labels";
 import { SurveyForm } from "@/features/questionnaire/survey-forms";
 import { api, ApiError } from "@/lib/api";
@@ -29,9 +29,7 @@ export default async function SurveyPage() {
         actions={<Link href="/cv" className="btn btn-secondary">Dùng CV thay thế</Link>}
       />
       <SurveyForm />
-      {surveys.length === 0 ? (
-        <EmptyState title="Chưa có phiếu khảo sát nào" description="Điền phiếu ở trên và gửi để bắt đầu." />
-      ) : (
+      {surveys.length > 0 && (
         <div className="panel overflow-x-auto">
           <table className="data-table">
             <caption>Các phiếu khảo sát đã gửi</caption>

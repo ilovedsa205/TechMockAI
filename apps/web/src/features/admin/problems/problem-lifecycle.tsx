@@ -88,7 +88,7 @@ export function ProblemLifecycle({
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-2">
         {hidden ? (
           <button type="button" className="btn btn-secondary btn-sm w-[4.5rem] px-0" onClick={() => open("restore")}>Hiện lại</button>
         ) : (

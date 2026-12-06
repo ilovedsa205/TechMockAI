@@ -1,8 +1,9 @@
-import { ReceiptText, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { PageHeader } from "@/components/app/page-header";
 import { EmptyState, ErrorState } from "@/components/app/states";
 import { formatDateTime, formatMoney, orderStatusLabel, orderStatusPill } from "@/features/subscription/labels";
 import { api, ApiError } from "@/lib/api";
@@ -45,15 +46,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
 
   return (
     <>
-      <header className="mb-6 flex items-center gap-4 rounded-2xl border border-border bg-card px-5 py-6 sm:px-7">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-          <ReceiptText aria-hidden="true" className="size-5" />
-        </div>
-        <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Đơn mua gói</h1>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">Theo dõi các đơn mua gói và thanh toán bằng mã QR ảo. Danh sách chỉ để xem; đơn không được sửa hay hoàn tiền từ đây.</p>
-        </div>
-      </header>
+      <PageHeader title="Đơn mua gói" description="Theo dõi các đơn mua gói và thanh toán bằng mã QR ảo. Danh sách chỉ để xem; đơn không được sửa hay hoàn tiền từ đây." />
       <form action="/admin/orders" className="panel mb-6 flex flex-wrap items-end gap-3 p-4" aria-label="Lọc đơn mua gói">
         <div className="min-w-0 basis-full sm:basis-56 sm:flex-1">
           <label htmlFor="order-search" className="field-label">Email, tên, số hóa đơn hoặc mã giao dịch</label>

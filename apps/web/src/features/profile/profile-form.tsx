@@ -37,7 +37,6 @@ function ProfileFields({ state, profile, positions, action, pending }: {
 
   return (
     <form action={action} className="panel space-y-4 p-4">
-      <h2 className="font-semibold">Thông tin ứng tuyển</h2>
       {!cancelled && <FormErrors errors={state.errors} />}
       {state.saved && !cancelled && (
         <p role="status" className="rounded-md bg-success-soft px-4 py-3 text-sm text-success">

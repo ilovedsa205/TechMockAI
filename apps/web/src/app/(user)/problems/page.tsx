@@ -1,8 +1,9 @@
-import { CodeXml, Layers, Search, SlidersHorizontal } from "lucide-react";
+import { CodeXml, Search, SlidersHorizontal } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { PageHeader } from "@/components/app/page-header";
 import { EmptyState } from "@/components/app/states";
 import { DifficultyBadge, difficultyLabels } from "@/features/coding/difficulty-badge";
 import { FavoriteButton } from "@/features/coding/favorite-button";
@@ -77,16 +78,7 @@ export default async function ProblemsPage({ searchParams }: { searchParams: Sea
 
   return (
     <div className="mx-auto max-w-6xl">
-      <header className="mb-5 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-primary px-5 py-6 text-primary-foreground sm:px-8 sm:py-8">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Ngân hàng bài toán</h1>
-          <p className="mt-2 max-w-lg text-sm leading-6 text-primary-foreground/80">Chọn bài theo kỹ năng muốn rèn, viết lời giải và chạy thử ngay.</p>
-        </div>
-        <div className="flex items-center gap-2.5 rounded-full border border-primary-foreground/25 px-4 py-2 text-sm">
-          <Layers aria-hidden="true" className="size-4" />
-          <span>{topics.length} chủ đề lập trình</span>
-        </div>
-      </header>
+      <PageHeader title="Ngân hàng bài toán" description={`Chọn bài theo kỹ năng muốn rèn, viết lời giải và chạy thử ngay. Có ${topics.length} chủ đề lập trình.`} />
 
       <form action="/problems" className="panel mb-6 p-4 sm:px-5">
         <div className="flex items-center gap-2">

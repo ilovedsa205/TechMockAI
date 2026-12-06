@@ -89,7 +89,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
     return (
       <div className="space-y-4">
         <PageHeader title="Thống kê năng lực" />
-        {filterForm}
+        {filtered && filterForm}
         {filtered ? (
           <EmptyState
             title="Không có phiên nào khớp bộ lọc"
