@@ -359,7 +359,7 @@ export function InterviewRoom({ initial }: { initial: InterviewState }) {
 
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <section aria-label="Hội thoại" className="lg:sticky lg:top-20">
-          <Transcript entries={state.entries} busyLabel={aiWorking ? "Người phỏng vấn đang soạn câu tiếp theo..." : undefined} />
+          <Transcript entries={state.entries} busyLabel={aiWorking ? (state.entries.at(-1)?.type === "ANSWER" ? "Đang chấm câu trả lời của bạn..." : "Người phỏng vấn đang soạn câu tiếp theo...") : undefined} />
         </section>
 
         <section aria-label="Trả lời" className="panel p-4">
