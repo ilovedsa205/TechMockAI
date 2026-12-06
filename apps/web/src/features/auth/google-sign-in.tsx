@@ -47,6 +47,7 @@ export function GoogleNotice({ result, linking = false }: { result?: string | st
       : "Email này đã được liên kết với một tài khoản Google khác. Hãy chọn đúng tài khoản Google đã liên kết, hoặc đăng nhập bằng mật khẩu."; break;
     case "unavailable": message = "Đăng nhập bằng Google hiện không khả dụng. Vui lòng thử lại sau."; break;
     case "noaccount": message = "Email của tài khoản Google này chưa đăng ký TechMock AI. Hãy chọn đúng tài khoản Google hoặc đăng ký mới."; break;
+    case "unverified": message = "Email này đã đăng ký nhưng chưa xác minh. Hãy nhập mã xác minh đã gửi tới email, hoặc bấm \"Đăng ký bằng Google\" ở trang đăng ký."; break;
     case "locked": message = "Tài khoản này đang bị khóa hoặc không khớp tài khoản Google đã liên kết. Hãy liên hệ quản trị viên."; break;
     case "failed": message = "Không thể hoàn tất xác thực với Google. Hãy bắt đầu lại."; break;
     default: return null;

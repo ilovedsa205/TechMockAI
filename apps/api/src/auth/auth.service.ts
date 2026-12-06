@@ -378,8 +378,15 @@ export class AuthService {
             throw new ConflictException('Email này đã liên kết với một tài khoản Google khác.');
           }
           if (existing && existing.emailVerifiedAt === null) {
-            // A never-verified self-registration: Google has just proven the address, so Google takes the account over
-            // and the unconfirmed password (possibly set by someone else) is dropped.
+            // A registration that was never confirmed is not an account yet: only the register page may finish it. There Google has
+            // just proven the address, so Google takes the account over and the unconfirmed password (possibly set by someone else) is dropped.
+            if (!allowSignUp) {
+              throw new ForbiddenException({
+                message: 'Email này đã đăng ký nhưng chưa xác minh. Hãy nhập mã xác minh đã gửi tới email, hoặc dùng "Đăng ký bằng Google" ở trang đăng ký.',
+                code: 'EMAIL_NOT_VERIFIED',
+              });
+            }
+
             account = await tx.account.update({
               where: { id: existing.id },
               data: { googleSub: identity.sub, passwordHash: null, emailVerifiedAt: new Date() },
@@ -526,15 +533,20 @@ export class AuthService {
     const identity = await this.google.verify(dto.code, dto.codeVerifier, dto.nonce);
     const account = await this.prisma.account.findUnique({
       where: { email: identity.email },
-      select: { id: true, status: true, googleSub: true },
+      select: { id: true, status: true, googleSub: true, emailVerifiedAt: true },
     });
 
     if (!account) throw new NotFoundException('Email của tài khoản Google này chưa đăng ký TechMock AI.');
     if (account.status !== 'ACTIVE') throw new ForbiddenException('Tài khoản đang bị khóa.');
     if (account.googleSub && account.googleSub !== identity.sub) throw new ForbiddenException('Tài khoản Google không khớp với tài khoản đã liên kết.');
 
-    // Google has just proven the address, so a still-unverified registration for it is confirmed too.
-    await this.prisma.account.updateMany({ where: { id: account.id, emailVerifiedAt: null }, data: { emailVerifiedAt: new Date() } });
+    // An unconfirmed registration cannot get a password through another door: it is finished by its code or by Google register.
+    if (account.emailVerifiedAt === null) {
+      throw new ForbiddenException({
+        message: 'Email này đã đăng ký nhưng chưa xác minh. Hãy nhập mã xác minh đã gửi tới email, hoặc dùng "Đăng ký bằng Google" ở trang đăng ký.',
+        code: 'EMAIL_NOT_VERIFIED',
+      });
+    }
 
     return { token: await this.issueResetToken(account.id) };
   }

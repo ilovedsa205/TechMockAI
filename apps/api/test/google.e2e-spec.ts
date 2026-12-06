@@ -116,7 +116,7 @@ it('lets the Google-verified owner of an e-mail set a new password without any e
   await prisma.account.update({ where: { id: account.id }, data: { googleSub: identity.sub, status: 'LOCKED' } });
   await http().post('/auth/google/reset').send(dto).expect(403);
 });
-it('lets Google take over a never-verified self-registration and drops its unconfirmed password', async () => {
+it('lets only Google register take over a never-verified self-registration; sign-in and password reset refuse it', async () => {
   const pendingEmail = `pending-${id}@example.com`;
   identity = { sub: `pending-sub-${id}`, email: pendingEmail, name: 'Pending Owner' };
   const pending = await prisma.account.create({ data: {
@@ -125,7 +125,19 @@ it('lets Google take over a never-verified self-registration and drops its uncon
   } });
 
   await http().post('/auth/login').send({ email: pendingEmail, password: 'Squatter-pass1' }).expect(403);
-  const result = await http().post('/auth/google/login').send(dto).expect(200);
+
+  // An unconfirmed registration is not an account yet: no other door opens it.
+  const login = await http().post('/auth/google/login').send(dto).expect(403);
+  expect(login.body.code).toBe('EMAIL_NOT_VERIFIED');
+  const reset = await http().post('/auth/google/reset').send(dto).expect(403);
+  expect(reset.body.code).toBe('EMAIL_NOT_VERIFIED');
+  const untouched = await prisma.account.findUniqueOrThrow({ where: { id: pending.id } });
+  expect(untouched.googleSub).toBeNull();
+  expect(untouched.passwordHash).not.toBeNull();
+  expect(untouched.emailVerifiedAt).toBeNull();
+
+  // The register page finishes it: Google proved the address, so the unconfirmed password is dropped.
+  const result = await http().post('/auth/google/register').send(dto).expect(200);
   expect(result.body.user.id).toBe(pending.id);
   const after = await prisma.account.findUniqueOrThrow({ where: { id: pending.id } });
   expect(after.googleSub).toBe(identity.sub);

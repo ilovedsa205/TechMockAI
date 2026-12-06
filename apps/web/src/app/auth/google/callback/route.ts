@@ -47,6 +47,6 @@ export async function GET(request: NextRequest) {
     response.headers.set('Referrer-Policy', 'no-referrer');
     return response;
   } catch (error) {
-    return finish(error instanceof ApiError && error.status === 409 ? 'conflict' : error instanceof ApiError && error.status === 404 ? 'noaccount' : error instanceof ApiError && error.status === 403 ? 'locked' : error instanceof ApiError && error.status === 503 ? 'unavailable' : 'failed');
+    return finish(error instanceof ApiError && error.code === 'EMAIL_NOT_VERIFIED' ? 'unverified' : error instanceof ApiError && error.status === 409 ? 'conflict' : error instanceof ApiError && error.status === 404 ? 'noaccount' : error instanceof ApiError && error.status === 403 ? 'locked' : error instanceof ApiError && error.status === 503 ? 'unavailable' : 'failed');
   }
 }
