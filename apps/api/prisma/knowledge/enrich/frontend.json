@@ -1,0 +1,2056 @@
+[
+ {
+  "question": "HTML ngữ nghĩa (semantic HTML) là gì? Vì sao nên dùng thẻ như header, nav, main, article thay vì div cho mọi thứ?",
+  "moreTerms": [
+   [
+    "thẻ có ý nghĩa",
+    "thẻ đúng vai trò",
+    "thẻ đúng mục đích",
+    "tránh div soup",
+    "tránh lạm dụng div",
+    "section aside figure",
+    "cấu trúc trang rõ ràng"
+   ],
+   [
+    "trợ năng",
+    "người khiếm thị",
+    "người dùng khiếm thị",
+    "điều hướng theo vùng",
+    "vai trò ngầm định",
+    "aria landmark",
+    "nvda jaws voiceover",
+    "a11y"
+   ],
+   [
+    "tối ưu công cụ tìm kiếm",
+    "google hiểu nội dung",
+    "thứ hạng tìm kiếm",
+    "lập chỉ mục",
+    "googlebot",
+    "xếp hạng tốt hơn"
+   ],
+   [
+    "nhấn enter hoặc space",
+    "focus mặc định",
+    "phím tab",
+    "tự có hành vi",
+    "không cần viết lại hành vi",
+    "nút bấm bằng div phải tự code",
+    "thẻ form gốc",
+    "form gửi bằng enter"
+   ],
+   [
+    "mã sạch hơn",
+    "tự mô tả",
+    "dễ hiểu cho đồng đội",
+    "dễ bảo trì",
+    "h1 duy nhất",
+    "mục lục tài liệu",
+    "outline",
+    "tránh nhảy cấp heading"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng thẻ ngữ nghĩa cho nội dung cụ thể: ul/ol/li cho danh sách, table cho dữ liệu bảng, figure/figcaption cho hình có chú thích, time cho ngày giờ, blockquote cho trích dẫn.",
+    "terms": [
+     "ul ol li",
+     "thẻ table",
+     "figure figcaption",
+     "thẻ time",
+     "blockquote",
+     "dữ liệu bảng"
+    ]
+   },
+   {
+    "text": "Không nên chọn thẻ theo hình thức hiển thị: dùng CSS để định dạng, còn thẻ chọn theo ý nghĩa (ví dụ không dùng h3 chỉ để chữ nhỏ hơn).",
+    "terms": [
+     "theo ý nghĩa",
+     "không chọn thẻ theo giao diện",
+     "css để định dạng",
+     "tách nội dung và hình thức",
+     "không dùng heading để chỉnh cỡ chữ"
+    ]
+   },
+   {
+    "text": "Thẻ ngữ nghĩa giúp chế độ đọc (reader mode), trợ lý giọng nói và các công cụ trích xuất nội dung hiểu đúng vùng nội dung chính.",
+    "terms": [
+     "reader mode",
+     "chế độ đọc",
+     "trợ lý giọng nói",
+     "trích xuất nội dung",
+     "vùng nội dung chính"
+    ]
+   },
+   {
+    "text": "Trang chỉ nên có một main và mỗi vùng điều hướng nên có nhãn (aria-label) nếu có nhiều nav để người dùng screen reader phân biệt.",
+    "terms": [
+     "một main",
+     "nhiều nav",
+     "aria label",
+     "phân biệt vùng điều hướng",
+     "skip link"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Box model trong CSS là gì? box-sizing: border-box khác content-box thế nào?",
+  "moreTerms": [
+   [
+    "hộp bốn lớp",
+    "content padding border margin",
+    "nội dung viền đệm lề",
+    "lớp trong ra ngoài",
+    "mỗi phần tử là một hộp",
+    "lề ngoài lề trong"
+   ],
+   [
+    "content box",
+    "width chỉ tính nội dung",
+    "padding cộng vào width",
+    "border cộng vào width",
+    "kích thước thực tế lớn hơn",
+    "tổng chiều rộng lớn hơn khai báo"
+   ],
+   [
+    "border box",
+    "width gồm padding và border",
+    "width đã gồm viền",
+    "kích thước dễ tính",
+    "không bị tràn khi thêm padding",
+    "tổng bằng width khai báo"
+   ],
+   [
+    "đặt box sizing cho mọi phần tử",
+    "selector sao",
+    "css reset",
+    "reset css",
+    "normalize",
+    "thiết lập mặc định cho toàn trang"
+   ],
+   [
+    "margin collapse",
+    "margin chồng lên nhau",
+    "hai margin dọc gộp lại lấy giá trị lớn hơn",
+    "margin gộp theo chiều dọc",
+    "margin không có nền",
+    "padding không gộp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Margin collapsing không xảy ra giữa các phần tử flex hoặc grid, hoặc khi phần tử tạo ngữ cảnh định dạng khối mới (overflow khác visible, display: flow-root).",
+    "terms": [
+     "flex item",
+     "grid item",
+     "flow-root",
+     "overflow hidden",
+     "không collapse trong flex",
+     "ngữ cảnh định dạng khối",
+     "bfc"
+    ]
+   },
+   {
+    "text": "Dùng gap trong flexbox hoặc grid để tạo khoảng cách giữa các phần tử thay cho margin, tránh phải xử lý margin cuối cùng.",
+    "terms": [
+     "thuộc tính gap",
+     "khoảng cách giữa các phần tử",
+     "thay cho margin",
+     "margin cuối cùng",
+     "row gap column gap"
+    ]
+   },
+   {
+    "text": "Margin có thể âm để kéo phần tử chồng lên nhau, còn padding không thể âm; màu nền và hình nền của phần tử phủ qua padding nhưng không phủ margin.",
+    "terms": [
+     "margin âm",
+     "padding không âm",
+     "nền phủ padding",
+     "nền không phủ margin",
+     "background-clip"
+    ]
+   },
+   {
+    "text": "Công cụ DevTools (tab Elements, Computed) hiển thị sơ đồ box model để gỡ lỗi kích thước và khoảng cách.",
+    "terms": [
+     "devtools",
+     "sơ đồ box model",
+     "tab computed",
+     "inspect",
+     "kiểm tra phần tử"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Độ đặc hiệu (specificity) trong CSS là gì? Khi nhiều quy tắc cùng áp vào một phần tử thì cái nào thắng?",
+  "moreTerms": [
+   [
+    "thứ tự cascade",
+    "css xung đột",
+    "quy tắc nào thắng",
+    "nguồn gốc quy tắc",
+    "độ ưu tiên selector",
+    "cascade layers",
+    "important rồi đến specificity rồi thứ tự"
+   ],
+   [
+    "điểm specificity",
+    "id lớn hơn class",
+    "class lớn hơn thẻ",
+    "inline style thắng id",
+    "bộ ba id class thẻ",
+    "trọng số selector",
+    "tính điểm selector",
+    "attribute selector"
+   ],
+   [
+    "quy tắc sau thắng",
+    "viết sau đè lên",
+    "dòng cuối cùng",
+    "thứ tự trong file css",
+    "ghi đè bằng quy tắc sau",
+    "source order"
+   ],
+   [
+    "important ghi đè",
+    "dùng important là xấu",
+    "important làm khó bảo trì",
+    "chiến tranh important",
+    "lạm dụng important",
+    "đè important bằng important"
+   ],
+   [
+    "đặt tên class phẳng",
+    "quy ước bem",
+    "block element modifier",
+    "tránh selector dài",
+    "tránh dùng id để style",
+    "low specificity",
+    "tránh lồng sâu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Selector :is(), :not(), :has() lấy độ đặc hiệu của đối số có độ đặc hiệu cao nhất, còn :where() luôn có độ đặc hiệu bằng 0.",
+    "terms": [
+     "is not has",
+     "where",
+     "độ đặc hiệu bằng 0",
+     "đối số cao nhất",
+     "pseudo class chức năng"
+    ]
+   },
+   {
+    "text": "Selector đại diện (*) và combinator (+, >, ~) không cộng độ đặc hiệu.",
+    "terms": [
+     "combinator",
+     "dấu cộng dấu lớn hơn",
+     "không cộng điểm",
+     "universal selector"
+    ]
+   },
+   {
+    "text": "CSS cascade layers (@layer) cho phép quyết định thứ tự ưu tiên theo lớp, không phụ thuộc độ đặc hiệu của selector bên trong.",
+    "terms": [
+     "cascade layers",
+     "@layer",
+     "lớp ưu tiên",
+     "layer css",
+     "không phụ thuộc specificity"
+    ]
+   },
+   {
+    "text": "Kế thừa (inheritance) khác với độ đặc hiệu: giá trị kế thừa từ phần tử cha có độ ưu tiên thấp hơn bất kỳ khai báo trực tiếp nào lên phần tử.",
+    "terms": [
+     "kế thừa",
+     "inheritance",
+     "giá trị kế thừa",
+     "thuộc tính kế thừa",
+     "kế thừa từ cha"
+    ]
+   },
+   {
+    "text": "CSS Modules, CSS-in-JS hoặc utility class (Tailwind) hạn chế xung đột selector bằng cách giới hạn phạm vi hoặc giữ độ đặc hiệu phẳng.",
+    "terms": [
+     "css modules",
+     "css in js",
+     "tailwind",
+     "utility class",
+     "scoped css",
+     "styled components"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Props và state trong React khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "dữ liệu truyền từ cha",
+    "truyền dữ liệu xuống con",
+    "tham số của component",
+    "đối số của component",
+    "thuộc tính của component",
+    "truyền xuống một chiều",
+    "luồng dữ liệu một chiều"
+   ],
+   [
+    "không được thay đổi props",
+    "props không sửa được",
+    "props bất biến",
+    "con gọi hàm của cha",
+    "truyền callback",
+    "lift state up",
+    "gọi onchange của cha",
+    "one way data flow"
+   ],
+   [
+    "trạng thái nội bộ",
+    "dữ liệu riêng của component",
+    "dữ liệu thay đổi theo thời gian",
+    "hook usestate",
+    "giá trị do component sở hữu",
+    "usereducer",
+    "bộ nhớ của component"
+   ],
+   [
+    "render lại khi state đổi",
+    "cập nhật ui",
+    "kích hoạt render",
+    "giao diện là hàm của state",
+    "ui tự cập nhật",
+    "cập nhật lại giao diện"
+   ],
+   [
+    "không mutate state",
+    "không gán trực tiếp",
+    "gọi hàm setter",
+    "setcount",
+    "tạo bản sao mới",
+    "object mới mảng mới",
+    "immutability",
+    "spread để cập nhật"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể truyền props.children để component bọc nội dung tùy ý bên trong (composition).",
+    "terms": [
+     "props.children",
+     "children",
+     "composition",
+     "nội dung bên trong component",
+     "bọc nội dung"
+    ]
+   },
+   {
+    "text": "Cập nhật state là bất đồng bộ và được gom nhóm (batching); nếu state mới phụ thuộc state cũ nên dùng dạng hàm setCount(c => c + 1).",
+    "terms": [
+     "batching",
+     "gom nhóm cập nhật",
+     "setcount(c",
+     "dạng hàm",
+     "state cũ",
+     "cập nhật bất đồng bộ",
+     "updater function"
+    ]
+   },
+   {
+    "text": "Props giống tham số nên có thể là bất kỳ kiểu nào kể cả hàm và component; nên dùng TypeScript hoặc PropTypes để mô tả kiểu props.",
+    "terms": [
+     "typescript",
+     "proptypes",
+     "kiểu props",
+     "props là hàm",
+     "mô tả kiểu"
+    ]
+   },
+   {
+    "text": "Giá trị dẫn xuất được từ props hoặc state thì nên tính trực tiếp lúc render, không nên lưu thêm vào state riêng vì dễ lệch dữ liệu.",
+    "terms": [
+     "giá trị dẫn xuất",
+     "derived state",
+     "tính lúc render",
+     "không lưu trùng",
+     "dễ lệch dữ liệu",
+     "đồng bộ state"
+    ]
+   },
+   {
+    "text": "Biến cục bộ thông thường hoặc ref (useRef) không kích hoạt render lại khi thay đổi, khác với state.",
+    "terms": [
+     "useref",
+     "biến cục bộ",
+     "không kích hoạt render",
+     "ref không render lại",
+     "let thông thường"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "DOM là gì? Thao tác DOM bằng JavaScript gồm những gì và cần lưu ý gì khi chèn nội dung?",
+  "moreTerms": [
+   [
+    "document object model",
+    "cây tài liệu",
+    "cây phần tử html",
+    "trình duyệt biến html thành cây",
+    "api cho phép javascript thay đổi trang",
+    "các node cha con"
+   ],
+   [
+    "document.queryselector",
+    "document.getelementbyid",
+    "chọn phần tử",
+    "getelementsbyclassname",
+    "đổi class",
+    "thay đổi style",
+    "setattribute",
+    "dataset"
+   ],
+   [
+    "document.createelement",
+    "tạo phần tử mới",
+    "appendchild",
+    "gắn vào cây",
+    "removechild",
+    "prepend",
+    "insertbefore",
+    "xóa phần tử"
+   ],
+   [
+    "chèn html từ người dùng",
+    "tấn công xss",
+    "dữ liệu nhập không đáng tin",
+    "không dùng innerhtml với input",
+    "sanitize",
+    "dompurify",
+    "escape html"
+   ],
+   [
+    "document fragment",
+    "giảm reflow",
+    "thao tác hàng loạt",
+    "chèn một lần",
+    "tránh cập nhật dom trong vòng lặp",
+    "gom thay đổi",
+    "hạn chế truy cập dom"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Gắn sự kiện bằng addEventListener và gỡ bằng removeEventListener; không dùng thuộc tính onclick trong HTML trực tiếp cho ứng dụng lớn.",
+    "terms": [
+     "addeventlistener",
+     "removeeventlistener",
+     "gắn sự kiện",
+     "onclick",
+     "lắng nghe sự kiện"
+    ]
+   },
+   {
+    "text": "querySelectorAll trả về NodeList tĩnh còn getElementsByClassName trả về HTMLCollection sống tự cập nhật theo DOM.",
+    "terms": [
+     "nodelist",
+     "htmlcollection",
+     "tĩnh",
+     "sống",
+     "live collection",
+     "danh sách phần tử"
+    ]
+   },
+   {
+    "text": "DOM khác với mã HTML nguồn: DOM phản ánh trạng thái hiện tại sau khi JavaScript sửa và sau khi trình duyệt sửa lỗi cú pháp HTML.",
+    "terms": [
+     "khác với html nguồn",
+     "trạng thái hiện tại",
+     "sau khi javascript sửa",
+     "view source",
+     "tab elements"
+    ]
+   },
+   {
+    "text": "Trong React hoặc Vue thường không thao tác DOM trực tiếp mà để framework cập nhật; chỉ truy cập DOM qua ref khi cần như focus hoặc đo kích thước.",
+    "terms": [
+     "ref",
+     "focus",
+     "framework cập nhật dom",
+     "không thao tác dom trực tiếp"
+    ]
+   },
+   {
+    "text": "insertAdjacentHTML, innerHTML đều phân tích chuỗi HTML nên cần cẩn thận; textContent chỉ gán văn bản thuần và nhanh hơn.",
+    "terms": [
+     "insertadjacenthtml",
+     "văn bản thuần",
+     "gán văn bản",
+     "phân tích chuỗi html",
+     "innertext"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thiết kế responsive là gì? Những kỹ thuật CSS chính để làm giao diện hiển thị tốt trên nhiều kích thước màn hình?",
+  "moreTerms": [
+   [
+    "giao diện thích ứng",
+    "mobile desktop tablet",
+    "thích nghi theo màn hình",
+    "một giao diện cho mọi thiết bị",
+    "co giãn theo màn hình",
+    "layout linh hoạt",
+    "fluid layout"
+   ],
+   [
+    "meta name viewport",
+    "width=device-width",
+    "initial-scale",
+    "không có viewport trang bị thu nhỏ",
+    "hiển thị đúng trên mobile"
+   ],
+   [
+    "@media",
+    "điểm ngắt",
+    "điểm break",
+    "thiết kế mobile trước",
+    "mobile first",
+    "dùng min width",
+    "max-width media query",
+    "media feature"
+   ],
+   [
+    "đơn vị em",
+    "đơn vị vh",
+    "clamp",
+    "min max",
+    "calc",
+    "kích thước linh hoạt",
+    "không dùng px cố định",
+    "cỡ chữ tương đối"
+   ],
+   [
+    "hình ảnh responsive",
+    "thẻ picture",
+    "sizes",
+    "ảnh co giãn",
+    "height auto",
+    "object-fit",
+    "tải ảnh theo độ phân giải",
+    "ảnh retina"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng hàm clamp(), min(), max() để cỡ chữ và khoảng cách co giãn mượt giữa hai giá trị mà không cần nhiều media query.",
+    "terms": [
+     "clamp",
+     "min max",
+     "cỡ chữ co giãn",
+     "fluid typography",
+     "không cần media query"
+    ]
+   },
+   {
+    "text": "Container queries (@container) cho phép component thay đổi theo kích thước của vùng chứa thay vì kích thước cả màn hình.",
+    "terms": [
+     "container queries",
+     "@container",
+     "kích thước vùng chứa",
+     "component responsive",
+     "container query"
+    ]
+   },
+   {
+    "text": "Cần kiểm thử trên thiết bị thật hoặc chế độ giả lập thiết bị của DevTools, và chú ý vùng chạm đủ lớn cho thao tác bằng ngón tay (khoảng 44px).",
+    "terms": [
+     "devtools",
+     "giả lập thiết bị",
+     "thiết bị thật",
+     "vùng chạm",
+     "44px",
+     "touch target"
+    ]
+   },
+   {
+    "text": "Grid với repeat(auto-fit, minmax(...)) hoặc flex-wrap giúp lưới tự đổi số cột theo bề rộng mà không cần media query.",
+    "terms": [
+     "auto-fit",
+     "minmax",
+     "flex-wrap",
+     "tự đổi số cột",
+     "repeat auto fit"
+    ]
+   },
+   {
+    "text": "Thiết kế mobile-first giúp ưu tiên nội dung cốt lõi và giảm CSS tải cho di động; tránh ẩn nội dung quan trọng chỉ vì màn hình nhỏ.",
+    "terms": [
+     "nội dung cốt lõi",
+     "giảm css",
+     "ẩn nội dung",
+     "ưu tiên di động",
+     "progressive enhancement"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Flexbox và CSS Grid khác nhau thế nào? Khi nào chọn cái nào?",
+  "moreTerms": [
+   [
+    "một trục",
+    "dàn theo hàng hoặc cột",
+    "layout một chiều",
+    "sắp xếp theo một hướng",
+    "container flex",
+    "trục chính",
+    "main axis"
+   ],
+   [
+    "layout hai chiều",
+    "hàng cột cùng lúc",
+    "chia lưới",
+    "css grid",
+    "bố cục dạng lưới",
+    "hai trục",
+    "đặt phần tử theo ô"
+   ],
+   [
+    "căn giữa",
+    "space-between",
+    "flex-direction",
+    "flex-wrap",
+    "align-self",
+    "flex 1",
+    "order",
+    "khoảng cách giữa item"
+   ],
+   [
+    "grid-template",
+    "đơn vị fr",
+    "repeat",
+    "minmax",
+    "grid-area",
+    "grid-column",
+    "grid-row",
+    "vùng đặt tên"
+   ],
+   [
+    "thanh điều hướng",
+    "căn giữa theo chiều dọc",
+    "component nhỏ",
+    "bố cục toàn trang",
+    "dùng kết hợp",
+    "grid ngoài flex trong",
+    "dựa vào nội dung hay bố cục"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Flexbox dựa vào nội dung (content-first): kích thước item điều chỉnh theo nội dung; Grid dựa vào bố cục (layout-first): định nghĩa lưới trước rồi đặt nội dung vào.",
+    "terms": [
+     "content first",
+     "layout first",
+     "dựa vào nội dung",
+     "định nghĩa lưới trước",
+     "kích thước theo nội dung"
+    ]
+   },
+   {
+    "text": "Grid cho phép item phủ nhiều ô (span) và chồng lên nhau bằng grid-area, điều Flexbox không làm được trực tiếp.",
+    "terms": [
+     "span",
+     "phủ nhiều ô",
+     "chồng lên nhau",
+     "grid-column span",
+     "hợp nhất ô"
+    ]
+   },
+   {
+    "text": "Flex item có shorthand flex: grow shrink basis, ví dụ flex: 1 để các phần tử chia đều không gian còn lại.",
+    "terms": [
+     "flex-basis",
+     "flex shorthand",
+     "chia đều không gian",
+     "flex: 1",
+     "flex 1 1 0"
+    ]
+   },
+   {
+    "text": "Subgrid cho phép lưới con dùng lại track của lưới cha để căn hàng cột thẳng với nhau.",
+    "terms": [
+     "subgrid",
+     "lưới con",
+     "track của lưới cha",
+     "căn thẳng hàng",
+     "nested grid"
+    ]
+   },
+   {
+    "text": "Cả hai đều hỗ trợ thuộc tính gap, và căn chỉnh bằng justify, align; trước Flexbox và Grid người ta dùng float, inline-block hoặc table để dựng layout.",
+    "terms": [
+     "gap",
+     "justify",
+     "align",
+     "float",
+     "inline-block",
+     "layout cũ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Event bubbling, capturing và event delegation là gì? Lợi ích của event delegation?",
+  "moreTerms": [
+   [
+    "ba pha sự kiện",
+    "capture rồi target rồi bubble",
+    "sự kiện nổi lên",
+    "sự kiện đi xuống rồi đi lên",
+    "lan truyền sự kiện",
+    "event propagation",
+    "usecapture"
+   ],
+   [
+    "uỷ quyền sự kiện",
+    "một listener cho nhiều phần tử",
+    "gắn listener lên cha",
+    "dùng target",
+    "xử lý con qua cha",
+    "event.currenttarget",
+    "li trong ul"
+   ],
+   [
+    "ít listener hơn",
+    "tiết kiệm tài nguyên",
+    "phần tử thêm sau vẫn hoạt động",
+    "phần tử động",
+    "danh sách động",
+    "không phải gắn lại",
+    "hiệu năng tốt hơn"
+   ],
+   [
+    "ngăn lan truyền",
+    "ngăn hành vi mặc định",
+    "stopimmediatepropagation",
+    "không submit form",
+    "không chuyển trang khi click link",
+    "return false"
+   ],
+   [
+    "focusin focusout",
+    "sự kiện không nổi",
+    "dùng closest",
+    "kiểm tra target.matches",
+    "blur không bubble",
+    "mouseenter không bubble",
+    "chọn đúng phần tử"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể đăng ký listener ở pha capture bằng tùy chọn { capture: true } để bắt sự kiện trước khi tới phần tử đích.",
+    "terms": [
+     "capture true",
+     "bắt trước phần tử đích",
+     "tùy chọn capture",
+     "pha capture",
+     "usecapture"
+    ]
+   },
+   {
+    "text": "Khi dùng event delegation nên kiểm tra event.target.closest(selector) vì target có thể là phần tử con bên trong (ví dụ icon trong button).",
+    "terms": [
+     "event.target.closest",
+     "icon trong button",
+     "target là phần tử con",
+     "kiểm tra selector",
+     "closest selector"
+    ]
+   },
+   {
+    "text": "Option once và passive của addEventListener: once tự gỡ sau lần đầu, passive: true báo trình duyệt listener không gọi preventDefault để cuộn mượt hơn.",
+    "terms": [
+     "once",
+     "passive",
+     "cuộn mượt",
+     "gỡ sau lần đầu",
+     "passive listener"
+    ]
+   },
+   {
+    "text": "Trong React, sự kiện dùng hệ thống tổng hợp (SyntheticEvent) và được gắn ủy quyền ở root, nên nguyên tắc tương tự delegation.",
+    "terms": [
+     "syntheticevent",
+     "react gắn ở root",
+     "react ủy quyền",
+     "sự kiện react",
+     "root container"
+    ]
+   },
+   {
+    "text": "Delegation không phù hợp khi cần xử lý riêng từng phần tử rất khác nhau hoặc phụ thuộc sự kiện không bubble, và tránh để một listener gốc phức tạp xử lý quá nhiều loại.",
+    "terms": [
+     "không phù hợp",
+     "listener gốc",
+     "quá nhiều loại",
+     "không bubble",
+     "nhược điểm delegation"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hook useEffect trong React dùng để làm gì? Mảng dependency và hàm cleanup hoạt động thế nào?",
+  "moreTerms": [
+   [
+    "chạy sau khi render",
+    "hiệu ứng phụ",
+    "fetch dữ liệu",
+    "setinterval",
+    "subscribe",
+    "thao tác dom",
+    "đồng bộ với hệ thống ngoài",
+    "gọi api khi mount"
+   ],
+   [
+    "dependency array",
+    "chạy khi giá trị thay đổi",
+    "mảng rỗng chạy một lần",
+    "chạy lúc mount",
+    "không có mảng chạy mỗi lần render",
+    "danh sách phụ thuộc"
+   ],
+   [
+    "hàm dọn dẹp",
+    "return function",
+    "chạy khi unmount",
+    "chạy trước lần effect sau",
+    "hủy subscribe",
+    "removeeventlistener",
+    "clearinterval"
+   ],
+   [
+    "closure cũ",
+    "giá trị cũ",
+    "missing dependency",
+    "react-hooks/exhaustive-deps",
+    "thiếu phụ thuộc",
+    "bắt giá trị cũ",
+    "dùng giá trị lỗi thời"
+   ],
+   [
+    "phản hồi về muộn",
+    "request cũ ghi đè request mới",
+    "cờ ignore",
+    "biến cancelled",
+    "hủy request",
+    "abort controller",
+    "gọi api tuần tự sai thứ tự"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Trong chế độ Strict Mode ở môi trường phát triển, React gọi effect, cleanup rồi effect lần nữa để phát hiện lỗi thiếu cleanup; đó không phải lỗi.",
+    "terms": [
+     "strict mode",
+     "chạy hai lần",
+     "gọi hai lần",
+     "môi trường phát triển",
+     "kiểm tra cleanup"
+    ]
+   },
+   {
+    "text": "Không phải mọi logic đều cần effect: tính giá trị từ props hoặc state nên làm lúc render, xử lý sự kiện người dùng nên đặt trong event handler.",
+    "terms": [
+     "không cần useeffect",
+     "tính lúc render",
+     "event handler",
+     "you might not need an effect",
+     "tránh effect thừa"
+    ]
+   },
+   {
+    "text": "useLayoutEffect chạy đồng bộ sau khi DOM cập nhật nhưng trước khi trình duyệt vẽ, dùng để đo kích thước hoặc tránh nhấp nháy.",
+    "terms": [
+     "uselayouteffect",
+     "trước khi vẽ",
+     "đo kích thước",
+     "nhấp nháy",
+     "đồng bộ sau dom"
+    ]
+   },
+   {
+    "text": "Fetch dữ liệu trong effect dễ gặp race condition và không có cache; thực tế thường dùng React Query, SWR hoặc cơ chế của framework (Next.js, Remix) thay vì tự viết.",
+    "terms": [
+     "react query",
+     "swr",
+     "next.js",
+     "remix",
+     "tự viết fetch",
+     "cache dữ liệu"
+    ]
+   },
+   {
+    "text": "Có thể dùng useRef để giữ giá trị mới nhất mà không đưa vào dependency, nhưng nên cân nhắc vì dễ che giấu lỗi.",
+    "terms": [
+     "useref",
+     "giá trị mới nhất",
+     "không đưa vào dependency",
+     "useeffectevent",
+     "ref giữ giá trị"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Prop key trong danh sách React dùng để làm gì? Vì sao không nên dùng index làm key?",
+  "moreTerms": [
+   [
+    "react nhận diện phần tử",
+    "định danh phần tử",
+    "key giúp react biết item nào là item nào",
+    "so sánh danh sách",
+    "tối ưu cập nhật danh sách",
+    "reconcile danh sách"
+   ],
+   [
+    "id ổn định",
+    "giá trị duy nhất",
+    "key riêng cho từng item",
+    "key không trùng",
+    "id của bản ghi",
+    "uuid",
+    "không dùng math.random"
+   ],
+   [
+    "index làm key sai",
+    "đổi thứ tự bị lỗi",
+    "state bị nhảy sang item khác",
+    "input giữ nhầm giá trị",
+    "chèn đầu danh sách",
+    "xóa giữa danh sách"
+   ],
+   [
+    "danh sách cố định",
+    "danh sách không đổi",
+    "chỉ hiển thị",
+    "list tĩnh",
+    "không thêm xóa",
+    "không sắp xếp"
+   ],
+   [
+    "reset component",
+    "remount bằng key",
+    "đổi key để tạo lại",
+    "làm mới state",
+    "key trên component",
+    "khởi tạo lại form"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Không dùng Math.random() hoặc tạo key mới mỗi lần render vì key đổi liên tục làm React hủy và dựng lại toàn bộ phần tử, mất state và chậm.",
+    "terms": [
+     "math.random",
+     "key mới mỗi lần render",
+     "dựng lại toàn bộ",
+     "mất state",
+     "key ngẫu nhiên"
+    ]
+   },
+   {
+    "text": "Key chỉ cần duy nhất giữa các phần tử anh em, không cần duy nhất toàn ứng dụng; key không được truyền xuống như prop.",
+    "terms": [
+     "key không phải prop",
+     "duy nhất giữa anh em",
+     "không truyền xuống",
+     "props.key",
+     "trong cùng danh sách"
+    ]
+   },
+   {
+    "text": "Nếu dữ liệu không có id, hãy tạo id ổn định một lần khi tạo dữ liệu (ví dụ crypto.randomUUID) thay vì lúc render.",
+    "terms": [
+     "crypto.randomuuid",
+     "tạo id khi tạo dữ liệu",
+     "không có id",
+     "id ổn định",
+     "tạo một lần"
+    ]
+   },
+   {
+    "text": "Fragment có key (<Fragment key=...>) dùng khi map ra nhiều phần tử mà không muốn thêm thẻ bao.",
+    "terms": [
+     "fragment",
+     "key trên fragment",
+     "map ra nhiều phần tử",
+     "thẻ bao",
+     "react.fragment"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Những điều cơ bản về khả năng tiếp cận (accessibility, a11y) khi làm web cần chú ý là gì?",
+  "moreTerms": [
+   [
+    "thẻ gốc",
+    "phần tử gốc",
+    "button thay vì div",
+    "a cho liên kết",
+    "label cho input",
+    "vai trò sẵn có",
+    "ưu tiên html thay vì aria"
+   ],
+   [
+    "dùng được bằng phím tab",
+    "phím enter space",
+    "thứ tự focus",
+    "outline focus",
+    "không loại bỏ outline",
+    "điều hướng không cần chuột",
+    "skip to content"
+   ],
+   [
+    "thuộc tính alt",
+    "mô tả ảnh",
+    "label for",
+    "htmlfor",
+    "đọc được bằng screen reader",
+    "alt rỗng cho ảnh trang trí",
+    "aria-label cho nút icon"
+   ],
+   [
+    "tỷ lệ tương phản",
+    "wcag aa",
+    "4.5:1",
+    "không chỉ dựa vào màu",
+    "người mù màu",
+    "cỡ chữ đủ lớn",
+    "hiển thị lỗi bằng icon và chữ"
+   ],
+   [
+    "thuộc tính aria",
+    "role",
+    "aria-expanded",
+    "aria-live",
+    "chỉ dùng khi cần",
+    "không dùng aria thay html",
+    "aria hidden"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Kiểm tra bằng công cụ: Lighthouse, axe DevTools, thử điều hướng bằng bàn phím và dùng thử screen reader thật như NVDA hoặc VoiceOver.",
+    "terms": [
+     "lighthouse",
+     "axe",
+     "nvda",
+     "voiceover",
+     "thử bằng bàn phím",
+     "kiểm tra a11y"
+    ]
+   },
+   {
+    "text": "Thông báo thay đổi động (thông báo lỗi form, toast) cần vùng aria-live để screen reader đọc ra, và quản lý focus khi mở hoặc đóng modal (focus trap, trả focus về nút gọi).",
+    "terms": [
+     "aria-live",
+     "modal",
+     "focus trap",
+     "trả focus",
+     "toast",
+     "quản lý focus"
+    ]
+   },
+   {
+    "text": "Hỗ trợ tùy chọn người dùng như prefers-reduced-motion (giảm chuyển động) và phóng to chữ tới 200% mà không vỡ layout.",
+    "terms": [
+     "prefers-reduced-motion",
+     "giảm chuyển động",
+     "phóng to chữ",
+     "zoom",
+     "200%",
+     "cỡ chữ tương đối"
+    ]
+   },
+   {
+    "text": "Form cần nhãn rõ ràng, thông báo lỗi gắn với trường (aria-describedby) và không chỉ báo lỗi bằng màu đỏ.",
+    "terms": [
+     "aria-describedby",
+     "thông báo lỗi form",
+     "nhãn rõ ràng",
+     "báo lỗi gắn với trường",
+     "trường bắt buộc"
+    ]
+   },
+   {
+    "text": "Video và âm thanh cần phụ đề hoặc bản ghi lời thoại; nội dung chớp nháy nhiều có thể gây nguy hiểm cho người nhạy cảm.",
+    "terms": [
+     "phụ đề",
+     "caption",
+     "bản ghi lời thoại",
+     "transcript",
+     "chớp nháy"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Lazy loading và code splitting giúp cải thiện hiệu năng web thế nào? Cách làm trong ứng dụng React?",
+  "moreTerms": [
+   [
+    "hoãn tải",
+    "chỉ tải khi cần",
+    "tải theo yêu cầu",
+    "giảm thời gian tải ban đầu",
+    "tải sau",
+    "không tải tất cả cùng lúc",
+    "giảm dung lượng ban đầu"
+   ],
+   [
+    "thuộc tính loading lazy",
+    "intersection observer",
+    "ảnh dưới màn hình",
+    "chỉ tải khi cuộn tới",
+    "lazy load ảnh",
+    "lazy load iframe",
+    "gần vào viewport"
+   ],
+   [
+    "tách gói javascript",
+    "chia nhỏ bundle",
+    "tách theo route",
+    "bundle nhỏ hơn",
+    "webpack chunk",
+    "vite rollup",
+    "tải chunk theo nhu cầu"
+   ],
+   [
+    "react lazy",
+    "suspense fallback",
+    "import động",
+    "lazy route",
+    "tách theo trang",
+    "loadable",
+    "lazy component",
+    "next dynamic"
+   ],
+   [
+    "ảnh đầu trang",
+    "ảnh hero",
+    "không lazy load lcp",
+    "fetchpriority",
+    "above the fold không lazy",
+    "nội dung đầu trang"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng preload hoặc prefetch để tải trước chunk có khả năng được dùng tiếp (ví dụ khi rê chuột vào liên kết), cân bằng giữa lazy loading và độ trễ.",
+    "terms": [
+     "prefetch",
+     "preload",
+     "tải trước",
+     "rê chuột",
+     "đoán trước"
+    ]
+   },
+   {
+    "text": "Cần đặt width và height hoặc aspect-ratio cho ảnh lazy để tránh dịch chuyển bố cục (CLS) khi ảnh tải xong.",
+    "terms": [
+     "aspect-ratio",
+     "width height",
+     "giữ chỗ",
+     "cls",
+     "placeholder",
+     "dịch chuyển bố cục"
+    ]
+   },
+   {
+    "text": "Error boundary nên bao quanh component lazy để xử lý trường hợp chunk tải lỗi (mất mạng hoặc phiên bản mới đã thay chunk cũ).",
+    "terms": [
+     "error boundary",
+     "chunk tải lỗi",
+     "mất mạng",
+     "chunk cũ",
+     "chunkloaderror"
+    ]
+   },
+   {
+    "text": "Lazy load quá nhiều chunk nhỏ gây nhiều request và hiệu ứng nhấp nháy fallback; nên tách ở ranh giới hợp lý như route hoặc tính năng nặng.",
+    "terms": [
+     "quá nhiều chunk",
+     "nhiều request",
+     "nhấp nháy",
+     "ranh giới hợp lý",
+     "tách theo tính năng nặng"
+    ]
+   },
+   {
+    "text": "Trong SSR, lazy loading cần cơ chế riêng (Next.js dynamic, loadable-components) vì React.lazy ban đầu không chạy trên server.",
+    "terms": [
+     "ssr",
+     "next.js dynamic",
+     "loadable-components",
+     "next/dynamic",
+     "dynamic import ssr"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Core Web Vitals gồm những chỉ số nào? Mỗi chỉ số đo gì và cải thiện thế nào?",
+  "moreTerms": [
+   [
+    "tốc độ hiển thị nội dung chính",
+    "phần tử lớn nhất trong viewport",
+    "thời gian tải cảm nhận",
+    "dưới 2.5 giây",
+    "ảnh hero lớn",
+    "thời điểm nội dung chính hiện ra"
+   ],
+   [
+    "độ trễ khi tương tác",
+    "phản hồi sau khi click",
+    "dưới 200ms",
+    "thay thế first input delay",
+    "độ mượt tương tác",
+    "tương tác chậm"
+   ],
+   [
+    "dịch chuyển bố cục",
+    "nhảy layout",
+    "bố cục bị đẩy",
+    "dưới 0.1",
+    "nội dung nhảy khi ảnh tải",
+    "quảng cáo chèn vào làm nhảy"
+   ],
+   [
+    "nén ảnh webp avif",
+    "preload ảnh lcp",
+    "font display swap",
+    "giảm css chặn render",
+    "server nhanh",
+    "cache cdn",
+    "ssr hoặc ssg"
+   ],
+   [
+    "aspect-ratio",
+    "chừa chỗ cho ảnh",
+    "chừa chỗ cho quảng cáo",
+    "chia nhỏ tác vụ dài",
+    "web worker",
+    "debounce handler",
+    "giảm javascript trên main thread",
+    "settimeout chia nhỏ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có hai loại dữ liệu đo: dữ liệu phòng thí nghiệm (lab: Lighthouse, WebPageTest) và dữ liệu thực tế từ người dùng (field: CrUX, thư viện web-vitals); Core Web Vitals đánh giá theo percentile thứ 75 của dữ liệu thực.",
+    "terms": [
+     "lab data",
+     "field data",
+     "crux",
+     "web-vitals",
+     "percentile",
+     "lighthouse",
+     "dữ liệu thực tế"
+    ]
+   },
+   {
+    "text": "Core Web Vitals là một yếu tố xếp hạng của Google Search (trải nghiệm trang), ảnh hưởng tới SEO và tỷ lệ chuyển đổi.",
+    "terms": [
+     "xếp hạng google",
+     "seo",
+     "page experience",
+     "tỷ lệ chuyển đổi",
+     "trải nghiệm trang"
+    ]
+   },
+   {
+    "text": "Các chỉ số khác hỗ trợ chẩn đoán: TTFB (thời gian phản hồi byte đầu tiên), FCP (First Contentful Paint), TBT (Total Blocking Time).",
+    "terms": [
+     "ttfb",
+     "fcp",
+     "tbt",
+     "first contentful paint",
+     "total blocking time"
+    ]
+   },
+   {
+    "text": "Font web gây dịch chuyển bố cục và chậm LCP; dùng font-display: swap, preload font quan trọng hoặc font hệ thống dự phòng có kích thước tương đương.",
+    "terms": [
+     "font-display",
+     "web font",
+     "preload font",
+     "font hệ thống",
+     "fout"
+    ]
+   },
+   {
+    "text": "Script bên thứ ba (quảng cáo, analytics, chat widget) thường làm tăng INP và LCP; tải bằng async hoặc defer và đánh giá lại giá trị mang lại.",
+    "terms": [
+     "script bên thứ ba",
+     "third party",
+     "async defer",
+     "analytics",
+     "chat widget",
+     "quảng cáo"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi nào một component React render lại? React.memo, useMemo và useCallback giúp gì và khi nào không nên dùng?",
+  "moreTerms": [
+   [
+    "cha render thì con render",
+    "state đổi thì render",
+    "props mới",
+    "context đổi",
+    "hook state đổi",
+    "forceupdate",
+    "render lại theo cây con"
+   ],
+   [
+    "react memo bọc component",
+    "bỏ qua render lại khi props giống",
+    "so sánh nông props",
+    "pure component",
+    "shouldcomponentupdate",
+    "props không đổi thì giữ nguyên"
+   ],
+   [
+    "ghi nhớ giá trị tính toán",
+    "ghi nhớ hàm",
+    "dependency array của usememo",
+    "tránh tạo lại hàm",
+    "tránh tính lại",
+    "cache giữa các lần render",
+    "memo hóa"
+   ],
+   [
+    "props là object mới",
+    "hàm inline",
+    "tham chiếu thay đổi",
+    "object literal trong props",
+    "memo vô tác dụng",
+    "so sánh tham chiếu",
+    "truyền hàm mới mỗi lần"
+   ],
+   [
+    "đo bằng react devtools profiler",
+    "tối ưu khi cần",
+    "tối ưu quá sớm",
+    "tốn bộ nhớ",
+    "phức tạp thêm",
+    "không cần thiết",
+    "react compiler",
+    "đo rồi mới tối ưu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Component con render lại khi cha render là hành vi mặc định và thường rẻ; tối ưu chỉ cần khi render thực sự đắt hoặc danh sách rất lớn.",
+    "terms": [
+     "hành vi mặc định",
+     "render rẻ",
+     "danh sách lớn",
+     "chỉ tối ưu khi chậm",
+     "render đắt"
+    ]
+   },
+   {
+    "text": "Cách tối ưu không cần memo: chuyển state xuống gần nơi dùng (state colocation) hoặc truyền children để các phần tử không bị render lại cùng cha.",
+    "terms": [
+     "state colocation",
+     "chuyển state xuống",
+     "truyền children",
+     "tách component",
+     "đẩy state xuống"
+    ]
+   },
+   {
+    "text": "Với danh sách dài nên dùng ảo hóa (virtualization) như react-window hoặc react-virtualized để chỉ render phần đang nhìn thấy.",
+    "terms": [
+     "virtualization",
+     "ảo hóa danh sách",
+     "react-window",
+     "react-virtualized",
+     "chỉ render phần nhìn thấy"
+    ]
+   },
+   {
+    "text": "React Compiler (React 19) có thể tự động memo hóa nên giảm nhu cầu viết useMemo và useCallback bằng tay.",
+    "terms": [
+     "react compiler",
+     "tự động memo",
+     "react 19",
+     "không cần viết tay",
+     "auto memoization"
+    ]
+   },
+   {
+    "text": "useMemo không phải bảo đảm ngữ nghĩa: React có thể bỏ cache; nên dùng nó như tối ưu hiệu năng chứ không để giữ logic đúng.",
+    "terms": [
+     "không bảo đảm",
+     "bỏ cache",
+     "tối ưu hiệu năng",
+     "không dựa vào usememo",
+     "cache có thể bị xóa"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Virtual DOM và quá trình reconciliation trong React hoạt động thế nào? Vì sao không cập nhật DOM thật mỗi lần state đổi?",
+  "moreTerms": [
+   [
+    "bản sao nhẹ của dom",
+    "cây react element",
+    "object mô tả ui",
+    "biểu diễn trong bộ nhớ",
+    "jsx tạo ra object",
+    "createelement trả về object"
+   ],
+   [
+    "so sánh hai cây",
+    "tìm điểm khác biệt",
+    "thuật toán diff",
+    "chỉ cập nhật phần thay đổi",
+    "reconcile",
+    "cây cũ và cây mới",
+    "patch dom"
+   ],
+   [
+    "khác loại thì thay cả cây con",
+    "cùng loại thì cập nhật prop",
+    "key cho danh sách",
+    "heuristic o(n)",
+    "so sánh theo cấp",
+    "giả định hai phần tử khác loại"
+   ],
+   [
+    "pha render và pha commit",
+    "cập nhật dom hàng loạt",
+    "commit ghi vào dom",
+    "gom cập nhật",
+    "tránh thao tác dom thừa",
+    "đưa thay đổi vào dom thật"
+   ],
+   [
+    "không nhanh hơn dom trực tiếp",
+    "mô hình khai báo",
+    "viết ui như hàm của state",
+    "đơn giản hóa lập trình",
+    "có chi phí diff",
+    "svelte không dùng virtual dom",
+    "tốc độ tùy trường hợp"
+   ],
+   [
+    "fiber architecture",
+    "render có thể ngắt",
+    "ưu tiên cập nhật",
+    "concurrent features",
+    "usetransition",
+    "time slicing",
+    "lập lịch công việc"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thao tác DOM thật đắt vì có thể gây reflow và repaint; mô hình khai báo cho phép mô tả giao diện theo state thay vì tự viết từng bước cập nhật (imperative).",
+    "terms": [
+     "reflow",
+     "repaint",
+     "imperative",
+     "mô hình khai báo",
+     "tự viết từng bước"
+    ]
+   },
+   {
+    "text": "Giả định của diff giúp thuật toán chạy xấp xỉ O(n) thay vì O(n^3) của thuật toán so sánh cây tổng quát.",
+    "terms": [
+     "o(n^3)",
+     "độ phức tạp",
+     "so sánh cây tổng quát",
+     "tuyến tính"
+    ]
+   },
+   {
+    "text": "Hàm render phải thuần khiết (pure): cùng props và state thì cho cùng kết quả, không gây side effect, để React có thể gọi lại hoặc hủy mà không lỗi.",
+    "terms": [
+     "hàm thuần khiết",
+     "pure function",
+     "render thuần khiết",
+     "không side effect",
+     "gọi lại được"
+    ]
+   },
+   {
+    "text": "Đổi sang kiểu phần tử khác ở cùng vị trí hoặc đổi key sẽ làm unmount và mount lại, mất state của nhánh đó.",
+    "terms": [
+     "unmount",
+     "mount lại",
+     "mất state",
+     "đổi kiểu",
+     "đổi key"
+    ]
+   },
+   {
+    "text": "Các framework khác như Svelte hay Solid biên dịch hoặc dùng cập nhật mịn (fine-grained) để cập nhật DOM trực tiếp mà không cần virtual DOM.",
+    "terms": [
+     "svelte",
+     "solid",
+     "fine-grained",
+     "biên dịch",
+     "signals",
+     "không cần virtual dom"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Quản lý state toàn cục trong ứng dụng React: Context, lifting state và thư viện bên ngoài như Redux, Zustand khác nhau thế nào? Vấn đề re-render với Context?",
+  "moreTerms": [
+   [
+    "đặt state ở cha chung gần nhất",
+    "nâng state",
+    "state gần nơi dùng",
+    "tránh state toàn cục không cần thiết",
+    "chia sẻ state giữa anh em",
+    "truyền xuống bằng props"
+   ],
+   [
+    "không phải truyền props qua nhiều tầng",
+    "provider consumer",
+    "createcontext",
+    "dùng usecontext",
+    "truyền dữ liệu xuyên cây",
+    "theme ngôn ngữ user",
+    "dữ liệu ít thay đổi"
+   ],
+   [
+    "mọi consumer render lại",
+    "giá trị provider mới",
+    "context đổi thì render lại",
+    "context không có selector",
+    "không chọn lọc được",
+    "rerender cả cây dùng context",
+    "context lớn"
+   ],
+   [
+    "chia nhỏ context",
+    "bọc value bằng usememo",
+    "tách state và dispatch",
+    "context riêng cho từng miền",
+    "usereducer kết hợp context",
+    "memo component con",
+    "ổn định giá trị provider"
+   ],
+   [
+    "store ngoài react",
+    "selector chọn phần state",
+    "chỉ render khi phần chọn đổi",
+    "redux toolkit",
+    "zustand",
+    "jotai",
+    "recoil",
+    "mobx"
+   ],
+   [
+    "tanstack query",
+    "cache server state",
+    "stale while revalidate",
+    "tự refetch",
+    "đồng bộ với server",
+    "trạng thái loading error",
+    "không đặt dữ liệu api vào redux",
+    "swr"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phân biệt các loại state: state giao diện cục bộ (form, modal), state toàn cục của client (theme, người dùng đăng nhập), state từ server, và state trong URL (query string, route params); mỗi loại có công cụ phù hợp.",
+    "terms": [
+     "state giao diện",
+     "state url",
+     "query string",
+     "route params",
+     "phân loại state",
+     "local state",
+     "global state"
+    ]
+   },
+   {
+    "text": "useReducer phù hợp khi logic cập nhật state phức tạp hoặc nhiều hành động; kết hợp với Context tạo thành mô hình giống Redux nhẹ.",
+    "terms": [
+     "usereducer",
+     "reducer",
+     "action",
+     "logic cập nhật phức tạp",
+     "redux nhẹ",
+     "dispatch"
+    ]
+   },
+   {
+    "text": "Redux Toolkit giảm boilerplate bằng createSlice và có middleware, devtools, phù hợp ứng dụng lớn nhiều người cùng làm; Zustand nhẹ, ít nghi thức hơn.",
+    "terms": [
+     "redux toolkit",
+     "createslice",
+     "boilerplate",
+     "middleware",
+     "ứng dụng lớn",
+     "zustand nhẹ"
+    ]
+   },
+   {
+    "text": "Nên đặt state vào URL cho trạng thái cần chia sẻ hoặc đánh dấu (bộ lọc, trang hiện tại, tab) để có thể sao chép liên kết và dùng nút back.",
+    "terms": [
+     "state trong url",
+     "bộ lọc",
+     "phân trang",
+     "chia sẻ liên kết",
+     "nút back",
+     "search params"
+    ]
+   },
+   {
+    "text": "Tránh lạm dụng state toàn cục: dữ liệu dẫn xuất không lưu trùng, dữ liệu form tạm thời giữ cục bộ, và chỉ đưa lên toàn cục khi nhiều nơi cần.",
+    "terms": [
+     "lạm dụng state toàn cục",
+     "dữ liệu dẫn xuất",
+     "form tạm thời",
+     "giữ cục bộ",
+     "chỉ đưa lên toàn cục khi cần"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trình duyệt vẽ trang qua những bước nào? Reflow (layout) và repaint khác nhau thế nào, và cách tránh layout thrashing?",
+  "moreTerms": [
+   [
+    "parse html thành dom",
+    "cssom",
+    "cây render",
+    "chỉ phần tử hiển thị",
+    "display none không nằm trong render tree",
+    "html và css được phân tích",
+    "pipeline render"
+   ],
+   [
+    "tính toán bố cục",
+    "vị trí kích thước",
+    "vẽ pixel",
+    "ghép lớp",
+    "gpu composite",
+    "critical rendering path",
+    "layer",
+    "bước paint"
+   ],
+   [
+    "tính lại bố cục",
+    "đổi kích thước gây reflow",
+    "đổi màu chỉ repaint",
+    "reflow đắt hơn repaint",
+    "thay đổi hình thức",
+    "width height thay đổi"
+   ],
+   [
+    "đọc ghi xen kẽ",
+    "offsettop clientwidth",
+    "vòng lặp đọc style",
+    "buộc tính layout đồng bộ",
+    "layout nhiều lần",
+    "thrashing",
+    "scrollheight"
+   ],
+   [
+    "raf",
+    "batch đọc ghi",
+    "fastdom",
+    "tránh đọc layout trong vòng lặp",
+    "animation bằng transform",
+    "chuyển động mượt 60fps",
+    "css transitions thay vì js",
+    "lớp compositor"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "CSS chặn render (render-blocking) và JavaScript đồng bộ chặn parsing HTML; dùng defer hoặc async cho script và đặt CSS quan trọng inline để hiển thị sớm.",
+    "terms": [
+     "render-blocking",
+     "defer",
+     "async",
+     "css quan trọng",
+     "critical css",
+     "chặn parsing"
+    ]
+   },
+   {
+    "text": "Thuộc tính will-change và lớp composite riêng giúp animation mượt nhưng dùng nhiều sẽ tốn bộ nhớ GPU.",
+    "terms": [
+     "will-change",
+     "gpu",
+     "lớp riêng",
+     "tốn bộ nhớ gpu",
+     "layer promotion"
+    ]
+   },
+   {
+    "text": "Thuộc tính left, top, width, height gây layout; transform và opacity chỉ cần composite nên animation mượt hơn.",
+    "terms": [
+     "gây layout",
+     "transform opacity",
+     "chỉ composite",
+     "animation dùng transform"
+    ]
+   },
+   {
+    "text": "Công cụ DevTools Performance cho thấy các bước Recalculate Style, Layout, Paint, Composite và cảnh báo forced reflow.",
+    "terms": [
+     "devtools performance",
+     "recalculate style",
+     "forced reflow",
+     "flame chart",
+     "tab performance"
+    ]
+   },
+   {
+    "text": "Giới hạn phạm vi ảnh hưởng của layout bằng CSS contain hoặc content-visibility để trình duyệt bỏ qua phần ngoài màn hình.",
+    "terms": [
+     "css contain",
+     "content-visibility",
+     "giới hạn phạm vi",
+     "bỏ qua phần ngoài màn hình",
+     "containment"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm thế nào để giảm kích thước bundle JavaScript của một ứng dụng web? Tree shaking và các kỹ thuật khác?",
+  "moreTerms": [
+   [
+    "phân tích kích thước bundle",
+    "bundle visualizer",
+    "rollup-plugin-visualizer",
+    "treemap",
+    "xem gói nào nặng",
+    "đo trước khi tối ưu",
+    "source map explorer"
+   ],
+   [
+    "loại bỏ code thừa",
+    "dead code elimination",
+    "import export tĩnh",
+    "sideeffects false",
+    "chỉ giữ hàm được dùng",
+    "bundler loại mã không dùng",
+    "esm dễ tree shake"
+   ],
+   [
+    "tách chunk theo route",
+    "dynamic import",
+    "lazy load route",
+    "tải khi cần",
+    "tách thư viện nặng",
+    "vendor chunk",
+    "tách phần quản trị"
+   ],
+   [
+    "thay moment bằng dayjs",
+    "thay lodash bằng lodash-es",
+    "import hàm riêng lẻ",
+    "thư viện nhỏ hơn",
+    "kiểm tra bundlephobia",
+    "bundlephobia",
+    "dùng api có sẵn của trình duyệt"
+   ],
+   [
+    "nén gzip brotli",
+    "rút gọn code",
+    "terser",
+    "content hash",
+    "cache lâu dài",
+    "immutable cache",
+    "http cache",
+    "tên file có hash"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Đặt ngân sách hiệu năng (performance budget) và kiểm tra tự động trong CI để cảnh báo khi bundle vượt ngưỡng.",
+    "terms": [
+     "performance budget",
+     "ngân sách hiệu năng",
+     "size limit",
+     "cảnh báo kích thước"
+    ]
+   },
+   {
+    "text": "Tách polyfill và dùng browserslist để chỉ biên dịch xuống cho trình duyệt cần hỗ trợ; có thể phát hành hai bản bundle hiện đại và cũ.",
+    "terms": [
+     "polyfill",
+     "browserslist",
+     "trình duyệt hiện đại",
+     "biên dịch xuống",
+     "modern bundle"
+    ]
+   },
+   {
+    "text": "Tối ưu tài nguyên khác ngoài JavaScript: nén ảnh (WebP, AVIF), subset font, loại CSS không dùng (PurgeCSS).",
+    "terms": [
+     "webp",
+     "avif",
+     "subset font",
+     "purgecss",
+     "css không dùng",
+     "nén ảnh"
+    ]
+   },
+   {
+    "text": "Thay vì bundle thư viện lớn, có thể tải từ CDN hoặc dùng import map; nhưng cần cân nhắc cache, phiên bản và thêm kết nối mạng.",
+    "terms": [
+     "cdn",
+     "import map",
+     "external",
+     "externals",
+     "cache chung",
+     "thêm kết nối"
+    ]
+   },
+   {
+    "text": "Cần chú ý các import có side effect hoặc import cả thư viện (import * as) vì sẽ làm tree shaking không hiệu quả.",
+    "terms": [
+     "side effect",
+     "barrel file",
+     "tree shaking không hiệu quả",
+     "import cả thư viện"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh CSR, SSR và SSG trong ứng dụng web. Hydration là gì và đánh đổi của từng cách?",
+  "moreTerms": [
+   [
+    "dựng ui ở trình duyệt",
+    "html rỗng ban đầu",
+    "spa",
+    "tải bundle rồi mới hiện",
+    "giao diện render phía client",
+    "trang trắng lúc đầu",
+    "seo kém hơn"
+   ],
+   [
+    "render ở máy chủ",
+    "html đầy đủ từ server",
+    "hiện nội dung nhanh",
+    "tốt cho seo",
+    "tốn cpu server",
+    "next.js getserversideprops",
+    "time to first byte"
+   ],
+   [
+    "html tĩnh",
+    "dựng khi build",
+    "phục vụ từ cdn",
+    "rất nhanh",
+    "blog tài liệu",
+    "cần build lại khi đổi",
+    "incremental static regeneration"
+   ],
+   [
+    "gắn sự kiện vào html có sẵn",
+    "react chiếm quyền html",
+    "hydrateroot",
+    "làm cho trang tương tác",
+    "đính kèm trạng thái",
+    "tải javascript sau html"
+   ],
+   [
+    "uncanny valley",
+    "nhìn được mà chưa bấm được",
+    "hydration error",
+    "server và client không khớp",
+    "text content did not match",
+    "date random khác nhau",
+    "lệch html"
+   ],
+   [
+    "spa cho dashboard",
+    "blog dùng ssg",
+    "trang sản phẩm dùng ssr",
+    "kết hợp theo route",
+    "isr",
+    "react server components",
+    "streaming ssr"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "ISR (Incremental Static Regeneration) của Next.js cho phép sinh lại từng trang tĩnh theo chu kỳ hoặc theo yêu cầu mà không cần build lại toàn bộ site.",
+    "terms": [
+     "isr",
+     "incremental static regeneration",
+     "sinh lại trang tĩnh",
+     "revalidate",
+     "next.js"
+    ]
+   },
+   {
+    "text": "Streaming SSR và Suspense cho phép gửi HTML từng phần để người dùng thấy nội dung sớm thay vì chờ cả trang xong; React Server Components giảm lượng JavaScript gửi xuống client.",
+    "terms": [
+     "streaming ssr",
+     "suspense",
+     "react server components",
+     "gửi từng phần",
+     "rsc"
+    ]
+   },
+   {
+    "text": "Hydration mismatch thường do dùng giá trị chỉ có ở client (window, Date.now, Math.random, localStorage) khi render; sửa bằng useEffect hoặc suppressHydrationWarning cho phần cần khác.",
+    "terms": [
+     "hydration mismatch",
+     "date.now",
+     "math.random",
+     "localstorage",
+     "suppresshydrationwarning"
+    ]
+   },
+   {
+    "text": "Phương án khác: pre-rendering hoặc islands architecture (Astro) chỉ hydrate các vùng tương tác để giảm JavaScript.",
+    "terms": [
+     "islands",
+     "astro",
+     "partial hydration",
+     "pre-rendering",
+     "hydrate một phần"
+    ]
+   },
+   {
+    "text": "CSR vẫn phù hợp cho ứng dụng nội bộ hoặc sau đăng nhập không cần SEO; SSG và SSR có thể kết hợp CDN hoặc edge caching để giảm tải server.",
+    "terms": [
+     "ứng dụng nội bộ",
+     "sau đăng nhập",
+     "không cần seo",
+     "edge",
+     "cdn cache"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Service Worker và IndexedDB là gì? Dùng chúng để làm ứng dụng web chạy offline và lưu dữ liệu phía client thế nào?",
+  "moreTerms": [
+   [
+    "worker chạy nền",
+    "script riêng thread khác",
+    "đứng giữa trang và mạng",
+    "can thiệp request",
+    "không truy cập dom",
+    "fetch handler",
+    "pwa"
+   ],
+   [
+    "cache first",
+    "network first",
+    "stale while revalidate",
+    "lưu tài nguyên",
+    "trả từ cache khi mất mạng",
+    "precache",
+    "workbox"
+   ],
+   [
+    "cơ sở dữ liệu phía client",
+    "lưu object lớn",
+    "lưu blob file",
+    "lưu dữ liệu có cấu trúc",
+    "index và cursor",
+    "key value store",
+    "dexie",
+    "idb"
+   ],
+   [
+    "localstorage đồng bộ",
+    "giới hạn 5mb",
+    "chỉ lưu chuỗi",
+    "chặn luồng chính",
+    "indexeddb lớn hơn",
+    "truy vấn theo index",
+    "sessionstorage"
+   ],
+   [
+    "chỉ chạy trên https",
+    "install activate",
+    "skipwaiting",
+    "clients.claim",
+    "cập nhật service worker",
+    "người dùng bị kẹt bản cũ",
+    "vòng đời service worker"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Service Worker cũng cho phép push notification và background sync (đồng bộ lại khi có mạng), nền tảng của PWA (Progressive Web App) cùng web app manifest để cài lên màn hình chính.",
+    "terms": [
+     "push notification",
+     "background sync",
+     "pwa",
+     "progressive web app",
+     "web app manifest",
+     "cài lên màn hình"
+    ]
+   },
+   {
+    "text": "Cần chiến lược offline cho dữ liệu ghi: lưu thao tác vào IndexedDB khi mất mạng rồi gửi lại khi có mạng (hàng đợi đồng bộ) và xử lý xung đột.",
+    "terms": [
+     "hàng đợi đồng bộ",
+     "offline first",
+     "xung đột dữ liệu",
+     "gửi lại khi có mạng",
+     "lưu thao tác"
+    ]
+   },
+   {
+    "text": "Các nơi lưu dữ liệu phía client khác: cookie (gửi theo mỗi request, nhỏ), sessionStorage (theo tab), Cache Storage, và đều tuân theo chính sách cùng nguồn (same-origin).",
+    "terms": [
+     "sessionstorage",
+     "cache storage",
+     "same-origin",
+     "cùng nguồn",
+     "cookie"
+    ]
+   },
+   {
+    "text": "Dung lượng lưu trữ bị giới hạn và trình duyệt có thể xóa dữ liệu khi thiếu chỗ; có thể xin lưu trữ bền (navigator.storage.persist) và không lưu dữ liệu nhạy cảm không mã hóa.",
+    "terms": [
+     "navigator.storage",
+     "storage persist",
+     "hạn mức",
+     "quota",
+     "dữ liệu nhạy cảm",
+     "giới hạn dung lượng"
+    ]
+   },
+   {
+    "text": "Service Worker có phạm vi (scope) theo đường dẫn tệp và cần cẩn thận khi cache để không phục vụ nội dung HTML cũ hoặc dữ liệu cá nhân của người dùng khác.",
+    "terms": [
+     "cache html cũ",
+     "dữ liệu cá nhân",
+     "vô hiệu hóa cache",
+     "service worker scope",
+     "phạm vi của service worker"
+    ]
+   }
+  ]
+ }
+]

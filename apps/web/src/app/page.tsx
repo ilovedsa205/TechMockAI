@@ -1,67 +1,39 @@
 import Link from "next/link";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
-import { SectionHeading } from "@/components/common/section-heading";
+import { Suspense } from "react";
 
-const features = [
-  {
-    number: "01",
-    title: "AI Interview Mentor",
-    description:
-      "Mô phỏng người phỏng vấn bằng AI, đặt câu hỏi phù hợp với vị trí và cấp độ ứng tuyển.",
-  },
-  {
-    number: "02",
-    title: "Coding Challenge",
-    description:
-      "Thực hành giải thuật và lập trình trong môi trường Code Editor chuyên nghiệp.",
-  },
-  {
-    number: "03",
-    title: "AI Evaluation",
-    description:
-      "Phân tích câu trả lời, đánh giá tư duy, kiến thức chuyên môn và đề xuất cải thiện.",
-  },
-  {
-    number: "04",
-    title: "Interview History",
-    description:
-      "Theo dõi lịch sử phỏng vấn, kết quả và tiến trình phát triển năng lực của bạn.",
-  },
-  {
-    number: "05",
-    title: "Personalized Learning",
-    description:
-      "Nhận gợi ý luyện tập dựa trên điểm mạnh và những kỹ năng còn thiếu.",
-  },
-  {
-    number: "06",
-    title: "Realistic Experience",
-    description:
-      "Luyện tập theo quy trình phỏng vấn kỹ thuật thực tế của doanh nghiệp.",
-  },
+import { EntryLink } from "@/components/layout/entry-link";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { PlanList } from "@/features/subscription/plan-list";
+
+// The default rubric as seeded; administrators can publish new versions.
+const rubric = [
+  { name: "Tính đúng đắn của mã", weight: 30, note: "Kết quả đúng trên Test Case mẫu và Test Case ẩn." },
+  { name: "Tư duy giải quyết vấn đề", weight: 25, note: "Cách phân tích đề và chia nhỏ vấn đề." },
+  { name: "Hiệu năng và độ phức tạp", weight: 15, note: "Thuật toán và cấu trúc dữ liệu phù hợp." },
+  { name: "Chất lượng mã", weight: 15, note: "Đặt tên, cấu trúc, khả năng bảo trì." },
+  { name: "Giao tiếp và trình bày", weight: 15, note: "Trả lời mạch lạc, giải thích được lựa chọn." },
 ];
+
+// Languages the code sandbox can run (apps/api/src/sandbox/code-runner.service.ts).
+const languages = ["Python", "JavaScript", "TypeScript", "Java", "C++", "C", "Go", "Rust", "PHP", "Ruby"];
 
 const steps = [
   {
-    number: "01",
-    title: "Thiết lập mục tiêu",
-    description: "Chọn vị trí ứng tuyển, cấp độ và chủ đề muốn luyện tập.",
+    title: "Chọn vị trí, chủ đề và thời lượng",
+    body: "Có thể tải CV để câu hỏi sát với kinh nghiệm của bạn. Đồng hồ chỉ chạy khi bạn bấm bắt đầu.",
   },
   {
-    number: "02",
-    title: "Bắt đầu phỏng vấn",
-    description: "Trải nghiệm buổi phỏng vấn mô phỏng cùng AI.",
+    title: "Trả lời người phỏng vấn AI",
+    body: "Hai câu thảo luận và một bài lập trình từ ngân hàng đề. Mỗi câu trả lời có nhận xét, và bạn có thể xin gợi ý trong giới hạn của gói.",
   },
   {
-    number: "03",
-    title: "Nhận đánh giá",
-    description: "Xem phân tích chi tiết về câu trả lời và kỹ năng lập trình.",
+    title: "Viết và chạy mã ngay trong phiên",
+    body: "Mã chạy trong container cách ly, không có mạng, so với Test Case mẫu. Test Case ẩn chỉ dùng khi chấm.",
   },
   {
-    number: "04",
-    title: "Cải thiện năng lực",
-    description: "Luyện tập theo đề xuất để tiến bộ qua từng buổi.",
+    title: "Nhận báo cáo theo rubric",
+    body: "Điểm từng tiêu chí, điểm mạnh, điểm cần cải thiện và đề xuất tối ưu mã. Mọi phiên được lưu để xem lại.",
   },
 ];
 
@@ -71,229 +43,114 @@ export default function Home() {
       <Navbar />
 
       <main>
-        {/* HERO */}
-        <section className="relative overflow-hidden bg-white">
-          <div className="pointer-events-none absolute -right-40 -top-40 size-[500px] rounded-full bg-indigo-100/60 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-40 -left-40 size-[400px] rounded-full bg-violet-100/50 blur-3xl" />
-
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-2 lg:py-32">
+        <section className="relative overflow-clip border-b border-border">
+          <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_70%)]" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:py-24">
             <div>
-              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700">
-                <span className="size-2 rounded-full bg-indigo-600" />
-                Nền tảng luyện phỏng vấn với AI
-              </div>
-
-              <h1 className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-                Chinh phục phỏng vấn kỹ thuật cùng{" "}
-                <span className="text-indigo-600">AI thông minh</span>
+              <h1 className="max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+                Luyện phỏng vấn kỹ thuật <span className="text-brand">như thật.</span>
               </h1>
-
-              <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600">
-                Luyện tập phỏng vấn lập trình trong môi trường mô phỏng thực tế.
-                Nhận đánh giá chuyên sâu, cải thiện kỹ năng và tự tin bước vào
-                những cơ hội nghề nghiệp tiếp theo.
+              <p className="mt-5 max-w-lg text-lg leading-8 text-muted-foreground">
+                Trả lời câu hỏi, viết mã chạy được và nhận điểm theo tiêu chí rõ ràng, bằng tiếng Việt.
               </p>
-
-              <div className="mt-9 flex flex-wrap gap-4">
-                <Link
-                  href="/register"
-                  className="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700"
-                >
-                  Bắt đầu luyện tập <span className="ml-2">→</span>
-                </Link>
-
-                <Link
-                  href="#features"
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-7 py-3.5 font-semibold text-slate-700 transition hover:bg-slate-50"
-                >
-                  Khám phá tính năng
-                </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <EntryLink guestLabel="Bắt đầu miễn phí" className="btn btn-primary h-11 px-6" />
+                <Link href="/topics" className="btn btn-secondary h-11 px-6">Xem chủ đề mẫu</Link>
               </div>
-
-              <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-500">
-                <span>✓ Luyện tập linh hoạt</span>
-                <span>✓ Đánh giá bằng AI</span>
-                <span>✓ Theo dõi tiến bộ</span>
-              </div>
+              <ul aria-label="Ngôn ngữ chạy mã được hỗ trợ" className="mt-8 flex max-w-lg flex-wrap gap-2">
+                {languages.map((name) => (
+                  <li key={name} className="chip">{name}</li>
+                ))}
+              </ul>
             </div>
 
-            {/* HERO PREVIEW */}
-            <div className="relative">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl shadow-indigo-900/10 sm:p-7">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-5">
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      Interview Session
-                    </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Frontend Developer · Junior
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                    ● Simulation
-                  </span>
-                </div>
-
-                <div className="mt-6 rounded-xl bg-slate-950 p-5 text-white">
-                  <div className="flex items-center gap-2 text-sm text-indigo-300">
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-500/20">
-                      AI
-                    </span>
-                    AI Interviewer
-                  </div>
-
-                  <p className="mt-4 text-base leading-7 text-slate-200">
-                    Bạn có thể giải thích sự khác nhau giữa
-                    <span className="font-semibold text-indigo-300">
-                      {" "}
-                      useState
-                    </span>{" "}
-                    và{" "}
-                    <span className="font-semibold text-indigo-300">
-                      useEffect
-                    </span>{" "}
-                    trong React không?
-                  </p>
-
-                  <div className="mt-5 rounded-lg border border-white/10 bg-white/5 p-3 text-xs text-slate-400">
-                    Câu hỏi 03 / 10
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="text-sm font-semibold text-slate-700">
-                      Your answer
-                    </span>
-                    <span className="text-xs text-slate-400">
-                      Text response
-                    </span>
-                  </div>
-
-                  <div className="min-h-24 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-400">
-                    Nhập câu trả lời của bạn tại đây...
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between">
-                    <span className="text-xs text-slate-400">
-                      AI-powered interview
-                    </span>
-                    <span className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white">
-                      Gửi câu trả lời
-                    </span>
-                  </div>
-                </div>
+            <figure aria-label="Trọng số các tiêu chí chấm điểm mặc định" className="panel rounded-2xl p-6 sm:p-8">
+              <figcaption className="flex items-end justify-between gap-4">
+                <span className="max-w-44 text-xl font-semibold leading-tight tracking-tight">Thang điểm phỏng vấn</span>
+                <span className="num text-4xl font-semibold tracking-tight">100 <span className="text-sm font-normal text-muted-foreground">điểm</span></span>
+              </figcaption>
+              <div aria-hidden="true" className="my-6 flex h-3 gap-1 overflow-hidden rounded-full">
+                {rubric.map((item, i) => <span key={item.name} style={{ flex: item.weight, backgroundColor: `var(--chart-${i + 1})` }} />)}
               </div>
-
-              <div className="absolute -bottom-6 -left-5 hidden rounded-xl border border-slate-200 bg-white p-4 shadow-xl sm:block">
-                <p className="text-xs text-slate-500">AI Feedback</p>
-                <p className="mt-1 text-xl font-bold text-emerald-600">
-                  Excellent!
-                </p>
-              </div>
-            </div>
+              <ul className="divide-y divide-border">
+                {rubric.map((item, i) => (
+                  <li key={item.name} className="flex items-center gap-3 py-2.5 text-sm last:pb-0">
+                    <span aria-hidden="true" className="size-2 shrink-0 rounded-sm" style={{ backgroundColor: `var(--chart-${i + 1})` }} />
+                    <span>{item.name}</span>
+                    <span className="num ml-auto font-medium">{item.weight}%</span>
+                  </li>
+                ))}
+              </ul>
+            </figure>
           </div>
         </section>
 
-        {/* FEATURES */}
-        <section id="features" className="bg-slate-50 px-6 py-24">
-          <div className="mx-auto max-w-7xl">
-            <SectionHeading
-              eyebrow="Core Features"
-              title="Mọi công cụ bạn cần để chinh phục phỏng vấn"
-              description="TechMock AI kết hợp mô phỏng phỏng vấn, thực hành lập trình và đánh giá thông minh trong cùng một nền tảng."
-            />
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {features.map((feature) => (
-                <div
-                  key={feature.number}
-                  className="group rounded-2xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-900/5"
-                >
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-indigo-50 text-sm font-bold text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white">
-                    {feature.number}
-                  </div>
-
-                  <h3 className="mt-6 text-lg font-bold text-slate-900">
-                    {feature.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-slate-500">
-                    {feature.description}
-                  </p>
-                </div>
+        <section id="how-it-works" className="scroll-mt-14 border-b border-border">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <h2 className="max-w-lg text-3xl font-semibold tracking-tight">Một phiên phỏng vấn diễn ra thế nào</h2>
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((step, index) => (
+                <li key={step.title} className="panel panel-lift flex flex-col gap-3 p-5">
+                  <span className="num flex size-8 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand">{index + 1}</span>
+                  <h3 className="font-medium leading-snug">{step.title}</h3>
+                  <p className="text-sm leading-6 text-muted-foreground">{step.body}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        {/* HOW IT WORKS */}
-        <section id="how-it-works" className="bg-white px-6 py-24">
-          <div className="mx-auto max-w-7xl">
-            <SectionHeading
-              eyebrow="How It Works"
-              title="Bắt đầu chỉ với 4 bước đơn giản"
-              description="Một quy trình luyện tập rõ ràng giúp bạn từng bước nâng cao năng lực phỏng vấn."
-            />
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step) => (
-                <div key={step.number} className="relative">
-                  <p className="text-4xl font-extrabold text-indigo-100">
-                    {step.number}
-                  </p>
-                  <h3 className="mt-5 font-bold text-slate-900">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-500">
-                    {step.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* PRICING PLACEHOLDER */}
-        <section id="pricing" className="bg-slate-50 px-6 py-24">
-          <div className="mx-auto max-w-7xl">
-            <SectionHeading
-              eyebrow="Flexible Plans"
-              title="Lựa chọn hành trình luyện tập phù hợp"
-              description="Các gói sử dụng sẽ được thiết kế để đáp ứng nhu cầu từ người mới bắt đầu đến ứng viên có kinh nghiệm."
-            />
-
-            <div className="mx-auto max-w-2xl rounded-2xl border border-indigo-100 bg-white p-8 text-center shadow-sm">
-              <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-indigo-50 text-2xl">
-                ✦
-              </div>
-              <h3 className="mt-5 text-xl font-bold text-slate-900">
-                Các gói dịch vụ đang được hoàn thiện
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-slate-500">
-                Chúng tôi đang xây dựng các lựa chọn phù hợp với từng nhu cầu
-                luyện tập và phát triển kỹ năng.
+        <section id="rubric" className="scroll-mt-14 border-b border-border">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,22rem)_1fr]">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight">Điểm số có cách tính</h2>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                Mỗi tiêu chí có điểm tối đa và trọng số. Điểm quy đổi bằng điểm đạt chia điểm tối đa, nhân trọng số, cộng lại trên thang 100. Báo cáo cũ giữ nguyên rubric đã dùng khi chấm.
               </p>
             </div>
+            <div className="panel overflow-x-auto">
+              <table className="data-table">
+                <caption>Rubric mặc định</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tiêu chí</th>
+                    <th scope="col" className="text-right">Trọng số</th>
+                    <th scope="col">Đánh giá điều gì</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rubric.map((item) => (
+                    <tr key={item.name}>
+                      <td className="font-medium">{item.name}</td>
+                      <td className="num text-right">{item.weight}%</td>
+                      <td className="text-muted-foreground">{item.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="bg-indigo-700 px-6 py-20">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Sẵn sàng cho buổi phỏng vấn tiếp theo?
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl leading-7 text-indigo-100">
-              Bắt đầu luyện tập ngay hôm nay để biến kiến thức thành sự tự tin
-              và sẵn sàng cho cơ hội nghề nghiệp của bạn.
+        <section id="pricing" className="scroll-mt-14 border-b border-border">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <h2 className="text-3xl font-semibold tracking-tight">Bảng giá</h2>
+            <p className="mt-3 max-w-xl text-sm text-muted-foreground">
+              Giá và hạn mức lấy từ cấu hình hiện hành của hệ thống. Thanh toán bằng mã QR; hiện là mã ảo để thử nghiệm.
             </p>
-            <Link
-              href="/register"
-              className="mt-8 inline-flex rounded-xl bg-white px-7 py-3.5 font-semibold text-indigo-700 transition hover:bg-indigo-50"
-            >
-              Bắt đầu miễn phí →
-            </Link>
+            <div className="mt-8">
+              <Suspense fallback={<div aria-busy="true" className="skeleton h-40 w-full max-w-sm" />}>
+                <PlanList />
+              </Suspense>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-4 py-14 sm:px-6">
+          <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 overflow-hidden rounded-2xl bg-primary px-8 py-12 text-primary-foreground">
+            <div aria-hidden="true" className="absolute inset-0 [background-image:radial-gradient(oklch(1_0_0/0.09)_1px,transparent_1px)] [background-size:22px_22px]" />
+            <h2 className="relative max-w-md text-2xl font-semibold tracking-tight">Phiên đầu tiên chỉ mất vài phút để thiết lập.</h2>
+            <EntryLink guestLabel="Tạo tài khoản" className="btn relative h-11 bg-primary-foreground px-6 text-primary hover:bg-primary-foreground/90" />
           </div>
         </section>
       </main>

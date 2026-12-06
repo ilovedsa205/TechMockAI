@@ -1,0 +1,1054 @@
+[
+ {
+  "question": "Làm thế nào để kiểm tra một số n có phải số nguyên tố? Vì sao chỉ cần thử ước đến căn bậc hai của n và độ phức tạp là bao nhiêu?",
+  "moreTerms": [
+   [
+    "số nguyên tố là gì",
+    "chỉ có đúng hai ước",
+    "chia hết cho 1 và chính nó",
+    "thử từ 2 đến n",
+    "duyệt hết các số nhỏ hơn n",
+    "kiểm tra mọi số nhỏ hơn n"
+   ],
+   [
+    "ước lớn hơn căn",
+    "hợp số luôn có ước",
+    "cặp ước đối xứng",
+    "a nhỏ hơn hoặc bằng căn n",
+    "không thể cả hai ước cùng lớn hơn căn",
+    "ước đối xứng quanh căn"
+   ],
+   [
+    "i nhân i nhỏ hơn hoặc bằng n",
+    "lặp đến căn n",
+    "độ phức tạp căn n",
+    "chạy đến sqrt n",
+    "vòng lặp đến căn",
+    "thử chia đến căn"
+   ],
+   [
+    "chỉ xét số lẻ",
+    "6k cộng 1",
+    "6k trừ 1",
+    "bước nhảy 2",
+    "bỏ qua số chẵn",
+    "kiểm tra chia hết cho 2 và 3 trước"
+   ],
+   [
+    "miller rabin",
+    "kiểm tra nguyên tố xác suất",
+    "số rất lớn",
+    "10^18",
+    "số 1 không phải số nguyên tố",
+    "n bằng 2",
+    "n bằng 3"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Sàng Eratosthenes phù hợp hơn khi cần biết tính nguyên tố của rất nhiều số trong đoạn từ 1 đến N, vì tiền xử lý một lần rồi tra bảng.",
+    "terms": [
+     "sàng eratosthenes",
+     "nhiều số",
+     "tiền xử lý",
+     "tra bảng",
+     "kiểm tra nhiều số",
+     "đoạn từ 1 đến n"
+    ]
+   },
+   {
+    "text": "Điều kiện dừng nên viết d <= n / d (hoặc ép sang kiểu 64 bit) thay vì d * d <= n để tránh tràn số khi n gần giới hạn kiểu.",
+    "terms": [
+     "d nhỏ hơn hoặc bằng n chia d",
+     "tràn số khi nhân",
+     "ép kiểu long long",
+     "tránh tràn",
+     "n gần giới hạn kiểu",
+     "overflow"
+    ]
+   },
+   {
+    "text": "Không nên dùng căn bậc hai dấu phẩy động để làm cận vì có thể sai số với n lớn; dùng so sánh số nguyên hoặc hiệu chỉnh kết quả căn.",
+    "terms": [
+     "sai số dấu phẩy động",
+     "floating point",
+     "căn xấp xỉ",
+     "isqrt",
+     "căn số nguyên",
+     "làm tròn căn"
+    ]
+   },
+   {
+    "text": "Cùng ý tưởng chia thử tới căn n dùng để phân tích ra thừa số nguyên tố; phần còn lại lớn hơn 1 sau khi chia xong chính là một số nguyên tố.",
+    "terms": [
+     "phân tích thừa số nguyên tố",
+     "chia thử",
+     "phần còn lại là số nguyên tố",
+     "thừa số nguyên tố",
+     "phân tích ra thừa số",
+     "chia đến khi hết ước"
+    ]
+   },
+   {
+    "text": "Trong mật mã như RSA cần các số nguyên tố hàng trăm chữ số, chia thử đến căn n hoàn toàn không khả thi nên phải dùng kiểm tra xác suất.",
+    "terms": [
+     "mật mã",
+     "rsa",
+     "khóa",
+     "số nguyên tố lớn",
+     "hàng trăm chữ số",
+     "không khả thi"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Thuật toán Euclid tìm ước chung lớn nhất hoạt động thế nào? Tính BCNN ra sao và cần chú ý gì để không bị tràn số?",
+  "moreTerms": [
+   [
+    "thuật toán chia lấy dư lặp",
+    "chia liên tiếp",
+    "thay cặp a b bằng b và phần dư",
+    "ước chung lớn nhất bằng số chia cuối cùng",
+    "dừng khi b bằng 0",
+    "trừ liên tiếp"
+   ],
+   [
+    "mọi ước chung của a và b",
+    "ước của a và b cũng là ước của số dư",
+    "a bằng q nhân b cộng r",
+    "tập ước chung giống nhau",
+    "chứng minh bằng phép chia có dư",
+    "ước chung của b và r"
+   ],
+   [
+    "o log",
+    "độ phức tạp logarit",
+    "số bước cỡ logarit",
+    "số dư giảm ít nhất một nửa sau hai bước",
+    "trường hợp xấu nhất là fibonacci",
+    "định lý lame",
+    "hai số fibonacci liên tiếp"
+   ],
+   [
+    "a nhân b chia gcd",
+    "tích hai số bằng gcd nhân bcnn",
+    "gcd nhân lcm",
+    "least common multiple",
+    "bội chung nhỏ nhất bằng tích chia ước chung lớn nhất",
+    "lcm bằng a chia gcd nhân b"
+   ],
+   [
+    "chia trước khi nhân",
+    "tích a nhân b quá lớn",
+    "vượt quá int",
+    "dùng kiểu 64 bit",
+    "tràn số nguyên",
+    "gcd nhiều số",
+    "tính gcd dần từng cặp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Euclid mở rộng tìm thêm x, y sao cho a * x + b * y = gcd(a, b); dùng để tính nghịch đảo modular và giải phương trình Diophantine tuyến tính.",
+    "terms": [
+     "euclid mở rộng",
+     "extended gcd",
+     "bezout",
+     "nghịch đảo modular",
+     "phương trình diophant",
+     "hệ số x y"
+    ]
+   },
+   {
+    "text": "Trường hợp biên: gcd(a, 0) = a, gcd(0, 0) thường quy ước bằng 0, và với số âm nên lấy giá trị tuyệt đối trước khi tính.",
+    "terms": [
+     "gcd a 0",
+     "bằng a",
+     "gcd 0 0",
+     "số âm",
+     "giá trị tuyệt đối",
+     "trường hợp b bằng 0"
+    ]
+   },
+   {
+    "text": "gcd dùng để rút gọn phân số về dạng tối giản và kiểm tra hai số có nguyên tố cùng nhau (gcd bằng 1).",
+    "terms": [
+     "rút gọn phân số",
+     "tối giản",
+     "nguyên tố cùng nhau",
+     "coprime",
+     "gcd bằng 1",
+     "phân số"
+    ]
+   },
+   {
+    "text": "Có thể dùng binary GCD (thuật toán Stein) chỉ với phép dịch bit và trừ, không cần phép chia, đôi khi nhanh hơn trên phần cứng.",
+    "terms": [
+     "binary gcd",
+     "thuật toán stein",
+     "dịch bit",
+     "không dùng phép chia",
+     "stein",
+     "gcd nhị phân"
+    ]
+   },
+   {
+    "text": "Trong thực tế nên dùng hàm thư viện có sẵn như std::gcd, math.gcd thay vì tự cài, trừ khi đề yêu cầu.",
+    "terms": [
+     "std gcd",
+     "math gcd",
+     "hàm thư viện",
+     "hàm dựng sẵn",
+     "built in",
+     "gcd của thư viện"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hãy nêu các phép toán bit cơ bản và một vài mẹo thường gặp: kiểm tra chẵn lẻ, kiểm tra lũy thừa của 2, đếm số bit 1.",
+  "moreTerms": [
+   [
+    "bitwise",
+    "phép toán trên bit",
+    "dịch trái",
+    "dịch phải",
+    "shift left",
+    "nhân với lũy thừa của 2"
+   ],
+   [
+    "bit thấp nhất bằng 1",
+    "kiểm tra lẻ bằng and 1",
+    "chia hết cho 2",
+    "n and 1",
+    "n mod 2",
+    "bit đầu tiên từ phải"
+   ],
+   [
+    "n and n trừ 1",
+    "chỉ có đúng một bit 1",
+    "một bit bật",
+    "phép trừ 1 xóa bit 1 thấp nhất",
+    "kiểm tra 2 mũ k",
+    "bit 1 duy nhất",
+    "n lớn hơn 0"
+   ],
+   [
+    "đếm số bit bật",
+    "số lượng bit 1",
+    "builtin popcount",
+    "bit count",
+    "xóa bit 1 thấp nhất mỗi lần",
+    "lặp n and n trừ 1",
+    "trọng số hamming",
+    "đếm bit bằng vòng lặp"
+   ],
+   [
+    "x xor x bằng 0",
+    "xor với 0",
+    "tìm số xuất hiện một lần",
+    "các số còn lại xuất hiện hai lần",
+    "biểu diễn tập hợp bằng bit",
+    "duyệt tập con",
+    "mặt nạ bit",
+    "quy hoạch động bitmask"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Lowbit n & -n lấy ra bit 1 thấp nhất của n (giá trị 2^k), dùng trong cây Fenwick; hoạt động nhờ biểu diễn bù hai của số âm.",
+    "terms": [
+     "lowbit",
+     "n and âm n",
+     "bit thấp nhất",
+     "fenwick",
+     "số bù hai",
+     "bù 2"
+    ]
+   },
+   {
+    "text": "Dịch phải số âm có thể giữ bit dấu (dịch số học) hoặc điền 0 (dịch logic) tùy ngôn ngữ, và dịch bằng hoặc quá độ rộng kiểu là hành vi không xác định trong C++; nên dùng kiểu không dấu khi thao tác bit.",
+    "terms": [
+     "dịch phải số âm",
+     "dịch số học",
+     "dịch logic",
+     "arithmetic shift",
+     "logical shift",
+     "hành vi không xác định",
+     "kiểu không dấu"
+    ]
+   },
+   {
+    "text": "Bật, tắt, đảo và đọc bit thứ i lần lượt bằng n | (1 << i), n & ~(1 << i), n ^ (1 << i) và (n >> i) & 1.",
+    "terms": [
+     "bật bit",
+     "tắt bit",
+     "đảo bit",
+     "bit thứ i",
+     "dịch 1 sang trái i",
+     "đọc bit thứ i"
+    ]
+   },
+   {
+    "text": "Hoán đổi hai biến bằng XOR không cần biến tạm, nhưng sai khi hai tham chiếu trỏ cùng một ô nhớ vì kết quả thành 0.",
+    "terms": [
+     "hoán đổi xor",
+     "swap bằng xor",
+     "không cần biến tạm",
+     "cùng một ô nhớ",
+     "đổi chỗ bằng xor",
+     "a xor b"
+    ]
+   },
+   {
+    "text": "Số nguyên có dấu biểu diễn bằng bù hai; phép NOT x bằng -x - 1 nên đảo bit làm đổi dấu.",
+    "terms": [
+     "bù hai",
+     "two complement",
+     "not x",
+     "đảo bit",
+     "biểu diễn số âm",
+     "bit dấu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Sàng Eratosthenes hoạt động như thế nào? Độ phức tạp và những tối ưu quan trọng là gì?",
+  "moreTerms": [
+   [
+    "mảng đánh dấu nguyên tố",
+    "đánh dấu hợp số",
+    "gạch bỏ bội",
+    "loại bỏ bội số",
+    "sieve of eratosthenes",
+    "bảng boolean",
+    "mảng isprime"
+   ],
+   [
+    "bắt đầu từ p bình phương",
+    "bội nhỏ hơn p bình phương đã bị gạch",
+    "chỉ duyệt p đến căn n",
+    "bội nhỏ hơn được gạch bởi ước nhỏ hơn",
+    "bỏ qua các bội đã đánh dấu",
+    "p nhỏ hơn hoặc bằng căn n"
+   ],
+   [
+    "n log log n",
+    "độ phức tạp gần tuyến tính",
+    "tổng nghịch đảo các số nguyên tố",
+    "bộ nhớ o n",
+    "chuỗi điều hòa",
+    "bộ nhớ tuyến tính"
+   ],
+   [
+    "đếm số nguyên tố đến n",
+    "liệt kê số nguyên tố",
+    "tiền xử lý một lần",
+    "trả lời truy vấn o 1",
+    "đếm số nguyên tố trong đoạn",
+    "mảng cộng dồn số nguyên tố",
+    "nhiều lần hỏi"
+   ],
+   [
+    "sàng theo đoạn",
+    "sàng đoạn l r",
+    "n quá lớn không đủ bộ nhớ",
+    "lưu ước nguyên tố nhỏ nhất",
+    "phân tích thừa số nhanh",
+    "linear time sieve",
+    "sàng o n",
+    "mỗi hợp số bị gạch đúng một lần"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng bitset hoặc chỉ lưu các số lẻ để giảm bộ nhớ (một nửa hoặc tới 8 lần) và tăng tốc nhờ cache.",
+    "terms": [
+     "bitset",
+     "vector bool",
+     "chỉ lưu số lẻ",
+     "nén bit",
+     "giảm một nửa bộ nhớ",
+     "tiết kiệm bộ nhớ"
+    ]
+   },
+   {
+    "text": "Với n cỡ 10^8 trở lên nên dùng sàng phân đoạn để từng đoạn vừa bộ nhớ đệm, nhanh hơn sàng một mảng lớn.",
+    "terms": [
+     "phân đoạn vừa cache",
+     "n cỡ 10^8",
+     "bộ nhớ đệm",
+     "segmented cache",
+     "sàng từng khối",
+     "tối ưu bộ nhớ đệm"
+    ]
+   },
+   {
+    "text": "Sàng không cần thiết để kiểm tra một số duy nhất rất lớn; khi đó chia thử đến căn hoặc Miller-Rabin hiệu quả hơn.",
+    "terms": [
+     "một số duy nhất",
+     "kiểm tra một số",
+     "miller rabin",
+     "số cỡ 10^12",
+     "không cần sàng",
+     "chia thử"
+    ]
+   },
+   {
+    "text": "Biến thể sàng có thể tính hàm phi Euler, số lượng ước hay tổng ước cho mọi số đến n trong gần tuyến tính.",
+    "terms": [
+     "hàm phi euler",
+     "số lượng ước",
+     "tính phi hàng loạt",
+     "hàm nhân tính",
+     "tổng các ước",
+     "sàng hàm số học"
+    ]
+   },
+   {
+    "text": "Lỗi thường gặp: cấp mảng kích thước n thay vì n + 1, quên đánh dấu 0 và 1 không phải số nguyên tố, và p * p tràn kiểu int khi n lớn.",
+    "terms": [
+     "kích thước mảng",
+     "n cộng 1",
+     "off by one",
+     "p nhân p tràn int",
+     "ép kiểu long long",
+     "0 và 1 không phải nguyên tố"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trong các bài toán yêu cầu in kết quả modulo 10^9 + 7, vì sao lại cần modulo, các phép cộng trừ nhân hoạt động ra sao theo modulo, và cần cẩn thận gì về tràn số?",
+  "moreTerms": [
+   [
+    "kết quả quá lớn",
+    "số rất lớn không lưu nổi",
+    "tràn kiểu int",
+    "chỉ cần in phần dư",
+    "tổ hợp giai thừa quá lớn",
+    "đếm số cách rất lớn",
+    "vừa kiểu 64 bit"
+   ],
+   [
+    "tính chất đồng dư",
+    "phép nhân đồng dư",
+    "mod trong từng bước",
+    "cộng nhân giữ nguyên phần dư",
+    "modulo sau mỗi phép tính",
+    "a cộng b mod m",
+    "a nhân b mod m",
+    "số học modular"
+   ],
+   [
+    "cộng thêm m rồi mod",
+    "kết quả âm",
+    "a trừ b cộng m",
+    "phần dư âm khi chia",
+    "chuẩn hóa về không âm",
+    "modulo ra số âm",
+    "mod hai lần"
+   ],
+   [
+    "nhân hai số 10^9",
+    "tích cỡ 10^18",
+    "ép sang long long",
+    "kiểu 64 bit có dấu",
+    "nhân 128 bit",
+    "int128",
+    "tràn khi nhân"
+   ],
+   [
+    "nhân với nghịch đảo modular",
+    "nghịch đảo modulo",
+    "phép chia modulo",
+    "fermat nhỏ",
+    "so sánh sau khi mod sai",
+    "modular inverse"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "10^9 + 7 là số nguyên tố nhỏ hơn 2^31 nên tích hai số dư vừa trong 64 bit, và vì là số nguyên tố nên mọi số khác 0 đều có nghịch đảo; 998244353 cũng được dùng cho NTT.",
+    "terms": [
+     "số nguyên tố",
+     "10^9 cộng 7",
+     "1000000007",
+     "nghịch đảo tồn tại",
+     "tích vừa 64 bit",
+     "998244353"
+    ]
+   },
+   {
+    "text": "Lũy thừa a^b mod m tính bằng bình phương liên tiếp trong O(log b), mod sau mỗi phép nhân, thay vì tính lũy thừa thật.",
+    "terms": [
+     "lũy thừa nhanh",
+     "bình phương liên tiếp",
+     "modular exponentiation",
+     "a mũ b mod m",
+     "o log b",
+     "binary exponentiation"
+    ]
+   },
+   {
+    "text": "Lỗi thường gặp: quên mod ở một bước (thường là khi cộng dồn hoặc nhân nhiều thừa số) khiến tràn số hoặc sai đáp án dù mod cuối cùng.",
+    "terms": [
+     "quên mod",
+     "thiếu mod",
+     "sai đáp án",
+     "mod cuối cùng",
+     "tràn trước khi mod",
+     "cộng dồn"
+    ]
+   },
+   {
+    "text": "Python có số nguyên lớn tùy ý nên không tràn, nhưng vẫn nên mod từng bước để tránh số khổng lồ làm chậm; Java dùng long hoặc BigInteger.",
+    "terms": [
+     "python",
+     "số nguyên lớn tùy ý",
+     "bigint",
+     "biginteger",
+     "big integer",
+     "không tràn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Nghịch đảo modular là gì? Có những cách nào tính a^(-1) mod m và khi nào nó tồn tại?",
+  "moreTerms": [
+   [
+    "x nhân a đồng dư 1",
+    "a nhân x chia m dư 1",
+    "số nghịch đảo theo modulo",
+    "phép chia trong modulo",
+    "a mũ trừ 1 mod m",
+    "modular multiplicative inverse",
+    "nghịch đảo nhân"
+   ],
+   [
+    "nguyên tố cùng nhau với m",
+    "ước chung lớn nhất bằng 1",
+    "gcd a m bằng 1",
+    "a và m không có ước chung",
+    "điều kiện tồn tại",
+    "nếu gcd khác 1 thì không tồn tại",
+    "không có nghịch đảo"
+   ],
+   [
+    "định lý fermat nhỏ",
+    "a mũ m trừ 2",
+    "modulo nguyên tố",
+    "lũy thừa nhanh theo modulo",
+    "bình phương liên tiếp",
+    "o log m",
+    "m là số nguyên tố"
+   ],
+   [
+    "thuật toán euclid mở rộng",
+    "a x cộng m y bằng 1",
+    "hệ số bezout",
+    "extended gcd",
+    "egcd",
+    "modulo bất kỳ",
+    "modulo không nguyên tố",
+    "lấy x mod m cộng m"
+   ],
+   [
+    "c n k mod p",
+    "giai thừa nghịch đảo",
+    "phương trình đồng dư tuyến tính",
+    "định lý số dư trung hoa",
+    "chia modulo",
+    "giải ax đồng dư b",
+    "hệ phương trình đồng dư",
+    "tổ hợp modulo"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể tính nghịch đảo của mọi số 1..n trong O(n) bằng truy hồi inv[i] = -(m / i) * inv[m mod i] mod m khi m nguyên tố.",
+    "terms": [
+     "nghịch đảo hàng loạt",
+     "tính trước nghịch đảo",
+     "o n",
+     "truy hồi nghịch đảo",
+     "m chia i",
+     "inv i"
+    ]
+   },
+   {
+    "text": "Khi m không nguyên tố nhưng gcd(a, m) = 1, có thể dùng định lý Euler: nghịch đảo là a^(phi(m) - 1) mod m.",
+    "terms": [
+     "định lý euler",
+     "hàm phi",
+     "phi m trừ 1",
+     "m hợp số",
+     "phi euler",
+     "a mũ phi"
+    ]
+   },
+   {
+    "text": "Nghịch đảo (nếu tồn tại) là duy nhất theo modulo m; nên chuẩn hóa kết quả về khoảng 0 đến m - 1, nhớ cộng m nếu x âm.",
+    "terms": [
+     "duy nhất",
+     "chuẩn hóa",
+     "từ 0 đến m trừ 1",
+     "x âm",
+     "cộng m",
+     "khoảng giá trị"
+    ]
+   },
+   {
+    "text": "Số 0 (hoặc bội của m) không có nghịch đảo; khi a chia hết cho p, công thức Fermat trả về 0 chứ không phải nghịch đảo thật.",
+    "terms": [
+     "nghịch đảo của 0",
+     "a chia hết cho p",
+     "bội của p",
+     "không có nghịch đảo của 0",
+     "a bằng 0 mod p",
+     "trường hợp chia hết"
+    ]
+   },
+   {
+    "text": "Khi cần nghịch đảo nhiều giai thừa, tính nghịch đảo của n! một lần rồi suy ngược nghịch đảo của (n - 1)! bằng cách nhân với n.",
+    "terms": [
+     "tính một lần",
+     "giai thừa nghịch đảo ngược",
+     "tính ngược từ n",
+     "nghịch đảo của tích",
+     "tiền xử lý giai thừa",
+     "nhân với n"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân biệt hoán vị, chỉnh hợp và tổ hợp; cho biết công thức và cách tính tổ hợp C(n, k) hiệu quả mà không bị tràn số.",
+  "moreTerms": [
+   [
+    "hoán vị n phần tử",
+    "n giai thừa",
+    "chỉnh hợp là chọn có thứ tự",
+    "tổ hợp là chọn không thứ tự",
+    "a n k",
+    "c n k",
+    "permutation",
+    "combination"
+   ],
+   [
+    "c n k bằng c n n trừ k",
+    "chọn k hoặc chọn n trừ k phần tử bỏ lại",
+    "lấy k nhỏ hơn n trừ k",
+    "tính chất đối xứng của tổ hợp",
+    "giảm số vòng lặp",
+    "đổi k thành n trừ k"
+   ],
+   [
+    "công thức pascal",
+    "c n trừ 1 k trừ 1 cộng c n trừ 1 k",
+    "bảng tổ hợp",
+    "quy hoạch động tổ hợp",
+    "tránh phép chia",
+    "tính trước bảng"
+   ],
+   [
+    "nhân rồi chia từng bước",
+    "chia hết ở mỗi bước",
+    "tích liên tiếp chia",
+    "tiền xử lý giai thừa",
+    "fact và inv fact",
+    "giai thừa và nghịch đảo giai thừa mod p",
+    "tránh giai thừa lớn"
+   ],
+   [
+    "21 giai thừa",
+    "giai thừa tăng nhanh",
+    "20 giai thừa vừa 64 bit",
+    "tràn số khi tính giai thừa",
+    "không tính n giai thừa rồi chia",
+    "giai thừa quá lớn",
+    "vượt long long"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Hoán vị có lặp là n! / (n1! * n2! * ... ) và tổ hợp lặp (stars and bars) là C(n + k - 1, k) khi cho phép chọn lại phần tử.",
+    "terms": [
+     "hoán vị lặp",
+     "tổ hợp lặp",
+     "chia cho giai thừa số lần lặp",
+     "stars and bars",
+     "ngôi sao và vạch",
+     "hệ số đa thức"
+    ]
+   },
+   {
+    "text": "Sinh các hoán vị theo thứ tự từ điển bằng next_permutation hoặc quay lui; số hoán vị n! tăng nhanh nên chỉ vét cạn được với n nhỏ.",
+    "terms": [
+     "next permutation",
+     "thứ tự từ điển",
+     "sinh hoán vị",
+     "quay lui",
+     "backtracking",
+     "duyệt hoán vị"
+    ]
+   },
+   {
+    "text": "Khi modulo p nguyên tố nhỏ hơn n, giai thừa chia hết cho p nên không có nghịch đảo; cần định lý Lucas để tính C(n, k) mod p.",
+    "terms": [
+     "định lý lucas",
+     "lucas",
+     "p nhỏ",
+     "n lớn hơn p",
+     "mod nguyên tố nhỏ",
+     "c n k mod p với p nhỏ"
+    ]
+   },
+   {
+    "text": "Chọn cách tính theo số truy vấn: ít truy vấn với k nhỏ thì vòng lặp O(k); nhiều truy vấn thì tiền xử lý O(n) rồi mỗi truy vấn O(1).",
+    "terms": [
+     "nhiều truy vấn",
+     "tiền xử lý",
+     "o 1 mỗi truy vấn",
+     "k nhỏ",
+     "o k",
+     "truy vấn tổ hợp"
+    ]
+   },
+   {
+    "text": "Với bài đếm có điều kiện, đếm phần bù (tổng trừ trường hợp không hợp lệ) thường đơn giản hơn đếm trực tiếp.",
+    "terms": [
+     "phần bù",
+     "đếm bù",
+     "trừ trường hợp xấu",
+     "tổng trừ không hợp lệ",
+     "complement counting",
+     "bao hàm loại trừ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Giải thích nghịch lý ngày sinh. Xác suất có ít nhất hai người trùng ngày sinh trong một nhóm k người được tính thế nào và nó liên quan gì đến va chạm hàm băm?",
+  "moreTerms": [
+   [
+    "xác suất không ai trùng",
+    "tích các xác suất khác nhau",
+    "1 trừ xác suất tất cả khác nhau",
+    "365 nhân 364",
+    "xác suất mọi ngày sinh đều khác nhau",
+    "tính ngược"
+   ],
+   [
+    "23 người",
+    "trên 50 phần trăm",
+    "số cặp tăng bậc hai",
+    "k nhân k trừ 1 chia 2 cặp",
+    "kết quả gây bất ngờ",
+    "nghịch lý",
+    "paradox",
+    "số cặp người"
+   ],
+   [
+    "e mũ trừ k bình phương chia 2n",
+    "xấp xỉ hàm mũ",
+    "cần cỡ căn bậc hai của n",
+    "1 trừ e mũ",
+    "khai triển taylor",
+    "sqrt n phần tử"
+   ],
+   [
+    "va chạm hàm băm",
+    "hash collision",
+    "2 mũ n chia 2",
+    "hàm băm n bit",
+    "bảng băm bị đụng độ",
+    "đụng độ",
+    "độ dài băm đủ lớn"
+   ],
+   [
+    "giả sử phân bố đều",
+    "các sự kiện độc lập",
+    "ngày sinh không đều",
+    "năm nhuận",
+    "phân bố lệch làm tăng xác suất",
+    "ngày 29 tháng 2",
+    "uniformly random"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ngưỡng 50% xảy ra khi k khoảng 1,18 * căn N, nên hàm băm 128 bit va chạm sau cỡ 2^64 giá trị và hàm 256 bit cỡ 2^128.",
+    "terms": [
+     "50 phần trăm",
+     "2^64",
+     "128 bit",
+     "hash 128 bit",
+     "256 bit",
+     "ngưỡng 50"
+    ]
+   },
+   {
+    "text": "Ứng dụng thiết kế: chọn độ dài định danh ngẫu nhiên (UUID, ID ngắn) hoặc kích thước bảng băm sao cho xác suất trùng đủ nhỏ với số phần tử dự kiến.",
+    "terms": [
+     "uuid",
+     "id ngẫu nhiên",
+     "trùng id",
+     "kích thước định danh",
+     "xác suất trùng",
+     "random id"
+    ]
+   },
+   {
+    "text": "Có thể kiểm tra bằng mô phỏng Monte Carlo: sinh ngẫu nhiên k ngày sinh nhiều lần và đếm tỉ lệ có trùng.",
+    "terms": [
+     "monte carlo",
+     "mô phỏng ngày sinh",
+     "thử nghiệm ngẫu nhiên",
+     "mô phỏng nhiều lần",
+     "sinh ngẫu nhiên",
+     "tỉ lệ trùng"
+    ]
+   },
+   {
+    "text": "Không nên nhầm với bài trùng ngày sinh với một người cho trước: để xác suất đó đạt 50% cần khoảng 253 người, nhiều hơn rất nhiều so với 23.",
+    "terms": [
+     "một ngày cụ thể",
+     "trùng với mình",
+     "253 người",
+     "một người cho trước",
+     "xác suất cụ thể",
+     "ngày sinh cho trước"
+    ]
+   },
+   {
+    "text": "Thuật toán rho của Pollard phân tích thừa số dựa trên cùng nguyên lý ngày sinh: va chạm theo modulo một ước p xuất hiện sau khoảng căn p bước.",
+    "terms": [
+     "pollard rho",
+     "thuật toán rho",
+     "phân tích thừa số",
+     "va chạm theo modulo",
+     "chu kỳ floyd",
+     "rho"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Số học modular được dùng thế nào trong hàm băm chuỗi (rolling hash) và trong mã hóa RSA? Cần lưu ý gì về chọn modulo và độ an toàn?",
+  "moreTerms": [
+   [
+    "hash đa thức",
+    "hàm băm chuỗi",
+    "hash theo cơ số",
+    "tính hash cửa sổ",
+    "hash của chuỗi con",
+    "so khớp chuỗi rabin karp",
+    "trừ ký tự đầu nhân base cộng ký tự mới"
+   ],
+   [
+    "modulo nguyên tố lớn",
+    "hai hash",
+    "double hashing",
+    "giảm va chạm",
+    "chống anti hash test",
+    "hash bị hack"
+   ],
+   [
+    "mã hóa khóa công khai",
+    "hai số nguyên tố p và q",
+    "phi n bằng p trừ 1 nhân q trừ 1",
+    "e nguyên tố cùng nhau với phi",
+    "d là nghịch đảo của e",
+    "khóa công khai e n",
+    "khóa bí mật d",
+    "hệ mật rsa"
+   ],
+   [
+    "m mũ e mod n",
+    "c mũ d mod n",
+    "bình phương liên tiếp",
+    "không tính lũy thừa thật",
+    "mã hóa bằng khóa công khai",
+    "giải mã bằng khóa riêng",
+    "modular power"
+   ],
+   [
+    "độ khó phân tích thừa số",
+    "phân tích n thành p và q",
+    "khóa 2048 bit",
+    "p và q quá gần nhau",
+    "fermat factorization",
+    "đệm oaep",
+    "rsa không padding không an toàn",
+    "modulo nhỏ dễ bị phá"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với prefix hash và bảng lũy thừa của base, hash của chuỗi con bất kỳ được tính trong O(1), nên so sánh hai chuỗi con rất nhanh.",
+    "terms": [
+     "prefix hash",
+     "hash tiền tố",
+     "hash đoạn",
+     "hash chuỗi con o 1",
+     "lũy thừa base",
+     "so sánh chuỗi con"
+    ]
+   },
+   {
+    "text": "Hash chỉ mang tính xác suất, có thể trùng khác chuỗi; nếu cần đúng tuyệt đối thì kiểm tra lại các vị trí khớp hash.",
+    "terms": [
+     "xác suất",
+     "xác minh lại",
+     "kiểm tra lại",
+     "false positive",
+     "dương tính giả",
+     "va chạm hash"
+    ]
+   },
+   {
+    "text": "Không nên dùng modulo 2^64 tự nhiên (tràn số không dấu) vì có thể bị phá bằng chuỗi Thue-Morse.",
+    "terms": [
+     "thue morse",
+     "modulo 2^64",
+     "tràn không dấu",
+     "unsigned overflow",
+     "chuỗi thue morse",
+     "bị phá"
+    ]
+   },
+   {
+    "text": "Trong thực tế RSA dùng để trao đổi khóa hoặc ký số, còn dữ liệu lớn được mã hóa bằng mã đối xứng như AES (mô hình lai).",
+    "terms": [
+     "aes",
+     "mã đối xứng",
+     "trao đổi khóa",
+     "chữ ký số",
+     "mô hình lai",
+     "hybrid"
+    ]
+   },
+   {
+    "text": "Tính đúng của RSA suy ra từ định lý Euler vì e * d ≡ 1 (mod phi(n)); có thể dùng định lý số dư Trung Hoa để giải mã nhanh hơn.",
+    "terms": [
+     "định lý euler",
+     "ed đồng dư 1",
+     "tính đúng đắn",
+     "crt",
+     "định lý số dư trung hoa",
+     "giải mã nhanh hơn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hàm phi Euler phi(n) là gì, tính thế nào, và nó liên hệ với nguyên lý bao hàm - loại trừ cũng như định lý Euler ra sao?",
+  "moreTerms": [
+   [
+    "số các số cùng nguyên tố với n",
+    "đếm số nguyên tố cùng nhau",
+    "phi của số nguyên tố",
+    "phi p bằng p trừ 1",
+    "phi của lũy thừa nguyên tố",
+    "totient",
+    "p mũ k trừ p mũ k trừ 1"
+   ],
+   [
+    "n nhân tích 1 trừ 1 chia p",
+    "phân tích ra thừa số nguyên tố",
+    "duyệt ước nguyên tố đến căn n",
+    "tính phi bằng chia thử",
+    "n nhân p trừ 1 chia p",
+    "tích trên các ước nguyên tố khác nhau"
+   ],
+   [
+    "nguyên lý bao hàm loại trừ",
+    "loại bội của ước nguyên tố",
+    "trừ rồi cộng lại",
+    "tập con các ước nguyên tố",
+    "giao các bội",
+    "dấu cộng trừ xen kẽ",
+    "inclusion exclusion principle"
+   ],
+   [
+    "hàm nhân tính",
+    "phi a nhân b bằng phi a nhân phi b",
+    "sàng phi",
+    "tính phi đến n",
+    "sàng tuyến tính",
+    "phi cho cả đoạn",
+    "tính phi hàng loạt bằng sàng"
+   ],
+   [
+    "tổng quát hóa fermat nhỏ",
+    "a mũ phi n đồng dư 1",
+    "rút gọn số mũ lớn",
+    "a mũ phi n trừ 1",
+    "nghịch đảo modular khi modulo không nguyên tố",
+    "mũ lớn modulo",
+    "phi euler cho rsa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tổng phi(d) trên mọi ước d của n bằng n (đồng nhất thức của Gauss).",
+    "terms": [
+     "tổng phi các ước",
+     "gauss",
+     "tính chất tổng",
+     "ước của n",
+     "bằng n",
+     "đồng nhất thức"
+    ]
+   },
+   {
+    "text": "phi(n) = n - 1 khi và chỉ khi n nguyên tố, và với n lớn hơn 2 thì phi(n) luôn chẵn.",
+    "terms": [
+     "n nguyên tố khi và chỉ khi",
+     "phi n bằng n trừ 1",
+     "phi chẵn",
+     "kiểm tra nguyên tố",
+     "n lớn hơn 2",
+     "tính chẵn"
+    ]
+   },
+   {
+    "text": "Ví dụ: phi(12) = 4 vì các số 1, 5, 7, 11 nguyên tố cùng nhau với 12; phi(10) = 4 gồm 1, 3, 7, 9.",
+    "terms": [
+     "phi 12 bằng 4",
+     "phi 12",
+     "phi 10",
+     "1 5 7 11",
+     "đếm thử",
+     "phi 10 bằng 4"
+    ]
+   },
+   {
+    "text": "Ứng dụng: phi(n) = (p - 1)(q - 1) trong RSA; phi(n) còn là số phần tử khả nghịch theo modulo n (kích thước nhóm nhân).",
+    "terms": [
+     "rsa",
+     "phần tử khả nghịch",
+     "nhóm nhân modulo n",
+     "đơn vị modulo n",
+     "khả nghịch",
+     "kích thước nhóm"
+    ]
+   },
+   {
+    "text": "Khi gcd(a, n) khác 1 vẫn rút gọn số mũ được bằng định lý Euler mở rộng: a^b ≡ a^(b mod phi(n) + phi(n)) (mod n) với b đủ lớn.",
+    "terms": [
+     "euler mở rộng",
+     "b lớn",
+     "mũ lớn không nguyên tố cùng nhau",
+     "gcd khác 1",
+     "extended euler",
+     "b mod phi cộng phi"
+    ]
+   }
+  ]
+ }
+]

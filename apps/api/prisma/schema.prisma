@@ -19,10 +19,15 @@ datasource db {
 model Account {
   id           String   @id(map: "pk_tai_khoan") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   email        String   @unique(map: "uq_tai_khoan_1") @db.VarChar(254)
-  passwordHash String   @map("mat_khau_hash") @db.VarChar(255)
+  passwordHash String?  @map("mat_khau_hash") @db.VarChar(255)
+  googleSub    String?  @unique(map: "uq_tai_khoan_google_sub") @map("google_sub") @db.VarChar(255)
   role         String   @default("USER") @map("vai_tro") @db.VarChar(5)
   status       String   @default("ACTIVE") @map("trang_thai") @db.VarChar(6)
   createdAt    DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  /// NULL only for a self-registered account that has not confirmed its e-mail yet. The column defaults to "verified now",
+  /// so seeded, admin, Google and test-created accounts are verified; the registration flow passes NULL explicitly.
+  emailVerifiedAt DateTime? @default(dbgenerated("clock_timestamp()")) @map("email_xac_minh_at") @db.Timestamptz(6)
 
   // One account can have one USER profile or one ADMIN profile.
   userProfile  UserProfile?
@@ -30,6 +35,10 @@ model Account {
 
   // One account can have multiple login sessions.
   sessions AuthSession[]
+
+  passwordResets PasswordReset[]
+
+  emailVerifications EmailVerification[]
 
   @@map("tai_khoan")
 }
@@ -78,6 +87,7 @@ model UserProfile {
   questionnaireSubmissions QuestionnaireSubmission[]
   interviewSessions        InterviewSession[]
   feedbacks                UserFeedback[]
+  planOrders               PlanOrder[]
 
   @@index([desiredPositionId], map: "ix_ho_so_nguoi_dung_vi_tri_mong_muon_id")
   @@map("ho_so_nguoi_dung")
@@ -96,9 +106,10 @@ model AdminProfile {
 
   managedPlans            ServicePlan[]
   publishedPromptVersions PromptVersion[]
-  editedProblems          CodingProblem[] @relation("ProblemLastEditor")
+  editedProblems          CodingProblem[]   @relation("ProblemLastEditor")
   rubricVersions          RubricVersion[]
   aiDrafts                AiDraft[]
+  grantedEntitlements     UserEntitlement[]
   assignedFeedbacks       UserFeedback[]
 
   @@map("ho_so_quan_tri")
@@ -136,11 +147,35 @@ model Topic {
   samplePosition JobPosition? @relation(fields: [samplePositionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
   // A topic can contain multiple coding problems.
-  codingProblems    CodingProblem[]
-  interviewSessions InterviewSession[]
+  codingProblems     CodingProblem[]
+  interviewSessions  InterviewSession[]
+  knowledgeQuestions KnowledgeQuestion[]
 
   @@index([samplePositionId], map: "ix_chu_de_vi_tri_mau_id")
   @@map("chu_de")
+}
+
+/// Curated interview question with the reference answer the AI grades against.
+model KnowledgeQuestion {
+  id              String   @id(map: "pk_tri_thuc_cau_hoi") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  topicId         String   @map("chu_de_id") @db.Uuid
+  difficulty      String   @map("do_kho") @db.VarChar(6)
+  question        String   @map("cau_hoi") @db.Text
+  keyPoints       String[] @map("y_chinh")
+  referenceAnswer String   @map("dap_an_tham_chieu") @db.Text
+  commonMistakes  String[] @default([]) @map("loi_thuong_gap")
+  keyPointTerms   Json     @default("[]") @map("tu_khoa")
+  extraPoints     Json     @default("[]") @map("y_bo_sung")
+  isActive        Boolean  @default(true) @map("con_hieu_luc")
+  createdAt       DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  interviewQuestions InterviewQuestion[]
+
+  @@unique([topicId, question], map: "uq_tri_thuc_cau_hoi_1")
+  @@index([topicId, difficulty, isActive], map: "ix_tri_thuc_cau_hoi_loc")
+  @@map("tri_thuc_cau_hoi")
 }
 
 model CodingProblem {
@@ -153,6 +188,8 @@ model CodingProblem {
   difficulty    String   @map("do_kho") @db.VarChar(6)
   status        String   @default("DRAFT") @map("trang_thai") @db.VarChar(9)
   lastEditorId  String   @map("quan_tri_id") @db.Uuid
+  hints         String[] @default([]) @map("goi_y")
+  approach      String?  @map("huong_giai") @db.Text
   createdAt     DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime @default(dbgenerated("clock_timestamp()")) @map("updated_at") @db.Timestamptz(6)
 
@@ -163,9 +200,11 @@ model CodingProblem {
   lastEditor AdminProfile @relation("ProblemLastEditor", fields: [lastEditorId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
   testCases          TestCase[]
+  solutions          ProblemSolution[]
   favorites          FavoriteProblem[]
   interviewQuestions InterviewQuestion[]
-  aiDrafts           AiDraft[]
+  aiDrafts           AiDraft[]           @relation("DraftOutputProblem")
+  targetedDrafts     AiDraft[]           @relation("DraftTargetProblem")
   feedbacks          UserFeedback[]
 
   @@index([topicId, jobPositionId, difficulty, status], map: "ix_bai_toan_loc")
@@ -175,21 +214,37 @@ model CodingProblem {
 }
 
 model TestCase {
-  id             String @id(map: "pk_test_case") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  problemId      String @map("bai_toan_id") @db.Uuid
-  sequence       Int    @map("thu_tu")
-  visibility     String @map("loai") @db.VarChar(6)
-  inputData      String @map("dau_vao") @db.Text
-  expectedOutput String @map("ket_qua_mong_doi") @db.Text
-  timeLimitMs    Int    @map("gioi_han_ms")
-  memoryLimitKb  Int    @map("gioi_han_kb")
+  id             String  @id(map: "pk_test_case") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  problemId      String  @map("bai_toan_id") @db.Uuid
+  sequence       Int     @map("thu_tu")
+  visibility     String  @map("loai") @db.VarChar(6)
+  inputData      String  @map("dau_vao") @db.Text
+  expectedOutput String  @map("ket_qua_mong_doi") @db.Text
+  timeLimitMs    Int     @map("gioi_han_ms")
+  memoryLimitKb  Int     @map("gioi_han_kb")
+  isActive       Boolean @default(true) @map("hoat_dong")
+  label          String? @map("nhan") @db.VarChar(200)
 
   problem CodingProblem @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
   executionResults CodeExecutionTestResult[]
 
-  @@unique([problemId, sequence], map: "uq_test_case_1")
+  // uq_test_case_1 is a partial unique index (bai_toan_id, thu_tu) WHERE hoat_dong; see migration 20261130010000.
   @@map("test_case")
+}
+
+/// Sample solution of a problem in one language, shown to learners on request.
+model ProblemSolution {
+  id         String   @id(map: "pk_loi_giai_mau") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  problemId  String   @map("bai_toan_id") @db.Uuid
+  language   String   @map("ngon_ngu") @db.VarChar(40)
+  sourceCode String   @map("ma_nguon") @db.Text
+  createdAt  DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  problem CodingProblem @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([problemId, language], map: "uq_loi_giai_mau_1")
+  @@map("loi_giai_mau")
 }
 
 model FavoriteProblem {
@@ -224,6 +279,7 @@ model ServicePlan {
   admin AdminProfile @relation(fields: [adminId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
   entitlements UserEntitlement[]
+  planOrders   PlanOrder[]
 
   @@index([adminId], map: "ix_goi_dich_vu_quan_tri_id")
   @@map("goi_dich_vu")
@@ -237,18 +293,74 @@ model UserEntitlement {
   endsAt        DateTime? @map("ket_thuc_at") @db.Timestamptz(6)
   sessionLimit  Int?      @map("gioi_han_phien")
   hintLimit     Int?      @map("gioi_han_goi_y")
+  grantedById   String?   @map("cap_boi_id") @db.Uuid
   createdAt     DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
 
   userProfile UserProfile @relation(fields: [userProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
   servicePlan ServicePlan @relation(fields: [servicePlanId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
+  /// Admin who granted the period; NULL for the automatic grant at registration.
+  grantedBy AdminProfile? @relation(fields: [grantedById], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
   interviewSessions InterviewSession[]
   interviewUsages   InterviewUsage[]
+  planOrder         PlanOrder?
 
   @@index([userProfileId], map: "ix_quyen_su_dung_goi_nguoi_dung_id")
   @@index([servicePlanId], map: "ix_quyen_su_dung_goi_goi_id")
+  @@index([grantedById], map: "ix_quyen_su_dung_goi_cap_boi_id")
   @@map("quyen_su_dung_goi")
+}
+
+// A purchase of a plan. PENDING until paid or cancelled; PAID owns exactly one entitlement and an invoice number.
+model PlanOrder {
+  id String @id(map: "pk_don_mua_goi") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  userProfileId String @map("nguoi_dung_id") @db.Uuid
+  servicePlanId String @map("goi_id") @db.Uuid
+
+  amount       Decimal @map("so_tien") @db.Decimal(14, 2)
+  currencyCode String  @map("don_vi_tien") @db.Char(3)
+
+  status        String    @default("PENDING") @map("trang_thai") @db.VarChar(9)
+  invoiceNumber String?   @unique(map: "uq_don_mua_goi_so_hoa_don") @map("so_hoa_don") @db.VarChar(30)
+  entitlementId String?   @unique(map: "uq_don_mua_goi_quyen_goi_id") @map("quyen_goi_id") @db.Uuid
+  createdAt     DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  expiresAt     DateTime  @map("het_han_at") @db.Timestamptz(6)
+  paidAt        DateTime? @map("thanh_toan_at") @db.Timestamptz(6)
+  cancelledAt   DateTime? @map("huy_at") @db.Timestamptz(6)
+
+  userProfile UserProfile      @relation(fields: [userProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  servicePlan ServicePlan      @relation(fields: [servicePlanId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  entitlement UserEntitlement? @relation(fields: [entitlementId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  payments PaymentTransaction[]
+
+  @@index([userProfileId, createdAt(sort: Desc)], map: "ix_don_mua_goi_nguoi_dung_id")
+  @@index([servicePlanId], map: "ix_don_mua_goi_goi_id")
+  @@index([status, createdAt(sort: Desc)], map: "ix_don_mua_goi_trang_thai")
+  @@map("don_mua_goi")
+}
+
+// One attempt to pay an order by QR code. The QR is simulated: it is confirmed in a simulated bank-app page, no real bank is involved.
+model PaymentTransaction {
+  id String @id(map: "pk_giao_dich_thanh_toan") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  orderId String @map("don_id") @db.Uuid
+
+  amount        Decimal   @map("so_tien") @db.Decimal(14, 2)
+  status        String    @default("INITIATED") @map("trang_thai") @db.VarChar(9)
+  gatewayCode   String?   @unique(map: "uq_giao_dich_thanh_toan_ma_giao_dich") @map("ma_giao_dich") @db.VarChar(40)
+  failureReason String?   @map("ly_do") @db.VarChar(200)
+  createdAt     DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+  expiresAt     DateTime  @map("het_han_at") @db.Timestamptz(6)
+  completedAt   DateTime? @map("hoan_tat_at") @db.Timestamptz(6)
+
+  order PlanOrder @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([orderId, createdAt(sort: Desc)], map: "ix_giao_dich_thanh_toan_don_id")
+  @@map("giao_dich_thanh_toan")
 }
 
 model AiConfiguration {
@@ -530,16 +642,19 @@ model ConversationEntry {
 model InterviewQuestion {
   id String @id(map: "pk_cau_hoi_phien") @db.Uuid
 
-  problemId         String? @map("bai_toan_id") @db.Uuid
-  questionType      String  @map("loai_cau_hoi") @db.VarChar(4)
-  content           String  @map("noi_dung") @db.Text
-  statementSnapshot String? @map("de_bai_snapshot") @db.Text
+  problemId           String? @map("bai_toan_id") @db.Uuid
+  questionType        String  @map("loai_cau_hoi") @db.VarChar(4)
+  content             String  @map("noi_dung") @db.Text
+  statementSnapshot   String? @map("de_bai_snapshot") @db.Text
+  knowledgeQuestionId String? @map("tri_thuc_id") @db.Uuid
+  referenceSnapshot   Json?   @map("tham_chieu_snapshot")
 
   promptVersionId String @map("phien_ban_prompt_id") @db.Uuid
 
-  entry         ConversationEntry @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  problem       CodingProblem?    @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  promptVersion PromptVersion     @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  entry             ConversationEntry  @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  problem           CodingProblem?     @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  knowledgeQuestion KnowledgeQuestion? @relation(fields: [knowledgeQuestionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  promptVersion     PromptVersion      @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
   answers           InterviewAnswer[]
   hints             InterviewHint[]
@@ -547,6 +662,7 @@ model InterviewQuestion {
   feedbacks         UserFeedback[]
 
   @@index([problemId], map: "ix_cau_hoi_phien_bai_toan_id")
+  @@index([knowledgeQuestionId], map: "ix_cau_hoi_phien_tri_thuc_id")
   @@index([promptVersionId], map: "ix_cau_hoi_phien_phien_ban_prompt_id")
   @@map("cau_hoi_phien")
 }
@@ -594,6 +710,8 @@ model InterviewFeedback {
   answerId        String @map("cau_tra_loi_id") @db.Uuid
   content         String @map("noi_dung") @db.Text
   promptVersionId String @map("phien_ban_prompt_id") @db.Uuid
+  // Ideas of the reference the answer was judged to contain: { core: [index], extra: [index], offTopic }. Null when only keywords were checked.
+  judgedIdeas     Json?  @map("y_da_nhan")
 
   entry         ConversationEntry @relation(fields: [id], references: [id], onDelete: Restrict, onUpdate: Restrict)
   answer        InterviewAnswer   @relation(fields: [answerId], references: [id], onDelete: Restrict, onUpdate: Restrict)
@@ -747,6 +865,10 @@ model AiDraft {
   proposal  Json?   @map("de_xuat") @db.JsonB
   problemId String? @map("bai_toan_id") @db.Uuid
 
+  /// PROBLEM drafts create a problem (problemId = output); TEST_CASE drafts add tests to targetProblemId (input).
+  kind            String  @default("PROBLEM") @map("loai") @db.VarChar(9)
+  targetProblemId String? @map("bai_toan_dich_id") @db.Uuid
+
   errorCode String? @map("ma_loi") @db.VarChar(80)
 
   createdAt  DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
@@ -754,11 +876,13 @@ model AiDraft {
 
   adminProfile  AdminProfile   @relation(fields: [adminProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   promptVersion PromptVersion  @relation(fields: [promptVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
-  problem       CodingProblem? @relation(fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  problem       CodingProblem? @relation("DraftOutputProblem", fields: [problemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  targetProblem CodingProblem? @relation("DraftTargetProblem", fields: [targetProblemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
   @@unique([adminProfileId, requestKey], map: "uq_ban_nhap_ai_1")
   @@index([promptVersionId], map: "ix_ban_nhap_ai_phien_ban_prompt_id")
   @@index([problemId], map: "ix_ban_nhap_ai_bai_toan_id")
+  @@index([targetProblemId], map: "ix_ban_nhap_ai_bai_toan_dich_id")
   @@map("ban_nhap_ai")
 }
 
@@ -770,14 +894,16 @@ model UserFeedback {
   problemId  String? @map("bai_toan_id") @db.Uuid
   questionId String? @map("cau_hoi_id") @db.Uuid
 
-  type    String @map("loai") @db.VarChar(10)
-  content String @map("noi_dung") @db.Text
+  requestKey String @map("request_key") @db.Uuid
+  type       String @map("loai") @db.VarChar(10)
+  content    String @map("noi_dung") @db.Text
 
   status String @default("OPEN") @map("trang_thai") @db.VarChar(11)
 
   assignedAdminProfileId String? @map("quan_tri_xu_ly_id") @db.Uuid
   resolutionResult       String? @map("ket_qua_xu_ly") @db.Text
 
+  revision   Int       @default(1) @map("phien_ban")
   createdAt  DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
   resolvedAt DateTime? @map("xu_ly_at") @db.Timestamptz(6)
 
@@ -786,9 +912,54 @@ model UserFeedback {
   question      InterviewQuestion? @relation(fields: [questionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   assignedAdmin AdminProfile?      @relation(fields: [assignedAdminProfileId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
+  @@unique([userProfileId, requestKey], map: "uq_phan_hoi_1")
   @@index([userProfileId], map: "ix_phan_hoi_nguoi_dung_id")
   @@index([problemId], map: "ix_phan_hoi_bai_toan_id")
   @@index([questionId], map: "ix_phan_hoi_cau_hoi_id")
   @@index([assignedAdminProfileId], map: "ix_phan_hoi_quan_tri_xu_ly_id")
   @@map("phan_hoi")
+}
+
+/// Operational table (not part of the business model): attempts counted by the login/register limiter,
+/// shared by every API process.
+model AuthAttempt {
+  id          String   @id(map: "pk_lan_thu_xac_thuc") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key         String   @map("khoa") @db.VarChar(320)
+  attemptedAt DateTime @default(dbgenerated("clock_timestamp()")) @map("thoi_diem") @db.Timestamptz(6)
+
+  @@index([key, attemptedAt], map: "ix_lan_thu_xac_thuc_khoa")
+  @@index([attemptedAt], map: "ix_lan_thu_xac_thuc_thoi_diem")
+  @@map("lan_thu_xac_thuc")
+}
+
+/// Operational table (not part of the business model): one-time links that let a user choose a new password.
+/// Only the SHA-256 of the token is stored; a row is valid until it expires or is used.
+model PasswordReset {
+  id        String    @id(map: "pk_ma_dat_lai_mat_khau") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId String    @map("tai_khoan_id") @db.Uuid
+  tokenHash String    @unique(map: "uq_ma_dat_lai_mat_khau_1") @map("token_hash") @db.Char(64)
+  expiresAt DateTime  @map("het_han_at") @db.Timestamptz(6)
+  usedAt    DateTime? @map("da_dung_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([accountId], map: "ix_ma_dat_lai_mat_khau_tai_khoan_id")
+  @@map("ma_dat_lai_mat_khau")
+}
+
+/// Operational table (not part of the business model): 6-digit codes that confirm the e-mail of a new account.
+/// Only a SHA-256 bound to the account is stored; a row is valid until it expires or is used.
+model EmailVerification {
+  id        String    @id(map: "pk_ma_xac_minh_email") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId String    @map("tai_khoan_id") @db.Uuid
+  codeHash  String    @unique(map: "uq_ma_xac_minh_email_1") @map("code_hash") @db.Char(64)
+  expiresAt DateTime  @map("het_han_at") @db.Timestamptz(6)
+  usedAt    DateTime? @map("da_dung_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
+
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([accountId], map: "ix_ma_xac_minh_email_tai_khoan_id")
+  @@map("ma_xac_minh_email")
 }

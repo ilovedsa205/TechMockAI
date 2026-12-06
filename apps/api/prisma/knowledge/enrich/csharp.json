@@ -1,0 +1,1576 @@
+[
+ {
+  "question": "CLR là gì? Code C# được biên dịch và chạy trên .NET như thế nào?",
+  "moreTerms": [
+   [
+    "biên dịch ra il",
+    "mã trung gian",
+    "ngôn ngữ trung gian",
+    "file dll",
+    "file exe",
+    "csc",
+    "roslyn"
+   ],
+   [
+    "môi trường chạy của dotnet",
+    "máy ảo dotnet",
+    "chạy mã managed",
+    "nạp assembly",
+    "thực thi mã được quản lý",
+    "clr của .net"
+   ],
+   [
+    "biên dịch khi gọi lần đầu",
+    "dịch il sang mã máy",
+    "jit theo từng method",
+    "cache mã đã dịch",
+    "biên dịch động",
+    "ryujit"
+   ],
+   [
+    "quản lý bộ nhớ tự động",
+    "kiểm tra an toàn kiểu",
+    "xử lý ngoại lệ",
+    "quản lý luồng",
+    "dịch vụ của clr",
+    "gc tự động dọn"
+   ],
+   [
+    "ngôn ngữ dotnet dùng chung il",
+    "f sharp",
+    "chạy mọi hệ điều hành",
+    "biên dịch trước aot",
+    "khởi động nhanh hơn",
+    "dotnet core chạy linux"
+   ]
+  ],
+  "extra": [
+   {
+    "text": ".NET gồm CLR, thư viện lớp cơ sở BCL và bộ công cụ SDK (dotnet CLI); SDK để phát triển, runtime để chạy ứng dụng, và có thể publish self-contained hoặc framework-dependent",
+    "terms": [
+     "bcl",
+     "base class library",
+     "dotnet cli",
+     "sdk và runtime",
+     "self-contained",
+     "framework-dependent",
+     "publish"
+    ]
+   },
+   {
+    "text": "Tiered compilation cho phép JIT dịch nhanh trước rồi tối ưu lại các method gọi nhiều (hot path), cân bằng giữa thời gian khởi động và hiệu năng ổn định",
+    "terms": [
+     "tiered compilation",
+     "hot path",
+     "tối ưu lại method nóng",
+     "tiered pgo",
+     "khởi động và hiệu năng"
+    ]
+   },
+   {
+    "text": "Có thể xem IL bằng công cụ như ILSpy hay ildasm, và mã IL dễ bị dịch ngược nên cần obfuscation nếu muốn bảo vệ; Native AOT bị giới hạn reflection và dynamic loading",
+    "terms": [
+     "ilspy",
+     "ildasm",
+     "dịch ngược",
+     "obfuscation",
+     "giới hạn reflection",
+     "trimming"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân biệt value type và reference type trong C#. Hai loại này nằm ở đâu trong bộ nhớ?",
+  "moreTerms": [
+   [
+    "int bool struct enum",
+    "chứa trực tiếp giá trị",
+    "class interface delegate",
+    "string array là reference",
+    "object trên heap",
+    "kiểu dữ liệu giá trị"
+   ],
+   [
+    "gán là copy",
+    "thay đổi bản sao không ảnh hưởng",
+    "hai biến cùng object",
+    "truyền bằng giá trị",
+    "copy tham chiếu",
+    "sửa qua biến khác"
+   ],
+   [
+    "biến cục bộ trên stack",
+    "field trong object heap",
+    "không phải luôn trên stack",
+    "lưu inline",
+    "stack hay heap",
+    "vị trí bộ nhớ"
+   ],
+   [
+    "nullable value type",
+    "kiểu cho phép null",
+    "reference có thể null",
+    "value type không null",
+    "giá trị mặc định bằng không",
+    "hasvalue"
+   ],
+   [
+    "tham số ref",
+    "tham số out",
+    "gc phải dọn reference type",
+    "truyền value type bằng tham chiếu",
+    "gánh nặng gc",
+    "ít áp lực gc hơn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với reference type, so sánh == mặc định là so sánh tham chiếu (trừ khi class override operator hoặc kiểu như string, record), còn value type so sánh theo giá trị các field qua Equals",
+    "terms": [
+     "so sánh tham chiếu",
+     "override equals",
+     "operator ==",
+     "record so sánh giá trị",
+     "equals của struct"
+    ]
+   },
+   {
+    "text": "Từ khóa in, ref readonly và ref struct (như Span<T>) cho phép tránh sao chép struct lớn hoặc ép dữ liệu chỉ sống trên stack",
+    "terms": [
+     "ref struct",
+     "span",
+     "ref readonly",
+     "tránh copy struct lớn",
+     "chỉ sống trên stack"
+    ]
+   },
+   {
+    "text": "Truyền reference type vào method vẫn là truyền tham chiếu theo giá trị: gán lại tham số trong method không đổi biến của caller, trừ khi dùng ref hoặc out; sửa thuộc tính của object thì caller thấy",
+    "terms": [
+     "gán lại tham số",
+     "ref với reference type",
+     "tham chiếu theo giá trị",
+     "sửa thuộc tính object",
+     "caller thấy thay đổi"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "struct khác class ở những điểm nào trong C#? Khi nào nên chọn struct?",
+  "moreTerms": [
+   [
+    "kiểu giá trị",
+    "gán là sao chép",
+    "nhiều biến một object với class",
+    "copy khi truyền",
+    "struct không chia sẻ"
+   ],
+   [
+    "struct không có lớp cha",
+    "implement interface được",
+    "system.valuetype",
+    "không kế thừa class",
+    "sealed ngầm",
+    "không có protected"
+   ],
+   [
+    "không bao giờ null",
+    "mặc định toàn số không",
+    "mảng struct liền kề",
+    "không cấp phát từng phần tử",
+    "default của struct",
+    "bố cục liền mạch"
+   ],
+   [
+    "kiểu nhỏ bất biến",
+    "tọa độ",
+    "tiền",
+    "readonly struct",
+    "ít hơn 16 byte",
+    "giá trị logic đơn"
+   ],
+   [
+    "struct lớn tốn copy",
+    "sửa nhầm bản copy",
+    "mutable struct nguy hiểm",
+    "bị box",
+    "boxing khi ép interface",
+    "không nên mutable"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Struct hợp với dữ liệu ngắn hạn tạo hàng loạt vì không phải cấp phát heap, ví dụ DateTime, Guid, TimeSpan; hiệu năng tốt hơn khi nằm trong mảng hay Span",
+    "terms": [
+     "datetime",
+     "guid",
+     "timespan",
+     "tạo hàng loạt",
+     "không cấp phát heap",
+     "span"
+    ]
+   },
+   {
+    "text": "Nên override Equals và GetHashCode cho struct hoặc dùng record struct (C# 10) để so sánh theo giá trị hiệu quả, vì Equals mặc định dùng reflection và có thể chậm",
+    "terms": [
+     "record struct",
+     "override gethashcode",
+     "equals mặc định chậm",
+     "iequatable",
+     "c# 10"
+    ]
+   },
+   {
+    "text": "Struct có thể có constructor có tham số (và từ C# 10 là constructor không tham số), nhưng không có finalizer; khi dùng làm key của Dictionary phải hiện thực IEquatable<T> để tránh boxing",
+    "terms": [
+     "ctor struct",
+     "không có finalizer",
+     "iequatable",
+     "key của dictionary",
+     "tránh boxing"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Chuỗi string của C# bất biến nghĩa là gì, string interning trong .NET hoạt động ra sao và khi nào cần StringBuilder?",
+  "moreTerms": [
+   [
+    "không đổi được nội dung",
+    "mỗi thao tác tạo chuỗi mới",
+    "replace trả chuỗi mới",
+    "chuỗi không sửa tại chỗ",
+    "reference type bất biến"
+   ],
+   [
+    "nối trong loop",
+    "cộng chuỗi trong vòng lặp",
+    "nhiều chuỗi tạm",
+    "độ phức tạp n bình phương",
+    "gc nhiều",
+    "chậm khi lặp nhiều"
+   ],
+   [
+    "bộ đệm mutable",
+    "mở rộng tự động",
+    "gọi tostring cuối",
+    "append nhiều lần",
+    "ít cấp phát hơn",
+    "capacity"
+   ],
+   [
+    "nối vài chuỗi",
+    "chuỗi nội suy",
+    "string.concat",
+    "string.join cho tập hợp",
+    "dùng dấu cộng được",
+    "đọc dễ"
+   ],
+   [
+    "intern pool",
+    "literal giống nhau dùng chung",
+    "an toàn đa luồng",
+    "key ổn định",
+    "hashcode không đổi",
+    "string.intern"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng string.Create, Span<char> hoặc ReadOnlySpan<char> để xử lý chuỗi con không cấp phát; Substring tạo bản sao mới còn AsSpan thì không",
+    "terms": [
+     "string.create",
+     "readonlyspan",
+     "asspan",
+     "substring tạo bản sao",
+     "không cấp phát chuỗi con"
+    ]
+   },
+   {
+    "text": "So sánh chuỗi nên chỉ định StringComparison (Ordinal hoặc OrdinalIgnoreCase) để tránh lỗi văn hóa như vấn đề Turkish I và để nhanh hơn",
+    "terms": [
+     "stringcomparison",
+     "ordinalignorecase",
+     "culture",
+     "turkish i",
+     "so sánh không phân biệt hoa thường"
+    ]
+   },
+   {
+    "text": "StringBuilder hữu ích khi số lần nối không biết trước hoặc lớn; string.Join, interpolation với DefaultInterpolatedStringHandler (C# 10) và StringBuilder.AppendFormat giúp giảm cấp phát",
+    "terms": [
+     "interpolatedstringhandler",
+     "appendformat",
+     "số lần nối không biết trước",
+     "c# 10 nội suy",
+     "giảm cấp phát"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Boxing và unboxing trong C# là gì? Vì sao nên tránh?",
+  "moreTerms": [
+   [
+    "gói value type vào object",
+    "chuyển struct thành object",
+    "cấp phát heap cho value",
+    "sao chép giá trị vào heap",
+    "box"
+   ],
+   [
+    "ép từ object về int",
+    "phải đúng kiểu đã box",
+    "ném invalidcast",
+    "lấy giá trị ra khỏi object",
+    "unbox"
+   ],
+   [
+    "chậm",
+    "sinh rác cho gc",
+    "tốn cpu",
+    "tốn ram",
+    "vòng lặp lớn",
+    "ảnh hưởng hiệu năng"
+   ],
+   [
+    "gán số cho object",
+    "truyền vào tham số object",
+    "struct sang interface",
+    "ngầm định boxing",
+    "string.format số",
+    "tham số params object"
+   ],
+   [
+    "danh sách generic",
+    "arraylist cũ",
+    "generic constraint",
+    "tránh object",
+    "hashtable cũ",
+    "collection không generic"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể phát hiện boxing bằng profiler hay phân tích IL (lệnh box), hoặc bật analyzer; struct gọi phương thức interface qua biến kiểu interface bị box còn qua generic constraint thì không",
+    "terms": [
+     "lệnh box",
+     "analyzer",
+     "profiler allocation",
+     "phát hiện boxing",
+     "generic constraint không boxing"
+    ]
+   },
+   {
+    "text": "Dùng enum làm key của Dictionary từng gây boxing ở .NET Framework cũ; so sánh enum bằng generic hay dùng Enum.HasFlag cũng có thể box, cần chú ý khi viết code nóng",
+    "terms": [
+     "enum làm key",
+     "hasflag",
+     "box enum",
+     "dictionary key enum",
+     "code nóng"
+    ]
+   },
+   {
+    "text": "Một ví dụ boxing là lưu int vào List<object>; nên thay bằng List<int> hay Dictionary<string, int> chuyên biệt, và dùng interpolated string thay cho string.Format với nhiều tham số số",
+    "terms": [
+     "list object",
+     "lưu int vào object",
+     "dictionary chuyên biệt",
+     "interpolated string",
+     "tham số số"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trong C#, interface khác abstract class ở đâu, default interface method từ C# 8 thay đổi điều gì và nên chọn cái nào?",
+  "moreTerms": [
+   [
+    "chỉ một class cha",
+    "nhiều interface cùng lúc",
+    "đa kế thừa hợp đồng",
+    "không đa kế thừa class",
+    "implement được nhiều"
+   ],
+   [
+    "abstract class có field",
+    "có constructor",
+    "chứa cài đặt chung",
+    "thành viên protected",
+    "interface không giữ trạng thái"
+   ],
+   [
+    "phương thức mặc định trong interface",
+    "thêm member không phá code cũ",
+    "static abstract member",
+    "c# 8 default",
+    "generic math"
+   ],
+   [
+    "định nghĩa khả năng",
+    "idisposable",
+    "icomparable",
+    "mock trong test",
+    "đăng ký dependency injection",
+    "lập trình theo interface"
+   ],
+   [
+    "quan hệ is a chặt",
+    "chia sẻ code lớp con",
+    "constructor lớp cơ sở",
+    "template method",
+    "kiểm soát khởi tạo"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Interface tốt cho lập trình theo hợp đồng và đảo ngược phụ thuộc (DIP) vì code phụ thuộc vào interface; abstract class ràng buộc chặt vào cây kế thừa nên khó thay đổi về sau",
+    "terms": [
+     "đảo ngược phụ thuộc",
+     "dip",
+     "lập trình theo hợp đồng",
+     "ràng buộc cây kế thừa",
+     "dễ thay triển khai"
+    ]
+   },
+   {
+    "text": "Lớp có thể implement interface tường minh (explicit interface implementation) để tránh xung đột tên hay ẩn thành viên khỏi API công khai; hai interface cùng tên method được tách rõ",
+    "terms": [
+     "explicit interface implementation",
+     "implement tường minh",
+     "xung đột tên",
+     "ẩn thành viên",
+     "interface cùng tên"
+    ]
+   },
+   {
+    "text": "Có thể kết hợp cả hai: interface định nghĩa hợp đồng công khai, abstract class cung cấp cài đặt khung một phần, ví dụ Stream hoặc các base class như ControllerBase",
+    "terms": [
+     "cài đặt khung",
+     "kết hợp interface và abstract",
+     "stream abstract",
+     "controllerbase",
+     "base class"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Garbage collector của .NET hoạt động thế nào? Giải thích các thế hệ (generation) và Large Object Heap.",
+  "moreTerms": [
+   [
+    "gc root",
+    "đồ thị object",
+    "static và biến cục bộ",
+    "đánh dấu và dọn",
+    "mark và sweep",
+    "object không với tới được"
+   ],
+   [
+    "thế hệ 0 1 2",
+    "đa số object chết sớm",
+    "thăng thế hệ",
+    "generational gc",
+    "object mới ở gen0",
+    "sống sót thì lên"
+   ],
+   [
+    "gen0 thu gom nhanh",
+    "full collection",
+    "quét toàn bộ heap",
+    "tránh cấp phát object sống lâu",
+    "gen2 chậm",
+    "thu gom thường xuyên"
+   ],
+   [
+    "đối tượng lớn",
+    "85 nghìn byte",
+    "ít khi nén",
+    "phân mảnh heap",
+    "thu cùng gen2",
+    "mảng lớn"
+   ],
+   [
+    "nén bộ nhớ",
+    "server gc",
+    "workstation gc",
+    "gc nền",
+    "tạm dừng ứng dụng",
+    "tránh gọi gc collect"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có Pinned Object Heap (từ .NET 5) cho object bị ghim và LOH có thể bật nén theo yêu cầu bằng GCSettings.LargeObjectHeapCompactionMode; dùng ArrayPool<T> để tái sử dụng mảng lớn tránh áp lực LOH",
+    "terms": [
+     "arraypool",
+     "pinned object heap",
+     "tái sử dụng mảng",
+     "poh",
+     "nén loh",
+     "tránh cấp phát mảng lớn"
+    ]
+   },
+   {
+    "text": "Khi điều tra GC có thể dùng dotnet-counters, dotnet-gcdump, PerfView hay Visual Studio Diagnostic Tools để xem số lần gen0/1/2, kích thước heap và thời gian dừng; đo trước khi chỉnh cấu hình",
+    "terms": [
+     "dotnet-counters",
+     "dotnet-gcdump",
+     "perfview",
+     "diagnostic tools",
+     "đo gc",
+     "thời gian dừng gc"
+    ]
+   },
+   {
+    "text": "Rò rỉ trong .NET thường do event handler không hủy đăng ký, static collection phình, cache không giới hạn hay không Dispose; GC không thu hồi được vì vẫn còn tham chiếu từ root",
+    "terms": [
+     "event handler không hủy",
+     "static collection phình",
+     "cache không giới hạn",
+     "rò rỉ trong dotnet",
+     "giữ tham chiếu"
+    ]
+   },
+   {
+    "text": "Cũng có thể dùng WeakReference hoặc ConditionalWeakTable cho cache không giữ object sống, và GCSettings.LatencyMode hay GC.TryStartNoGCRegion cho đoạn code nhạy độ trễ",
+    "terms": [
+     "weakreference",
+     "conditionalweaktable",
+     "latencymode",
+     "trystartnogcregion",
+     "cache yếu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "IDisposable dùng để làm gì? using hoạt động ra sao và khác finalizer thế nào?",
+  "moreTerms": [
+   [
+    "gc chỉ lo bộ nhớ",
+    "tài nguyên ngoài gc",
+    "đóng kết nối",
+    "socket",
+    "handle hệ điều hành",
+    "giải phóng xác định thời điểm"
+   ],
+   [
+    "khối using",
+    "dispose được gọi tự động",
+    "using ngắn gọn",
+    "thoát khối là dispose",
+    "using var",
+    "đảm bảo dọn dẹp"
+   ],
+   [
+    "destructor",
+    "gc gọi",
+    "không biết khi nào",
+    "chỉ phòng hờ quên dispose",
+    "hàng đợi finalization",
+    "tốn thêm một vòng gc"
+   ],
+   [
+    "gc suppressfinalize",
+    "mẫu dispose chuẩn",
+    "disposing true false",
+    "bọc handle bằng safehandle",
+    "không cần finalizer"
+   ],
+   [
+    "dispose bất đồng bộ",
+    "await using",
+    "gc không gọi dispose",
+    "quên using gây leak",
+    "rò rỉ kết nối",
+    "iasyncdisposable"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dispose nên idempotent (gọi nhiều lần không lỗi) và sau khi Dispose truy cập đối tượng ném ObjectDisposedException; lớp sở hữu IDisposable khác phải tự implement IDisposable để dọn theo chuỗi",
+    "terms": [
+     "idempotent",
+     "objectdisposedexception",
+     "gọi dispose nhiều lần",
+     "lớp sở hữu idisposable",
+     "dọn theo chuỗi"
+    ]
+   },
+   {
+    "text": "Với HttpClient không tạo mới trong mỗi lần gọi rồi dispose vì cạn socket, mà dùng IHttpClientFactory hoặc một instance dùng chung; DbContext do DI quản lý vòng đời nên không tự Dispose trong ngữ cảnh đó",
+    "terms": [
+     "httpclient",
+     "ihttpclientfactory",
+     "cạn socket",
+     "dùng chung một instance",
+     "dbcontext do di quản lý"
+    ]
+   },
+   {
+    "text": "Đa số lớp không cần finalizer; chỉ khi trực tiếp giữ tài nguyên unmanaged thô mới cần, và finalizer không được dùng object managed khác vì thứ tự không xác định",
+    "terms": [
+     "không cần finalizer",
+     "tài nguyên unmanaged thô",
+     "thứ tự finalizer",
+     "finalizer không dùng object managed",
+     "hầu hết lớp"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "async/await và Task trong C# hoạt động thế nào? Có phải mỗi lần await là tạo một thread mới không?",
+  "moreTerms": [
+   [
+    "đại diện công việc bất đồng bộ",
+    "chưa xong",
+    "trả kết quả hoặc lỗi",
+    "task và task t",
+    "promise",
+    "future"
+   ],
+   [
+    "trình biên dịch sinh state machine",
+    "tạm dừng tại await",
+    "tiếp tục sau khi xong",
+    "trả điều khiển cho caller",
+    "ngắt method thành các phần",
+    "continuation sau await"
+   ],
+   [
+    "không sinh thread mới",
+    "giải phóng thread khi chờ i/o",
+    "xử lý nhiều request hơn",
+    "công việc cpu dùng task run",
+    "scalability",
+    "thread pool"
+   ],
+   [
+    "chờ tất cả task",
+    "chờ task đầu tiên",
+    "hủy bằng token",
+    "chạy song song",
+    "task.whenall",
+    "cancel"
+   ],
+   [
+    "exception nằm trong task",
+    "ném lại khi await",
+    "async void nguy hiểm",
+    "không bắt được lỗi",
+    "crash tiến trình",
+    "chỉ dùng cho event"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với tác vụ ngắn, đã có kết quả sẵn nên dùng ValueTask để tránh cấp phát Task; Task.Delay thay Thread.Sleep trong code async vì không chặn thread",
+    "terms": [
+     "valuetask",
+     "task.delay",
+     "thread.sleep",
+     "không chặn thread",
+     "tránh cấp phát task"
+    ]
+   },
+   {
+    "text": "Tên method bất đồng bộ thường có hậu tố Async và trả Task; không nên bọc code sync trong Task.Run rồi để API trông như async, và không dùng Task.Run trong ASP.NET Core để giả async cho I/O",
+    "terms": [
+     "hậu tố async",
+     "task.run giả async",
+     "bọc code sync",
+     "async giả",
+     "quy ước đặt tên async"
+    ]
+   },
+   {
+    "text": "IAsyncEnumerable và await foreach cho phép stream dữ liệu bất đồng bộ từng phần tử; Parallel.ForEachAsync (.NET 6) giới hạn mức song song khi gọi nhiều tác vụ I/O",
+    "terms": [
+     "iasyncenumerable",
+     "await foreach",
+     "parallel.foreachasync",
+     "giới hạn mức song song",
+     "stream bất đồng bộ"
+    ]
+   },
+   {
+    "text": "Nên dùng SemaphoreSlim với WaitAsync để giới hạn đồng thời trong async; lock không dùng được với await bên trong vì thread có thể đổi sau await",
+    "terms": [
+     "semaphoreslim",
+     "waitasync",
+     "lock với await",
+     "giới hạn đồng thời",
+     "khóa bất đồng bộ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Delegate, event và lambda trong C# liên quan với nhau thế nào? Event khác một delegate field công khai ở điểm nào?",
+  "moreTerms": [
+   [
+    "kiểu tham chiếu tới hàm",
+    "con trỏ hàm an toàn kiểu",
+    "func action",
+    "predicate",
+    "chữ ký method",
+    "hàm như đối tượng"
+   ],
+   [
+    "đa hướng",
+    "gọi nhiều method",
+    "dùng toán tử cộng bằng",
+    "hủy đăng ký trừ bằng",
+    "danh sách method"
+   ],
+   [
+    "biểu thức lambda",
+    "hàm ẩn danh",
+    "anonymous method",
+    "expression tree",
+    "capture biến",
+    "đóng gói biến ngoài"
+   ],
+   [
+    "đóng gói delegate",
+    "chỉ lớp chủ kích hoạt",
+    "không gán đè được",
+    "publisher subscriber",
+    "mẫu observer"
+   ],
+   [
+    "unsubscribe",
+    "memory leak do event",
+    "eventhandler chuẩn",
+    "invoke an toàn null",
+    "event args",
+    "tránh giữ subscriber"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Event là hiện thực của mẫu Observer; chữ ký chuẩn là (object sender, TEventArgs e) và nên kích hoạt qua method protected virtual OnXxx để lớp con có thể ghi đè",
+    "terms": [
+     "observer pattern",
+     "mẫu observer",
+     "object sender",
+     "protected virtual onxxx",
+     "chữ ký event chuẩn"
+    ]
+   },
+   {
+    "text": "Lambda capture biến có thể gây closure cấp phát; trong code nóng nên dùng lambda static (C# 9) để không capture, và cẩn thận capture biến vòng lặp for",
+    "terms": [
+     "static lambda",
+     "closure cấp phát",
+     "capture biến vòng lặp",
+     "c# 9",
+     "tránh capture"
+    ]
+   },
+   {
+    "text": "Với event nhiều luồng cần sao chép delegate hoặc dùng ?.Invoke để tránh race condition; handler ném exception sẽ chặn các handler sau nếu không bắt riêng",
+    "terms": [
+     "race condition event",
+     "handler ném exception",
+     "chặn handler sau",
+     "getinvocationlist",
+     "an toàn đa luồng event"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "LINQ deferred execution (thực thi trì hoãn) là gì? Có những cạm bẫy nào?",
+  "moreTerms": [
+   [
+    "truy vấn chưa chạy khi định nghĩa",
+    "chỉ chạy khi duyệt",
+    "thực thi lười",
+    "toán tử where select",
+    "chạy khi foreach",
+    "count first sum"
+   ],
+   [
+    "duyệt lại chạy lại",
+    "chạy truy vấn nhiều lần",
+    "enumerate nhiều lần",
+    "chuyển thành list",
+    "cảnh báo multiple enumeration",
+    "kết quả khác nhau"
+   ],
+   [
+    "biến capture đọc lúc chạy",
+    "giá trị lúc thực thi",
+    "đổi biến sau khi viết truy vấn",
+    "closure biến",
+    "kết quả không như mong đợi"
+   ],
+   [
+    "orderby đọc hết nguồn",
+    "groupby buffering",
+    "where select dạng stream",
+    "toán tử trả giá trị chạy ngay",
+    "toán tử streaming"
+   ],
+   [
+    "collection was modified",
+    "sửa nguồn khi duyệt",
+    "linq to entities gửi sql lúc duyệt",
+    "invalidoperation",
+    "foreach sửa danh sách"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với EF Core, truy vấn IQueryable chỉ gửi SQL khi bị materialize; nếu context đã bị dispose trước đó sẽ lỗi, nên cần ToListAsync trong phạm vi context",
+    "terms": [
+     "tolistasync",
+     "materialize",
+     "context đã dispose",
+     "iqueryable gửi sql",
+     "phạm vi dbcontext"
+    ]
+   },
+   {
+    "text": "Dùng ToList hay ToArray để chốt kết quả (snapshot) khi cần ổn định, nhưng chỉ ở điểm cần thiết vì nó nạp hết vào bộ nhớ; với dãy lớn thì giữ streaming",
+    "terms": [
+     "snapshot kết quả",
+     "chốt kết quả",
+     "nạp hết vào bộ nhớ",
+     "giữ streaming",
+     "tolist đúng chỗ"
+    ]
+   },
+   {
+    "text": "Lỗi hiệu năng hay gặp là Count() trên IEnumerable duyệt lại toàn bộ, dùng Any() thay cho Count() > 0, và gọi First trên truy vấn đắt nhiều lần",
+    "terms": [
+     "any thay count",
+     "count lớn hơn không",
+     "first nhiều lần",
+     "duyệt toàn bộ để đếm",
+     "tối ưu linq"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Generics trong C# có lợi ích gì? Giải thích constraint và covariance/contravariance.",
+  "moreTerms": [
+   [
+    "tái sử dụng cho nhiều kiểu",
+    "kiểm tra lúc compile",
+    "không ép kiểu",
+    "không boxing",
+    "tham số kiểu",
+    "an toàn kiểu"
+   ],
+   [
+    "giữ kiểu ở runtime",
+    "khác type erasure java",
+    "jit sinh code theo kiểu",
+    "reference type dùng chung mã",
+    "reification",
+    "kiểu generic tồn tại lúc chạy"
+   ],
+   [
+    "ràng buộc kiểu generic",
+    "where t class",
+    "where t struct",
+    "new constraint",
+    "ràng buộc interface",
+    "giới hạn tham số kiểu"
+   ],
+   [
+    "hiệp biến",
+    "phản biến",
+    "từ khóa out",
+    "từ khóa in",
+    "chỉ cho interface và delegate",
+    "func action variance"
+   ],
+   [
+    "list con không gán list cha",
+    "ienumerable gán được",
+    "an toàn kiểu khi ghi",
+    "chỉ đọc nên an toàn",
+    "mảng covariant nguy hiểm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Generic method suy luận kiểu từ đối số (type inference) nên thường không cần ghi rõ; default(T) trả giá trị mặc định, typeof(T) và reflection vẫn dùng được vì kiểu còn ở runtime",
+    "terms": [
+     "type inference",
+     "default t",
+     "typeof t",
+     "suy luận kiểu",
+     "generic method"
+    ]
+   },
+   {
+    "text": "Constraint mới như where T : notnull, unmanaged, Enum, và generic math với static abstract interface (C# 11, INumber<T>) cho phép viết thuật toán số chung",
+    "terms": [
+     "generic math",
+     "inumber",
+     "unmanaged constraint",
+     "notnull constraint",
+     "static abstract interface",
+     "c# 11"
+    ]
+   },
+   {
+    "text": "Mảng trong C# là covariant (string[] gán được cho object[]) nhưng kiểm tra lúc chạy và có thể ném ArrayTypeMismatchException, khác với generics an toàn kiểu hơn",
+    "terms": [
+     "arraytypemismatchexception",
+     "mảng covariant",
+     "string[] object[]",
+     "kiểm tra lúc chạy",
+     "khác generics"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Nullable reference types (C# 8) là gì? Khác gì Nullable<T> như int??",
+  "moreTerms": [
+   [
+    "bật nullable",
+    "không mặc định null",
+    "cho phép null phải dùng dấu hỏi",
+    "nullable enable",
+    "chú thích nullability",
+    "kiểu tham chiếu không null"
+   ],
+   [
+    "phân tích luồng null",
+    "cảnh báo dereference null",
+    "cảnh báo gán null",
+    "trình biên dịch cảnh báo",
+    "kiểm tra trước khi dùng",
+    "null state analysis"
+   ],
+   [
+    "chỉ lúc biên dịch",
+    "không đổi runtime",
+    "null vẫn lọt vào",
+    "code cũ reflection",
+    "không bảo vệ lúc chạy",
+    "attribute chú thích"
+   ],
+   [
+    "toán tử bỏ qua null",
+    "dấu chấm than",
+    "bảo trình biên dịch tin tôi",
+    "notnull attributes",
+    "attribute hợp đồng null",
+    "không lạm dụng"
+   ],
+   [
+    "int có dấu hỏi",
+    "struct nullable",
+    "có hasvalue",
+    "value nullable",
+    "nullable struct",
+    "kiểu giá trị biểu diễn null"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các toán tử xử lý null gồm ?. (null-conditional), ?? (null-coalescing), ??= và pattern is not null; chúng giúp viết code ngắn và an toàn thay vì kiểm tra if lồng nhau",
+    "terms": [
+     "null-conditional",
+     "null-coalescing",
+     "toán tử hai dấu hỏi",
+     "is not null",
+     "toán tử ?.",
+     "gán null-coalescing"
+    ]
+   },
+   {
+    "text": "Từ C# 11 có từ khóa required và ArgumentNullException.ThrowIfNull để kiểm tra tham số ở biên API công khai, vì chú thích nullable không ngăn caller thiếu cẩn thận truyền null",
+    "terms": [
+     "required member",
+     "throwifnull",
+     "argumentnullexception",
+     "kiểm tra tham số công khai",
+     "biên api"
+    ]
+   },
+   {
+    "text": "Với dự án cũ có thể bật dần theo từng file bằng #nullable enable hoặc theo từng project, xử lý lần lượt cảnh báo thay vì bật hết cùng lúc",
+    "terms": [
+     "nullable enable từng file",
+     "bật dần",
+     "nullable directive",
+     "dự án cũ",
+     "xử lý cảnh báo dần"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Dependency injection trong ASP.NET Core: ba lifetime Transient, Scoped, Singleton khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "bộ tiêm phụ thuộc tích hợp",
+    "đăng ký dịch vụ",
+    "inject qua constructor",
+    "program.cs đăng ký",
+    "phụ thuộc vào interface",
+    "builder.services"
+   ],
+   [
+    "mỗi lần yêu cầu một cái mới",
+    "instance tạm thời",
+    "dịch vụ nhẹ",
+    "không lưu state",
+    "tạo mới mỗi lần resolve"
+   ],
+   [
+    "mỗi request một instance",
+    "vòng đời theo request",
+    "dbcontext scoped",
+    "chia sẻ trong request",
+    "unit of work theo request"
+   ],
+   [
+    "một instance cả ứng dụng",
+    "dùng chung toàn app",
+    "cần an toàn đa luồng",
+    "cache cấu hình",
+    "sống đến khi tắt app"
+   ],
+   [
+    "singleton giữ scoped",
+    "lỗi tiêm sai lifetime",
+    "bật kiểm tra scope",
+    "tạo scope trong hosted service",
+    "giữ dbcontext quá lâu",
+    "scope factory"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể đăng ký bằng TryAdd, keyed services (.NET 8) hay factory delegate; đăng ký nhiều implementation cho một interface thì tiêm IEnumerable<T> sẽ nhận hết, còn resolve một cái sẽ lấy cái đăng ký cuối",
+    "terms": [
+     "keyed services",
+     "tryadd",
+     "nhiều implementation",
+     "ienumerable tiêm hết",
+     "factory delegate",
+     "đăng ký cuối thắng"
+    ]
+   },
+   {
+    "text": "Dùng Options pattern với IOptions, IOptionsSnapshot, IOptionsMonitor để tiêm cấu hình có kiểu; chọn theo việc cấu hình có cần thay đổi khi chạy hay không",
+    "terms": [
+     "options pattern",
+     "ioptions",
+     "ioptionssnapshot",
+     "ioptionsmonitor",
+     "cấu hình có kiểu"
+    ]
+   },
+   {
+    "text": "Không dùng service locator (gọi GetService khắp nơi) vì che giấu phụ thuộc và khó test; cũng tránh constructor có quá nhiều tham số vì thường là dấu hiệu lớp làm quá nhiều việc",
+    "terms": [
+     "service locator",
+     "getservice",
+     "che giấu phụ thuộc",
+     "constructor quá nhiều tham số",
+     "lớp làm quá nhiều việc"
+    ]
+   },
+   {
+    "text": "Container tích hợp quản lý Dispose cho dịch vụ nó tạo ra; instance tự tạo và đăng ký trực tiếp thì container không tự dispose",
+    "terms": [
+     "container dispose",
+     "dịch vụ tự tạo",
+     "quản lý dispose",
+     "dispose khi kết thúc scope"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Middleware pipeline trong ASP.NET Core hoạt động thế nào? Vì sao thứ tự đăng ký quan trọng?",
+  "moreTerms": [
+   [
+    "chuỗi xử lý request",
+    "đi qua từng middleware",
+    "gọi next",
+    "request delegate",
+    "xử lý trước và sau",
+    "mô hình củ hành"
+   ],
+   [
+    "ngắt pipeline",
+    "không gọi next thì dừng",
+    "trả luôn response",
+    "use run map",
+    "rẽ nhánh theo đường dẫn",
+    "middleware kết thúc"
+   ],
+   [
+    "đặt exception handler đầu tiên",
+    "auth trước authorization",
+    "bắt lỗi từ phía sau",
+    "thứ tự đăng ký",
+    "middleware chỉ thấy cái trước"
+   ],
+   [
+    "thứ tự chuẩn",
+    "https redirection",
+    "static files",
+    "routing",
+    "cors",
+    "map endpoints"
+   ],
+   [
+    "middleware viết tay",
+    "class middleware",
+    "hàm invoke",
+    "scoped tiêm vào invoke",
+    "middleware là singleton",
+    "use inline"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Request đi qua middleware theo thứ tự đăng ký, còn response quay ngược lại theo thứ tự đảo; nên middleware ghi log hay đo thời gian đặt ở đầu sẽ bao được toàn bộ pipeline",
+    "terms": [
+     "response đi ngược",
+     "middleware đo thời gian",
+     "middleware logging",
+     "bao toàn bộ pipeline",
+     "thứ tự đảo"
+    ]
+   },
+   {
+    "text": "Khác với filter của MVC (action filter, exception filter) chỉ chạy trong ngữ cảnh controller; middleware áp dụng cho mọi request kể cả file tĩnh, còn filter có truy cập thông tin action như model binding",
+    "terms": [
+     "action filter",
+     "exception filter",
+     "filter mvc",
+     "middleware và filter",
+     "model binding"
+    ]
+   },
+   {
+    "text": "Không nên đọc body request trong middleware mà không bật buffering vì stream chỉ đọc một lần; cũng không ghi vào response sau khi đã gửi header",
+    "terms": [
+     "enablebuffering",
+     "đọc body request",
+     "stream chỉ đọc một lần",
+     "response đã bắt đầu",
+     "ghi sau khi gửi header"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Entity Framework Core change tracking hoạt động thế nào? Khi nào nên dùng AsNoTracking?",
+  "moreTerms": [
+   [
+    "đơn vị công việc",
+    "theo dõi thay đổi entity",
+    "trạng thái added",
+    "trạng thái deleted",
+    "entry state",
+    "tracker"
+   ],
+   [
+    "lưu thay đổi xuống db",
+    "so với bản chụp gốc",
+    "sinh update insert delete",
+    "gói trong một transaction",
+    "detectchanges",
+    "savechangesasync"
+   ],
+   [
+    "truy vấn chỉ đọc",
+    "không theo dõi",
+    "nhanh hơn",
+    "ít tốn bộ nhớ",
+    "hiển thị dữ liệu",
+    "không lưu được thay đổi"
+   ],
+   [
+    "cùng khóa trả cùng instance",
+    "tìm trong tracker trước",
+    "findasync",
+    "nhận diện theo khóa chính",
+    "không truy vấn lại db"
+   ],
+   [
+    "dbcontext không an toàn luồng",
+    "vòng đời ngắn",
+    "context theo request",
+    "tracker phình",
+    "dữ liệu stale",
+    "không chia sẻ giữa thread"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "AsNoTrackingWithIdentityResolution giữ nhận diện đồng nhất mà không theo dõi thay đổi, và có thể bật mặc định bằng UseQueryTrackingBehavior cho các context chỉ đọc",
+    "terms": [
+     "asnotrackingwithidentityresolution",
+     "usequerytrackingbehavior",
+     "context chỉ đọc",
+     "tracking mặc định",
+     "identity resolution không tracking"
+    ]
+   },
+   {
+    "text": "ExecuteUpdate và ExecuteDelete (EF Core 7) cập nhật hàng loạt trực tiếp trong SQL mà không nạp entity vào bộ nhớ, tránh tốn tracker với thao tác bulk",
+    "terms": [
+     "executeupdate",
+     "executedelete",
+     "cập nhật hàng loạt",
+     "bulk update",
+     "không nạp entity",
+     "ef core 7"
+    ]
+   },
+   {
+    "text": "Xung đột đồng thời (concurrency) xử lý bằng concurrency token như rowversion; khi hai người cùng sửa, SaveChanges ném DbUpdateConcurrencyException để ứng dụng xử lý",
+    "terms": [
+     "rowversion",
+     "concurrency token",
+     "dbupdateconcurrencyexception",
+     "optimistic concurrency",
+     "xung đột đồng thời"
+    ]
+   },
+   {
+    "text": "Với ứng dụng web nên tách rõ DTO và entity; việc đính kèm entity ngoài context bằng Attach hoặc Update đặt trạng thái thủ công, cần cẩn thận để không ghi đè cột ngoài ý muốn",
+    "terms": [
+     "attach",
+     "update entity",
+     "entity ngoài context",
+     "ghi đè ngoài ý muốn",
+     "disconnected scenario"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vấn đề N+1 query trong Entity Framework Core là gì? Lazy loading liên quan thế nào và cách khắc phục?",
+  "moreTerms": [
+   [
+    "một query cho danh sách",
+    "mỗi phần tử một query",
+    "thừa nhiều truy vấn",
+    "chậm khi nhiều bản ghi",
+    "nhiều round trip",
+    "n cộng một"
+   ],
+   [
+    "tải lười",
+    "truy cập navigation trong vòng lặp",
+    "proxy lazy loading",
+    "navigation ảo",
+    "mặc định không bật",
+    "tải khi chạm vào"
+   ],
+   [
+    "tải sẵn",
+    "include theninclude",
+    "tải kèm quan hệ",
+    "join một truy vấn",
+    "tải trước dữ liệu liên quan"
+   ],
+   [
+    "chỉ lấy cột cần",
+    "select sang dto",
+    "không cần tracking",
+    "kiểu ẩn danh",
+    "chiếu dữ liệu",
+    "tối ưu cột"
+   ],
+   [
+    "bùng nổ tích đề các",
+    "tách truy vấn",
+    "split query",
+    "tải rõ ràng",
+    "bật log câu sql",
+    "ef core 5 split"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phát hiện N+1 bằng cách bật logging SQL (LogTo, EnableSensitiveDataLogging khi phát triển) hoặc công cụ như MiniProfiler, nhìn số câu lệnh sinh ra cho một request",
+    "terms": [
+     "logto",
+     "miniprofiler",
+     "đếm số câu lệnh",
+     "bật logging sql",
+     "enablesensitivedatalogging"
+    ]
+   },
+   {
+    "text": "Có thể chọn tải riêng theo lô bằng Where Contains với danh sách khóa (thực hiện hai truy vấn thay vì N+1), hoặc dùng Dapper và stored procedure cho truy vấn báo cáo phức tạp",
+    "terms": [
+     "where contains",
+     "tải theo lô",
+     "dapper",
+     "stored procedure",
+     "truy vấn báo cáo",
+     "batch load"
+    ]
+   },
+   {
+    "text": "Lazy loading có ích khi truy cập quan hệ hiếm gặp, nhưng trong web API thường nên tắt và dùng projection hay Include rõ ràng để dễ dự đoán hiệu năng",
+    "terms": [
+     "tắt lazy loading",
+     "web api dùng projection",
+     "dự đoán hiệu năng",
+     "include rõ ràng",
+     "khi nào dùng lazy loading"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao gọi .Result hoặc .Wait() trên Task có thể gây deadlock? ConfigureAwait(false) và async void ảnh hưởng gì?",
+  "moreTerms": [
+   [
+    "khóa chéo khi chờ task",
+    "chặn luồng ui",
+    "đồng bộ chờ bất đồng bộ",
+    "treo ứng dụng",
+    "result chặn",
+    "thread bị chặn"
+   ],
+   [
+    "bỏ đói thread pool",
+    "async từ đầu đến cuối",
+    "aspnet core không context",
+    "hết thread",
+    "request treo khi tải cao",
+    "tránh chặn trong async"
+   ],
+   [
+    "không quay lại context cũ",
+    "tránh deadlock trong thư viện",
+    "tăng hiệu năng",
+    "continuation chạy trên thread pool",
+    "dùng trong library"
+   ],
+   [
+    "chỉ dùng cho event handler",
+    "không trả task",
+    "không thể await",
+    "lỗi làm sập app",
+    "async void khó test"
+   ],
+   [
+    "getresult ném exception gốc",
+    "tránh bọc aggregate",
+    "truyền token hủy",
+    "dùng whenall",
+    "chờ đúng cách"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Gốc rễ là sync-over-async: code đồng bộ chặn chờ một thao tác async; cách sửa đúng là đổi chuỗi gọi thành async hoàn toàn thay vì dựa vào ConfigureAwait để né deadlock",
+    "terms": [
+     "sync over async",
+     "đổi chuỗi gọi thành async",
+     "sửa tận gốc",
+     "không dựa vào configureawait",
+     "async toàn bộ"
+    ]
+   },
+   {
+    "text": "Ở điểm vào như Main hay Program có thể dùng async Task Main; nếu thật sự không thể async (constructor, property) thì tách phần khởi tạo bất đồng bộ ra method InitializeAsync hay factory async",
+    "terms": [
+     "async task main",
+     "initializeasync",
+     "factory async",
+     "constructor không async",
+     "khởi tạo bất đồng bộ"
+    ]
+   },
+   {
+    "text": "Trong WinForms/WPF, cập nhật UI sau await cần chạy trên UI thread nên không dùng ConfigureAwait(false) trước khi chạm vào control; ASP.NET Core thì thường không cần ConfigureAwait",
+    "terms": [
+     "ui thread",
+     "cập nhật control sau await",
+     "winforms wpf",
+     "không dùng configureawait trong ui",
+     "chạm vào control"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Xử lý exception trong C# đúng cách: throw và throw ex khác nhau thế nào, exception filter, và xử lý lỗi toàn cục trong ASP.NET Core?",
+  "moreTerms": [
+   [
+    "ném lại giữ stack",
+    "throw ex mất dấu vết",
+    "đặt lại stack trace",
+    "ném lại exception",
+    "giữ vết lỗi gốc",
+    "throw không có ex"
+   ],
+   [
+    "bộ lọc exception",
+    "catch kèm điều kiện when",
+    "bắt đúng loại",
+    "không nuốt exception",
+    "stack nguyên vẹn",
+    "bắt có điều kiện"
+   ],
+   [
+    "dọn dẹp trong finally",
+    "không dùng exception để điều khiển luồng",
+    "exception đắt",
+    "tryparse thay parse",
+    "kiểm tra điều kiện trước",
+    "mẫu try"
+   ],
+   [
+    "bọc exception",
+    "inner exception",
+    "lỗi nghiệp vụ riêng",
+    "kế thừa từ exception",
+    "giữ ngữ cảnh",
+    "domain exception"
+   ],
+   [
+    "xử lý lỗi tập trung",
+    "middleware xử lý lỗi",
+    "trả problem details",
+    "không trả stack trace cho client",
+    "exception handler toàn cục",
+    "mã lỗi http"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ghi log exception đầy đủ (ILogger với exception, correlation id) ở một chỗ tập trung thay vì log rải rác ở mọi tầng, tránh log trùng lặp cùng một lỗi nhiều lần",
+    "terms": [
+     "ilogger",
+     "correlation id",
+     "log tập trung",
+     "log trùng lặp",
+     "ghi log exception"
+    ]
+   },
+   {
+    "text": "Ánh xạ exception nghiệp vụ sang mã HTTP phù hợp (400, 404, 409, 500) trong exception handler; lỗi không lường trước trả 500 chung chung, còn chi tiết chỉ ghi vào log",
+    "terms": [
+     "ánh xạ exception sang http",
+     "404 not found",
+     "409 conflict",
+     "500 chung chung",
+     "mã trạng thái http"
+    ]
+   },
+   {
+    "text": "Với tác vụ nền (BackgroundService) cần tự try/catch để không làm dừng host; exception trong Task không được await bị bỏ sót (unobserved) nên phải xử lý chủ động",
+    "terms": [
+     "backgroundservice try catch",
+     "unobserved task exception",
+     "tác vụ nền",
+     "không làm dừng host",
+     "task không await"
+    ]
+   },
+   {
+    "text": "Dùng Result pattern hoặc trả kết quả thành công và thất bại tường minh cho lỗi dự đoán được trong nghiệp vụ, để dành exception cho tình huống thực sự bất thường",
+    "terms": [
+     "result pattern",
+     "kết quả thất bại tường minh",
+     "lỗi dự đoán được",
+     "exception cho bất thường",
+     "error or"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "IEnumerable và IQueryable khác nhau thế nào khi truy vấn với Entity Framework? Vì sao gọi ToList quá sớm lại nguy hiểm?",
+  "moreTerms": [
+   [
+    "chạy trong bộ nhớ",
+    "linq to objects",
+    "delegate",
+    "cây biểu thức",
+    "provider dịch truy vấn",
+    "mô tả truy vấn"
+   ],
+   [
+    "dịch thành sql",
+    "lọc ở phía database",
+    "gộp thành một câu sql",
+    "chỉ trả dòng cần",
+    "database thực hiện lọc"
+   ],
+   [
+    "tolist trước where",
+    "kéo cả bảng về",
+    "lọc phía client",
+    "tốn bộ nhớ băng thông",
+    "chuyển sang in-memory",
+    "materialize quá sớm"
+   ],
+   [
+    "không dịch được sang sql",
+    "ef core ném lỗi translate",
+    "hàm c# tùy ý",
+    "client evaluation bị bỏ",
+    "biểu thức không hỗ trợ"
+   ],
+   [
+    "trả iqueryable từ repository",
+    "context đã dispose",
+    "lộ chi tiết truy cập dữ liệu",
+    "chốt kết quả trước khi trả",
+    "thực thi trì hoãn ngoài phạm vi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cũng nên dùng phân trang (Skip, Take) và Select chỉ cột cần trước khi materialize; Count và Any nên chạy ở database thay vì kéo danh sách về rồi đếm bằng Count của list",
+    "terms": [
+     "skip take",
+     "phân trang",
+     "count ở database",
+     "any ở database",
+     "kéo danh sách về đếm"
+    ]
+   },
+   {
+    "text": "Có thể xem SQL sinh ra bằng ToQueryString hoặc logging để kiểm chứng điều kiện đã được dịch xuống database; AsEnumerable cố ý dùng khi cần chạy phần logic không dịch được ở client",
+    "terms": [
+     "toquerystring",
+     "xem sql sinh ra",
+     "asenumerable cố ý",
+     "phần không dịch được",
+     "kiểm chứng điều kiện"
+    ]
+   },
+   {
+    "text": "Dùng IQueryable cho phép ghép điều kiện lọc động (dynamic filter) theo từng bước trước khi chạy, ví dụ thêm Where tùy tham số tìm kiếm, và chỉ gửi một câu SQL cuối cùng",
+    "terms": [
+     "dynamic filter",
+     "ghép điều kiện động",
+     "thêm where theo tham số",
+     "tìm kiếm nhiều tiêu chí",
+     "xây truy vấn từng bước"
+    ]
+   }
+  ]
+ }
+]

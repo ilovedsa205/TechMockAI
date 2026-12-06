@@ -4,6 +4,17 @@
   "private": true,
   "description": "AI-powered Technical Interview Simulation and Evaluation Platform",
   "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter web --filter api run dev",
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+    "build": "pnpm --filter api build && pnpm --filter web build",
+    "test:e2e": "pnpm --filter api test:e2e",
+    "db:up": "docker compose --env-file infra/docker/.env -f infra/docker/compose.yaml up -d --wait",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:generate": "pnpm --filter api db:generate",
+    "db:seed": "pnpm --filter api db:seed"
+  },
   "engines": {
     "node": ">=24.0.0 <25.0.0",
     "pnpm": ">=12.0.0"

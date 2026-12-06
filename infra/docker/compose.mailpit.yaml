@@ -1,0 +1,12 @@
+name: techmockai-mailpit
+services:
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    environment:
+      MP_UI_AUTH: "techmock:${MAILPIT_UI_PASSWORD:?Set MAILPIT_UI_PASSWORD}"
+      MP_SEND_API_AUTH: "techmock-api:${MAILPIT_SEND_PASSWORD:?Set MAILPIT_SEND_PASSWORD}"
+      MP_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      MP_MAX_AGE: 1h
+    ports:
+      - "127.0.0.1:8025:8025"
+    restart: unless-stopped

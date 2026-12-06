@@ -1,0 +1,1632 @@
+[
+ {
+  "question": "JDK, JRE và JVM khác nhau thế nào? Vì sao nói Java chạy được trên nhiều hệ điều hành?",
+  "moreTerms": [
+   [
+    "máy ảo java",
+    "chạy bytecode",
+    "trình thông dịch bytecode",
+    "just in time",
+    "nạp class",
+    "bộ thu gom rác"
+   ],
+   [
+    "java runtime environment",
+    "môi trường chạy java",
+    "jvm cộng thư viện",
+    "chỉ để chạy ứng dụng",
+    "class library",
+    "người dùng cuối cài"
+   ],
+   [
+    "java development kit",
+    "bộ công cụ phát triển",
+    "trình biên dịch javac",
+    "đóng gói jar",
+    "dành cho lập trình viên",
+    "chứa jre"
+   ],
+   [
+    "biên dịch ra bytecode",
+    "mã trung gian",
+    "write once run anywhere",
+    "chạy trên mọi hệ điều hành",
+    "jvm theo từng nền tảng",
+    "độc lập phần cứng"
+   ],
+   [
+    "bản hỗ trợ dài hạn",
+    "phiên bản lts",
+    "java 11",
+    "java 8",
+    "bản ổn định cho doanh nghiệp",
+    "chu kỳ phát hành sáu tháng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Từ Java 11 Oracle không còn phát hành JRE riêng; người ta dùng JDK hoặc tạo runtime thu gọn bằng jlink, và có nhiều bản phân phối OpenJDK như Temurin, Corretto",
+    "terms": [
+     "jlink",
+     "openjdk",
+     "temurin",
+     "corretto",
+     "không còn jre riêng",
+     "runtime thu gọn"
+    ]
+   },
+   {
+    "text": "Bytecode ban đầu được thông dịch rồi JIT compiler biên dịch các đoạn hay chạy (hot spot) thành mã máy để đạt hiệu năng gần mã native, nên Java vừa di động vừa nhanh khi đã khởi động",
+    "terms": [
+     "hotspot",
+     "jit compiler",
+     "mã máy",
+     "biên dịch nóng",
+     "khởi động chậm hơn",
+     "tối ưu lúc chạy"
+    ]
+   },
+   {
+    "text": "Tính di động nằm ở bytecode và đặc tả JVM, còn bản thân JVM phụ thuộc nền tảng; mã dùng thư viện native hay JNI thì không còn tự động đa nền tảng",
+    "terms": [
+     "jni",
+     "thư viện native",
+     "jvm phụ thuộc nền tảng",
+     "đặc tả jvm",
+     "không đa nền tảng với native"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Toán tử == và phương thức equals() trong Java khác nhau thế nào? Vì sao khi override equals() phải override cả hashCode()?",
+  "moreTerms": [
+   [
+    "kiểu nguyên thủy so sánh giá trị",
+    "so sánh địa chỉ",
+    "hai biến trỏ cùng object",
+    "so sánh con trỏ",
+    "primitive",
+    "== với đối tượng"
+   ],
+   [
+    "equals của object",
+    "tự viết equals",
+    "string equals",
+    "so sánh bằng nội dung",
+    "định nghĩa bằng nhau",
+    "equals tùy biến"
+   ],
+   [
+    "tính đối xứng",
+    "tính bắc cầu",
+    "tính phản xạ",
+    "equals null là false",
+    "nhất quán giữa các lần gọi",
+    "equals contract"
+   ],
+   [
+    "hai object bằng nhau cùng hash",
+    "khác hash thì không bằng",
+    "hash trùng chưa chắc bằng",
+    "quy ước hashcode",
+    "contract hashcode"
+   ],
+   [
+    "hashmap không tìm thấy",
+    "bucket khác nhau",
+    "put get thất bại",
+    "objects.hash",
+    "field đổi giá trị",
+    "mutable key"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các kiểu bọc như Integer có cache giá trị từ -128 đến 127 nên == có thể cho true với số nhỏ nhưng false với số lớn, vì vậy không dùng == để so sánh Integer, Long hay String",
+    "terms": [
+     "integer cache",
+     "-128 đến 127",
+     "so sánh integer bằng ==",
+     "autoboxing",
+     "so sánh long",
+     "bẫy integer"
+    ]
+   },
+   {
+    "text": "Khi override equals nên kiểm tra this == o trước, kiểm tra null và kiểu (getClass hoặc instanceof), rồi so sánh từng field quan trọng; dùng IDE sinh hoặc record để tránh sai sót",
+    "terms": [
+     "getclass",
+     "instanceof trong equals",
+     "kiểm tra null",
+     "so sánh từng field",
+     "ide sinh equals",
+     "lombok equalsandhashcode"
+    ]
+   },
+   {
+    "text": "Với số thực nên so sánh bằng Double.compare thay vì ==, và với mảng dùng Arrays.equals thay vì equals mặc định vì mảng không override equals",
+    "terms": [
+     "double.compare",
+     "arrays.equals",
+     "so sánh mảng",
+     "so sánh số thực",
+     "mảng không override equals"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "String trong Java là immutable nghĩa là gì? String pool hoạt động ra sao và khi nào nên dùng StringBuilder?",
+  "moreTerms": [
+   [
+    "không sửa được",
+    "tạo string mới",
+    "final class",
+    "mỗi lần thay đổi sinh object mới",
+    "không đổi nội dung",
+    "replace trả về string mới"
+   ],
+   [
+    "vùng chuỗi hằng",
+    "string constant pool",
+    "literal giống nhau chung object",
+    "new string tạo mới",
+    "phương thức intern",
+    "pool trong heap"
+   ],
+   [
+    "thread safe",
+    "hashcode được lưu sẵn",
+    "làm key hashmap",
+    "bảo mật",
+    "chia sẻ an toàn",
+    "lý do thiết kế immutable"
+   ],
+   [
+    "ghép chuỗi trong loop",
+    "toán tử cộng chuỗi",
+    "tạo nhiều object tạm",
+    "builder",
+    "append",
+    "hiệu năng nối chuỗi"
+   ],
+   [
+    "stringbuffer đồng bộ",
+    "synchronized stringbuffer",
+    "builder nhanh hơn buffer",
+    "không an toàn luồng",
+    "lựa chọn mặc định"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Compiler tối ưu nối chuỗi hằng lúc biên dịch (constant folding) và từ Java 9 dùng invokedynamic để nối chuỗi hiệu quả; vẫn nên dùng StringBuilder khi nối trong vòng lặp",
+    "terms": [
+     "constant folding",
+     "invokedynamic",
+     "tối ưu lúc biên dịch",
+     "nối chuỗi hằng",
+     "java 9 nối chuỗi"
+    ]
+   },
+   {
+    "text": "Với mật khẩu nên dùng char[] thay vì String vì có thể ghi đè xóa nội dung sau khi dùng, còn String immutable ở lại trong pool hay heap tới khi bị thu gom",
+    "terms": [
+     "char array",
+     "mật khẩu",
+     "xóa nội dung sau khi dùng",
+     "char[]",
+     "bảo mật chuỗi"
+    ]
+   },
+   {
+    "text": "Dùng String.join, String.format hoặc text block (Java 15) cho chuỗi nhiều dòng, và equals hay equalsIgnoreCase thay vì == để so sánh nội dung chuỗi",
+    "terms": [
+     "string.join",
+     "string.format",
+     "text block",
+     "equalsignorecase",
+     "so sánh chuỗi bằng equals",
+     "không dùng == với string"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Interface và abstract class trong Java khác nhau thế nào? Khi nào chọn cái nào?",
+  "moreTerms": [
+   [
+    "extends một lớp",
+    "implements nhiều interface",
+    "đa kế thừa kiểu",
+    "kế thừa đơn",
+    "một lớp cha duy nhất",
+    "nhiều interface cùng lúc"
+   ],
+   [
+    "abstract class có field",
+    "có constructor",
+    "interface không có trạng thái",
+    "hằng số mặc định",
+    "trường static final",
+    "phương thức protected"
+   ],
+   [
+    "phương thức mặc định",
+    "default trong interface",
+    "static trong interface",
+    "thêm hành vi không phá lớp cũ",
+    "java 9 private",
+    "tương thích ngược"
+   ],
+   [
+    "mô tả khả năng",
+    "định nghĩa hợp đồng",
+    "lớp không liên quan",
+    "cùng khả năng",
+    "comparable",
+    "serializable"
+   ],
+   [
+    "quan hệ is a",
+    "chia sẻ code chung",
+    "template method pattern",
+    "lớp cha trừu tượng",
+    "interface sealed",
+    "giới hạn lớp triển khai"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Interface nên được ưu tiên để lập trình hướng giao diện, giúp dễ thay thế triển khai, mock khi test và giảm phụ thuộc; có thể kết hợp cả hai bằng interface cộng một abstract class cài đặt khung (skeletal implementation) như AbstractList",
+    "terms": [
+     "lập trình hướng giao diện",
+     "program to interface",
+     "mock khi test",
+     "skeletal implementation",
+     "abstractlist",
+     "giảm phụ thuộc"
+    ]
+   },
+   {
+    "text": "Khi hai interface có default method trùng tên thì lớp triển khai bắt buộc override để giải quyết xung đột, có thể gọi bản cụ thể bằng InterfaceName.super.method()",
+    "terms": [
+     "xung đột default method",
+     "diamond problem",
+     "interface.super",
+     "trùng tên default",
+     "phải override"
+    ]
+   },
+   {
+    "text": "Abstract class không tạo được instance bằng new, có thể có cả phương thức trừu tượng lẫn phương thức đã cài đặt; functional interface chỉ có một phương thức trừu tượng và dùng được với lambda",
+    "terms": [
+     "không thể new abstract class",
+     "phương thức trừu tượng",
+     "functional interface",
+     "dùng với lambda",
+     "functionalinterface"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Checked exception và unchecked exception khác nhau thế nào? Khi nào dùng loại nào?",
+  "moreTerms": [
+   [
+    "cây kế thừa exception",
+    "lớp gốc throwable",
+    "exception và error",
+    "runtimeexception là unchecked",
+    "nhánh checked",
+    "phân cấp ngoại lệ"
+   ],
+   [
+    "bắt buộc bắt hoặc khai báo",
+    "compiler báo lỗi",
+    "throws trong chữ ký",
+    "ioexception",
+    "sqlexception",
+    "xử lý lúc biên dịch"
+   ],
+   [
+    "lỗi do lập trình viên",
+    "npe",
+    "ngoại lệ lúc chạy",
+    "arrayindexoutofbounds",
+    "classcastexception",
+    "sửa code không phải bắt"
+   ],
+   [
+    "lỗi hệ thống jvm",
+    "hết bộ nhớ",
+    "tràn stack",
+    "không nên catch error",
+    "lỗi nghiêm trọng"
+   ],
+   [
+    "có thể khôi phục",
+    "spring unchecked",
+    "rollback transaction",
+    "rollback mặc định",
+    "bọc thành runtimeexception",
+    "custom exception"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Không nên bắt Exception hay Throwable quá rộng, và không nuốt exception bằng catch rỗng; nếu bắt rồi ném lại phải giữ nguyên nguyên nhân (cause) để không mất stack trace",
+    "terms": [
+     "catch rỗng",
+     "nuốt exception",
+     "giữ cause",
+     "mất stack trace",
+     "bắt exception quá rộng",
+     "ném lại exception"
+    ]
+   },
+   {
+    "text": "Có thể bắt nhiều loại bằng multi-catch (catch A | B) và dùng finally hoặc try-with-resources để dọn dẹp; custom exception nên mang thông điệp và nguyên nhân rõ ràng",
+    "terms": [
+     "multi-catch",
+     "catch nhiều loại",
+     "finally",
+     "custom exception",
+     "thông điệp lỗi rõ ràng",
+     "exception chaining"
+    ]
+   },
+   {
+    "text": "Một số người cho rằng checked exception làm API rườm rà và lộ chi tiết cài đặt (lambda và stream không ném được checked), nên xu hướng hiện đại dùng unchecked cùng tài liệu hóa",
+    "terms": [
+     "checked rườm rà",
+     "lambda không ném checked",
+     "lộ chi tiết cài đặt",
+     "tranh cãi checked exception",
+     "xu hướng dùng unchecked"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "ArrayList và LinkedList khác nhau thế nào? Thực tế nên dùng cái nào?",
+  "moreTerms": [
+   [
+    "mảng nền",
+    "backing array",
+    "truy cập ngẫu nhiên",
+    "get theo index nhanh",
+    "bộ nhớ liên tục",
+    "index o(1)"
+   ],
+   [
+    "node trước sau",
+    "duyệt tuần tự để tìm",
+    "get chậm",
+    "truy cập theo vị trí tốn",
+    "next prev",
+    "linked nodes"
+   ],
+   [
+    "thêm cuối trung bình o(1)",
+    "tăng dung lượng",
+    "copy sang mảng lớn hơn",
+    "chèn giữa o(n)",
+    "xóa giữa o(n)",
+    "arraycopy"
+   ],
+   [
+    "chèn xóa o(1) tại node",
+    "dùng như queue",
+    "dùng như stack",
+    "mỗi node thêm bộ nhớ",
+    "addfirst removefirst",
+    "iterator remove"
+   ],
+   [
+    "thân thiện cache",
+    "arraylist nhanh hơn trong thực tế",
+    "ưu tiên arraylist",
+    "arraydeque cho queue",
+    "locality bộ nhớ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể khai báo trước dung lượng bằng new ArrayList<>(n) khi biết số phần tử để tránh nhiều lần cấp phát lại; trimToSize giải phóng phần dư",
+    "terms": [
+     "initial capacity",
+     "khai báo dung lượng",
+     "trimtosize",
+     "ensurecapacity",
+     "tránh resize nhiều lần"
+    ]
+   },
+   {
+    "text": "Cả hai đều không thread-safe; muốn dùng đa luồng thì dùng CopyOnWriteArrayList cho đọc nhiều ghi ít hoặc Collections.synchronizedList; sửa danh sách khi đang duyệt gây ConcurrentModificationException",
+    "terms": [
+     "copyonwritearraylist",
+     "synchronizedlist",
+     "concurrentmodificationexception",
+     "fail-fast",
+     "sửa khi đang duyệt",
+     "removeif"
+    ]
+   },
+   {
+    "text": "LinkedList chỉ đáng dùng hiếm hoi, ví dụ khi cần chèn xóa liên tục qua ListIterator tại vị trí đang giữ; ngoài ra List.of và Arrays.asList cho danh sách cố định kích thước hoặc bất biến",
+    "terms": [
+     "listiterator",
+     "list.of",
+     "arrays.aslist",
+     "danh sách bất biến",
+     "kích thước cố định"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bộ nhớ của JVM chia thành những vùng nào? Heap và stack khác nhau ra sao, garbage collector hoạt động thế nào?",
+  "moreTerms": [
+   [
+    "stack riêng cho thread",
+    "stack frame",
+    "biến cục bộ trong stack",
+    "lời gọi phương thức",
+    "giải phóng khi return",
+    "thread stack"
+   ],
+   [
+    "vùng nhớ chung",
+    "object nằm trên heap",
+    "mảng trong heap",
+    "cấp phát bằng new",
+    "dùng chung giữa thread",
+    "garbage collected heap"
+   ],
+   [
+    "bộ nhớ native",
+    "metadata class",
+    "thay permgen",
+    "tràn stack",
+    "tràn heap",
+    "đệ quy sâu"
+   ],
+   [
+    "gc root",
+    "đồ thị tham chiếu",
+    "mark and sweep",
+    "đánh dấu và quét",
+    "object không còn truy cập được",
+    "giải phóng tự động"
+   ],
+   [
+    "thế hệ trẻ",
+    "thế hệ già",
+    "vùng eden",
+    "survivor space",
+    "thu gom nhỏ",
+    "thu gom toàn phần",
+    "promotion"
+   ],
+   [
+    "leak trong java",
+    "collection static phình",
+    "listener không gỡ",
+    "threadlocal không remove",
+    "giữ tham chiếu thừa",
+    "heap tăng liên tục"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ngoài ra còn có program counter register cho mỗi thread, native method stack và code cache chứa mã JIT; bộ nhớ direct (off-heap) của NIO cũng nằm ngoài heap",
+    "terms": [
+     "program counter",
+     "native method stack",
+     "code cache",
+     "off-heap",
+     "direct buffer",
+     "bộ nhớ direct"
+    ]
+   },
+   {
+    "text": "Kích thước heap chỉnh bằng -Xms và -Xmx, kích thước stack mỗi thread bằng -Xss; đặt Xms bằng Xmx giúp tránh co giãn heap lúc chạy",
+    "terms": [
+     "-xmx",
+     "-xms",
+     "-xss",
+     "kích thước heap",
+     "cấu hình heap",
+     "tham số jvm"
+    ]
+   },
+   {
+    "text": "Escape analysis cho phép JIT cấp phát object ngắn hạn trên stack hoặc loại bỏ hẳn nếu object không thoát khỏi phương thức, giảm áp lực lên GC",
+    "terms": [
+     "escape analysis",
+     "scalar replacement",
+     "cấp phát trên stack",
+     "object không thoát",
+     "giảm áp lực gc"
+    ]
+   },
+   {
+    "text": "Có thể gợi ý gọi System.gc() nhưng JVM không bắt buộc chạy và nên tránh; các reference mềm, yếu (SoftReference, WeakReference) cho phép cache không giữ object sống mãi",
+    "terms": [
+     "system.gc",
+     "softreference",
+     "weakreference",
+     "reference yếu",
+     "cache bằng weak"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "HashMap trong Java hoạt động bên trong như thế nào? Điều gì xảy ra khi có va chạm (collision) và khi map đầy?",
+  "moreTerms": [
+   [
+    "mảng node",
+    "chọn bucket theo hash",
+    "hash xor dịch bit",
+    "và với length trừ 1",
+    "table bucket",
+    "bảng băm"
+   ],
+   [
+    "nhiều key cùng bucket",
+    "chuỗi liên kết",
+    "so sánh equals trong bucket",
+    "xử lý đụng độ",
+    "separate chaining",
+    "duyệt danh sách bucket"
+   ],
+   [
+    "chuyển sang cây",
+    "treeify",
+    "ngưỡng tám phần tử",
+    "cây cân bằng",
+    "tìm kiếm xấu nhất log n",
+    "bucket dài"
+   ],
+   [
+    "capacity 16",
+    "hệ số tải",
+    "vượt ngưỡng thì mở rộng",
+    "gấp đôi mảng",
+    "phân phối lại phần tử",
+    "threshold"
+   ],
+   [
+    "tra cứu hằng số",
+    "cho phép key null",
+    "không đồng bộ",
+    "thứ tự không đảm bảo",
+    "linkedhashmap giữ thứ tự",
+    "treemap sắp xếp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dung lượng luôn là lũy thừa của 2 để chọn bucket bằng phép AND bit thay vì chia lấy dư; nếu biết trước số phần tử nên khai báo dung lượng ban đầu phù hợp để tránh rehash nhiều lần",
+    "terms": [
+     "lũy thừa của 2",
+     "power of two",
+     "dung lượng ban đầu",
+     "tránh rehash",
+     "khởi tạo capacity"
+    ]
+   },
+   {
+    "text": "Key nên là kiểu immutable với hashCode và equals đúng; nếu key bị đổi sau khi put thì không tìm lại được; hàm hashCode kém làm nhiều key dồn vào một bucket, hạ hiệu năng về O(n) hoặc O(log n)",
+    "terms": [
+     "key immutable",
+     "hashcode kém",
+     "dồn vào một bucket",
+     "key bị đổi",
+     "hash phân phối đều"
+    ]
+   },
+   {
+    "text": "Chọn đúng cài đặt: HashMap cho tra cứu nhanh không cần thứ tự, LinkedHashMap giữ thứ tự chèn hay truy cập (làm LRU cache), TreeMap giữ khóa đã sắp xếp với O(log n), ConcurrentHashMap cho đa luồng",
+    "terms": [
+     "lru cache",
+     "removeeldestentry",
+     "treemap",
+     "sắp xếp theo khóa",
+     "chọn loại map",
+     "enummap"
+    ]
+   },
+   {
+    "text": "Duyệt HashMap bằng entrySet hiệu quả hơn lặp keySet rồi get; sửa map khi đang duyệt gây ConcurrentModificationException trừ khi dùng iterator.remove hoặc removeIf",
+    "terms": [
+     "entryset",
+     "keyset",
+     "duyệt map",
+     "iterator.remove",
+     "sửa khi đang duyệt"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Generics trong Java là gì và type erasure là gì? Nó dẫn đến những hạn chế nào?",
+  "moreTerms": [
+   [
+    "kiểu tham số",
+    "list kiểu string",
+    "bắt lỗi khi biên dịch",
+    "không cần cast",
+    "kiểu an toàn",
+    "tái sử dụng code theo kiểu"
+   ],
+   [
+    "xóa thông tin kiểu",
+    "sau biên dịch mất kiểu",
+    "thay bằng object",
+    "compiler chèn cast",
+    "bridge method",
+    "list string và list integer giống nhau"
+   ],
+   [
+    "không new t",
+    "không tạo mảng generic",
+    "không instanceof với generic",
+    "kiểu nguyên thủy không dùng được",
+    "đóng hộp",
+    "không overload theo kiểu generic"
+   ],
+   [
+    "không covariant",
+    "list integer không là list number",
+    "generic không kế thừa",
+    "ràng buộc kiểu",
+    "array covariant còn generic thì không"
+   ],
+   [
+    "producer extends consumer super",
+    "wildcard",
+    "dấu hỏi extends",
+    "dấu hỏi super",
+    "chỉ đọc chỉ ghi",
+    "get and put principle"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể giới hạn kiểu bằng bounded type parameter như T extends Comparable<T> để dùng được phương thức compareTo; có thể viết generic method như static <T> T first(List<T> list)",
+    "terms": [
+     "bounded type",
+     "t extends comparable",
+     "generic method",
+     "giới hạn kiểu",
+     "kiểu cận trên"
+    ]
+   },
+   {
+    "text": "Raw type (dùng List không có tham số kiểu) làm mất kiểm tra lúc biên dịch và cho cảnh báo unchecked, dễ gây ClassCastException lúc chạy nên cần tránh",
+    "terms": [
+     "raw type",
+     "unchecked warning",
+     "classcastexception",
+     "list không có kiểu",
+     "heap pollution"
+    ]
+   },
+   {
+    "text": "Do type erasure muốn biết kiểu thực lúc chạy phải truyền Class<T> hoặc dùng super type token (như TypeReference của Jackson) để giữ thông tin kiểu",
+    "terms": [
+     "class token",
+     "typereference",
+     "super type token",
+     "reflection generic",
+     "truyền class<t>"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "try-with-resources trong Java là gì và có lợi gì so với try-finally? Điều gì xảy ra khi cả khối try lẫn close() đều ném exception?",
+  "moreTerms": [
+   [
+    "tự động close",
+    "khai báo resource trong ngoặc",
+    "không cần finally",
+    "đóng tự động",
+    "từ java bảy",
+    "automatic resource management"
+   ],
+   [
+    "interface autocloseable",
+    "phương thức close",
+    "stream kết nối",
+    "preparedstatement",
+    "reader writer",
+    "resource phải đóng được"
+   ],
+   [
+    "đóng ngược thứ tự",
+    "khai báo trước đóng sau",
+    "nhiều resource",
+    "stack lifo",
+    "thứ tự đóng"
+   ],
+   [
+    "exception phụ",
+    "addsuppressed",
+    "exception từ close bị gắn vào",
+    "không mất exception chính",
+    "suppressed exception"
+   ],
+   [
+    "finally che exception",
+    "quên close",
+    "code ngắn hơn",
+    "biến final có sẵn",
+    "tránh rò rỉ tài nguyên",
+    "an toàn hơn try finally"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khi tự viết lớp quản lý tài nguyên, nên implements AutoCloseable và làm close() idempotent (gọi nhiều lần không sao) để dùng được với try-with-resources",
+    "terms": [
+     "tự viết autocloseable",
+     "close idempotent",
+     "gọi close nhiều lần",
+     "lớp quản lý tài nguyên",
+     "implements autocloseable"
+    ]
+   },
+   {
+    "text": "Nếu resource khởi tạo ném exception thì các resource đã mở trước đó vẫn được đóng, nên mở nhiều resource trong cùng một khối try an toàn hơn lồng thủ công",
+    "terms": [
+     "khởi tạo resource lỗi",
+     "resource đã mở vẫn đóng",
+     "nhiều resource trong try",
+     "lồng thủ công",
+     "an toàn khi khởi tạo"
+    ]
+   },
+   {
+    "text": "Có thể vẫn kèm catch và finally sau try-with-resources; resource đã được đóng trước khi khối catch chạy, nên không dùng được resource trong catch",
+    "terms": [
+     "catch sau try with resources",
+     "resource đóng trước catch",
+     "không dùng resource trong catch",
+     "finally sau resources"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Optional trong Java dùng để làm gì? Nên và không nên dùng nó thế nào?",
+  "moreTerms": [
+   [
+    "container có thể rỗng",
+    "giá trị có thể vắng mặt",
+    "kiểu trả về optional",
+    "tránh null",
+    "tường minh không có kết quả",
+    "java 8 optional"
+   ],
+   [
+    "optional.of null lỗi",
+    "ofnullable",
+    "empty optional",
+    "tạo optional",
+    "bao giá trị null"
+   ],
+   [
+    "dùng map flatmap",
+    "orelsethrow",
+    "ifpresentorelse",
+    "không dùng get trực tiếp",
+    "tránh ispresent get",
+    "chuỗi hóa optional"
+   ],
+   [
+    "orelse luôn tính",
+    "orelseget lazy",
+    "giá trị mặc định tốn kém",
+    "gọi supplier khi rỗng",
+    "khác nhau orelse orelseget"
+   ],
+   [
+    "không dùng optional làm field",
+    "không làm tham số",
+    "không bọc list",
+    "trả về list rỗng",
+    "không serialize",
+    "lạm dụng optional"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng Optional.or (Java 9) để thử nguồn thay thế, stream() để biến Optional thành stream 0 hoặc 1 phần tử, và isEmpty (Java 11); các biến thể OptionalInt, OptionalDouble tránh boxing",
+    "terms": [
+     "optional.or",
+     "optional.stream",
+     "isempty",
+     "optionalint",
+     "optionaldouble",
+     "tránh boxing"
+    ]
+   },
+   {
+    "text": "Optional không thay thế kiểm tra tham số đầu vào: dùng Objects.requireNonNull hoặc validation cho tham số bắt buộc, còn Optional chỉ nên là kiểu trả về cho kết quả có thể không có",
+    "terms": [
+     "objects.requirenonnull",
+     "kiểm tra tham số",
+     "validation đầu vào",
+     "chỉ làm kiểu trả về",
+     "không thay thế kiểm tra null"
+    ]
+   },
+   {
+    "text": "Repository như Spring Data trả Optional cho findById; nên xử lý bằng orElseThrow ném exception nghiệp vụ như NotFound thay vì trả null lên lớp trên",
+    "terms": [
+     "findbyid",
+     "spring data",
+     "orelsethrow notfound",
+     "exception nghiệp vụ",
+     "repository trả optional"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Stream API và lambda trong Java 8 là gì? Intermediate operation khác terminal operation thế nào?",
+  "moreTerms": [
+   [
+    "biểu thức lambda",
+    "hàm ẩn danh",
+    "interface một phương thức",
+    "method reference",
+    "biến final trong lambda",
+    "tham chiếu phương thức"
+   ],
+   [
+    "chuỗi xử lý dữ liệu",
+    "lập trình khai báo",
+    "không sửa collection gốc",
+    "dòng dữ liệu",
+    "source intermediate terminal",
+    "functional style"
+   ],
+   [
+    "thao tác trung gian",
+    "thao tác kết thúc",
+    "tính lười",
+    "chưa chạy cho tới terminal",
+    "filter map sorted",
+    "collect reduce foreach"
+   ],
+   [
+    "stream đã bị đóng",
+    "stream has already been operated",
+    "dùng một lần",
+    "flatmap gộp stream",
+    "tạo stream mới",
+    "map một một"
+   ],
+   [
+    "song song",
+    "common pool",
+    "dữ liệu lớn mới đáng",
+    "tránh shared state",
+    "cần đo hiệu năng",
+    "không dùng cho io"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Collectors giúp gom kết quả: toList, toMap, groupingBy, partitioningBy, joining, counting; cần chú ý toMap ném IllegalStateException khi trùng key nếu không có merge function",
+    "terms": [
+     "collectors",
+     "groupingby",
+     "tomap",
+     "partitioningby",
+     "joining",
+     "merge function"
+    ]
+   },
+   {
+    "text": "Các stream nguyên thủy IntStream, LongStream, DoubleStream tránh boxing và có sum, average, range; thao tác ngắn mạch như findFirst, anyMatch, limit dừng sớm khi đủ kết quả",
+    "terms": [
+     "intstream",
+     "mapToint",
+     "short-circuit",
+     "anymatch",
+     "findfirst",
+     "limit"
+    ]
+   },
+   {
+    "text": "Không nên đặt side effect (sửa biến ngoài, ghi log phức tạp) trong map hay filter, và peek chỉ dùng để debug; stream không phải lúc nào cũng nhanh hơn vòng for, chọn theo độ dễ đọc",
+    "terms": [
+     "side effect trong stream",
+     "peek",
+     "stateless",
+     "dễ đọc hơn vòng for",
+     "không thay đổi biến ngoài"
+    ]
+   },
+   {
+    "text": "Các functional interface thường gặp: Predicate trả boolean, Function biến đổi, Consumer tiêu thụ không trả, Supplier cung cấp giá trị, BiFunction, UnaryOperator",
+    "terms": [
+     "bifunction",
+     "unaryoperator",
+     "binaryoperator",
+     "supplier",
+     "consumer",
+     "java.util.function"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "IoC và Dependency Injection trong Spring là gì? Bean là gì và scope singleton mặc định có ý nghĩa gì?",
+  "moreTerms": [
+   [
+    "đảo ngược quyền điều khiển",
+    "spring container",
+    "container quản lý object",
+    "không tự new",
+    "beanfactory",
+    "quản lý vòng đời bean"
+   ],
+   [
+    "tiêm dependency",
+    "tiêm phụ thuộc vào object",
+    "qua setter",
+    "qua constructor",
+    "container truyền phụ thuộc"
+   ],
+   [
+    "inject bằng constructor",
+    "final field",
+    "dễ viết unit test",
+    "không cần spring để test",
+    "tránh field injection",
+    "@autowired khó test"
+   ],
+   [
+    "object do spring quản lý",
+    "@component scan",
+    "annotation @service",
+    "@repository",
+    "@bean trong @configuration",
+    "khai báo bean"
+   ],
+   [
+    "một instance mỗi container",
+    "bean prototype",
+    "scope request",
+    "scope session",
+    "bean singleton stateless",
+    "chia sẻ giữa các request"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Lợi ích của DI là giảm phụ thuộc cứng (loose coupling), dễ thay triển khai, dễ mock trong test, và cho phép Spring áp dụng AOP như transaction, caching, bảo mật qua proxy",
+    "terms": [
+     "loose coupling",
+     "giảm phụ thuộc cứng",
+     "aop",
+     "proxy",
+     "dễ mock",
+     "dễ thay triển khai"
+    ]
+   },
+   {
+    "text": "Khi có nhiều bean cùng kiểu cần chỉ định bằng @Qualifier hoặc @Primary; phụ thuộc vòng giữa các bean qua constructor gây lỗi khởi động và thường là dấu hiệu thiết kế cần sửa",
+    "terms": [
+     "@qualifier",
+     "@primary",
+     "nhiều bean cùng kiểu",
+     "phụ thuộc vòng",
+     "circular dependency",
+     "nouniquebeandefinitionexception"
+    ]
+   },
+   {
+    "text": "Bean singleton giữ trạng thái đổi được (field mutable) sẽ không an toàn đa luồng; nên giữ stateless hoặc dùng scope phù hợp, và prototype bean được tạo mới mỗi lần yêu cầu",
+    "terms": [
+     "singleton không an toàn luồng",
+     "field mutable trong bean",
+     "stateless bean",
+     "prototype tạo mới",
+     "bean không giữ trạng thái"
+    ]
+   },
+   {
+    "text": "Vòng đời bean gồm khởi tạo, inject dependency, callback như @PostConstruct, sử dụng rồi @PreDestroy khi container đóng; Spring Boot cấu hình tự động nhờ auto-configuration",
+    "terms": [
+     "@postconstruct",
+     "@predestroy",
+     "vòng đời bean",
+     "auto-configuration",
+     "spring boot"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "synchronized và volatile khác nhau thế nào? Khi nào dùng AtomicInteger hay ReentrantLock?",
+  "moreTerms": [
+   [
+    "khóa monitor",
+    "một thread vào khối",
+    "đồng bộ hóa",
+    "synchronized method",
+    "synchronized block",
+    "độc quyền truy cập"
+   ],
+   [
+    "thấy ngay giá trị mới",
+    "đọc ghi trực tiếp bộ nhớ chính",
+    "không đảm bảo nguyên tử",
+    "thứ tự truy cập",
+    "biến chia sẻ giữa thread",
+    "không giữ khóa"
+   ],
+   [
+    "tăng biến volatile vẫn sai",
+    "ba bước đọc tăng ghi",
+    "stop flag",
+    "cờ boolean volatile",
+    "race condition volatile"
+   ],
+   [
+    "lock free",
+    "so sánh và hoán đổi",
+    "incrementandget",
+    "tăng nguyên tử",
+    "tranh chấp cao dùng longadder",
+    "không cần synchronized"
+   ],
+   [
+    "khóa tường minh",
+    "lock và unlock",
+    "trylock timeout",
+    "lockinterruptibly",
+    "công bằng fair lock",
+    "nhiều condition",
+    "unlock trong finally"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Synchronized có tính reentrant (cùng thread vào lại khối đã giữ khóa được), tự giải phóng khi thoát khối kể cả khi có exception; chọn đối tượng khóa private final để tránh bị code ngoài khóa nhầm",
+    "terms": [
+     "reentrant",
+     "khóa private final",
+     "đối tượng khóa",
+     "tự giải phóng khóa",
+     "synchronized static",
+     "khóa lớp"
+    ]
+   },
+   {
+    "text": "ReadWriteLock và StampedLock cho phép nhiều reader cùng lúc khi ít ghi; ConcurrentHashMap hay các collection concurrent thường là lựa chọn tốt hơn tự khóa",
+    "terms": [
+     "readwritelock",
+     "stampedlock",
+     "nhiều reader",
+     "đọc nhiều ghi ít",
+     "collection concurrent"
+    ]
+   },
+   {
+    "text": "Cũng nên cân nhắc cấu trúc bất biến, thread confinement (ThreadLocal) hoặc truyền thông điệp qua BlockingQueue để tránh phải chia sẻ trạng thái và khóa",
+    "terms": [
+     "threadlocal",
+     "thread confinement",
+     "blockingqueue",
+     "bất biến để an toàn",
+     "tránh chia sẻ trạng thái"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "ConcurrentHashMap khác HashMap, Hashtable và Collections.synchronizedMap thế nào? Nó đảm bảo thread-safe ra sao?",
+  "moreTerms": [
+   [
+    "không an toàn đa luồng",
+    "mất cập nhật",
+    "vòng lặp vô hạn java 7",
+    "hỏng cấu trúc",
+    "dữ liệu sai khi ghi đồng thời",
+    "không dùng chung ghi"
+   ],
+   [
+    "một khóa duy nhất",
+    "mutex cả map",
+    "thread chặn nhau",
+    "hiệu năng kém khi tranh chấp",
+    "khóa trên mọi phương thức",
+    "duyệt phải tự đồng bộ"
+   ],
+   [
+    "khóa chi tiết",
+    "cas khi bucket rỗng",
+    "synchronized đầu bucket",
+    "đọc không chặn",
+    "khóa theo segment",
+    "tốt hơn khi nhiều thread"
+   ],
+   [
+    "hàm nguyên tử",
+    "compute",
+    "putifabsent nguyên tử",
+    "get rồi put vẫn race",
+    "merge atomic",
+    "check then act"
+   ],
+   [
+    "không chấp nhận null",
+    "iterator yếu nhất quán",
+    "không ném cme",
+    "không phản ánh mọi thay đổi",
+    "không có key null"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "size() của ConcurrentHashMap chỉ là ước lượng tại thời điểm gọi, và thao tác nhiều bước không tự động nguyên tử trừ khi dùng compute, merge; cần khóa ngoài nếu cần bất biến liên quan nhiều key",
+    "terms": [
+     "size ước lượng",
+     "mappingcount",
+     "thao tác nhiều bước",
+     "bất biến nhiều key",
+     "khóa ngoài"
+    ]
+   },
+   {
+    "text": "Trong compute, merge không nên làm việc nặng hay chặn I/O hay sửa map khác vì giữ khóa bucket, dễ gây nghẽn hoặc deadlock",
+    "terms": [
+     "việc nặng trong compute",
+     "giữ khóa bucket",
+     "chặn i/o trong compute",
+     "nghẽn",
+     "tránh sửa map trong compute"
+    ]
+   },
+   {
+    "text": "Các lựa chọn khác: CopyOnWriteArrayList cho đọc nhiều ghi ít, ConcurrentSkipListMap là map đã sắp xếp concurrent, Collections.unmodifiableMap hay Map.of cho dữ liệu bất biến an toàn khi chia sẻ",
+    "terms": [
+     "concurrentskiplistmap",
+     "copyonwritearraylist",
+     "map.of",
+     "unmodifiablemap",
+     "map bất biến"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "ExecutorService và ThreadPoolExecutor hoạt động thế nào? Vì sao không nên tạo thread mới liên tục và cần cẩn thận với Executors.newFixedThreadPool?",
+  "moreTerms": [
+   [
+    "tạo thread tốn kém",
+    "không giới hạn thread",
+    "hết bộ nhớ vì thread",
+    "tái dùng thread",
+    "pool giới hạn song song",
+    "chi phí khởi tạo thread"
+   ],
+   [
+    "số thread lõi",
+    "số thread tối đa",
+    "thời gian giữ thread rảnh",
+    "hàng đợi công việc",
+    "chính sách từ chối",
+    "tham số pool"
+   ],
+   [
+    "lõi trước rồi queue",
+    "queue đầy thì thêm thread",
+    "quá tối đa thì từ chối",
+    "abortpolicy",
+    "callerrunspolicy",
+    "thứ tự xử lý tác vụ"
+   ],
+   [
+    "linkedblockingqueue không giới hạn",
+    "hàng đợi vô hạn",
+    "outofmemory vì queue",
+    "cachedthreadpool vô hạn thread",
+    "arrayblockingqueue"
+   ],
+   [
+    "lấy kết quả future",
+    "future.get",
+    "shutdown pool",
+    "đóng pool đúng cách",
+    "kích thước theo cpu bound",
+    "công thức số thread",
+    "completablefuture"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Đặt tên thread bằng ThreadFactory giúp debug; không đóng pool sẽ làm ứng dụng không thoát vì thread không phải daemon; nên xử lý exception trong tác vụ vì submit nuốt exception vào Future",
+    "terms": [
+     "đặt tên thread",
+     "daemon thread",
+     "exception trong submit",
+     "uncaughtexceptionhandler",
+     "future nuốt exception",
+     "không đóng pool"
+    ]
+   },
+   {
+    "text": "ScheduledExecutorService chạy tác vụ trễ hoặc định kỳ; ForkJoinPool phù hợp cho chia để trị; CompletableFuture ghép chuỗi tác vụ bất đồng bộ với thenApply, thenCompose, allOf",
+    "terms": [
+     "scheduledexecutorservice",
+     "forkjoinpool",
+     "thenapply",
+     "thencompose",
+     "allof",
+     "tác vụ định kỳ"
+    ]
+   },
+   {
+    "text": "Từ Java 21 có thể dùng virtual thread với Executors.newVirtualThreadPerTaskExecutor cho tác vụ I/O thay vì điều chỉnh pool lớn; pool riêng cho từng loại việc (bulkhead) để việc chậm không chặn việc khác",
+    "terms": [
+     "bulkhead",
+     "pool riêng cho từng loại",
+     "virtual thread executor",
+     "cô lập tác vụ chậm",
+     "tách pool"
+    ]
+   },
+   {
+    "text": "Khi tính kích thước pool: CPU-bound khoảng số core, I/O-bound lớn hơn theo tỉ lệ thời gian chờ trên thời gian tính, cần đo thực tế với tải thật",
+    "terms": [
+     "tỉ lệ thời gian chờ",
+     "số core cộng một",
+     "tính kích thước pool",
+     "đo với tải thật",
+     "availableprocessors"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Java Memory Model và quan hệ happens-before là gì? Vì sao double-checked locking cần volatile?",
+  "moreTerms": [
+   [
+    "mô hình bộ nhớ",
+    "đặc tả đồng thời",
+    "tối ưu hóa của compiler",
+    "cache cpu từng core",
+    "thứ tự lệnh bị đổi",
+    "memory visibility"
+   ],
+   [
+    "quan hệ xảy ra trước",
+    "kết quả hiển thị",
+    "đảm bảo thấy thay đổi",
+    "thứ tự bộ nhớ",
+    "quy tắc thứ tự"
+   ],
+   [
+    "thread start",
+    "thread join",
+    "ghi volatile đọc volatile",
+    "mở khóa trước khóa",
+    "monitor lock rule",
+    "final field"
+   ],
+   [
+    "singleton lười",
+    "kiểm tra null hai lần",
+    "khóa lần hai",
+    "giảm chi phí đồng bộ",
+    "lazy initialization",
+    "synchronized trong getinstance"
+   ],
+   [
+    "object chưa xây xong",
+    "constructor chưa hoàn tất",
+    "cấp phát gán tham chiếu rồi mới gọi constructor",
+    "chặn reorder",
+    "singleton holder",
+    "enum singleton an toàn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Trường final được đảm bảo thấy đúng giá trị sau khi constructor hoàn tất nếu this không bị rò rỉ (this escape), nên object bất biến an toàn khi công bố mà không cần đồng bộ",
+    "terms": [
+     "final field semantics",
+     "this escape",
+     "công bố an toàn",
+     "safe publication",
+     "object bất biến an toàn"
+    ]
+   },
+   {
+    "text": "Cách khởi tạo lười gọn hơn là lớp holder tĩnh (initialization-on-demand) vì class loading của JVM là an toàn luồng, hoặc enum singleton; hoặc để container như Spring quản lý singleton",
+    "terms": [
+     "initialization on demand",
+     "holder idiom",
+     "class loading an toàn luồng",
+     "spring quản lý singleton",
+     "static holder"
+    ]
+   },
+   {
+    "text": "Data race là truy cập đồng thời có ghi mà không có quan hệ happens-before, kết quả không xác định; công cụ như jcstress hay thread sanitizer hỗ trợ tìm lỗi này",
+    "terms": [
+     "data race",
+     "jcstress",
+     "kết quả không xác định",
+     "truy cập đồng thời không đồng bộ",
+     "tìm lỗi đồng thời"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Deadlock là gì trong Java? Điều kiện nào gây ra, cách phát hiện và cách phòng tránh?",
+  "moreTerms": [
+   [
+    "bế tắc luồng",
+    "thread chờ nhau mãi",
+    "treo vĩnh viễn",
+    "khóa chéo",
+    "hai thread giữ khóa của nhau",
+    "không thread nào tiến"
+   ],
+   [
+    "bốn điều kiện",
+    "mutual exclusion",
+    "no preemption",
+    "circular wait điều kiện",
+    "chờ theo vòng",
+    "giữ một khóa chờ khóa khác"
+   ],
+   [
+    "lấy khóa cùng thứ tự",
+    "sắp xếp thứ tự khóa",
+    "thứ tự toàn cục",
+    "giữ khóa ngắn",
+    "giảm phạm vi khóa",
+    "tránh khóa lồng nhau"
+   ],
+   [
+    "lock timeout",
+    "thử lấy khóa rồi bỏ",
+    "không gọi code ngoài khi giữ khóa",
+    "tránh callback",
+    "open call",
+    "lock free"
+   ],
+   [
+    "jstack",
+    "found one java-level deadlock",
+    "thread dump",
+    "visualvm",
+    "threadmxbean",
+    "livelock đói tài nguyên"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Deadlock cũng xảy ra ngoài khóa Java: giữa các transaction database cùng khóa dòng theo thứ tự ngược nhau; cách xử lý tương tự là thống nhất thứ tự truy cập, giữ transaction ngắn, và có cơ chế retry khi DB báo deadlock",
+    "terms": [
+     "deadlock database",
+     "transaction khóa dòng",
+     "retry khi deadlock",
+     "thứ tự cập nhật bảng",
+     "giữ transaction ngắn"
+    ]
+   },
+   {
+    "text": "Giảm số khóa cần giữ bằng cấu trúc dữ liệu bất biến, collection concurrent hoặc thiết kế message passing; một khóa thô duy nhất đơn giản hơn nhưng giảm song song",
+    "terms": [
+     "một khóa thô",
+     "message passing",
+     "giảm số khóa",
+     "lock striping",
+     "đánh đổi song song"
+    ]
+   },
+   {
+    "text": "Starvation là khi một thread liên tục không được cấp tài nguyên, livelock là khi các thread liên tục đổi trạng thái đáp lại nhau mà không tiến triển; khác với deadlock là chúng vẫn chạy",
+    "terms": [
+     "starvation",
+     "livelock",
+     "thread bị bỏ đói",
+     "đổi trạng thái liên tục",
+     "khác deadlock"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Có những loại garbage collector nào trong JVM hiện đại (G1, ZGC...)? Làm sao điều tra khi ứng dụng Java bị OutOfMemoryError hoặc pause GC dài?",
+  "moreTerms": [
+   [
+    "parallel collector",
+    "thông lượng cao",
+    "g1gc",
+    "chia heap thành region",
+    "mục tiêu pause",
+    "collector mặc định"
+   ],
+   [
+    "gc độ trễ thấp",
+    "pause dưới mili giây",
+    "chạy đồng thời với app",
+    "heap hàng terabyte",
+    "tốn cpu hơn",
+    "generational zgc"
+   ],
+   [
+    "stop the world",
+    "tạm dừng ứng dụng",
+    "chọn gc theo mục tiêu",
+    "latency hay throughput",
+    "đo trước khi chỉnh",
+    "tuning gc"
+   ],
+   [
+    "log gc",
+    "xlog gc",
+    "flight recorder",
+    "gceasy",
+    "thời gian pause",
+    "tần suất gc"
+   ],
+   [
+    "dump heap",
+    "eclipse memory analyzer",
+    "jcmd gc.heap_dump",
+    "leak suspects",
+    "dominator tree",
+    "oom metaspace hay heap"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Serial GC phù hợp ứng dụng nhỏ hay container ít tài nguyên; CMS đã bị gỡ ở Java 14; có thể chỉnh bằng -XX:+UseG1GC, -XX:+UseZGC, -Xmx và kích thước region",
+    "terms": [
+     "serial gc",
+     "cms",
+     "-xx:+useg1gc",
+     "-xx:+usezgc",
+     "chọn collector",
+     "container ít tài nguyên"
+    ]
+   },
+   {
+    "text": "Các nguyên nhân OOM thường gặp: rò rỉ bộ nhớ, tải dữ liệu quá lớn vào bộ nhớ (như đọc cả bảng hay file), cache không giới hạn, quá nhiều thread, heap đặt quá nhỏ so với tải; cần sửa gốc thay vì chỉ tăng Xmx",
+    "terms": [
+     "nguyên nhân oom",
+     "nạp cả bảng vào bộ nhớ",
+     "cache không giới hạn",
+     "quá nhiều thread",
+     "tăng xmx không giải quyết gốc",
+     "phân trang dữ liệu"
+    ]
+   },
+   {
+    "text": "Tốc độ cấp phát object lớn gây GC thường xuyên: giảm tạo object tạm, tái sử dụng buffer, dùng kiểu nguyên thủy, kiểm tra bằng profiler như async-profiler hoặc JFR allocation profiling",
+    "terms": [
+     "allocation rate",
+     "async-profiler",
+     "giảm object tạm",
+     "tái sử dụng buffer",
+     "profiling cấp phát"
+    ]
+   },
+   {
+    "text": "Trong container cần chú ý JVM nhận biết giới hạn bộ nhớ (-XX:MaxRAMPercentage); OOMKilled của Kubernetes khác OutOfMemoryError của Java vì bộ nhớ native và metaspace cũng tính",
+    "terms": [
+     "maxrampercentage",
+     "oomkilled",
+     "kubernetes memory limit",
+     "bộ nhớ container",
+     "native memory"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Những tính năng Java hiện đại như record, sealed class, pattern matching và virtual thread xuất hiện từ phiên bản nào, dùng để làm gì?",
+  "moreTerms": [
+   [
+    "lớp dữ liệu gọn",
+    "tự sinh getter",
+    "bất biến",
+    "thay lombok data",
+    "khai báo một dòng",
+    "dto bất biến"
+   ],
+   [
+    "lớp được phép kế thừa",
+    "danh sách permits",
+    "sealed interface",
+    "giới hạn hierarchy",
+    "kiểm tra đủ nhánh",
+    "kiểu tổng đại số"
+   ],
+   [
+    "instanceof tự ép kiểu",
+    "switch với kiểu",
+    "record pattern",
+    "switch expression",
+    "không cần cast",
+    "khớp mẫu"
+   ],
+   [
+    "luồng ảo",
+    "lập lịch bởi jvm",
+    "hàng triệu thread",
+    "project loom",
+    "code đồng bộ mở rộng như async",
+    "không dùng cho cpu nặng"
+   ],
+   [
+    "không cần pool cho virtual thread",
+    "pinning",
+    "synchronized chặn carrier",
+    "reentrantlock thay synchronized",
+    "tác vụ ngắn tạo mới mỗi lần"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Switch expression (Java 14) trả về giá trị với mũi tên và yield, và text block (Java 15) viết chuỗi nhiều dòng; var (Java 10) suy luận kiểu biến cục bộ",
+    "terms": [
+     "switch expression",
+     "text block",
+     "từ khóa var",
+     "suy luận kiểu",
+     "java 10",
+     "yield"
+    ]
+   },
+   {
+    "text": "Record không thể kế thừa lớp khác nhưng implements interface, có thể có compact constructor để validate và phương thức riêng; không dùng cho entity JPA cần thay đổi trạng thái",
+    "terms": [
+     "compact constructor",
+     "record không kế thừa",
+     "validate trong record",
+     "entity jpa",
+     "record implements interface"
+    ]
+   },
+   {
+    "text": "Các tính năng gần đây khác: structured concurrency và scoped values (preview), sequenced collections (Java 21), foreign function and memory API; nên dùng bản LTS như 17 hoặc 21 cho production",
+    "terms": [
+     "structured concurrency",
+     "scoped values",
+     "sequenced collections",
+     "foreign function",
+     "preview feature",
+     "bản lts"
+    ]
+   },
+   {
+    "text": "Với virtual thread, code blocking quen thuộc (JDBC, HTTP client) vẫn dùng được, nhưng nên giới hạn tài nguyên hạ nguồn như connection pool bằng semaphore vì số thread không còn là giới hạn",
+    "terms": [
+     "jdbc với virtual thread",
+     "giới hạn connection pool",
+     "semaphore",
+     "blocking io",
+     "tài nguyên hạ nguồn"
+    ]
+   }
+  ]
+ }
+]

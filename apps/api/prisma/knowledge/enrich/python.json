@@ -1,0 +1,1651 @@
+[
+ {
+  "question": "So sánh list, tuple, set và dict trong Python. Khi nào chọn cấu trúc nào?",
+  "moreTerms": [
+   [
+    "append",
+    "sửa được phần tử",
+    "cho phép trùng",
+    "danh sách",
+    "truy cập bằng index",
+    "phần tử lặp lại"
+   ],
+   [
+    "tuple bất biến",
+    "không sửa được",
+    "làm key",
+    "dùng tuple làm khóa",
+    "tuple không đổi",
+    "hashable key"
+   ],
+   [
+    "tập hợp không trùng",
+    "giao hai tập",
+    "hợp hai tập",
+    "difference",
+    "loại trùng",
+    "kiểm tra tồn tại nhanh",
+    "không có thứ tự"
+   ],
+   [
+    "ánh xạ",
+    "từ điển",
+    "dictionary",
+    "khóa và giá trị",
+    "cặp key value",
+    "giữ thứ tự thêm vào",
+    "python 3.7"
+   ],
+   [
+    "hàm set",
+    "ngoặc nhọn rỗng",
+    "tạo set rỗng",
+    "empty set",
+    "empty dict",
+    "tạo dict rỗng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chọn theo nhu cầu: list khi cần dãy có thứ tự và hay sửa, tuple cho dữ liệu cố định như tọa độ hay bản ghi nhỏ, set khi cần loại trùng và kiểm tra thành viên nhanh, dict khi cần tra cứu theo khóa",
+    "terms": [
+     "khi nào dùng list",
+     "khi nào dùng tuple",
+     "tra cứu theo khóa",
+     "loại trùng và kiểm tra nhanh",
+     "dữ liệu cố định",
+     "chọn cấu trúc phù hợp"
+    ]
+   },
+   {
+    "text": "Kiểm tra thuộc (in) trên set và dict trung bình O(1) nhờ hash table, còn trên list và tuple là O(n) vì phải duyệt tuần tự",
+    "terms": [
+     "in trên set",
+     "kiểm tra thuộc nhanh",
+     "o(1) trung bình",
+     "list tìm tuần tự",
+     "duyệt tuần tự",
+     "tra cứu nhanh hơn list"
+    ]
+   },
+   {
+    "text": "Set không hỗ trợ chỉ số và không đảm bảo thứ tự duyệt, còn phần tử của set phải hashable nên không đưa list vào set được",
+    "terms": [
+     "set không có chỉ số",
+     "không đảm bảo thứ tự",
+     "list không hashable",
+     "không thêm list vào set",
+     "set không truy cập theo vị trí"
+    ]
+   },
+   {
+    "text": "Có thể chuyển đổi qua lại như set(my_list) để loại trùng, tuple(my_list) để khóa dữ liệu, hoặc dict(zip(keys, values)) để dựng dict từ hai dãy",
+    "terms": [
+     "set my_list",
+     "ép kiểu sang set",
+     "dict zip",
+     "chuyển list sang tuple",
+     "loại trùng bằng set",
+     "chuyển đổi kiểu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mutable và immutable trong Python khác nhau thế nào? Cho ví dụ kiểu dữ liệu của từng loại.",
+  "moreTerms": [
+   [
+    "kiểu bất biến",
+    "kiểu khả biến",
+    "không đổi sau khi tạo",
+    "sửa tại chỗ được",
+    "int float str",
+    "tuple và str bất biến"
+   ],
+   [
+    "cộng dồn chuỗi",
+    "chuỗi mới",
+    "id khác",
+    "trỏ sang đối tượng khác",
+    "không sửa chuỗi gốc",
+    "cấp phát đối tượng mới"
+   ],
+   [
+    "hai tên cùng trỏ",
+    "sửa qua tên khác",
+    "thay đổi lan sang",
+    "tham số mutable",
+    "side effect trong hàm",
+    "alias"
+   ],
+   [
+    "không hash được",
+    "list làm key",
+    "dict key phải hashable",
+    "lỗi unhashable type",
+    "set chứa list"
+   ],
+   [
+    "tuple lồng list",
+    "bất biến nông",
+    "shallow immutable",
+    "phần tử tham chiếu",
+    "list trong tuple vẫn sửa được",
+    "append vào list trong tuple"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Truyền tham số vào hàm trong Python là truyền tham chiếu đối tượng (pass by object reference): hàm sửa tại chỗ đối tượng mutable thì bên ngoài thấy thay đổi, còn gán lại tên tham số sang đối tượng khác thì không ảnh hưởng bên ngoài",
+    "terms": [
+     "pass by object reference",
+     "truyền tham chiếu đối tượng",
+     "call by sharing",
+     "pass by assignment",
+     "gán lại tên tham số",
+     "không phải pass by value"
+    ]
+   },
+   {
+    "text": "Ghép chuỗi nhiều lần bằng += trong vòng lặp tạo nhiều chuỗi trung gian vì str là immutable, nên nên gom vào list rồi dùng join để hiệu quả hơn",
+    "terms": [
+     "str.join",
+     "ghép chuỗi trong vòng lặp",
+     "nối chuỗi bằng join",
+     "chuỗi trung gian",
+     "gom vào list rồi join"
+    ]
+   },
+   {
+    "text": "Đối tượng immutable an toàn khi chia sẻ giữa các thread và dễ suy luận hơn vì không ai sửa được ngoài ý muốn, còn với mutable nên trả về bản sao phòng thủ (defensive copy) khi cần",
+    "terms": [
+     "an toàn giữa các thread",
+     "thread safe",
+     "bản sao phòng thủ",
+     "defensive copy",
+     "tránh sửa ngoài ý muốn",
+     "dễ suy luận"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Toán tử `is` khác `==` thế nào trong Python? Khi nào dùng `is`?",
+  "moreTerms": [
+   [
+    "so sánh bằng giá trị",
+    "so sánh danh tính",
+    "identity",
+    "id giống nhau",
+    "dùng __eq__",
+    "equality"
+   ],
+   [
+    "a is b false",
+    "nội dung giống nhau",
+    "hai list khác nhau",
+    "khác object",
+    "bằng nhau nhưng không phải cùng một"
+   ],
+   [
+    "x is none",
+    "is not none",
+    "so sánh với none bằng is",
+    "none là singleton",
+    "theo pep8",
+    "khuyến nghị dùng is none"
+   ],
+   [
+    "so sánh số bằng is",
+    "so sánh chuỗi bằng is",
+    "cache số nhỏ",
+    "string interning",
+    "không được đảm bảo",
+    "phụ thuộc cài đặt"
+   ],
+   [
+    "ghi đè __eq__",
+    "lớp tự định nghĩa __eq__",
+    "== none sai",
+    "is không bị override",
+    "kết quả của == tùy lớp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể kiểm chứng bằng hàm id(): is tương đương so sánh id của hai đối tượng, còn == có thể gọi phương thức tùy lớp và cho kết quả khác",
+    "terms": [
+     "hàm id",
+     "so sánh id",
+     "địa chỉ bộ nhớ",
+     "id a == id b",
+     "id của đối tượng"
+    ]
+   },
+   {
+    "text": "Với số thực NaN, nan == nan là False nhưng cùng một đối tượng nan is nan có thể là True, minh họa == và is trả lời hai câu hỏi khác nhau",
+    "terms": [
+     "nan",
+     "float nan",
+     "nan khác chính nó",
+     "not a number",
+     "math.nan"
+    ]
+   },
+   {
+    "text": "Dùng sentinel object riêng bằng object() rồi so sánh bằng is để phân biệt không truyền tham số với truyền None",
+    "terms": [
+     "sentinel",
+     "sentinel object",
+     "object()",
+     "phân biệt không truyền với none",
+     "giá trị canh gác",
+     "marker"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "*args và **kwargs dùng để làm gì? Thứ tự các loại tham số trong khai báo hàm ra sao?",
+  "moreTerms": [
+   [
+    "tham số vị trí còn lại",
+    "gom thành tuple",
+    "gom thành dict",
+    "đối số keyword dư",
+    "số lượng tham số tùy ý",
+    "variadic"
+   ],
+   [
+    "args không bắt buộc",
+    "đặt tên khác",
+    "ký hiệu sao",
+    "star args",
+    "chỉ là thói quen đặt tên"
+   ],
+   [
+    "số tham số không cố định",
+    "hàm bọc",
+    "bọc hàm",
+    "forward đối số",
+    "truyền đối số xuống hàm gốc",
+    "hàm tổng quát"
+   ],
+   [
+    "unpacking",
+    "star unpacking",
+    "dấu sao khi gọi",
+    "double star",
+    "truyền list làm tham số",
+    "truyền dict làm tham số"
+   ],
+   [
+    "tham số chỉ nhận keyword",
+    "sau args phải đặt tên",
+    "positional rồi args",
+    "thứ tự tham số hàm",
+    "dấu sao trần",
+    "tham số bắt buộc trước"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Từ Python 3.8 có dấu / để đánh dấu tham số chỉ nhận theo vị trí (positional-only), và dấu * trần để đánh dấu các tham số sau nó là keyword-only",
+    "terms": [
+     "positional-only",
+     "dấu gạch chéo trong tham số",
+     "tham số chỉ nhận vị trí",
+     "pep 570",
+     "keyword only marker"
+    ]
+   },
+   {
+    "text": "Có thể gộp hai dict bằng cách truyền f(**a, **b) và trùng khóa sẽ gây TypeError; ngoài ra khi gọi hàm không nên lạm dụng **kwargs vì làm chữ ký hàm mơ hồ và khó kiểm tra kiểu",
+    "terms": [
+     "gộp dict",
+     "lạm dụng kwargs",
+     "chữ ký hàm mơ hồ",
+     "trùng khóa",
+     "khó kiểm tra kiểu",
+     "kwargs mơ hồ"
+    ]
+   },
+   {
+    "text": "Trong lớp con, thường dùng super().__init__(*args, **kwargs) để chuyển tiếp mọi đối số lên lớp cha mà không cần liệt kê từng tham số",
+    "terms": [
+     "super init",
+     "chuyển tiếp lên lớp cha",
+     "kế thừa với kwargs",
+     "lớp con chuyển đối số",
+     "init của lớp cha"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "List comprehension là gì? Khi nào nên dùng và khi nào không nên?",
+  "moreTerms": [
+   [
+    "cú pháp rút gọn tạo list",
+    "tạo list từ iterable",
+    "biểu thức for",
+    "thay vòng for append",
+    "viết một dòng",
+    "nhanh hơn append"
+   ],
+   [
+    "dict comp",
+    "set comp",
+    "tạo dict bằng for",
+    "tạo set bằng for",
+    "comprehension nhiều loại"
+   ],
+   [
+    "biểu thức sinh",
+    "genexp",
+    "tính lười",
+    "không tạo list trung gian",
+    "ít tốn bộ nhớ",
+    "dùng với sum"
+   ],
+   [
+    "biến lặp không rò ra",
+    "scope của comprehension",
+    "không lộ biến ngoài",
+    "python 3 khác python 2",
+    "biến tạm của comprehension"
+   ],
+   [
+    "quá phức tạp",
+    "nhiều vòng for lồng",
+    "khó bảo trì",
+    "dùng vòng for thường",
+    "chỉ để gọi hàm",
+    "không nên lạm dụng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể thêm điều kiện lọc ở cuối (if) hoặc biểu thức điều kiện ở đầu (a if cond else b), hai chỗ đặt if này có ý nghĩa khác nhau: lọc phần tử và chọn giá trị",
+    "terms": [
+     "điều kiện lọc",
+     "if else trong comprehension",
+     "lọc phần tử",
+     "biểu thức điều kiện",
+     "ternary trong comprehension",
+     "if ở cuối"
+    ]
+   },
+   {
+    "text": "Với dữ liệu lớn chỉ cần duyệt một lần thì ưu tiên generator expression thay vì dựng cả list; còn khi cần lập chỉ mục hoặc duyệt nhiều lần thì list comprehension phù hợp",
+    "terms": [
+     "dữ liệu lớn",
+     "duyệt một lần",
+     "cần lập chỉ mục",
+     "duyệt nhiều lần",
+     "chọn generator hay list",
+     "tránh dựng list lớn"
+    ]
+   },
+   {
+    "text": "Với các thao tác có sẵn như map, filter hay hàm built-in thì comprehension thường dễ đọc hơn khi cần lambda; nhưng gọi hàm built-in trực tiếp như sum, any, all lại gọn hơn",
+    "terms": [
+     "map filter",
+     "thay cho lambda",
+     "sum any all",
+     "dễ đọc hơn map",
+     "hàm built-in"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Virtual environment (venv) là gì và vì sao nên dùng? Quản lý thư viện với pip như thế nào?",
+  "moreTerms": [
+   [
+    "môi trường python riêng",
+    "môi trường cô lập",
+    "python -m venv",
+    "thư mục .venv",
+    "bản sao interpreter",
+    "isolated environment"
+   ],
+   [
+    "mỗi dự án một phiên bản",
+    "không đụng python hệ thống",
+    "khác phiên bản thư viện",
+    "dependency hell",
+    "xung đột thư viện",
+    "tách biệt dự án"
+   ],
+   [
+    "bật môi trường ảo",
+    "chạy activate",
+    "dấu nhắc venv",
+    "pip trỏ đúng môi trường",
+    "scripts\\activate",
+    "deactivate"
+   ],
+   [
+    "xuất danh sách thư viện",
+    "cài lại từ requirements",
+    "pip install -r requirements.txt",
+    "tái tạo môi trường",
+    "chốt phiên bản",
+    "pip list"
+   ],
+   [
+    "đưa vào gitignore",
+    "không đưa venv lên git",
+    "uv",
+    "quản lý phụ thuộc",
+    "poetry.lock",
+    "lock file"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Nên ghim phiên bản chính xác (==) hoặc dùng lockfile để build tái lập được, và tách dependency phát triển như pytest, ruff khỏi dependency chạy thật",
+    "terms": [
+     "ghim phiên bản chính xác",
+     "build tái lập",
+     "reproducible build",
+     "dev dependencies",
+     "tách dependency phát triển",
+     "requirements-dev"
+    ]
+   },
+   {
+    "text": "Có thể dùng pip install --upgrade, pip uninstall và pip show để nâng cấp, gỡ và xem thông tin gói; pip check giúp phát hiện xung đột phụ thuộc",
+    "terms": [
+     "pip uninstall",
+     "pip show",
+     "pip check",
+     "nâng cấp gói",
+     "pip install upgrade",
+     "gỡ thư viện"
+    ]
+   },
+   {
+    "text": "Cài thư viện toàn cục bằng sudo pip hay cài vào Python hệ thống là thói quen xấu, dễ làm hỏng công cụ hệ điều hành dựa trên Python; nên dùng venv hoặc pipx cho công cụ dòng lệnh",
+    "terms": [
+     "sudo pip",
+     "cài toàn cục",
+     "pipx",
+     "hỏng python hệ thống",
+     "công cụ dòng lệnh",
+     "externally managed"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Độ phức tạp của các thao tác thường gặp trên list, dict, set và deque trong Python?",
+  "moreTerms": [
+   [
+    "truy cập theo index o(1)",
+    "append o(1)",
+    "chèn đầu o(n)",
+    "xóa đầu o(n)",
+    "tìm phần tử o(n)",
+    "x in list o(n)"
+   ],
+   [
+    "dict tra cứu o(1)",
+    "set tra cứu o(1)",
+    "bảng băm",
+    "hash lookup",
+    "thêm xóa o(1) trung bình",
+    "in trên set"
+   ],
+   [
+    "xung đột hash",
+    "trường hợp xấu o(n)",
+    "va chạm băm",
+    "hash trùng nhau",
+    "tụt về o(n)",
+    "phụ thuộc hàm hash"
+   ],
+   [
+    "hàng đợi hai đầu",
+    "popleft",
+    "appendleft",
+    "queue bằng deque",
+    "pop(0) chậm",
+    "double ended queue"
+   ],
+   [
+    "sắp xếp o(n log n)",
+    "list.sort",
+    "sorted",
+    "chuyển sang set tra cứu",
+    "dùng set để kiểm tra thành viên",
+    "tim sort"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "List.insert ở giữa và xóa phần tử theo giá trị (remove) đều O(n); cắt lát (slicing) tốn O(k) vì tạo list mới; len là O(1) vì đối tượng lưu sẵn kích thước",
+    "terms": [
+     "list remove",
+     "list insert giữa",
+     "slicing tốn",
+     "len o(1)",
+     "cắt lát tạo bản sao",
+     "độ phức tạp slice"
+    ]
+   },
+   {
+    "text": "Truy cập phần tử ở giữa deque theo chỉ số lại là O(n), nên deque chỉ tốt khi thao tác chủ yếu ở hai đầu; muốn truy cập ngẫu nhiên thì list tốt hơn",
+    "terms": [
+     "truy cập giữa deque",
+     "deque không truy cập ngẫu nhiên",
+     "deque chậm ở giữa",
+     "truy cập ngẫu nhiên",
+     "chọn list hay deque"
+    ]
+   },
+   {
+    "text": "Với heap có module heapq: heappush và heappop O(log n), heapify O(n), dùng cho hàng đợi ưu tiên và bài toán top-k; dùng bisect để tìm kiếm nhị phân O(log n) trên list đã sắp xếp",
+    "terms": [
+     "heapq",
+     "priority queue",
+     "hàng đợi ưu tiên",
+     "bisect",
+     "tìm kiếm nhị phân",
+     "top k"
+    ]
+   },
+   {
+    "text": "Độ phức tạp là về số thao tác theo kích thước đầu vào; O(1) amortized của append nghĩa là thỉnh thoảng phải cấp phát lại mảng nền nhưng trung bình mỗi lần vẫn hằng số",
+    "terms": [
+     "cấp phát lại",
+     "mảng động",
+     "chi phí khấu hao",
+     "resize mảng nền",
+     "over-allocation",
+     "trung bình hằng số"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phép gán trong Python hoạt động thế nào? Phân biệt gán, sao chép nông (shallow copy) và sao chép sâu (deep copy).",
+  "moreTerms": [
+   [
+    "gán không tạo bản sao",
+    "chỉ là một tên khác",
+    "hai biến cùng object",
+    "tên trỏ đến đối tượng",
+    "biến là nhãn",
+    "name binding"
+   ],
+   [
+    "bản sao nông",
+    "list(a)",
+    "slice toàn bộ",
+    "chỉ copy lớp ngoài",
+    "copy một cấp",
+    "phần tử vẫn chung tham chiếu"
+   ],
+   [
+    "sửa list con ảnh hưởng gốc",
+    "list trong list",
+    "đổi phần tử lồng",
+    "bản copy bị dính",
+    "thay đổi lan sang bản gốc"
+   ],
+   [
+    "bản sao sâu",
+    "copy.deepcopy",
+    "copy toàn bộ cấp",
+    "xử lý vòng tham chiếu",
+    "chậm hơn copy nông",
+    "sao chép đệ quy"
+   ],
+   [
+    "nhân list lồng",
+    "list nhân bản tham chiếu",
+    "ba hàng giống nhau",
+    "khởi tạo ma trận sai",
+    "sửa một hàng đổi cả ba",
+    "tạo ma trận đúng cách"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với đối tượng immutable như số, chuỗi, tuple chỉ gồm immutable thì copy nông hay sâu không khác nhau vì không có gì để sửa tại chỗ; sự khác biệt chỉ quan trọng khi có container mutable lồng nhau",
+    "terms": [
+     "immutable thì không cần deepcopy",
+     "tuple không cần copy",
+     "không khác nhau với số",
+     "container lồng nhau",
+     "chỉ quan trọng với mutable"
+    ]
+   },
+   {
+    "text": "Lớp tự định nghĩa có thể tùy biến sao chép bằng __copy__ và __deepcopy__; deepcopy dùng dict memo để không sao chép trùng và tránh lặp vô hạn với tham chiếu vòng",
+    "terms": [
+     "__copy__",
+     "__deepcopy__",
+     "tùy biến sao chép",
+     "memo dict",
+     "tránh lặp vô hạn",
+     "copy lớp tự định nghĩa"
+    ]
+   },
+   {
+    "text": "Với dữ liệu thuần JSON-like đôi khi có thể tự viết sao chép đệ quy hoặc dùng json dumps/loads, nhưng deepcopy tổng quát hơn; còn dataclasses.replace hoặc tạo đối tượng mới giúp tránh phụ thuộc bản sao sâu",
+    "terms": [
+     "json dumps loads",
+     "sao chép bằng json",
+     "dataclasses replace",
+     "tự viết hàm copy",
+     "tránh deepcopy"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao dùng giá trị mặc định mutable (ví dụ def f(x, acc=[])) trong Python là bẫy? Cách sửa?",
+  "moreTerms": [
+   [
+    "tính toán một lần",
+    "đánh giá lúc định nghĩa",
+    "default argument evaluated once",
+    "tạo khi def chạy",
+    "không tạo lại mỗi lần gọi",
+    "default được tạo lúc import"
+   ],
+   [
+    "list mặc định dùng chung",
+    "dict mặc định dùng chung",
+    "dữ liệu cũ còn lại",
+    "kết quả cộng dồn",
+    "chia sẻ giữa các lời gọi",
+    "lần gọi sau thấy dữ liệu lần trước"
+   ],
+   [
+    "dùng none làm mặc định",
+    "if acc is none",
+    "khởi tạo trong thân hàm",
+    "tạo list mới mỗi lần gọi",
+    "cách sửa chuẩn",
+    "none rồi gán mới"
+   ],
+   [
+    "mặc định số",
+    "mặc định chuỗi",
+    "mặc định tuple",
+    "kiểu bất biến thì ổn",
+    "không sửa tại chỗ được"
+   ],
+   [
+    "flake8-bugbear",
+    "b006",
+    "cảnh báo mutable default",
+    "cache cố ý",
+    "memoization bằng default",
+    "functools cache"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể kiểm chứng bằng f.__defaults__: đây là tuple lưu các giá trị mặc định, nên thấy list mặc định bị thay đổi sau mỗi lần gọi",
+    "terms": [
+     "__defaults__",
+     "f.__defaults__",
+     "xem giá trị mặc định",
+     "tuple chứa default",
+     "kiểm chứng bằng defaults"
+    ]
+   },
+   {
+    "text": "Khi None là giá trị hợp lệ mà người dùng có thể truyền vào thì nên dùng sentinel riêng như object() để phân biệt chưa truyền với truyền None",
+    "terms": [
+     "sentinel riêng",
+     "object()",
+     "none là giá trị hợp lệ",
+     "phân biệt chưa truyền",
+     "giá trị canh gác"
+    ]
+   },
+   {
+    "text": "Với dataclass thì dùng field(default_factory=list) thay vì list làm mặc định, và dataclass sẽ báo lỗi ValueError nếu mặc định là list, dict hay set",
+    "terms": [
+     "default_factory",
+     "field default_factory",
+     "dataclass mặc định list",
+     "valueerror mutable default",
+     "dataclass field"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Iterator và generator trong Python là gì? Từ khóa yield hoạt động ra sao và có lợi gì?",
+  "moreTerms": [
+   [
+    "iterator protocol",
+    "hàm next",
+    "báo hết dữ liệu",
+    "đối tượng lặp",
+    "iter()",
+    "for loop dùng iterator"
+   ],
+   [
+    "hàm sinh",
+    "tạm dừng và tiếp tục",
+    "nhớ trạng thái",
+    "không chạy ngay khi gọi",
+    "trả về từng giá trị một",
+    "yield thay return"
+   ],
+   [
+    "tính toán lười",
+    "xử lý file lớn",
+    "không nạp hết vào bộ nhớ",
+    "luồng vô hạn",
+    "tiết kiệm ram",
+    "streaming dữ liệu"
+   ],
+   [
+    "dùng một lần",
+    "hết thì rỗng",
+    "không lấy len",
+    "không truy cập theo chỉ số",
+    "duyệt lần hai rỗng",
+    "generator bị tiêu thụ"
+   ],
+   [
+    "yield from generator con",
+    "gửi giá trị vào generator",
+    "generator.send",
+    "chuyển giao cho generator khác",
+    "coroutine kiểu cũ"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể gom nhiều bước thành pipeline generator nối tiếp (đọc dòng, lọc, biến đổi) mà mỗi phần tử đi qua toàn bộ pipeline trước khi lấy phần tử kế tiếp, nên bộ nhớ luôn nhỏ",
+    "terms": [
+     "pipeline generator",
+     "chuỗi generator",
+     "nối tiếp generator",
+     "xử lý từng phần tử",
+     "đọc lọc biến đổi"
+    ]
+   },
+   {
+    "text": "Module itertools cung cấp nhiều iterator tiện dụng như islice, chain, count, groupby; ví dụ islice để lấy n phần tử đầu của generator vô hạn",
+    "terms": [
+     "itertools",
+     "islice",
+     "itertools.chain",
+     "itertools.count",
+     "groupby",
+     "lấy n phần tử đầu"
+    ]
+   },
+   {
+    "text": "Lớp tự định nghĩa trở thành iterable bằng cách cài __iter__, thường trả về generator bằng yield, đơn giản hơn tự viết lớp iterator với __next__",
+    "terms": [
+     "cài __iter__",
+     "lớp iterable",
+     "__iter__ dùng yield",
+     "tự viết iterator",
+     "iterable tự định nghĩa"
+    ]
+   },
+   {
+    "text": "Có thể đóng generator bằng close() hoặc ném ngoại lệ vào bằng throw(), và generator được dọn khi bị thu gom nên có thể dùng try/finally trong generator để giải phóng tài nguyên",
+    "terms": [
+     "generator close",
+     "generatorexit",
+     "generator throw",
+     "try finally trong generator",
+     "đóng generator"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Decorator trong Python là gì? Viết decorator đúng cách cần lưu ý gì?",
+  "moreTerms": [
+   [
+    "hàm bậc cao",
+    "higher order function",
+    "nhận hàm trả hàm",
+    "ký hiệu @",
+    "cú pháp @decorator",
+    "mở rộng hành vi hàm"
+   ],
+   [
+    "hàm là first class",
+    "đóng gói closure",
+    "inner function",
+    "hàm lồng",
+    "hàm bọc nhận args kwargs",
+    "truyền đối số xuống"
+   ],
+   [
+    "giữ metadata",
+    "functools wraps",
+    "mất tên hàm",
+    "mất docstring",
+    "help hiển thị sai",
+    "wrapper làm mất __name__"
+   ],
+   [
+    "decorator nhận đối số",
+    "ba tầng hàm",
+    "factory decorator",
+    "hàm trả về decorator",
+    "decorator có tham số"
+   ],
+   [
+    "ghi log",
+    "đo thời gian chạy",
+    "cache kết quả",
+    "phân quyền",
+    "thử lại khi lỗi",
+    "timing",
+    "authorization"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể viết decorator bằng lớp có __call__, tiện khi cần giữ trạng thái như đếm số lần gọi; và decorator cũng áp dụng được cho lớp (class decorator) như @dataclass",
+    "terms": [
+     "decorator bằng lớp",
+     "__call__",
+     "class decorator",
+     "đếm số lần gọi",
+     "giữ trạng thái decorator",
+     "@dataclass"
+    ]
+   },
+   {
+    "text": "Nhiều decorator xếp chồng được áp dụng từ dưới lên: decorator gần hàm nhất bọc trước, nên thứ tự quan trọng, ví dụ cache và kiểm tra quyền",
+    "terms": [
+     "xếp chồng decorator",
+     "stack decorator",
+     "thứ tự decorator",
+     "áp dụng từ dưới lên",
+     "nhiều decorator"
+    ]
+   },
+   {
+    "text": "Decorator bọc hàm async cần wrapper cũng là async và await hàm gốc; nếu không, kết quả trả về là coroutine chưa chạy hoặc mất khả năng await",
+    "terms": [
+     "decorator cho async",
+     "wrapper async",
+     "await hàm gốc",
+     "decorator coroutine",
+     "async def wrapper"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Context manager và câu lệnh with trong Python hoạt động thế nào? Áp dụng khi đọc ghi file ra sao?",
+  "moreTerms": [
+   [
+    "tự động dọn dẹp",
+    "luôn đóng tài nguyên",
+    "giải phóng tài nguyên",
+    "thay try finally",
+    "tránh quên close",
+    "an toàn khi lỗi"
+   ],
+   [
+    "enter exit",
+    "phương thức __enter__",
+    "phương thức __exit__",
+    "giá trị sau as",
+    "trả true thì bỏ qua lỗi",
+    "context manager protocol"
+   ],
+   [
+    "contextlib.contextmanager",
+    "viết bằng generator",
+    "yield trong context manager",
+    "decorator contextmanager",
+    "setup và teardown",
+    "try finally quanh yield"
+   ],
+   [
+    "mở file với with",
+    "chỉ định encoding",
+    "đọc từng dòng",
+    "không đọc hết file",
+    "ghi file an toàn",
+    "open mode"
+   ],
+   [
+    "lock threading",
+    "with lock",
+    "kết nối database",
+    "transaction",
+    "nhiều with trên một dòng",
+    "contextlib.exitstack"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng contextlib.suppress để bỏ qua exception cụ thể, redirect_stdout để chuyển hướng đầu ra, và with kết hợp nhiều tài nguyên bằng dấu phẩy hoặc ngoặc đơn từ Python 3.10",
+    "terms": [
+     "contextlib.suppress",
+     "suppress",
+     "redirect_stdout",
+     "nhiều tài nguyên một with",
+     "ngoặc đơn trong with",
+     "bỏ qua exception cụ thể"
+    ]
+   },
+   {
+    "text": "Với file nhị phân dùng chế độ rb hoặc wb, và pathlib.Path có read_text, write_text tiện cho file nhỏ; đọc file rất lớn nên duyệt từng dòng hoặc từng khối",
+    "terms": [
+     "file nhị phân",
+     "chế độ rb",
+     "pathlib",
+     "read_text",
+     "write_text",
+     "đọc theo khối"
+    ]
+   },
+   {
+    "text": "Async có phiên bản riêng là async with với __aenter__ và __aexit__, dùng cho kết nối hay session bất đồng bộ",
+    "terms": [
+     "async with",
+     "__aenter__",
+     "__aexit__",
+     "context manager bất đồng bộ",
+     "asynccontextmanager"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "EAFP và LBYL khác nhau thế nào? Vì sao Python khuyến khích EAFP?",
+  "moreTerms": [
+   [
+    "nhìn trước khi nhảy",
+    "kiểm tra điều kiện trước",
+    "if trước khi làm",
+    "kiểm tra rồi mới làm",
+    "xin lỗi hơn xin phép",
+    "cứ làm rồi xử lý lỗi"
+   ],
+   [
+    "phong cách python",
+    "code gọn hơn",
+    "đường chạy bình thường",
+    "chi phí exception",
+    "bắt ngoại lệ",
+    "pythonic way"
+   ],
+   [
+    "lỗi tranh chấp",
+    "kiểm tra rồi file bị xóa",
+    "thời điểm kiểm tra khác thời điểm dùng",
+    "không nguyên tử",
+    "tránh race condition",
+    "an toàn đa luồng"
+   ],
+   [
+    "không cần kiểm tra kiểu",
+    "ghi hình vịt",
+    "quack",
+    "bắt attributeerror",
+    "gọi thẳng phương thức",
+    "duck typing và eafp"
+   ],
+   [
+    "bắt đúng loại lỗi",
+    "không dùng except rỗng",
+    "giữ try ngắn",
+    "bắt exception quá rộng",
+    "lỗi thường xuyên dùng if",
+    "nuốt ctrl c"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng else của try để chứa phần chạy khi không có lỗi và finally để dọn dẹp, giúp tách rõ phần có thể lỗi khỏi phần xử lý kết quả",
+    "terms": [
+     "try else",
+     "else của try",
+     "try except else finally",
+     "tách phần có thể lỗi",
+     "finally dọn dẹp"
+    ]
+   },
+   {
+    "text": "LBYL vẫn hợp lý khi việc kiểm tra rẻ và lỗi hay xảy ra, hoặc khi bắt lỗi không thể phân biệt nguyên nhân; trong một số ngữ cảnh như đa luồng cần khóa chung thì kiểm tra trước vẫn cần",
+    "terms": [
+     "khi nào dùng lbyl",
+     "lbyl vẫn hợp lý",
+     "kiểm tra rẻ",
+     "lỗi hay xảy ra",
+     "kiểm tra đầu vào"
+    ]
+   },
+   {
+    "text": "Ngôn ngữ như C hay Java thường nghiêng về LBYL vì exception đắt hơn, còn Python có cơ chế exception nhẹ nên EAFP thông dụng; dict.get, setdefault và defaultdict là các cách gọn thay cho kiểm tra key",
+    "terms": [
+     "dict.get",
+     "setdefault",
+     "defaultdict",
+     "exception nhẹ",
+     "so sánh với java",
+     "thay kiểm tra key"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Các phương thức dunder (magic method) trong Python là gì? Phân biệt __init__, __repr__, __str__ và mối liên hệ giữa __eq__ với __hash__.",
+  "moreTerms": [
+   [
+    "double underscore",
+    "phương thức đặc biệt",
+    "hai gạch dưới",
+    "nạp chồng toán tử",
+    "operator overloading",
+    "dunder method"
+   ],
+   [
+    "hàm khởi tạo",
+    "constructor",
+    "gọi sau __new__",
+    "gán thuộc tính ban đầu",
+    "không return giá trị",
+    "khởi tạo instance"
+   ],
+   [
+    "biểu diễn cho dev",
+    "biểu diễn cho người dùng",
+    "chuỗi hiển thị",
+    "repr của đối tượng",
+    "str dùng khi print",
+    "fallback sang repr"
+   ],
+   [
+    "định nghĩa eq mất hash",
+    "hai đối tượng bằng nhau cùng hash",
+    "không dùng làm key",
+    "set không chứa được",
+    "hash phải nhất quán với eq",
+    "đặt __hash__ none"
+   ],
+   [
+    "@dataclass",
+    "sinh tự động",
+    "frozen dataclass",
+    "đối tượng không sửa được",
+    "dataclass eq",
+    "dataclass repr"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Các dunder thường gặp khác gồm __iter__ và __next__ cho vòng lặp, __enter__ và __exit__ cho with, __call__ để gọi đối tượng như hàm, __lt__ và các toán tử so sánh để sắp xếp, __bool__ cho kiểm tra đúng sai",
+    "terms": [
+     "__call__",
+     "__lt__",
+     "__bool__",
+     "__contains__",
+     "__iter__",
+     "toán tử so sánh"
+    ]
+   },
+   {
+    "text": "Nên dùng functools.total_ordering hoặc dataclass(order=True) để sinh các toán tử so sánh còn lại thay vì tự viết hết, và __repr__ nên là bắt buộc tối thiểu cho dễ debug",
+    "terms": [
+     "total_ordering",
+     "dataclass order",
+     "sinh toán tử so sánh",
+     "__repr__ để debug",
+     "so sánh sắp xếp"
+    ]
+   },
+   {
+    "text": "__new__ là phương thức tạo đối tượng và trả về instance, thường chỉ cần ghi đè khi làm singleton hoặc lớp kế thừa kiểu bất biến như tuple hay str",
+    "terms": [
+     "__new__",
+     "singleton",
+     "kế thừa kiểu bất biến",
+     "tạo instance",
+     "ghi đè __new__"
+    ]
+   },
+   {
+    "text": "Không gọi trực tiếp dunder trong code thường ngày mà dùng hàm hay toán tử tương ứng như len(x), str(x), x == y, vì đó là giao thức dành cho interpreter",
+    "terms": [
+     "không gọi trực tiếp dunder",
+     "dùng len thay __len__",
+     "giao thức interpreter",
+     "hàm built-in tương ứng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "GIL là gì? Nó ảnh hưởng thế nào đến threading, multiprocessing và asyncio, và khi nào chọn cái nào?",
+  "moreTerms": [
+   [
+    "khóa toàn cục của interpreter",
+    "một luồng chạy bytecode",
+    "mutex toàn cục",
+    "bảo vệ đếm tham chiếu",
+    "giới hạn đa luồng",
+    "gil của cpython"
+   ],
+   [
+    "tác vụ tính toán nặng",
+    "thread không song song",
+    "nhả gil khi i/o",
+    "hợp với io",
+    "network request nhiều thread",
+    "tác vụ chờ đợi"
+   ],
+   [
+    "đa tiến trình",
+    "chạy song song thật",
+    "mỗi process một gil",
+    "tận dụng nhiều core",
+    "serialize bằng pickle",
+    "tốn bộ nhớ hơn thread"
+   ],
+   [
+    "vòng lặp sự kiện",
+    "đa nhiệm hợp tác",
+    "một luồng nhiều kết nối",
+    "io bất đồng bộ",
+    "không chặn",
+    "không giúp cpu nặng"
+   ],
+   [
+    "bản không gil",
+    "python không gil",
+    "pep 703",
+    "build free threading",
+    "3.13 thử nghiệm",
+    "tùy chọn bỏ gil"
+   ],
+   [
+    "lock vẫn cần",
+    "tăng biến không an toàn",
+    "bội số bytecode",
+    "đua dữ liệu",
+    "mutex bảo vệ",
+    "thread safety"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Thư viện C như numpy hay hàm nặng viết bằng C/Cython/Rust có thể nhả GIL khi tính toán nên vẫn song song thật bằng thread; đó là cách tăng tốc CPU-bound mà không cần nhiều process",
+    "terms": [
+     "numpy nhả gil",
+     "extension c",
+     "cython",
+     "rust extension",
+     "nhả gil trong c",
+     "tăng tốc cpu bound"
+    ]
+   },
+   {
+    "text": "Có thể kết hợp: asyncio với run_in_executor đẩy việc nặng sang ThreadPool hoặc ProcessPool, concurrent.futures cung cấp giao diện thống nhất cho cả hai",
+    "terms": [
+     "concurrent.futures",
+     "threadpoolexecutor",
+     "run_in_executor",
+     "kết hợp asyncio và process",
+     "executor"
+    ]
+   },
+   {
+    "text": "Chi phí chuyển ngữ cảnh thread, số lượng thread lớn và bộ nhớ là lý do asyncio mở rộng tốt hơn cho hàng chục nghìn kết nối I/O so với thread-per-connection",
+    "terms": [
+     "thread per connection",
+     "hàng chục nghìn kết nối",
+     "chi phí thread",
+     "context switch",
+     "mở rộng tốt hơn thread"
+    ]
+   },
+   {
+    "text": "Giới hạn GIL chỉ áp dụng cho CPython; các cài đặt khác như Jython, IronPython hay PyPy-STM có mô hình khác, và với tác vụ CPU nặng nhiều khi chọn ngôn ngữ hoặc thư viện khác là hợp lý",
+    "terms": [
+     "jython",
+     "ironpython",
+     "pypy",
+     "chỉ có ở cpython",
+     "cài đặt khác của python"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "asyncio hoạt động thế nào? Những bẫy thường gặp khi viết code async trong Python?",
+  "moreTerms": [
+   [
+    "hàm bất đồng bộ",
+    "chạy bằng asyncio.run",
+    "tạo task",
+    "gọi không chạy ngay",
+    "đối tượng coroutine",
+    "await để chạy"
+   ],
+   [
+    "vòng lặp sự kiện",
+    "nhường cho task khác",
+    "đa nhiệm hợp tác",
+    "không có preemption",
+    "chạy trên một luồng",
+    "chuyển task tại await"
+   ],
+   [
+    "asyncio.gather",
+    "chạy song song nhiều coroutine",
+    "đồng thời nhiều request",
+    "thời gian bằng cái chậm nhất",
+    "nhóm task",
+    "run concurrently"
+   ],
+   [
+    "hàm chặn",
+    "requests trong async",
+    "chặn cả loop",
+    "time.sleep trong async",
+    "tác vụ cpu nặng trong coroutine",
+    "asyncio.to_thread"
+   ],
+   [
+    "coroutine was never awaited",
+    "thiếu await",
+    "hủy task",
+    "timeout",
+    "asyncio.timeout",
+    "cancelled"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cần giới hạn số tác vụ chạy đồng thời bằng asyncio.Semaphore khi gọi hàng nghìn request, tránh quá tải server hay hết file descriptor",
+    "terms": [
+     "asyncio.semaphore",
+     "semaphore",
+     "giới hạn đồng thời",
+     "rate limit",
+     "quá tải server",
+     "hết file descriptor"
+    ]
+   },
+   {
+    "text": "Task chạy nền nên giữ tham chiếu tới task vì event loop chỉ giữ tham chiếu yếu, và exception trong task không được await sẽ bị bỏ sót nên phải gather hoặc xử lý rõ ràng",
+    "terms": [
+     "giữ tham chiếu task",
+     "exception bị bỏ sót",
+     "task chạy nền",
+     "fire and forget",
+     "task exception was never retrieved"
+    ]
+   },
+   {
+    "text": "Không nên dùng asyncio.run lồng bên trong event loop đang chạy; với framework async như FastAPI thì khai báo endpoint là async def và dùng driver async để thực sự hưởng lợi",
+    "terms": [
+     "asyncio.run lồng nhau",
+     "fastapi async",
+     "driver async",
+     "loop đang chạy",
+     "async endpoint"
+    ]
+   },
+   {
+    "text": "Dùng asyncio.Queue để truyền dữ liệu giữa các coroutine kiểu producer và consumer, và asyncio.Lock để bảo vệ tài nguyên dùng chung giữa các coroutine khi cần",
+    "terms": [
+     "asyncio.queue",
+     "producer consumer",
+     "asyncio.lock",
+     "chia sẻ giữa coroutine",
+     "hàng đợi async"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Quản lý bộ nhớ và garbage collection trong CPython hoạt động thế nào? Khi nào bộ nhớ vẫn bị rò?",
+  "moreTerms": [
+   [
+    "refcount",
+    "đếm số tham chiếu",
+    "sys.getrefcount",
+    "giải phóng khi không còn ai dùng",
+    "thu hồi tức thì",
+    "bộ nhớ tự giải phóng"
+   ],
+   [
+    "a trỏ b b trỏ a",
+    "vòng tham chiếu",
+    "trình thu gom chu trình",
+    "gc.collect",
+    "generational gc",
+    "thu gom theo thế hệ"
+   ],
+   [
+    "bộ cấp phát đối tượng nhỏ",
+    "arena pool",
+    "bộ nhớ không trả về os",
+    "phân mảnh bộ nhớ",
+    "heap riêng của python"
+   ],
+   [
+    "hàm hủy",
+    "không dùng __del__ để dọn tài nguyên",
+    "thời điểm không xác định",
+    "dùng with để đóng",
+    "finalization"
+   ],
+   [
+    "rò rỉ bộ nhớ",
+    "biến toàn cục phình to",
+    "cache không giới hạn",
+    "weak reference",
+    "memory profiler",
+    "giữ tham chiếu thừa",
+    "danh sách tăng mãi"
+   ],
+   [
+    "tiết kiệm bộ nhớ instance",
+    "không có dict thuộc tính",
+    "lớp có slots",
+    "hàng triệu đối tượng",
+    "slots giảm ram"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng functools.lru_cache với maxsize để giới hạn cache thay vì dict tự quản lý phình vô hạn, và nên dùng WeakValueDictionary cho cache đối tượng",
+    "terms": [
+     "lru_cache maxsize",
+     "giới hạn cache",
+     "weakvaluedictionary",
+     "cache có giới hạn",
+     "cache phình vô hạn"
+    ]
+   },
+   {
+    "text": "Callback, listener và closure đăng ký mà không hủy đăng ký giữ đối tượng sống lâu, và exception traceback lưu giữ frame cũng giữ tham chiếu tới biến cục bộ",
+    "terms": [
+     "callback không hủy",
+     "listener rò",
+     "traceback giữ frame",
+     "giữ biến cục bộ",
+     "đăng ký không hủy"
+    ]
+   },
+   {
+    "text": "Với dữ liệu số lớn nên dùng numpy array hoặc array, và đọc file theo khối hay generator thay vì nạp hết vào list để giảm dung lượng bộ nhớ",
+    "terms": [
+     "numpy array",
+     "module array",
+     "đọc theo khối",
+     "nạp hết vào list",
+     "dữ liệu số lớn"
+    ]
+   },
+   {
+    "text": "Có thể điều tra bằng tracemalloc, objgraph hoặc memory_profiler, so sánh snapshot theo thời gian để xem đoạn code nào cấp phát nhiều và kiểu đối tượng nào tăng",
+    "terms": [
+     "objgraph",
+     "memory_profiler",
+     "tracemalloc snapshot",
+     "so sánh snapshot",
+     "điều tra rò rỉ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Type hint trong Python có tác dụng gì? Python có kiểm tra kiểu lúc chạy không?",
+  "moreTerms": [
+   [
+    "gợi ý kiểu",
+    "khai báo kiểu",
+    "annotation tham số",
+    "kiểu trả về",
+    "python không bắt lỗi kiểu",
+    "chỉ là gợi ý"
+   ],
+   [
+    "trình kiểm tra kiểu",
+    "bắt lỗi trước khi chạy",
+    "autocomplete",
+    "refactor an toàn",
+    "tài liệu hóa code",
+    "kiểm tra kiểu từng phần"
+   ],
+   [
+    "kiểu built-in generic",
+    "pep 585",
+    "pep 604",
+    "union kiểu",
+    "kiểu tùy chọn",
+    "kiểu hàm callable",
+    "literal type"
+   ],
+   [
+    "kiểu generic",
+    "ràng buộc kiểu",
+    "structural typing",
+    "giao diện ngầm",
+    "protocol class",
+    "kiểu tham số hóa"
+   ],
+   [
+    "kiểm tra dữ liệu runtime",
+    "validate input",
+    "pydantic model",
+    "dữ liệu không đáng tin",
+    "parse json",
+    "type hint không đảm bảo lúc chạy"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể thấy annotation qua __annotations__ hoặc typing.get_type_hints; framework như FastAPI và dataclass đọc chúng lúc chạy nhưng bản thân interpreter vẫn không enforce",
+    "terms": [
+     "__annotations__",
+     "get_type_hints",
+     "fastapi đọc type hint",
+     "đọc annotation lúc chạy",
+     "không enforce"
+    ]
+   },
+   {
+    "text": "Any tắt kiểm tra kiểu cho giá trị đó, còn object thì chặt hơn; cast và type: ignore là lối thoát khi checker không suy luận được nhưng nên dùng hạn chế",
+    "terms": [
+     "any type",
+     "typing.cast",
+     "type ignore",
+     "tắt kiểm tra kiểu",
+     "lối thoát type checker"
+    ]
+   },
+   {
+    "text": "from __future__ import annotations hoặc chuỗi tham chiếu trước giúp dùng tên lớp chưa định nghĩa (forward reference) và tránh import vòng, vì annotation được đánh giá trễ",
+    "terms": [
+     "forward reference",
+     "from __future__ import annotations",
+     "đánh giá trễ",
+     "tên lớp chưa định nghĩa",
+     "import vòng"
+    ]
+   },
+   {
+    "text": "Chạy mypy hoặc pyright trong CI để chặn lỗi kiểu sớm, và có thể tăng độ nghiêm ngặt dần theo module (strict mode) trên codebase cũ",
+    "terms": [
+     "mypy trong ci",
+     "strict mode",
+     "kiểm tra kiểu trong ci",
+     "tăng dần độ nghiêm ngặt",
+     "codebase cũ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phạm vi biến trong Python (quy tắc LEGB), closure và bẫy late binding là gì?",
+  "moreTerms": [
+   [
+    "thứ tự tra tên",
+    "scope trong python",
+    "cục bộ rồi toàn cục",
+    "enclosing scope",
+    "tra tên từ trong ra ngoài",
+    "built-in scope"
+   ],
+   [
+    "unbound local",
+    "biến cục bộ do gán",
+    "từ khóa global",
+    "từ khóa nonlocal",
+    "đọc trước khi gán",
+    "gán lại biến ngoài hàm"
+   ],
+   [
+    "hàm lồng nhau nhớ biến",
+    "cell variable",
+    "giữ biến sau khi hàm ngoài kết thúc",
+    "free variable",
+    "hàm trả về hàm"
+   ],
+   [
+    "ràng buộc muộn",
+    "lambda trong vòng lặp",
+    "giá trị cuối cùng của i",
+    "closure trong loop",
+    "default argument i=i",
+    "bắt biến không bắt giá trị"
+   ],
+   [
+    "factory function",
+    "bộ đếm bằng closure",
+    "thay thế class nhỏ",
+    "decorator dùng closure",
+    "trạng thái riêng",
+    "đóng gói trạng thái"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Vòng lặp for và if không tạo scope mới trong Python, chỉ hàm, lớp (với quy tắc riêng) và comprehension mới tạo, nên biến khai báo trong khối if vẫn dùng được ở ngoài khối",
+    "terms": [
+     "for không tạo scope",
+     "khối if không có scope",
+     "biến còn sau vòng lặp",
+     "scope hàm",
+     "block scope"
+    ]
+   },
+   {
+    "text": "Dùng quá nhiều biến global gây khó test và khó theo dõi; nên truyền tham số hoặc đóng gói trong lớp hay module thay vì sửa global bằng từ khóa global",
+    "terms": [
+     "tránh biến global",
+     "khó test",
+     "truyền tham số thay global",
+     "hạn chế global",
+     "đóng gói trong lớp"
+    ]
+   },
+   {
+    "text": "Có thể xem biến closure qua f.__closure__ và cell_contents để kiểm chứng closure bắt biến; sửa bẫy late binding cũng bằng cách tạo hàm factory trả về lambda",
+    "terms": [
+     "__closure__",
+     "cell_contents",
+     "hàm factory trả lambda",
+     "kiểm chứng closure",
+     "factory lambda"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Đa kế thừa trong Python hoạt động thế nào? MRO, thuật toán C3 và vai trò thật sự của super() là gì?",
+  "moreTerms": [
+   [
+    "kế thừa nhiều lớp",
+    "thứ tự phân giải phương thức",
+    "xem mro",
+    "cls.mro()",
+    "thứ tự tìm phương thức",
+    "multiple inheritance"
+   ],
+   [
+    "c3 linearization",
+    "thuật toán c3",
+    "lớp con trước lớp cha",
+    "bảo toàn thứ tự cha",
+    "không tính được mro",
+    "linearization"
+   ],
+   [
+    "bài toán hình thoi",
+    "diamond problem",
+    "lớp gốc chỉ một lần",
+    "không gọi lớp gốc hai lần",
+    "d b c a"
+   ],
+   [
+    "super theo mro",
+    "lớp tiếp theo trong mro",
+    "gọi cộng tác",
+    "cooperative inheritance",
+    "super không phải lớp cha trực tiếp",
+    "chuyển tiếp kwargs"
+   ],
+   [
+    "lớp mixin",
+    "mixin không trạng thái",
+    "ưu tiên composition",
+    "tránh cây kế thừa sâu",
+    "kế thừa vừa phải",
+    "hợp thành thay vì kế thừa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể gọi tường minh lớp cha cụ thể bằng ParentA.method(self) nhưng dễ gây gọi trùng hay bỏ sót lớp trong sơ đồ kim cương; dùng super() nhất quán ở mọi lớp tránh được lỗi đó",
+    "terms": [
+     "gọi tường minh lớp cha",
+     "parenta.method self",
+     "gọi trùng lớp cha",
+     "dùng super nhất quán",
+     "không dùng tên lớp cha"
+    ]
+   },
+   {
+    "text": "Trong Python 3 mọi lớp đều kế thừa object (new-style class) nên đều có MRO; super() không đối số hoạt động dựa vào __class__ ẩn trong phương thức",
+    "terms": [
+     "kế thừa object",
+     "new style class",
+     "super không đối số",
+     "__class__ ẩn",
+     "mọi lớp kế thừa object"
+    ]
+   },
+   {
+    "text": "Abstract base class trong module abc và Protocol là lựa chọn thay thế để định nghĩa giao diện mà không phải dùng đa kế thừa phức tạp",
+    "terms": [
+     "abc",
+     "abstract base class",
+     "abstractmethod",
+     "định nghĩa giao diện",
+     "protocol thay kế thừa"
+    ]
+   }
+  ]
+ }
+]

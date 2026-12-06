@@ -1,0 +1,17 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+/** Re-reads the page while a draft is still being generated. */
+export function AutoRefresh({ everyMs = 4000 }: { everyMs?: number }) {
+  const router = useRouter();
+
+  useEffect(() => {
+    const timer = setInterval(() => router.refresh(), everyMs);
+
+    return () => clearInterval(timer);
+  }, [router, everyMs]);
+
+  return null;
+}

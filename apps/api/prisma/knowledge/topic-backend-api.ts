@@ -1,0 +1,223 @@
+import { entry as E, type KnowledgeEntry } from './types.js';
+
+export const knowledge: KnowledgeEntry[] = [
+  E('EASY', 'Bạn thiết kế các endpoint cho chức năng quản lý đơn hàng như thế nào? Quy ước đặt tên URL ra sao?',
+    [
+      ['URL biểu diễn tài nguyên bằng danh từ, thường ở dạng số nhiều như /orders, còn hành động do phương thức HTTP thể hiện.', ['danh từ', 'số nhiều', '/orders', 'không đặt động từ', 'tài nguyên']],
+      ['Một bộ endpoint điển hình gồm GET /orders, POST /orders, GET /orders/{id}, PATCH /orders/{id} và DELETE /orders/{id}.', ['get /orders', 'post /orders', '/orders/{id}', '/orders/:id', 'crud']],
+      ['Tài nguyên con có thể lồng như /orders/{id}/items, nhưng nên giữ tối đa một đến hai cấp để URL không quá dài và khó dùng.', ['lồng nhau', 'nested', '/orders/{id}/items', 'tài nguyên con', 'một hai cấp']],
+      ['Lọc, sắp xếp, tìm kiếm và phân trang đặt ở query string như ?status=paid&sort=-createdAt&limit=20, không tạo thêm đường dẫn riêng cho mỗi kiểu lọc.', ['query string', 'status=paid', 'sort=', 'lọc', 'filter', 'limit=']],
+      ['Quy ước đặt tên phải nhất quán toàn API, ví dụ cùng dùng chữ thường và dấu gạch ngang trong URL, camelCase hoặc snake_case trong JSON, và trả mã trạng thái đúng như 201 khi tạo mới.', ['nhất quán', 'kebab-case', 'camelcase', 'snake_case', 'consistent', '201 created']],
+    ],
+    'Mỗi loại tài nguyên có một URL danh từ số nhiều như /orders, hành động nằm ở phương thức HTTP: GET đọc, POST tạo, PATCH sửa, DELETE xóa. Tài nguyên con lồng nông như /orders/{id}/items, còn lọc và phân trang đi qua query string. Toàn bộ API phải đặt tên nhất quán và trả mã trạng thái đúng.',
+    ['Đặt động từ trong URL như /createOrder hay /deleteOrder', 'Lồng quá nhiều cấp như /users/1/orders/2/items/3/products/4', 'Trộn lẫn số ít và số nhiều, kiểu đặt tên giữa các endpoint']),
+
+  E('EASY', 'Vì sao backend phải kiểm tra (validate) dữ liệu đầu vào dù frontend đã kiểm tra rồi? Bạn làm việc đó ở đâu?',
+    [
+      ['Mọi yêu cầu đến backend đều có thể bị giả mạo bằng Postman, curl hoặc script, nên không thể tin kiểm tra ở giao diện.', ['không tin client', 'postman', 'curl', 'giả mạo', 'bỏ qua frontend', 'untrusted']],
+      ['Validate gồm kiểu dữ liệu, độ dài, định dạng, khoảng giá trị và các trường bắt buộc; nên dùng thư viện schema như zod, joi hoặc class-validator thay cho tự viết if.', ['schema', 'zod', 'joi', 'class-validator', 'kiểu dữ liệu', 'độ dài']],
+      ['Việc kiểm tra đặt ở lớp ngoài cùng như middleware hay DTO trước khi vào logic nghiệp vụ, để dữ liệu sai bị chặn sớm.', ['middleware', 'dto', 'lớp ngoài', 'trước khi vào', 'controller', 'chặn sớm']],
+      ['Dữ liệu sai trả về mã 400 hoặc 422 kèm danh sách lỗi theo từng trường, và quy tắc nghiệp vụ phụ thuộc trạng thái như tồn kho vẫn phải kiểm tra ở tầng nghiệp vụ.', ['400', '422', 'lỗi theo từng trường', 'danh sách lỗi', 'quy tắc nghiệp vụ', 'field errors']],
+      ['Validate không thay cho truy vấn tham số hóa và escape đầu ra; chúng là các lớp phòng thủ bổ sung, trong đó nên loại bỏ trường thừa để tránh mass assignment.', ['tham số hóa', 'mass assignment', 'whitelist', 'trường thừa', 'sanitize', 'escape']],
+    ],
+    'Backend không được tin client vì yêu cầu có thể do công cụ gửi thẳng, bỏ qua giao diện. Dùng schema validation ở lớp ngoài như middleware hoặc DTO để kiểm tra kiểu, độ dài, định dạng rồi trả 400 hoặc 422 cùng lỗi theo từng trường. Việc này bổ sung chứ không thay cho truy vấn tham số hóa và kiểm tra nghiệp vụ.',
+    ['Chỉ validate ở frontend', 'Nhận cả body rồi gán thẳng vào model, không lọc trường', 'Trả 500 khi dữ liệu đầu vào sai']),
+
+  E('EASY', 'Middleware trong một framework backend như Express là gì? Cho ví dụ ứng dụng thực tế.',
+    [
+      ['Middleware là hàm xử lý nằm giữa yêu cầu đến và handler cuối, nhận request, response và next để chuyển sang bước kế tiếp.', ['req res next', 'hàm trung gian', 'giữa request và handler', 'next()', 'trung gian']],
+      ['Các middleware chạy theo thứ tự đăng ký tạo thành một chuỗi (pipeline), nên thứ tự quyết định hành vi.', ['thứ tự', 'chuỗi', 'pipeline', 'đăng ký trước', 'tuần tự']],
+      ['Ví dụ điển hình là ghi log, parse JSON body, xác thực token, kiểm tra quyền, rate limiting và CORS, giúp tách phần dùng chung khỏi logic từng route.', ['ghi log', 'xác thực', 'parse json', 'cors', 'rate limit', 'logging']],
+      ['Middleware có thể kết thúc sớm bằng cách trả response, ví dụ trả 401 khi thiếu token, mà không gọi next.', ['trả response sớm', 'kết thúc sớm', 'không gọi next', 'ngắt chuỗi', '401']],
+      ['Middleware xử lý lỗi nhận thêm tham số lỗi và đặt cuối chuỗi để gom việc chuyển lỗi thành response về một nơi duy nhất.', ['error handler', 'xử lý lỗi tập trung', 'đặt cuối', 'err, req, res', 'bắt lỗi']],
+    ],
+    'Middleware là hàm đứng giữa request và handler cuối, gọi next để đi tiếp hoặc trả response để dừng sớm. Chúng chạy theo thứ tự đăng ký, phù hợp cho log, parse body, xác thực và rate limiting. Middleware xử lý lỗi đặt cuối để gom việc trả lỗi về một chỗ.',
+    ['Quên gọi next nên request treo mãi', 'Đặt middleware xác thực sau route cần bảo vệ', 'Lặp lại đoạn kiểm tra token trong từng handler']),
+
+  E('EASY', 'Ở tầng backend, cách lưu và kiểm tra mật khẩu bằng bcrypt hoặc Argon2 với salt riêng cho từng người dùng đúng chuẩn là gì?',
+    [
+      ['Không bao giờ lưu mật khẩu dạng thô hoặc mã hóa đảo ngược được; chỉ lưu giá trị băm một chiều.', ['băm', 'hash', 'không lưu plain text', 'một chiều', 'mật khẩu thô']],
+      ['Dùng thuật toán băm mật khẩu chuyên dụng và chậm có chủ đích như Argon2id, bcrypt hoặc scrypt, không dùng MD5 hay SHA-256 đơn thuần vì quá nhanh nên dễ bị dò.', ['argon2', 'bcrypt', 'scrypt', 'md5', 'sha-256', 'chậm có chủ đích']],
+      ['Mỗi mật khẩu có một salt ngẫu nhiên riêng để hai người cùng mật khẩu cho hash khác nhau và chống bảng rainbow; các thư viện hiện đại tự sinh và lưu salt trong chuỗi kết quả.', ['salt', 'rainbow table', 'bảng rainbow', 'ngẫu nhiên riêng', 'muối']],
+      ['Khi đăng nhập, băm mật khẩu nhập vào với cùng tham số rồi so sánh với giá trị đã lưu, tốt nhất bằng hàm so sánh thời gian hằng số của thư viện.', ['so sánh hash', 'verify', 'compare', 'thời gian hằng số', 'constant-time', 'đăng nhập băm lại']],
+      ['Chi phí băm (cost, work factor) cần chỉnh theo phần cứng và có thể tăng dần, kết hợp giới hạn số lần thử đăng nhập để chống brute force.', ['cost factor', 'work factor', 'brute force', 'giới hạn số lần thử', 'vòng lặp băm', 'tăng chi phí']],
+    ],
+    'Chỉ lưu giá trị băm của mật khẩu bằng thuật toán chuyên dụng và chậm như Argon2id, bcrypt hoặc scrypt, với salt ngẫu nhiên riêng cho mỗi mật khẩu. Khi đăng nhập, băm lại mật khẩu nhập vào và so sánh với giá trị đã lưu. Cần chỉnh chi phí băm phù hợp và giới hạn số lần thử để chống brute force.',
+    ['Lưu mật khẩu dạng thô hoặc mã hóa AES có thể giải ngược', 'Dùng MD5 hay SHA-256 một lần không salt', 'Dùng chung một salt cố định cho toàn bộ người dùng']),
+
+  E('EASY', 'Thiết kế định dạng phản hồi lỗi của API như thế nào để phía client xử lý dễ dàng?',
+    [
+      ['Mọi lỗi dùng cùng một cấu trúc JSON nhất quán, ví dụ gồm mã lỗi, thông điệp và chi tiết, để client viết xử lý chung một lần.', ['cấu trúc nhất quán', 'cùng một định dạng', 'mã lỗi', 'error code', 'thông điệp lỗi', 'error schema']],
+      ['Có thể theo chuẩn Problem Details (RFC 9457, application/problem+json) thay cho tự đặt, vì đã có sẵn các trường như type, title, status và detail.', ['problem details', 'rfc 9457', 'rfc 7807', 'problem+json', 'chuẩn']],
+      ['Mã trạng thái HTTP phải phản ánh đúng loại lỗi, 4xx cho lỗi client và 5xx cho lỗi server, và body không đóng vai trò thay thế mã trạng thái.', ['mã trạng thái đúng', '4xx', '5xx', 'không trả 200', 'status code đúng']],
+      ['Lỗi validate nên liệt kê từng trường sai kèm lý do để giao diện hiển thị đúng chỗ, còn client dựa vào mã lỗi ổn định chứ không phân tích câu chữ thông điệp.', ['từng trường', 'field', 'lỗi validate', 'mã lỗi ổn định', 'chi tiết lỗi']],
+      ['Không lộ stack trace, câu SQL hay đường dẫn nội bộ ra ngoài; ghi chi tiết vào log phía server và trả cho client một mã tham chiếu như request id để tra cứu.', ['stack trace', 'lộ thông tin', 'request id', 'correlation id', 'ghi log', 'thông tin nội bộ']],
+    ],
+    'Dùng một cấu trúc lỗi thống nhất cho toàn API, tốt nhất theo chuẩn Problem Details (RFC 9457), cùng mã trạng thái HTTP đúng loại lỗi. Lỗi validate liệt kê theo từng trường và có mã lỗi ổn định để client dựa vào. Chi tiết nội bộ như stack trace chỉ ghi vào log, client chỉ nhận request id để tra cứu.',
+    ['Trả 200 kèm cờ success:false cho mọi lỗi', 'Trả nguyên stack trace hoặc lỗi SQL cho client', 'Mỗi endpoint một kiểu thông báo lỗi khác nhau']),
+
+  E('EASY', 'Vì sao không nên đặt cấu hình và khóa bí mật trực tiếp trong mã nguồn? Bạn quản lý chúng thế nào?',
+    [
+      ['Secret như mật khẩu cơ sở dữ liệu, khóa API, khóa ký JWT mà nằm trong repo sẽ lộ cho mọi người đọc mã và tồn tại mãi trong lịch sử Git.', ['lộ secret', 'commit lên git', 'lịch sử git', 'repo', 'rò rỉ', 'hardcode']],
+      ['Cấu hình thay đổi theo môi trường (dev, staging, production) nên đọc từ biến môi trường thay vì sửa mã, theo nguyên tắc config tách khỏi code của 12-factor.', ['biến môi trường', 'environment variable', 'env', '12-factor', 'theo môi trường', 'tách khỏi code']],
+      ['File .env dùng ở máy dev phải nằm trong .gitignore, và repo chỉ chứa file mẫu như .env.example không có giá trị thật.', ['.env', '.gitignore', '.env.example', 'file mẫu']],
+      ['Trên production nên dùng nơi lưu bí mật chuyên dụng như secret manager của nền tảng cloud hoặc CI, có phân quyền truy cập và nhật ký sử dụng.', ['secret manager', 'vault', 'kms', 'nơi lưu bí mật', 'phân quyền truy cập', 'ci secrets']],
+      ['Cấu hình nên được kiểm tra khi khởi động để ứng dụng dừng ngay nếu thiếu biến bắt buộc, và khi secret bị lộ phải thu hồi, đổi mới chứ không chỉ xóa khỏi repo.', ['kiểm tra khi khởi động', 'fail fast', 'thiếu biến', 'xoay khóa', 'rotate', 'thu hồi']],
+    ],
+    'Secret trong mã nguồn sẽ lộ qua repo và lịch sử Git, nên cấu hình được tách khỏi mã bằng biến môi trường theo từng môi trường. File .env chỉ dùng cục bộ và bị bỏ qua khỏi Git; production dùng secret manager. Ứng dụng nên kiểm tra cấu hình khi khởi động, và secret đã lộ phải được đổi mới chứ không chỉ xóa đi.',
+    ['Commit file .env có khóa thật lên repo', 'Nghĩ xóa secret khỏi commit mới nhất là đã an toàn', 'Dùng chung một khóa cho mọi môi trường']),
+
+  E('MEDIUM', 'Bạn xử lý versioning cho API như thế nào? Thay đổi nào được coi là breaking change?',
+    [
+      ['Breaking change là thay đổi làm client cũ hỏng, như đổi hoặc xóa trường, đổi kiểu dữ liệu, đổi ý nghĩa, thêm tham số bắt buộc hay đổi mã lỗi; thêm trường hoặc endpoint mới thường không phá vỡ.', ['breaking change', 'xóa trường', 'đổi kiểu', 'thêm tham số bắt buộc', 'tương thích ngược', 'backward compatible']],
+      ['Có ba cách đánh phiên bản chính là đặt trong đường dẫn như /v1/orders, trong header hoặc media type, hoặc trong query; đường dẫn dễ thấy, dễ cache và dễ dùng nhất còn header sạch hơn về URL.', ['/v1', 'trong url', 'header', 'media type', 'accept header', 'query version']],
+      ['Nên ưu tiên tiến hóa API tương thích ngược và chỉ tạo phiên bản mới khi buộc phải phá vỡ, vì mỗi phiên bản duy trì thêm sẽ tốn chi phí bảo trì.', ['tương thích ngược', 'chỉ tạo phiên bản mới', 'chi phí bảo trì', 'tiến hóa api', 'additive']],
+      ['Client phải được thiết kế để bỏ qua trường lạ chưa biết, nhờ đó phía server thêm trường mới mà không cần đổi phiên bản.', ['bỏ qua trường lạ', 'tolerant reader', 'thêm trường mới', 'ignore unknown']],
+      ['Khi ngừng phiên bản cũ cần thông báo trước, có thời hạn rõ ràng, có thể dùng header Deprecation hoặc Sunset, theo dõi lưu lượng còn dùng phiên bản cũ và hỗ trợ migration.', ['deprecation', 'sunset', 'thông báo trước', 'ngừng hỗ trợ', 'lộ trình', 'deprecate']],
+    ],
+    'Breaking change là thay đổi làm client cũ hỏng như xóa hoặc đổi trường, đổi kiểu, thêm tham số bắt buộc. Có thể đặt phiên bản trong đường dẫn /v1, header hoặc media type, mỗi cách có đánh đổi giữa dễ dùng và URL sạch. Nên ưu tiên thay đổi tương thích ngược, và khi bỏ phiên bản cũ phải thông báo, đặt thời hạn rồi theo dõi lưu lượng.',
+    ['Đổi hành vi của endpoint đang dùng mà không báo', 'Tạo phiên bản mới cho mọi thay đổi nhỏ', 'Tắt phiên bản cũ đột ngột']),
+
+  E('MEDIUM', 'Vấn đề N+1 query là gì? Cách phát hiện và khắc phục?',
+    [
+      ['N+1 xảy ra khi lấy danh sách bằng một truy vấn rồi chạy thêm một truy vấn cho từng phần tử để lấy dữ liệu liên quan, tổng cộng N+1 truy vấn.', ['nplus1', 'n cộng 1', '1 truy vấn cho mỗi', 'truy vấn trong vòng lặp', 'query trong loop', 'thêm truy vấn']],
+      ['Nguyên nhân thường là lazy loading của ORM hoặc gọi truy vấn trong vòng lặp; code chạy đúng nhưng chậm dần theo số bản ghi vì mỗi truy vấn tốn một lần đi về mạng tới cơ sở dữ liệu.', ['lazy loading', 'orm', 'vòng lặp', 'số lần đi về', 'round trip', 'chậm dần']],
+      ['Phát hiện bằng cách bật log truy vấn, đếm số câu SQL mỗi request, dùng công cụ APM hoặc kiểm thử khẳng định số truy vấn tối đa.', ['log truy vấn', 'đếm số truy vấn', 'apm', 'query log', 'profiling', 'đếm sql']],
+      ['Khắc phục bằng eager loading hoặc JOIN lấy dữ liệu liên quan trong một truy vấn, hoặc gom theo lô bằng WHERE id IN (...) rồi ghép lại trong bộ nhớ.', ['eager loading', 'join', 'include', 'where id in', 'theo lô', 'batch', 'prefetch']],
+      ['Với GraphQL hay resolver lồng nhau thì dùng DataLoader để gom và loại trùng; eager loading không phải lúc nào cũng tốt vì JOIN nhiều bảng có thể kéo về lượng dữ liệu lớn nên cần đo thực tế.', ['dataloader', 'graphql', 'gom lô', 'đo thực tế', 'cartesian', 'select cột cần']],
+    ],
+    'N+1 là khi một truy vấn lấy danh sách rồi chạy thêm một truy vấn cho từng phần tử để lấy quan hệ, thường do lazy loading hay truy vấn trong vòng lặp. Phát hiện bằng log truy vấn hoặc APM, khắc phục bằng eager loading, JOIN hoặc gom lô WHERE id IN. Cần đo vì JOIN quá nhiều bảng cũng có thể gây chậm.',
+    ['Cho rằng thêm index là đủ để sửa N+1', 'Không để ý lazy loading của ORM', 'Eager load mọi quan hệ ở mọi truy vấn']),
+
+  E('MEDIUM', 'Bạn dùng cache phía server (ví dụ Redis) như thế nào? Mô tả mẫu cache-aside và vấn đề làm mất hiệu lực cache.',
+    [
+      ['Cache-aside nghĩa là ứng dụng kiểm tra cache trước, nếu trúng thì trả luôn, nếu trượt thì đọc cơ sở dữ liệu rồi ghi kết quả vào cache cho lần sau.', ['cache-aside', 'cache hit', 'cache miss', 'trúng cache', 'trượt cache', 'đọc cache trước']],
+      ['Cache giúp giảm tải và độ trễ cho dữ liệu đọc nhiều, ít đổi và tốn kém để tính, nhưng không hợp với dữ liệu thay đổi liên tục hoặc yêu cầu luôn chính xác tuyệt đối.', ['đọc nhiều', 'ít thay đổi', 'giảm tải', 'độ trễ', 'tốn kém để tính', 'redis']],
+      ['Đặt thời gian sống (TTL) cho mỗi khóa để dữ liệu cũ tự hết hạn, đồng thời chấp nhận dữ liệu có thể hơi cũ trong khoảng đó.', ['ttl', 'hết hạn', 'thời gian sống', 'expire', 'dữ liệu cũ']],
+      ['Khi dữ liệu gốc thay đổi phải xóa hoặc cập nhật khóa cache tương ứng (invalidation), và thứ tự thao tác cập nhật DB rồi xóa cache là cách phổ biến; đây là bài toán khó nên cần giữ khóa cache đơn giản.', ['invalidation', 'xóa cache', 'làm mất hiệu lực', 'cập nhật db rồi xóa', 'đồng bộ cache', 'vô hiệu']],
+      ['Khóa cache phải gồm đủ tham số ảnh hưởng kết quả như người dùng hoặc ngôn ngữ để không trả nhầm dữ liệu giữa các người dùng, và nên có chiến lược khi cache Redis không khả dụng.', ['khóa cache', 'cache key', 'trả nhầm', 'dữ liệu cá nhân', 'redis chết', 'fallback']],
+    ],
+    'Với cache-aside, ứng dụng đọc cache trước, trượt thì đọc DB rồi ghi vào cache. Mỗi khóa có TTL, và khi dữ liệu gốc đổi thì phải xóa hoặc cập nhật khóa để tránh dữ liệu cũ. Khóa cache cần đủ tham số để không trả nhầm dữ liệu giữa các người dùng, và hệ thống vẫn phải chạy khi cache mất.',
+    ['Cache dữ liệu cá nhân với khóa chung cho mọi người dùng', 'Không đặt TTL và quên làm mất hiệu lực', 'Coi cache là nguồn dữ liệu chính']),
+
+  E('MEDIUM', 'Khi nào dùng hàng đợi (job queue, message queue) và xử lý nền? Ví dụ gửi email xác nhận sau khi đặt hàng.',
+    [
+      ['Việc chậm hoặc không cần kết quả ngay như gửi email, xử lý ảnh hay xuất báo cáo được đẩy vào hàng đợi để API trả lời nhanh, và worker xử lý phía sau.', ['hàng đợi', 'queue', 'worker', 'xử lý nền', 'background job', 'bất đồng bộ']],
+      ['Hàng đợi tách người gửi và người xử lý, nên chịu được đột biến tải vì công việc dồn lại chờ worker, và có thể mở rộng bằng cách tăng số worker.', ['tách', 'đột biến tải', 'scale worker', 'tăng worker', 'decouple', 'làm đệm']],
+      ['Job có thể thất bại nên cần cơ chế retry có giới hạn với backoff, và job liên tục lỗi được chuyển sang dead-letter queue để kiểm tra thay vì chặn hàng đợi.', ['retry', 'backoff', 'dead-letter', 'dlq', 'thử lại', 'job lỗi']],
+      ['Hầu hết hệ thống đảm bảo giao ít nhất một lần (at-least-once) nên một job có thể chạy hai lần, vì vậy handler phải idempotent, ví dụ kiểm tra email đã gửi cho đơn này chưa.', ['at-least-once', 'ít nhất một lần', 'idempotent', 'chạy hai lần', 'trùng lặp', 'khử trùng']],
+      ['Cần theo dõi độ dài hàng đợi, độ trễ và số job lỗi, và chấp nhận đánh đổi là kết quả chỉ nhất quán cuối cùng (eventual) nên người dùng thấy trạng thái đang xử lý.', ['độ dài hàng đợi', 'giám sát', 'eventual consistency', 'nhất quán cuối', 'trạng thái đang xử lý', 'monitoring']],
+    ],
+    'Công việc chậm hoặc không cần trả kết quả ngay được đưa vào hàng đợi cho worker xử lý, giúp API phản hồi nhanh và chịu được tải đột biến. Cần retry có backoff và dead-letter queue cho job lỗi. Vì thường chỉ đảm bảo giao ít nhất một lần, handler phải idempotent.',
+    ['Gửi email đồng bộ trong request khiến API chậm', 'Retry vô hạn không có giới hạn', 'Giả định mỗi job chắc chắn chỉ chạy đúng một lần']),
+
+  E('MEDIUM', 'Giao dịch (transaction) trong backend dùng để làm gì? Cho ví dụ chuyển tiền giữa hai tài khoản và những điều cần lưu ý khi dùng.',
+    [
+      ['Transaction gom nhiều thao tác thành một đơn vị nguyên tử: hoặc tất cả thành công và commit, hoặc có lỗi thì rollback toàn bộ, nên không để lại trạng thái dở dang.', ['nguyên tử', 'atomic', 'commit', 'rollback', 'tất cả hoặc không', 'acid']],
+      ['Ví dụ trừ tiền tài khoản A, cộng tiền tài khoản B và ghi lịch sử phải nằm trong cùng một transaction để không xảy ra mất hoặc nhân đôi tiền khi lỗi giữa chừng.', ['trừ tiền', 'cộng tiền', 'chuyển tiền', 'cùng một transaction', 'mất tiền', 'lỗi giữa chừng']],
+      ['Khi dùng ORM, mọi truy vấn của một đơn vị công việc phải chạy trên cùng kết nối hoặc đối tượng transaction, nếu không chúng nằm ngoài transaction mà người viết không nhận ra.', ['cùng kết nối', 'transaction client', 'tx', 'đối tượng transaction', 'unit of work', 'ngoài transaction']],
+      ['Giữ transaction ngắn và không gọi API bên ngoài hay chờ người dùng bên trong nó, vì giữ khóa lâu làm tăng tranh chấp và nghẽn kết nối.', ['giữ ngắn', 'không gọi api ngoài', 'giữ khóa lâu', 'tranh chấp', 'transaction ngắn', 'nghẽn']],
+      ['Transaction chỉ bảo vệ trong một cơ sở dữ liệu; thao tác qua nhiều dịch vụ như gửi email hay gọi cổng thanh toán không rollback được và cần cách bù trừ khác, và mức cô lập (isolation level) cần chọn theo yêu cầu.', ['nhiều dịch vụ', 'không rollback được', 'bù trừ', 'saga', 'isolation level', 'mức cô lập']],
+    ],
+    'Transaction gói nhiều thao tác thành một đơn vị nguyên tử, ví dụ trừ tiền, cộng tiền và ghi lịch sử cùng commit hoặc cùng rollback. Mọi truy vấn phải chạy trên cùng đối tượng transaction, và transaction phải ngắn, không chứa lời gọi API bên ngoài. Nó chỉ bảo vệ trong một cơ sở dữ liệu, còn thao tác liên dịch vụ cần cách bù trừ khác.',
+    ['Chạy các truy vấn rời nhau rồi mong không lỗi giữa chừng', 'Giữ transaction mở trong lúc gọi dịch vụ bên ngoài', 'Cho rằng transaction bao được cả email và cổng thanh toán']),
+
+  E('MEDIUM', 'Thiết kế phiên đăng nhập bằng access token và refresh token như thế nào? Đăng xuất và thu hồi ra sao?',
+    [
+      ['Access token có thời hạn ngắn, vài phút đến vài chục phút, được gửi kèm mỗi yêu cầu; nếu bị đánh cắp thì thời gian bị lợi dụng bị giới hạn.', ['access token', 'hạn ngắn', 'thời hạn ngắn', 'bearer', 'đánh cắp', 'authorization header']],
+      ['Refresh token sống lâu hơn, chỉ dùng để xin access token mới ở một endpoint riêng, nên lưu an toàn như cookie HttpOnly và không gửi đi các API thường.', ['refresh token', 'sống lâu', 'httponly', 'xin token mới', 'cấp lại token', 'endpoint riêng']],
+      ['Máy chủ lưu refresh token (hoặc băm của nó) trong cơ sở dữ liệu để có thể thu hồi từng phiên khi đăng xuất, đổi mật khẩu hoặc phát hiện bị lộ; đây là điểm cho phép thu hồi mà JWT thuần không có.', ['lưu refresh token', 'thu hồi', 'revoke', 'đăng xuất', 'danh sách phiên', 'đổi mật khẩu']],
+      ['Refresh token rotation cấp refresh token mới mỗi lần làm mới và vô hiệu token cũ; nếu thấy token cũ bị dùng lại thì coi là bị đánh cắp và hủy cả chuỗi phiên.', ['rotation', 'xoay vòng', 'token cũ', 'dùng lại', 'reuse detection', 'hủy chuỗi']],
+      ['Access token JWT vẫn hợp lệ đến khi hết hạn nên muốn thu hồi tức thì phải thêm danh sách đen hoặc kiểm tra phiên ở máy chủ; đó là đánh đổi giữa stateless và khả năng thu hồi.', ['danh sách đen', 'blacklist', 'denylist', 'stateless', 'hết hạn mới', 'thu hồi tức thì']],
+    ],
+    'Access token ngắn hạn dùng gọi API, refresh token dài hạn lưu an toàn chỉ để xin access token mới. Máy chủ lưu refresh token để thu hồi từng phiên, kết hợp rotation và phát hiện dùng lại để chống đánh cắp. Access token JWT không thu hồi tức thì được nếu không thêm kiểm tra phía máy chủ, đó là đánh đổi của thiết kế stateless.',
+    ['Đặt hạn JWT hàng tháng rồi không có cách thu hồi', 'Lưu refresh token trong localStorage không bảo vệ', 'Nghĩ đăng xuất chỉ cần xóa token ở client']),
+
+  E('MEDIUM', 'Khi API của bạn gọi một dịch vụ bên ngoài hay một service khác, bạn xử lý timeout và thử lại (retry) thế nào cho an toàn?',
+    [
+      ['Mọi lời gọi mạng phải có timeout rõ ràng, vì không đặt thì yêu cầu có thể treo, chiếm luồng và kết nối, rồi lỗi lan ra làm sập cả hệ thống.', ['timeout', 'treo', 'đặt thời gian chờ', 'chiếm kết nối', 'lan truyền lỗi', 'cascading']],
+      ['Chỉ retry với lỗi tạm thời như lỗi mạng, timeout hoặc 503, không retry lỗi 4xx của client vì thử lại vẫn sai.', ['lỗi tạm thời', 'transient', '503', 'không retry 4xx', 'lỗi mạng', 'chỉ thử lại']],
+      ['Dùng exponential backoff kèm jitter ngẫu nhiên và giới hạn số lần thử để nhiều client không dồn thử lại cùng lúc làm dịch vụ đang yếu càng quá tải.', ['exponential backoff', 'jitter', 'giãn cách', 'giới hạn số lần', 'thundering herd', 'ngẫu nhiên']],
+      ['Chỉ retry thao tác idempotent hoặc có Idempotency-Key, nếu không việc thử lại một lệnh POST thanh toán có thể tạo thao tác trùng.', ['idempotent', 'idempotency-key', 'thanh toán trùng', 'post thanh toán', 'an toàn khi thử lại']],
+      ['Circuit breaker ngắt tạm lời gọi khi dịch vụ phía sau lỗi liên tục và có phương án dự phòng như giá trị mặc định hoặc cache, để thất bại nhanh thay vì chờ timeout từng yêu cầu.', ['circuit breaker', 'ngắt mạch', 'fail fast', 'dự phòng', 'fallback', 'thất bại nhanh']],
+    ],
+    'Mọi lời gọi ra ngoài cần timeout, và chỉ retry lỗi tạm thời với số lần giới hạn, exponential backoff cùng jitter. Chỉ retry thao tác idempotent hoặc có idempotency key để tránh tác dụng kép. Circuit breaker giúp thất bại nhanh khi dịch vụ phía sau đang hỏng.',
+    ['Không đặt timeout khi gọi dịch vụ ngoài', 'Retry ngay lập tức và vô hạn', 'Retry cả lỗi 400 hay 404']),
+
+  E('MEDIUM', 'Connection pool cơ sở dữ liệu là gì? Vì sao backend cần và cấu hình kích thước thế nào?',
+    [
+      ['Mở một kết nối mới tới cơ sở dữ liệu cho mỗi yêu cầu rất tốn kém vì phải bắt tay mạng, xác thực và cấp tài nguyên, nên backend giữ sẵn một nhóm kết nối (pool) để dùng lại.', ['connection pool', 'pool', 'dùng lại kết nối', 'mở kết nối tốn', 'nhóm kết nối', 'giữ sẵn kết nối']],
+      ['Mỗi yêu cầu mượn một kết nối từ pool, chạy truy vấn rồi trả lại; nếu quên trả (ví dụ không giải phóng khi lỗi) thì pool cạn dần và hệ thống treo.', ['mượn', 'trả lại', 'rò rỉ kết nối', 'connection leak', 'cạn pool', 'release']],
+      ['Cơ sở dữ liệu có giới hạn số kết nối đồng thời, nên tổng pool của mọi instance ứng dụng cộng lại không được vượt giới hạn đó; pool quá lớn không làm nhanh hơn mà còn gây tranh chấp trên DB.', ['giới hạn kết nối', 'max connections', 'tổng pool', 'nhiều instance', 'pool quá lớn', 'tranh chấp']],
+      ['Khi pool hết kết nối, yêu cầu phải xếp hàng chờ và nên có timeout chờ kết nối để lỗi nhanh thay vì treo vô hạn; kích thước hợp lý cần đo theo tải thực tế thay vì đoán.', ['timeout chờ', 'xếp hàng', 'hết kết nối', 'đo theo tải', 'queue chờ', 'acquire timeout']],
+      ['Môi trường serverless hoặc nhiều instance ngắn hạn dễ làm cạn kết nối nên thường dùng bộ gom kết nối ở giữa như PgBouncer hoặc proxy của nhà cung cấp.', ['serverless', 'pgbouncer', 'proxy', 'gom kết nối', 'instance ngắn hạn', 'bộ gom']],
+    ],
+    'Pool giữ sẵn một nhóm kết nối DB để yêu cầu mượn và trả lại, tránh chi phí mở kết nối mới mỗi lần. Kích thước pool phải tính cùng giới hạn kết nối của DB và số instance, không phải càng lớn càng tốt. Cần timeout khi chờ kết nối, luôn trả kết nối kể cả khi lỗi và dùng proxy gom kết nối cho môi trường serverless.',
+    ['Mở và đóng một kết nối mới cho mỗi yêu cầu', 'Đặt pool rất lớn để nhanh hơn', 'Quên trả kết nối khi có lỗi nên pool cạn']),
+
+  E('HARD', 'Hai người cùng đặt chiếc vé cuối cùng hoặc cùng sửa một bản ghi: giải thích race condition, lost update và cách xử lý bằng optimistic và pessimistic locking.',
+    [
+      ['Race condition xảy ra khi hai yêu cầu cùng đọc một giá trị rồi cùng ghi, và kết quả phụ thuộc thứ tự chen vào; lost update là khi lần ghi sau đè mất lần ghi trước, như bán vượt số vé còn lại.', ['race condition', 'lost update', 'ghi đè', 'đọc rồi ghi', 'bán vượt', 'đồng thời']],
+      ['Pessimistic locking khóa bản ghi ngay khi đọc, ví dụ SELECT ... FOR UPDATE trong transaction, nên yêu cầu khác phải chờ; chắc chắn nhưng giảm thông lượng và có nguy cơ deadlock.', ['pessimistic', 'for update', 'khóa bản ghi', 'lock', 'deadlock', 'chờ khóa']],
+      ['Optimistic locking không khóa mà thêm cột version hoặc timestamp, khi cập nhật dùng điều kiện WHERE version = giá trị đã đọc; nếu không có dòng nào bị cập nhật thì có xung đột để báo lỗi hoặc thử lại.', ['optimistic', 'version', 'cột version', 'where version', 'xung đột', 'số dòng bị ảnh hưởng']],
+      ['Với bài toán trừ số lượng đơn giản, một câu cập nhật nguyên tử như UPDATE ... SET stock = stock - 1 WHERE stock > 0 và kiểm tra số dòng bị ảnh hưởng thường gọn và an toàn hơn đọc rồi ghi ở ứng dụng.', ['update nguyên tử', 'stock = stock - 1', 'stock > 0', 'atomic update', 'một câu lệnh', 'kiểm tra số dòng']],
+      ['Chọn theo mức tranh chấp: ít xung đột thì optimistic rẻ và dễ mở rộng, tranh chấp cao thì pessimistic hợp hơn; với API còn có thể dùng ETag và If-Match để client không ghi đè dữ liệu cũ, còn khóa trong bộ nhớ của một tiến trình không đủ khi có nhiều instance.', ['mức tranh chấp', 'etag', 'if-match', '412', 'nhiều instance', 'khóa phân tán', 'tải cao']],
+    ],
+    'Race condition xảy ra khi hai yêu cầu cùng đọc rồi cùng ghi, gây lost update như bán vượt số vé. Pessimistic locking khóa dòng bằng SELECT ... FOR UPDATE, còn optimistic locking dùng cột version và điều kiện WHERE version để phát hiện xung đột rồi thử lại. Với trừ số lượng, một câu UPDATE nguyên tử có điều kiện thường là cách gọn nhất; lựa chọn phụ thuộc mức tranh chấp và khóa trong bộ nhớ không đủ cho nhiều instance.',
+    ['Kiểm tra tồn kho bằng SELECT rồi UPDATE tách rời không khóa', 'Dùng biến khóa trong bộ nhớ của một tiến trình khi chạy nhiều instance', 'Khóa cả bảng cho mọi thao tác ghi']),
+
+  E('HARD', 'Hãy mô tả cách bạn cài đặt cơ chế Idempotency-Key cho API tạo thanh toán, kể cả khi hai yêu cầu trùng khóa đến cùng lúc.',
+    [
+      ['Client sinh khóa duy nhất cho mỗi ý định (thường là UUID) và gửi trong header Idempotency-Key; cùng một khóa nghĩa là cùng một thao tác logic dù được thử lại nhiều lần.', ['idempotency-key', 'uuid', 'khóa duy nhất', 'header', 'cùng một thao tác', 'client sinh']],
+      ['Server lưu bản ghi theo khóa, kèm mã băm của nội dung yêu cầu, trạng thái và phản hồi; lần thử lại cùng khóa và cùng nội dung được trả lại đúng phản hồi đã lưu mà không xử lý lại.', ['lưu phản hồi', 'băm nội dung', 'hash của request', 'trả lại kết quả cũ', 'bản ghi khóa', 'trạng thái']],
+      ['Dùng cùng khóa với nội dung yêu cầu khác là lỗi sử dụng nên trả 422 hoặc 409 thay vì lẳng lặng trả kết quả cũ.', ['nội dung khác', 'cùng khóa khác body', '422', '409', 'lỗi sử dụng', 'không khớp']],
+      ['Để xử lý hai yêu cầu đồng thời, chèn bản ghi khóa ở trạng thái đang xử lý bằng ràng buộc unique hoặc SET NX; yêu cầu thua cuộc chờ hoặc nhận 409 thay vì cùng chạy.', ['unique', 'ràng buộc duy nhất', 'set nx', 'đang xử lý', 'in progress', 'đồng thời', 'yêu cầu thua']],
+      ['Khóa nên có hạn lưu (TTL) hợp lý và xử lý trường hợp server chết giữa chừng; thao tác bên ngoài như cổng thanh toán cũng nên nhận khóa idempotency để chống trùng đến tận cùng.', ['ttl', 'hạn lưu', 'server chết', 'cổng thanh toán', 'chống trùng', 'nhận khóa']],
+    ],
+    'Client gửi Idempotency-Key duy nhất; server chèn bản ghi khóa với ràng buộc unique, lưu mã băm yêu cầu, trạng thái và phản hồi cuối. Yêu cầu đến sau với cùng khóa và nội dung nhận lại phản hồi đã lưu, nội dung khác bị từ chối, và yêu cầu đồng thời bị chặn bởi trạng thái đang xử lý. Khóa có TTL và nên truyền tiếp xuống cổng thanh toán.',
+    ['Chỉ kiểm tra khóa bằng SELECT rồi INSERT nên hai yêu cầu đồng thời vẫn lọt qua', 'Không so sánh nội dung khi trùng khóa', 'Lưu khóa vô thời hạn không dọn dẹp']),
+
+  E('HARD', 'Thiết kế rate limiting cho API chạy trên nhiều instance: chọn khóa giới hạn, thuật toán, nơi lưu bộ đếm và phản hồi khi vượt giới hạn.',
+    [
+      ['Chọn khóa giới hạn theo ngữ cảnh: người dùng hay API key cho API xác thực, IP cho endpoint công khai như đăng nhập, kết hợp nhiều tầng; IP đơn thuần dễ chặn oan người sau NAT.', ['api key', 'theo người dùng', 'theo ip', 'nat', 'nhiều tầng', 'khóa giới hạn']],
+      ['Fixed window đơn giản nhưng cho phép dồn gấp đôi lưu lượng ở ranh giới cửa sổ; sliding window chính xác hơn tốn bộ nhớ hơn, còn token bucket hay leaky bucket mượt và cho phép burst có kiểm soát.', ['fixed window', 'sliding window', 'ranh giới cửa sổ', 'token bucket', 'leaky bucket', 'burst']],
+      ['Với nhiều instance, bộ đếm phải nằm ở kho dùng chung như Redis chứ không ở bộ nhớ từng máy, và thao tác đọc-tăng phải nguyên tử, ví dụ INCR hoặc Lua script, để không đếm sai khi đồng thời.', ['redis', 'dùng chung', 'incr', 'lua', 'nguyên tử', 'bộ nhớ từng máy']],
+      ['Khi vượt giới hạn trả 429 Too Many Requests kèm Retry-After, và nên gửi các header cho biết giới hạn và số lần còn lại để client tự điều chỉnh.', ['429', 'retry-after', 'too many requests', 'số lần còn lại', 'ratelimit', 'header']],
+      ['Cần quyết định khi kho đếm lỗi thì fail-open hay fail-closed, tùy mức nhạy cảm (đăng nhập nên chặt hơn), và đặt giới hạn chặt hơn cho endpoint đắt hoặc nhạy cảm; rate limit ở gateway hoặc CDN giúp chặn sớm trước khi tới ứng dụng.', ['fail-open', 'fail-closed', 'endpoint nhạy cảm', 'gateway', 'cdn', 'chặn sớm', 'đăng nhập']],
+    ],
+    'Chọn khóa theo người dùng, API key hoặc IP tùy endpoint, và thuật toán như sliding window hay token bucket để tránh dồn đột biến ở ranh giới. Bộ đếm đặt ở Redis dùng chung với thao tác nguyên tử, vượt giới hạn trả 429 kèm Retry-After. Cần cân nhắc fail-open hay fail-closed khi kho đếm lỗi và có thể chặn sớm ở gateway.',
+    ['Đếm trong bộ nhớ của từng instance rồi coi như giới hạn toàn cục', 'Chỉ giới hạn theo IP', 'Trả 500 hoặc 403 thay cho 429']),
+
+  E('HARD', 'Làm sao đảm bảo vừa ghi cơ sở dữ liệu vừa gửi sự kiện lên message broker mà không bị lệch? Nói về dual write và transactional outbox.',
+    [
+      ['Dual write là ghi DB rồi gửi message riêng; nếu một bước lỗi giữa chừng thì dữ liệu và sự kiện lệch nhau, vì DB và broker không chung một transaction.', ['dual write', 'ghi hai nơi', 'lệch', 'không cùng transaction', 'mất sự kiện', 'message broker']],
+      ['Transactional outbox ghi sự kiện vào bảng outbox trong cùng transaction với dữ liệu nghiệp vụ, nên hoặc cả hai được lưu hoặc không có gì.', ['outbox', 'bảng outbox', 'cùng transaction', 'ghi sự kiện cùng', 'atomic']],
+      ['Một tiến trình riêng (relay hoặc poller, hay change data capture) đọc outbox rồi publish lên broker và đánh dấu đã gửi.', ['relay', 'poller', 'publisher', 'change data capture', 'cdc', 'đánh dấu đã gửi', 'đọc outbox']],
+      ['Relay có thể publish một sự kiện hơn một lần nếu chết trước khi đánh dấu, nên đảm bảo ít nhất một lần và consumer phải idempotent, ví dụ khử trùng theo event id.', ['ít nhất một lần', 'at-least-once', 'consumer idempotent', 'event id', 'khử trùng', 'gửi trùng']],
+      ['Sự kiện lỗi kéo dài chuyển vào dead-letter queue và cần giám sát độ trễ outbox; thứ tự sự kiện chỉ được giữ trong từng khóa phân vùng, nên nhất quán giữa các dịch vụ là nhất quán cuối cùng (eventual consistency).', ['dead-letter', 'giám sát', 'độ trễ outbox', 'thứ tự sự kiện', 'eventual consistency', 'nhất quán cuối']],
+    ],
+    'Ghi DB rồi publish lên broker là dual write nên có thể lệch khi lỗi giữa chừng. Transactional outbox ghi sự kiện vào bảng outbox trong cùng transaction với dữ liệu, rồi một relay đọc và publish. Vì chỉ đảm bảo ít nhất một lần nên consumer phải idempotent, và hệ thống chấp nhận nhất quán cuối cùng.',
+    ['Publish lên broker trước khi commit rồi hy vọng commit thành công', 'Ghi DB và broker như hai lệnh độc lập không cơ chế bù', 'Giả định consumer chỉ nhận mỗi sự kiện đúng một lần']),
+
+  E('HARD', 'Cache stampede (thundering herd) là gì? Bạn ngăn nó xảy ra khi một khóa cache nóng hết hạn như thế nào?',
+    [
+      ['Cache stampede xảy ra khi một khóa được đọc nhiều bị hết hạn và hàng loạt yêu cầu cùng trượt, cùng đổ về cơ sở dữ liệu tính lại, có thể làm DB quá tải.', ['cache stampede', 'thundering herd', 'khóa nóng', 'hết hạn', 'đổ về db', 'quá tải']],
+      ['Request coalescing hay khóa tính lại (single flight, mutex theo khóa) chỉ cho một yêu cầu đi tính và ghi lại cache, các yêu cầu khác chờ kết quả đó hoặc dùng bản cũ.', ['single flight', 'coalescing', 'mutex', 'khóa theo key', 'chỉ một yêu cầu', 'gộp yêu cầu']],
+      ['Thêm jitter ngẫu nhiên vào TTL để nhiều khóa không cùng hết hạn một lúc, tránh sập hàng loạt đồng thời.', ['jitter', 'ttl ngẫu nhiên', 'không cùng hết hạn', 'lệch thời gian', 'ngẫu nhiên hóa']],
+      ['Stale-while-revalidate hoặc làm mới sớm trong nền: trả bản cũ hơi hết hạn trong khi một tác vụ làm mới nó, đổi lại chấp nhận dữ liệu cũ ngắn hạn.', ['stale-while-revalidate', 'trả bản cũ', 'làm mới nền', 'refresh ahead', 'làm mới sớm', 'dữ liệu cũ']],
+      ['Khóa không tồn tại (cache penetration) cũng có thể dồn vào DB nên cache cả kết quả rỗng với TTL ngắn hoặc dùng Bloom filter, và chuẩn bị giới hạn tải để DB không sập khi cache nguội.', ['cache penetration', 'kết quả rỗng', 'bloom filter', 'khóa không tồn tại', 'cache nguội', 'warm up']],
+    ],
+    'Khi khóa nóng hết hạn, hàng loạt yêu cầu cùng trượt cache và đổ về DB. Cách chặn là gộp yêu cầu (single flight hoặc mutex theo khóa), thêm jitter vào TTL và dùng stale-while-revalidate hay làm mới sớm. Với khóa không tồn tại, cache cả kết quả rỗng hoặc dùng Bloom filter.',
+    ['Chỉ tăng TTL mà không xử lý lúc hết hạn', 'Cho phép mọi yêu cầu cùng tính lại', 'Đặt TTL giống hệt nhau cho cả loạt khóa']),
+
+  E('HARD', 'Thiết kế API cho tác vụ chạy lâu, ví dụ xuất báo cáo lớn hoặc xử lý video. Client nhận kết quả bằng cách nào?',
+    [
+      ['Không giữ kết nối HTTP chờ vì dễ timeout ở proxy hay trình duyệt; API nhận yêu cầu, tạo job và trả ngay 202 Accepted kèm định danh job hoặc URL theo dõi.', ['202', 'accepted', 'trả ngay', 'job id', 'không giữ kết nối', 'url theo dõi']],
+      ['Công việc thật chạy ở worker qua hàng đợi, và trạng thái job (đang chờ, đang chạy, hoàn tất, thất bại) được lưu bền để tra cứu.', ['worker', 'hàng đợi', 'trạng thái job', 'pending', 'running', 'completed', 'lưu bền']],
+      ['Client có thể polling endpoint trạng thái như GET /jobs/{id}, thường kèm tiến độ và Retry-After gợi ý khoảng chờ; khi xong trả kết quả hoặc chuyển hướng đến tài nguyên kết quả.', ['polling', 'gọi định kỳ', 'get /jobs', 'tiến độ', 'retry-after', 'redirect']],
+      ['Có thể thay polling bằng webhook hoặc đẩy thông báo (SSE, WebSocket) khi hoàn tất; webhook phải ký bằng HMAC, có retry và client xử lý idempotent vì có thể nhận trùng.', ['webhook', 'hmac', 'chữ ký', 'sse', 'websocket', 'thông báo hoàn tất']],
+      ['Cần xử lý lỗi và hủy job, giới hạn thời gian chạy, idempotency khi tạo job để thử lại không sinh job trùng, và dọn kết quả đã hết hạn lưu trữ.', ['hủy job', 'idempotency', 'giới hạn thời gian', 'job trùng', 'dọn dẹp', 'hết hạn lưu']],
+    ],
+    'API tạo job rồi trả ngay 202 Accepted cùng id hoặc URL theo dõi, còn worker xử lý qua hàng đợi và lưu trạng thái. Client polling endpoint trạng thái hoặc nhận webhook ký HMAC, SSE hay WebSocket khi xong. Cần idempotency khi tạo job, retry, hủy job và dọn kết quả cũ.',
+    ['Xử lý đồng bộ trong request nên bị timeout', 'Không lưu trạng thái job nên mất khi server khởi động lại', 'Webhook không xác thực nguồn gửi']),
+];

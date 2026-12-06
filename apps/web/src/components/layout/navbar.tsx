@@ -1,51 +1,84 @@
 import Link from "next/link";
+import { Suspense } from "react";
+
+import { MobileMenu } from "@/components/layout/mobile-menu";
+import { logoutAction } from "@/features/auth/actions";
+import { getOptionalUser, homeFor } from "@/lib/auth";
 
 const navItems = [
-  { label: "Trang chủ", href: "/" },
-  { label: "Tính năng", href: "#features" },
-  { label: "Cách hoạt động", href: "#how-it-works" },
-  { label: "Bảng giá", href: "#pricing" },
+  { label: "Cách hoạt động", href: "/#how-it-works" },
+  { label: "Chấm điểm", href: "/#rubric" },
+  { label: "Chủ đề mẫu", href: "/topics" },
+  { label: "Bảng giá", href: "/#pricing" },
 ];
+
+const visitorLinks = [
+  { label: "Đăng nhập", href: "/login" },
+  { label: "Đăng ký", href: "/register" },
+];
+
+function VisitorActions() {
+  return (
+    <>
+      <Link href="/login" className="btn btn-quiet btn-sm">Đăng nhập</Link>
+      <Link href="/register" className="btn btn-primary btn-sm">Đăng ký</Link>
+      <MobileMenu items={[...navItems, ...visitorLinks]} />
+    </>
+  );
+}
+
+/** A signed-in visitor gets a way back into the app instead of login buttons. */
+async function Actions() {
+  const user = await getOptionalUser();
+
+  if (!user) {
+    return <VisitorActions />;
+  }
+
+  const home = homeFor(user.role);
+  const label = user.role === "ADMIN" ? "Vào trang quản trị" : "Vào ứng dụng";
+  const name = user.fullName || user.email;
+
+  return (
+    <>
+      <span title={`Đang đăng nhập: ${name}`} className="flex items-center gap-2 text-sm text-muted-foreground">
+        <span aria-hidden="true" className="avatar">{name.trim().charAt(0).toUpperCase()}</span>
+        <span className="hidden max-w-60 truncate sm:inline">Đang đăng nhập: {name}</span>
+      </span>
+      <Link href={home} className="btn btn-primary btn-sm">{label}</Link>
+      <form action={logoutAction} className="hidden sm:block">
+        <button type="submit" className="btn btn-quiet btn-sm">Đăng xuất</button>
+      </form>
+      <MobileMenu items={[...navItems, { label, href: home }]} />
+    </>
+  );
+}
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-lg font-bold text-white">
-            T
-          </div>
-          <span className="text-xl font-bold tracking-tight text-slate-900">
-            TechMock<span className="text-indigo-600">AI</span>
-          </span>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+        <Link href="/" className="brand">
+          <span className="brand-mark">T</span>
+          TechMock AI
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-indigo-600"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Điều hướng chính" className="hidden md:block">
+          <ul className="flex items-center gap-1">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/login"
-            className="hidden rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 sm:inline-flex"
-          >
-            Đăng nhập
-          </Link>
-
-          <Link
-            href="/register"
-            className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
-          >
-            Bắt đầu miễn phí
-          </Link>
+        <div className="flex items-center gap-2">
+          <Suspense fallback={<span aria-hidden="true" className="skeleton h-8 w-28" />}>
+            <Actions />
+          </Suspense>
         </div>
       </div>
     </header>

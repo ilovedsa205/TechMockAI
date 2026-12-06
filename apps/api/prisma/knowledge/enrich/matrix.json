@@ -1,0 +1,1068 @@
+[
+ {
+  "question": "Ma trận (mảng hai chiều) được lưu trong bộ nhớ như thế nào? Truy cập phần tử (i, j) có chi phí ra sao và hai cách khai báo phổ biến khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "lưu theo từng hàng",
+    "hàng nối tiếp hàng",
+    "bố cục row major",
+    "bộ nhớ là một dãy liền",
+    "trải phẳng",
+    "các ô liền kề trong cùng hàng",
+    "fortran column major"
+   ],
+   [
+    "i nhân c cộng j",
+    "i nhân số cột cộng j",
+    "ánh xạ hai chiều sang một chiều",
+    "chỉ số phẳng",
+    "công thức địa chỉ",
+    "offset của ô"
+   ],
+   [
+    "truy cập tức thì",
+    "không phụ thuộc kích thước",
+    "o 1 mỗi ô",
+    "tốn r nhân c ô",
+    "truy cập theo chỉ số",
+    "tính địa chỉ trực tiếp"
+   ],
+   [
+    "mảng con trỏ",
+    "vector of vector",
+    "mảng các hàng",
+    "hàng có độ dài khác nhau",
+    "mảng hai chiều liền khối",
+    "các hàng cấp phát riêng",
+    "slice of slice"
+   ],
+   [
+    "python nhân danh sách",
+    "list nhân r",
+    "các hàng trỏ cùng một đối tượng",
+    "sửa một hàng ảnh hưởng tất cả",
+    "aliasing",
+    "dùng list comprehension",
+    "tạo từng hàng riêng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Mảng phẳng một chiều nằm trong một khối liên tục nên thân thiện với cache, ít cấp phát hơn và thường nhanh hơn mảng của mảng.",
+    "terms": [
+     "cache friendly",
+     "một khối liên tục",
+     "ít cấp phát",
+     "nhanh hơn jagged",
+     "một lần cấp phát",
+     "vector một chiều"
+    ]
+   },
+   {
+    "text": "Đổi chỉ số phẳng ngược lại thành tọa độ: i = idx / c (chia lấy phần nguyên) và j = idx % c (chia lấy dư).",
+    "terms": [
+     "chia lấy nguyên",
+     "chia lấy dư",
+     "idx chia c",
+     "idx mod c",
+     "đổi chỉ số một chiều ra hai chiều",
+     "tọa độ từ chỉ số phẳng"
+    ]
+   },
+   {
+    "text": "Ma trận lớn tốn nhiều bộ nhớ (10^4 x 10^4 số int là khoảng 400 MB); mảng cục bộ quá lớn gây tràn stack nên cấp phát trên heap hoặc khai báo toàn cục.",
+    "terms": [
+     "400 mb",
+     "tràn stack",
+     "cấp phát heap",
+     "mảng toàn cục",
+     "giới hạn bộ nhớ",
+     "mảng cục bộ quá lớn"
+    ]
+   },
+   {
+    "text": "Mỗi ngôn ngữ khác nhau: C và C++ có mảng 2D tĩnh liền khối, còn mảng hai chiều trong Java thực chất là mảng của các mảng.",
+    "terms": [
+     "mảng hai chiều trong java",
+     "mảng tĩnh trong c",
+     "ngôn ngữ khác nhau",
+     "mảng tĩnh liền khối",
+     "java mảng của mảng",
+     "mảng 2d tĩnh"
+    ]
+   },
+   {
+    "text": "Thư viện như NumPy lưu mảng nhiều chiều trong một khối liên tục với bố cục C (theo hàng) hoặc Fortran (theo cột) và dùng strides để truy cập.",
+    "terms": [
+     "numpy",
+     "order c",
+     "order f",
+     "strides",
+     "ndarray",
+     "bố cục fortran"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm thế nào để duyệt đường chéo chính, đường chéo phụ của ma trận vuông? Các ô cùng một đường chéo có đặc điểm chung gì?",
+  "moreTerms": [
+   [
+    "chỉ số hàng bằng chỉ số cột",
+    "a i i",
+    "phần tử trên đường chéo chính",
+    "từ góc trên trái xuống dưới phải",
+    "góc trên trái xuống góc dưới phải",
+    "vòng lặp i từ 0 đến n trừ 1"
+   ],
+   [
+    "j bằng n trừ 1 trừ i",
+    "a i n trừ 1 trừ i",
+    "từ góc trên phải xuống dưới trái",
+    "tổng hai chỉ số bằng n trừ 1",
+    "góc trên phải đến góc dưới trái",
+    "đường chéo ngược",
+    "chéo ngược"
+   ],
+   [
+    "tránh hai vòng for lồng nhau",
+    "một vòng for",
+    "o n thay vì o n bình phương",
+    "không cần kiểm tra điều kiện từng ô",
+    "tính tổng đường chéo",
+    "duyệt thẳng bằng chỉ số"
+   ],
+   [
+    "hiệu hàng trừ cột không đổi",
+    "tổng hàng cộng cột không đổi",
+    "các đường chéo song song",
+    "đánh số đường chéo",
+    "nhóm theo i trừ j",
+    "nhóm theo i cộng j",
+    "bài n quân hậu"
+   ],
+   [
+    "ô trung tâm",
+    "tâm ma trận",
+    "n lẻ thì hai đường chéo giao nhau",
+    "trừ đi phần tử giữa",
+    "trùng nhau tại một ô",
+    "cộng hai đường chéo bị lặp",
+    "chỉ số n chia 2"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ma trận r x c có r + c - 1 đường chéo theo mỗi hướng, và mỗi đường chéo nhận một nhãn i - j (hoặc i + j) khác nhau.",
+    "terms": [
+     "số đường chéo",
+     "r cộng c trừ 1",
+     "2n trừ 1",
+     "đường chéo theo hướng",
+     "đếm đường chéo",
+     "duyệt theo đường chéo"
+    ]
+   },
+   {
+    "text": "Với ma trận chữ nhật, đường chéo chính vẫn gồm các ô có i bằng j nhưng chỉ chạy đến min(r, c) - 1.",
+    "terms": [
+     "min r c",
+     "ma trận chữ nhật",
+     "không vuông",
+     "độ dài đường chéo",
+     "giới hạn min",
+     "đường chéo chữ nhật"
+    ]
+   },
+   {
+    "text": "Duyệt ma trận theo đường chéo (zigzag, diagonal traverse): nhóm ô theo i + j và đảo chiều xen kẽ theo tính chẵn lẻ của i + j.",
+    "terms": [
+     "zigzag",
+     "diagonal traverse",
+     "duyệt zic zắc",
+     "đảo chiều xen kẽ",
+     "chẵn lẻ của i cộng j",
+     "duyệt chéo"
+    ]
+   },
+   {
+    "text": "Ma trận tam giác trên hoặc dưới được xác định bằng điều kiện i nhỏ hơn hoặc lớn hơn j so với đường chéo chính.",
+    "terms": [
+     "tam giác trên",
+     "tam giác dưới",
+     "ma trận chéo",
+     "upper triangular",
+     "lower triangular",
+     "dưới đường chéo"
+    ]
+   },
+   {
+    "text": "Tổng đường chéo chính gọi là vết (trace) của ma trận; kiểm tra ma trận Toeplitz là kiểm tra các ô trên cùng đường chéo có giá trị bằng nhau.",
+    "terms": [
+     "trace",
+     "toeplitz",
+     "các đường chéo bằng nhau",
+     "kiểm tra ma trận toeplitz",
+     "tổng đường chéo chính"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi làm việc với ma trận và lưới, bạn xử lý biên và tránh lỗi off-by-one như thế nào?",
+  "moreTerms": [
+   [
+    "chỉ số bắt đầu từ 0 hay 1",
+    "đọc kỹ đề",
+    "chỉ số hợp lệ từ 0 đến r trừ 1",
+    "phân biệt r và c",
+    "số hàng số cột",
+    "chuyển chỉ số"
+   ],
+   [
+    "kiểm tra trước khi truy cập",
+    "đảm bảo trong lưới",
+    "i lớn hơn hoặc bằng 0",
+    "ngoài phạm vi",
+    "index out of bounds",
+    "hàm kiểm tra hợp lệ",
+    "đoản mạch"
+   ],
+   [
+    "thêm hàng cột viền",
+    "bao quanh lưới bằng số 0",
+    "ô đệm",
+    "giá trị canh",
+    "tránh kiểm tra biên",
+    "đệm một vòng quanh lưới",
+    "viền bằng tường"
+   ],
+   [
+    "nhầm hàng với cột",
+    "ma trận chữ nhật",
+    "đổi chỗ r và c",
+    "kích thước c nhân r",
+    "sai kích thước mảng kết quả",
+    "chuyển vị đổi kích thước",
+    "không giả định n x n"
+   ],
+   [
+    "ma trận một ô",
+    "chỉ một hàng",
+    "chỉ một cột",
+    "lưới rỗng",
+    "tất cả ô giống nhau",
+    "kiểm thử với dữ liệu nhỏ",
+    "ca biên"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng mảng hướng dr, dc và vòng lặp qua các hướng thay vì viết tay từng điều kiện lân cận, giảm lặp code và sai sót biên.",
+    "terms": [
+     "mảng hướng",
+     "vòng lặp qua hướng",
+     "tránh lặp code",
+     "dx dy",
+     "hướng di chuyển",
+     "bảng hướng"
+    ]
+   },
+   {
+    "text": "Lỗi off-by-one thường do dùng nhỏ hơn thay vì nhỏ hơn hoặc bằng ở cận trên, hoặc nhầm đầu mút bao gồm hay loại trừ; nên thống nhất dạng nửa khoảng.",
+    "terms": [
+     "nhỏ hơn hoặc bằng",
+     "nửa khoảng",
+     "đầu mút",
+     "vòng lặp sai một đơn vị",
+     "duyệt thiếu một hàng",
+     "loại trừ cận trên"
+    ]
+   },
+   {
+    "text": "Với chỉ số không dấu (size_t), i - 1 khi i bằng 0 tràn thành số rất lớn nên điều kiện biên có thể sai; cần kiểm tra trước hoặc dùng kiểu có dấu.",
+    "terms": [
+     "size t",
+     "không dấu",
+     "i trừ 1",
+     "tràn ngược",
+     "wraparound",
+     "unsigned"
+    ]
+   },
+   {
+    "text": "Kiểm tra bằng ví dụ nhỏ như 2 x 3 và 3 x 2, vẽ tay chỉ số, dùng assert hoặc so sánh với bản vét cạn để phát hiện lỗi biên.",
+    "terms": [
+     "assert",
+     "kiểm thử biên",
+     "ví dụ 2 x 3",
+     "vẽ tay",
+     "so sánh với brute force",
+     "test 2 x 3"
+    ]
+   },
+   {
+    "text": "Với lưới cuộn vòng (toroidal) dùng (i + r) % r để quay lại phía bên kia thay vì kiểm tra biên.",
+    "terms": [
+     "lưới vòng",
+     "toroidal",
+     "quấn",
+     "wrap around",
+     "cộng r rồi mod",
+     "lưới cuộn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao duyệt ma trận theo hàng (row-major) thường nhanh hơn duyệt theo cột trong các ngôn ngữ như C++, Java, Go? Giải thích dựa trên bộ nhớ đệm (cache).",
+  "moreTerms": [
+   [
+    "cache line 64 byte",
+    "cpu nạp từng khối",
+    "bộ nhớ đệm cpu",
+    "tải cả khối",
+    "nạp theo dòng",
+    "dòng bộ nhớ đệm",
+    "cache lines"
+   ],
+   [
+    "các phần tử liên tiếp trong bộ nhớ",
+    "một lần nạp dùng cho nhiều phần tử",
+    "tính cục bộ không gian",
+    "truy cập tuần tự",
+    "prefetch",
+    "bộ nạp trước",
+    "cache hit"
+   ],
+   [
+    "nhiều lần trượt cache",
+    "mỗi ô một dòng cache khác",
+    "nhảy cóc",
+    "truy cập cách quãng",
+    "bước nhảy lớn",
+    "truy cập theo cột chậm",
+    "cache thrashing"
+   ],
+   [
+    "cùng o r nhân c",
+    "về lý thuyết giống nhau",
+    "chênh lệch hiệu năng gấp nhiều lần",
+    "hằng số ẩn",
+    "độ phức tạp tiệm cận không phản ánh cache",
+    "thời gian chạy thực tế"
+   ],
+   [
+    "hoán đổi hai vòng lặp",
+    "duyệt theo từng ô vuông nhỏ",
+    "cache blocking",
+    "chuyển vị trước",
+    "loop tiling",
+    "nhân ma trận theo thứ tự i k j",
+    "thuật toán thân thiện với cache"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ngôn ngữ dùng bố cục theo cột như Fortran, MATLAB, R, Julia thì ngược lại: duyệt theo cột nhanh hơn duyệt theo hàng.",
+    "terms": [
+     "fortran",
+     "matlab",
+     "column major",
+     "ngược lại",
+     "r language",
+     "julia"
+    ]
+   },
+   {
+    "text": "Python list of lists lưu mỗi hàng là một đối tượng riêng nên locality kém hơn; NumPy dùng khối liền kề và vector hóa nên nhanh hơn nhiều.",
+    "terms": [
+     "numpy",
+     "list của list",
+     "khối liền kề",
+     "vector hóa",
+     "con trỏ tới đối tượng",
+     "list of lists"
+    ]
+   },
+   {
+    "text": "Mảng của mảng (jagged) thêm một tầng con trỏ và các hàng rải rác nên locality giữa các hàng kém hơn mảng phẳng.",
+    "terms": [
+     "jagged locality",
+     "nhảy giữa các hàng",
+     "thêm tầng con trỏ",
+     "dereference",
+     "mảng phẳng nhanh hơn",
+     "hàng rải rác"
+    ]
+   },
+   {
+    "text": "Cần đo bằng benchmark hoặc profiler (perf, cachegrind) thay vì đoán, vì kết quả phụ thuộc phần cứng và kích thước dữ liệu.",
+    "terms": [
+     "benchmark",
+     "profiler",
+     "perf",
+     "đo thời gian",
+     "cachegrind",
+     "đo đạc"
+    ]
+   },
+   {
+    "text": "Khi ma trận nhỏ và nằm gọn trong cache L1 hoặc L2 thì khác biệt giữa duyệt theo hàng và theo cột gần như không đáng kể.",
+    "terms": [
+     "ma trận nhỏ",
+     "vừa trong cache",
+     "không đáng kể",
+     "khác biệt nhỏ",
+     "nằm gọn trong l1",
+     "l2"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Ma trận thưa (sparse matrix) là gì? Bạn biểu diễn nó thế nào để tiết kiệm bộ nhớ và các đánh đổi ra sao?",
+  "moreTerms": [
+   [
+    "đa số ô bằng không",
+    "rất ít phần tử khác không",
+    "mật độ thấp",
+    "ma trận đặc",
+    "tiết kiệm không gian",
+    "phần lớn là 0",
+    "ma trận kề của đồ thị thưa"
+   ],
+   [
+    "lưu cặp tọa độ và giá trị",
+    "map từ i j sang giá trị",
+    "unordered map",
+    "danh sách bộ ba",
+    "triplet",
+    "dictionary of keys",
+    "dok",
+    "chỉ lưu ô khác không"
+   ],
+   [
+    "csr format",
+    "indptr",
+    "row ptr",
+    "nén hàng",
+    "nhân ma trận với vector",
+    "scipy sparse",
+    "mảng chỉ số cột"
+   ],
+   [
+    "tỉ lệ với nnz",
+    "không phụ thuộc r nhân c",
+    "tiết kiệm bộ nhớ lớn",
+    "o nnz",
+    "giảm bộ nhớ",
+    "bộ nhớ nhỏ hơn nhiều",
+    "r nhân c quá lớn không lưu nổi"
+   ],
+   [
+    "truy cập ngẫu nhiên chậm",
+    "tìm kiếm nhị phân trong hàng",
+    "chèn phần tử tốn kém",
+    "phải dịch mảng",
+    "cập nhật chậm",
+    "lãng phí nếu ma trận đặc",
+    "chỉ hiệu quả khi thưa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ứng dụng: ma trận kề của đồ thị thưa, PageRank, hệ phương trình lớn, ma trận từ - tài liệu (TF-IDF) và one-hot encoding.",
+    "terms": [
+     "đồ thị thưa",
+     "ma trận kề",
+     "pagerank",
+     "tf idf",
+     "hệ phương trình",
+     "one hot"
+    ]
+   },
+   {
+    "text": "Nhân ma trận thưa với vector mất O(nnz) thay vì O(r * c) vì chỉ duyệt các ô khác 0.",
+    "terms": [
+     "nhân với vector",
+     "o nnz",
+     "spmv",
+     "bỏ qua ô không",
+     "chỉ duyệt ô khác không",
+     "nhanh hơn mảng đặc"
+    ]
+   },
+   {
+    "text": "Thực tế thường dựng ma trận bằng COO hoặc LIL (lưu theo danh sách hàng) rồi chuyển sang CSR hoặc CSC để tính toán.",
+    "terms": [
+     "lil",
+     "list of lists thưa",
+     "dựng bằng coo",
+     "chuyển sang csr",
+     "định dạng dựng",
+     "định dạng tính toán"
+    ]
+   },
+   {
+    "text": "Trong bài thi, khi tọa độ lên đến 10^9 nhưng chỉ có ít điểm, dùng map hoặc tập băm hoặc nén tọa độ thay vì mảng r x c.",
+    "terms": [
+     "nén tọa độ",
+     "tọa độ lớn",
+     "ít điểm",
+     "10^9",
+     "hash set",
+     "tập điểm"
+    ]
+   },
+   {
+    "text": "Chọn định dạng theo thao tác chính: ghi hoặc cập nhật nhiều thì hash map, đọc và nhân nhiều thì CSR.",
+    "terms": [
+     "thao tác chính",
+     "đọc nhiều",
+     "ghi nhiều",
+     "chọn định dạng",
+     "chọn theo thao tác",
+     "cập nhật nhiều"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Mảng tổng tiền tố hai chiều (prefix sum 2D) hoạt động thế nào? Hãy nêu cách dựng, công thức truy vấn tổng hình chữ nhật con và giới hạn của nó.",
+  "moreTerms": [
+   [
+    "tổng từ ô 1 1 đến i j",
+    "tổng hình chữ nhật từ góc",
+    "tổng cộng dồn hai chiều",
+    "bảng cộng dồn",
+    "prefix 2d",
+    "tổng tích lũy",
+    "cumulative sum"
+   ],
+   [
+    "công thức bù trừ",
+    "cộng hai trừ giao",
+    "p i trừ 1 j cộng p i j trừ 1",
+    "trừ p i trừ 1 j trừ 1",
+    "trừ phần chồng",
+    "phần giao bị đếm hai lần",
+    "dựng bảng một lượt duyệt"
+   ],
+   [
+    "trừ hai cộng một",
+    "hình chữ nhật con",
+    "truy vấn tức thì",
+    "tổng đoạn hai chiều",
+    "submatrix sum",
+    "sum region"
+   ],
+   [
+    "thêm hàng và cột 0",
+    "đệm số 0",
+    "tránh x1 trừ 1 bằng 0",
+    "mảng kích thước r cộng 1",
+    "đánh số từ 1",
+    "tránh if kiểm tra biên",
+    "chỉ số bắt đầu từ 1"
+   ],
+   [
+    "không hỗ trợ cập nhật",
+    "cập nhật một ô phải dựng lại",
+    "bảng tĩnh",
+    "binary indexed tree 2d",
+    "segment tree 2d",
+    "fenwick 2d",
+    "cây phân đoạn hai chiều",
+    "cập nhật xen kẽ truy vấn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Để cộng một giá trị lên cả hình chữ nhật con nhiều lần rồi truy vấn một lần, dùng mảng hiệu 2D (difference array) rồi dựng lại bằng prefix sum.",
+    "terms": [
+     "mảng hiệu",
+     "difference array",
+     "cộng lên hình chữ nhật",
+     "cập nhật đoạn",
+     "2d difference",
+     "cộng cả vùng"
+    ]
+   },
+   {
+    "text": "Nên dùng kiểu 64 bit để lưu tổng vì tổng nhiều ô có thể vượt giới hạn int.",
+    "terms": [
+     "tổng có thể tràn int",
+     "long long",
+     "kiểu 64 bit",
+     "tràn",
+     "giá trị lớn",
+     "vượt giới hạn int"
+    ]
+   },
+   {
+    "text": "Ứng dụng: ảnh tích phân (summed-area table) trong xử lý ảnh, bộ lọc box, đếm ô 1 trong vùng, tìm vùng có tổng lớn nhất.",
+    "terms": [
+     "integral image",
+     "ảnh tích phân",
+     "bộ lọc box",
+     "tổng lớn nhất",
+     "đếm ô trong vùng",
+     "xử lý ảnh"
+    ]
+   },
+   {
+    "text": "Mở rộng cho 3 chiều dùng bao hàm - loại trừ với 8 số hạng để tính tổng một khối hộp.",
+    "terms": [
+     "ba chiều",
+     "3d",
+     "tám số hạng",
+     "khối hộp",
+     "bao hàm loại trừ",
+     "prefix 3d"
+    ]
+   },
+   {
+    "text": "Kỹ thuật prefix chỉ dùng được với phép toán khả nghịch như cộng hoặc xor; với min hoặc max không dùng được và cần sparse table hoặc segment tree.",
+    "terms": [
+     "xor",
+     "không khả nghịch",
+     "min max không dùng được",
+     "phép toán khả nghịch",
+     "sparse table 2d",
+     "prefix xor"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi duyệt lưới (ví dụ đếm vùng liên thông hay tìm đường đi) bằng BFS hoặc DFS, bạn tổ chức code thế nào? Phân biệt di chuyển 4 hướng và 8 hướng, và khi nào chọn BFS thay vì DFS?",
+  "moreTerms": [
+   [
+    "lưới là đồ thị",
+    "mỗi ô là một nút",
+    "hai ô kề cạnh nối với nhau",
+    "không cần danh sách kề",
+    "đồ thị ẩn",
+    "hàng xóm bốn phía"
+   ],
+   [
+    "mảng hướng đi",
+    "dr và dc",
+    "bốn hướng lên xuống trái phải",
+    "tám hướng gồm đường chéo",
+    "hướng chéo",
+    "vòng for các hướng",
+    "kiểm tra biên trước khi đi"
+   ],
+   [
+    "mảng đã thăm",
+    "đánh dấu ô đã đi",
+    "mỗi ô duyệt một lần",
+    "sửa trực tiếp lưới",
+    "đổi ô thành 0",
+    "độ phức tạp tuyến tính theo số ô",
+    "không thăm lại"
+   ],
+   [
+    "bfs theo tầng",
+    "đếm số bước ít nhất",
+    "đếm số đảo",
+    "number of islands",
+    "tô loang",
+    "chi phí mỗi bước bằng nhau",
+    "dijkstra khi có trọng số",
+    "0 1 bfs"
+   ],
+   [
+    "đệ quy quá sâu",
+    "giới hạn đệ quy",
+    "recursion limit",
+    "khử đệ quy",
+    "dùng stack thay đệ quy",
+    "dfs lặp",
+    "tràn ngăn xếp gọi hàm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khi không có vật cản, 4 hướng cho khoảng cách Manhattan còn 8 hướng cho khoảng cách Chebyshev; số hướng thay đổi kết quả đường đi ngắn nhất.",
+    "terms": [
+     "khoảng cách manhattan",
+     "chebyshev",
+     "8 hướng",
+     "4 hướng",
+     "không có vật cản",
+     "khoảng cách đường đi"
+    ]
+   },
+   {
+    "text": "BFS đa nguồn: đẩy mọi ô nguồn vào hàng đợi từ đầu để tính khoảng cách tới nguồn gần nhất cho mọi ô (ví dụ cam thối, 01 Matrix).",
+    "terms": [
+     "multi source bfs",
+     "nhiều nguồn",
+     "khoảng cách tới nguồn gần nhất",
+     "cam thối",
+     "rotting oranges",
+     "01 matrix"
+    ]
+   },
+   {
+    "text": "Khi các ô được thêm hoặc xóa dần và cần đếm vùng liên thông động, dùng disjoint set union (union-find).",
+    "terms": [
+     "disjoint set",
+     "union find",
+     "dsu",
+     "ô được thêm dần",
+     "vùng liên thông động",
+     "gộp vùng"
+    ]
+   },
+   {
+    "text": "Khi có ràng buộc thêm (số chìa khóa đã nhặt, số lần được phá tường), mở rộng trạng thái thành (ô, thông tin thêm) và visited có thêm chiều.",
+    "terms": [
+     "trạng thái mở rộng",
+     "thêm chiều trạng thái",
+     "chìa khóa",
+     "phá tường k lần",
+     "bfs nhiều tầng",
+     "visited ba chiều"
+    ]
+   },
+   {
+    "text": "Muốn in đường đi thì lưu ô cha (parent) khi mở rộng rồi truy ngược từ đích về nguồn.",
+    "terms": [
+     "ô cha",
+     "truy vết",
+     "dựng lại đường đi",
+     "parent",
+     "lưu đường đi",
+     "backtrack"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Xoay ma trận vuông n x n 90 độ tại chỗ (in-place) như thế nào? So sánh với cách dùng ma trận phụ và khi ma trận không vuông thì sao?",
+  "moreTerms": [
+   [
+    "tạo ma trận mới",
+    "ghi vào bản sao",
+    "out j n trừ 1 trừ i",
+    "o n bình phương bộ nhớ",
+    "đơn giản nhưng tốn bộ nhớ",
+    "cấp phát thêm",
+    "copy sang ma trận khác"
+   ],
+   [
+    "transpose rồi reverse",
+    "chuyển vị rồi đảo mỗi hàng",
+    "đối xứng qua đường chéo chính",
+    "lật ngang",
+    "xoay trái dùng đảo cột",
+    "thuận chiều kim đồng hồ",
+    "ngược chiều kim đồng hồ",
+    "clockwise"
+   ],
+   [
+    "xoay bốn ô một vòng",
+    "từng vòng ngoài vào trong",
+    "lớp ngoài cùng trước",
+    "hoán vị vòng bốn phần tử",
+    "một biến temp",
+    "layer by layer",
+    "cycle of four"
+   ],
+   [
+    "không dùng bộ nhớ phụ",
+    "hằng số bộ nhớ",
+    "mỗi ô được chạm hằng số lần",
+    "thời gian n bình phương",
+    "tối ưu bộ nhớ",
+    "tối ưu không gian",
+    "space optimal"
+   ],
+   [
+    "ma trận chữ nhật",
+    "r x c thành c x r",
+    "cấp phát mới",
+    "xoay 180 độ",
+    "xoay nhiều lần",
+    "chu kỳ bốn lần xoay",
+    "đổi cách đọc chỉ số"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Xoay 180 độ giữ nguyên kích thước nên làm tại chỗ được cả với ma trận chữ nhật: đảo thứ tự các hàng rồi đảo ngược từng hàng (hoặc đảo toàn bộ mảng phẳng).",
+    "terms": [
+     "xoay 180",
+     "đảo ngược toàn bộ",
+     "mảng phẳng",
+     "đảo hàng và đảo cột",
+     "in place chữ nhật",
+     "hai lần xoay 90"
+    ]
+   },
+   {
+    "text": "Công thức xoay ngược chiều kim đồng hồ: out[n - 1 - j][i] = a[i][j]; xoay thuận chiều là out[j][n - 1 - i] = a[i][j].",
+    "terms": [
+     "xoay ngược chiều kim đồng hồ",
+     "xoay trái",
+     "n trừ 1 trừ j",
+     "ánh xạ chỉ số",
+     "công thức xoay",
+     "xoay phải"
+    ]
+   },
+   {
+    "text": "Xoay 90 độ có thể xem là chuyển vị cộng lật; các phép xoay và lật của hình vuông tạo thành 8 phép đối xứng.",
+    "terms": [
+     "lật ngang",
+     "lật dọc",
+     "phản xạ",
+     "nhóm đối xứng",
+     "8 phép",
+     "dihedral"
+    ]
+   },
+   {
+    "text": "Xoay tại chỗ ma trận chữ nhật trên mảng phẳng phức tạp vì phải hoán vị theo chu trình, thường không đáng làm so với cấp phát ma trận mới.",
+    "terms": [
+     "hoán vị tại chỗ",
+     "chu trình",
+     "mảng phẳng",
+     "in place chuyển vị chữ nhật",
+     "hoán vị chu trình",
+     "cycle leader"
+    ]
+   },
+   {
+    "text": "Ví dụ thực tế: xoay ảnh bitmap hoặc điểm ảnh, bài Rotate Image (LeetCode 48).",
+    "terms": [
+     "xử lý ảnh",
+     "rotate image",
+     "leetcode 48",
+     "ảnh bitmap",
+     "pixel",
+     "xoay ảnh"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trong các bài mô phỏng (trò chơi sự sống, robot di chuyển trên lưới, hàng đợi...) bạn cần chú ý gì về tính đúng đắn và độ phức tạp, đặc biệt khi số bước mô phỏng rất lớn?",
+  "moreTerms": [
+   [
+    "cập nhật đồng thời",
+    "ghi vào mảng mới",
+    "hai bản lưới",
+    "tráo hai bản",
+    "next state",
+    "trạng thái kế tiếp",
+    "đọc trạng thái cũ",
+    "không sửa tại chỗ"
+   ],
+   [
+    "số bước nhân kích thước lưới",
+    "g nhân r nhân c",
+    "kiểm tra giới hạn đề",
+    "mô phỏng từng bước",
+    "tổng số phép tính",
+    "10^9 bước",
+    "không thể mô phỏng trực tiếp"
+   ],
+   [
+    "tìm chu kỳ",
+    "trạng thái đã gặp",
+    "lưu bước đầu tiên gặp",
+    "ghi nhớ trạng thái",
+    "độ dài chu kỳ",
+    "phần đuôi và phần chu kỳ",
+    "brent",
+    "thỏ và rùa"
+   ],
+   [
+    "trạng thái đầy đủ",
+    "vị trí cộng hướng",
+    "bao gồm hướng nhìn",
+    "mọi biến ảnh hưởng bước sau",
+    "mô tả trạng thái",
+    "thiếu hướng thì sai",
+    "trạng thái robot"
+   ],
+   [
+    "lũy thừa hàm chuyển",
+    "ma trận chuyển trạng thái",
+    "chỉ lưu ô sống",
+    "tập các ô hoạt động",
+    "hashset ô sống",
+    "tránh duyệt cả lưới",
+    "danh sách ô sống"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khi thời gian rất lớn và sự kiện thưa, dùng mô phỏng theo sự kiện rời rạc với heap sự kiện, nhảy thẳng tới sự kiện kế tiếp thay vì tăng từng đơn vị thời gian.",
+    "terms": [
+     "discrete event",
+     "mô phỏng theo sự kiện",
+     "event queue",
+     "heap sự kiện",
+     "nhảy tới sự kiện kế tiếp",
+     "không tăng từng giây"
+    ]
+   },
+   {
+    "text": "Với lưới vô hạn hoặc lưới cuộn phải xử lý biên rõ ràng: biên cứng, biên cuộn bằng modulo, hoặc mở rộng lưới khi mẫu lan ra.",
+    "terms": [
+     "lưới vô hạn",
+     "toroidal",
+     "quấn",
+     "mod r",
+     "biên cứng",
+     "biên cuộn"
+    ]
+   },
+   {
+    "text": "Khi số bước k lên đến 10^18, dùng kiểu 64 bit và rút gọn k theo chu kỳ, không lặp k lần.",
+    "terms": [
+     "k rất lớn",
+     "10^18",
+     "64 bit",
+     "long long",
+     "tràn số bước",
+     "mod chu kỳ"
+    ]
+   },
+   {
+    "text": "Kiểm thử bằng cách so sánh với mô phỏng ngây thơ trên số bước nhỏ để xác nhận phát hiện chu kỳ và công thức nhảy là đúng.",
+    "terms": [
+     "so sánh brute force",
+     "kiểm thử nhỏ",
+     "đối chiếu với mô phỏng ngây thơ",
+     "kiểm tra chu kỳ",
+     "test ngẫu nhiên",
+     "stress test"
+    ]
+   },
+   {
+    "text": "Khi nhiều đối tượng hành động cùng lúc (hai robot vào cùng ô, nhiều sự kiện cùng thời điểm) phải theo đúng quy tắc ưu tiên và xử lý xung đột của đề.",
+    "terms": [
+     "xung đột",
+     "thứ tự xử lý",
+     "cùng lúc",
+     "hai robot cùng ô",
+     "quy tắc ưu tiên",
+     "va chạm"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm thế nào tìm hình chữ nhật lớn nhất chỉ gồm số 1 trong ma trận nhị phân r x c trong O(r * c)? Giải thích vai trò của histogram và stack đơn điệu.",
+  "moreTerms": [
+   [
+    "vét cạn mọi hình chữ nhật",
+    "o r bình phương c bình phương",
+    "bốn vòng for",
+    "mỗi hình chữ nhật kiểm tra lại",
+    "quá chậm khi r c lớn",
+    "thử tất cả góc",
+    "chọn hai góc"
+   ],
+   [
+    "chiều cao cột",
+    "số ô một liên tiếp đi lên",
+    "gặp 0 thì reset",
+    "dựng histogram theo hàng",
+    "cập nhật chiều cao từng hàng",
+    "mảng heights",
+    "biến thành biểu đồ"
+   ],
+   [
+    "maximal rectangle",
+    "áp dụng cho từng hàng",
+    "đáy ở hàng hiện tại",
+    "lấy giá trị lớn nhất qua các hàng",
+    "bài histogram quen thuộc",
+    "leetcode 85",
+    "diện tích lớn nhất của từng hàng"
+   ],
+   [
+    "ngăn xếp đơn điệu",
+    "stack tăng dần",
+    "pop khi gặp cột thấp hơn",
+    "tính diện tích khi pop",
+    "chiều cao cột bị pop",
+    "cột thấp hơn gần nhất bên trái",
+    "next smaller element"
+   ],
+   [
+    "mỗi phần tử push và pop một lần",
+    "amortized o 1",
+    "o c mỗi hàng",
+    "thêm cột chiều cao 0",
+    "cột giả ở cuối",
+    "xả stack"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể thay stack bằng hai mảng left và right: với mỗi cột tìm cột thấp hơn gần nhất bên trái và bên phải, rồi tính diện tích; cũng đạt O(c) mỗi hàng.",
+    "terms": [
+     "hai mảng left right",
+     "cột thấp hơn gần nhất",
+     "chia để trị",
+     "left right",
+     "hai lượt duyệt",
+     "next smaller"
+    ]
+   },
+   {
+    "text": "Biến thể quy hoạch động theo hàng giữ ba mảng height, left, right cập nhật từ hàng này sang hàng sau, cũng O(r * c) thời gian.",
+    "terms": [
+     "dp ba mảng",
+     "left right height",
+     "quy hoạch động theo hàng",
+     "mảng left và right",
+     "cập nhật theo hàng",
+     "dp từng hàng"
+    ]
+   },
+   {
+    "text": "Chỉ cần giữ histogram và stack của hàng hiện tại nên bộ nhớ thêm O(c), không cần lưu cả bảng chiều cao.",
+    "terms": [
+     "bộ nhớ o c",
+     "chỉ giữ một hàng",
+     "không lưu cả bảng",
+     "o c bộ nhớ",
+     "chỉ lưu hàng hiện tại",
+     "bộ nhớ phụ o c"
+    ]
+   },
+   {
+    "text": "Bài liên quan: hình vuông lớn nhất chỉ gồm số 1 giải bằng DP dp[i][j] = min của ba ô kề trước + 1 trong O(r * c).",
+    "terms": [
+     "hình vuông lớn nhất",
+     "maximal square",
+     "dp min ba ô",
+     "leetcode 221",
+     "hình vuông toàn một",
+     "min ba ô kề"
+    ]
+   },
+   {
+    "text": "Trường hợp biên: ma trận toàn 0 cho kết quả 0, toàn 1 cho r * c, ma trận rỗng; dùng kiểu đủ lớn cho diện tích.",
+    "terms": [
+     "toàn số 0",
+     "toàn số 1",
+     "diện tích bằng 0",
+     "ma trận rỗng",
+     "kiểu đủ lớn",
+     "tràn diện tích"
+    ]
+   }
+  ]
+ }
+]

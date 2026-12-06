@@ -1,0 +1,908 @@
+[
+ {
+  "question": "Đệ quy là gì? Một hàm đệ quy cần có những thành phần nào và chuyện gì xảy ra nếu thiếu một trong số đó?",
+  "moreTerms": [
+   [
+    "hàm gọi chính nó",
+    "tự gọi lại",
+    "giải bài toán bằng bài toán nhỏ hơn",
+    "quy về bài toán cùng dạng",
+    "tư duy đệ quy",
+    "định nghĩa theo chính nó"
+   ],
+   [
+    "trường hợp thoát",
+    "điểm dừng",
+    "ca cơ sở",
+    "terminating condition",
+    "return khi đủ nhỏ",
+    "ca đơn giản nhất"
+   ],
+   [
+    "gọi lại với đầu vào nhỏ hơn",
+    "tiến dần về điểm dừng",
+    "thu nhỏ bài toán",
+    "phần đệ quy",
+    "hệ thức đệ quy",
+    "mỗi lần gọi giảm n"
+   ],
+   [
+    "gọi không bao giờ dừng",
+    "tràn bộ nhớ stack",
+    "lỗi stack overflow",
+    "vòng đệ quy vô tận",
+    "recursionerror",
+    "không có điểm dừng thì treo"
+   ],
+   [
+    "tính giai thừa",
+    "tính tổng từ 1 đến n",
+    "tính lũy thừa",
+    "dãy fibonacci",
+    "đảo ngược chuỗi bằng đệ quy",
+    "duyệt cây"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cần chứng minh đệ quy dừng và đúng bằng quy nạp: giả sử hàm đúng cho đầu vào nhỏ hơn thì bước đệ quy cho kết quả đúng cho đầu vào hiện tại, cùng với ca cơ sở đúng.",
+    "terms": [
+     "chứng minh bằng quy nạp",
+     "giả sử đúng với n nhỏ hơn",
+     "tin tưởng vào lời gọi con",
+     "recursive leap of faith",
+     "chứng minh tính đúng đắn",
+     "quy nạp toán học"
+    ]
+   },
+   {
+    "text": "Có nhiều loại đệ quy: trực tiếp, gián tiếp (hai hàm gọi nhau), đệ quy nhiều nhánh (như Fibonacci), và đệ quy đuôi; mỗi loại có chi phí khác nhau về stack và số lời gọi.",
+    "terms": [
+     "đệ quy gián tiếp",
+     "đệ quy tương hỗ",
+     "mutual recursion",
+     "đệ quy nhiều nhánh",
+     "đệ quy tuyến tính",
+     "đệ quy trực tiếp"
+    ]
+   },
+   {
+    "text": "Các bài đệ quy thường gặp trong phỏng vấn: đảo ngược danh sách liên kết, duyệt cây (tiền thứ tự, trung thứ tự, hậu thứ tự), tìm kiếm nhị phân, tháp Hà Nội, tính lũy thừa nhanh, sinh hoán vị.",
+    "terms": [
+     "đảo ngược danh sách liên kết",
+     "duyệt cây",
+     "tháp hà nội",
+     "lũy thừa nhanh",
+     "fast power",
+     "sinh hoán vị"
+    ]
+   },
+   {
+    "text": "Tư duy khi thiết kế: xác định bài toán con cùng dạng, chọn tham số mô tả đầy đủ trạng thái, đặt ca cơ sở trước rồi mới viết bước đệ quy và kiểm tra với đầu vào nhỏ nhất như 0 hoặc 1.",
+    "terms": [
+     "xác định bài toán con",
+     "tham số mô tả trạng thái",
+     "đặt ca cơ sở trước",
+     "kiểm tra đầu vào nhỏ",
+     "cách thiết kế hàm đệ quy",
+     "bắt đầu từ ca nhỏ nhất"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh đệ quy và vòng lặp. Khi nào nên dùng đệ quy, khi nào nên dùng vòng lặp?",
+  "moreTerms": [
+   [
+    "đổi đệ quy sang lặp",
+    "dùng stack tự quản lý",
+    "chuyển sang iterative",
+    "tương đương về sức mạnh",
+    "lặp có thể thay đệ quy",
+    "mô phỏng đệ quy bằng stack"
+   ],
+   [
+    "duyệt cây",
+    "cấu trúc phân cấp",
+    "bài toán tự nhiên đệ quy",
+    "mã ngắn và rõ",
+    "divide and conquer đệ quy",
+    "duyệt thư mục"
+   ],
+   [
+    "tốn bộ nhớ stack",
+    "độ sâu đệ quy",
+    "mỗi lời gọi một khung",
+    "tràn stack với đầu vào lớn",
+    "bộ nhớ o(n) cho stack",
+    "giới hạn đệ quy"
+   ],
+   [
+    "vòng lặp ít tốn kém hơn",
+    "không phát sinh lời gọi hàm",
+    "nhanh hơn chút",
+    "dễ kiểm soát bộ nhớ",
+    "bài toán đơn giản dùng lặp",
+    "duyệt mảng bằng for"
+   ],
+   [
+    "ghi nhớ kết quả con",
+    "lưu cache cho đệ quy",
+    "tránh tính lặp",
+    "memo",
+    "đệ quy kết hợp bộ nhớ đệm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với đệ quy dễ đọc nhưng độ sâu lớn, có thể cân nhắc đệ quy đuôi nếu ngôn ngữ tối ưu (Scheme, Scala, Kotlin với tailrec), nếu không thì chuyển sang vòng lặp để an toàn.",
+    "terms": [
+     "tailrec",
+     "kotlin tailrec",
+     "scheme tối ưu đệ quy đuôi",
+     "scala tailrec",
+     "chuyển sang vòng lặp để an toàn",
+     "ngôn ngữ hàm"
+    ]
+   },
+   {
+    "text": "Ngôn ngữ hàm (Haskell, Lisp) ưa dùng đệ quy vì dữ liệu bất biến và không có biến vòng lặp thay đổi, còn ngôn ngữ mệnh lệnh (C, Java, Python) thường ưu tiên vòng lặp cho tác vụ tuyến tính.",
+    "terms": [
+     "ngôn ngữ hàm",
+     "haskell",
+     "lisp",
+     "dữ liệu bất biến",
+     "functional programming",
+     "ngôn ngữ mệnh lệnh"
+    ]
+   },
+   {
+    "text": "Với bài duyệt cây hoặc đồ thị rất sâu, nên dùng stack tường minh cho DFS để tránh tràn stack; còn với BFS thì dùng hàng đợi vòng lặp sẵn.",
+    "terms": [
+     "dfs dùng stack tường minh",
+     "duyệt đồ thị sâu",
+     "cây quá sâu",
+     "bfs dùng hàng đợi",
+     "tránh tràn stack cho dfs",
+     "dfs lặp"
+    ]
+   },
+   {
+    "text": "Lựa chọn phụ thuộc vào ưu tiên: đọc hiểu và đúng đắn trước, đo đạc khi cần tối ưu; mỗi lời gọi đệ quy có chi phí nhưng thường không phải nút thắt so với độ phức tạp thuật toán.",
+    "terms": [
+     "ưu tiên dễ đọc",
+     "đo đạc rồi mới tối ưu",
+     "chi phí gọi hàm nhỏ",
+     "độ phức tạp thuật toán quan trọng hơn",
+     "không tối ưu sớm",
+     "premature optimization"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Quay lui (backtracking) là gì? Mô tả khung chung của một thuật toán quay lui.",
+  "moreTerms": [
+   [
+    "thử và sai",
+    "thử từng khả năng",
+    "không được thì lùi lại",
+    "xây nghiệm dần dần",
+    "quay lại bước trước",
+    "khám phá không gian nghiệm"
+   ],
+   [
+    "chọn đệ quy bỏ chọn",
+    "thêm phần tử vào nghiệm",
+    "gọi đệ quy rồi pop",
+    "append rồi pop",
+    "đánh dấu rồi bỏ đánh dấu",
+    "mẫu choose explore unchoose"
+   ],
+   [
+    "đủ phần tử thì lưu kết quả",
+    "khi đạt độ dài mong muốn",
+    "nghiệm hoàn chỉnh",
+    "điều kiện hoàn thành",
+    "lưu bản sao của nghiệm",
+    "thêm vào danh sách kết quả"
+   ],
+   [
+    "bỏ nhánh không hợp lệ",
+    "kiểm tra ràng buộc sớm",
+    "không duyệt hết mọi khả năng",
+    "loại bỏ lựa chọn sai",
+    "thông minh hơn vét cạn",
+    "dừng khi vi phạm"
+   ],
+   [
+    "bài toán sinh tổ hợp",
+    "giải sudoku",
+    "tám quân hậu",
+    "tìm đường trong mê cung",
+    "tập con",
+    "bài toán ràng buộc"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Lưu ý khi ghi nhận nghiệm: phải sao chép (copy) danh sách nghiệm hiện tại vì nó tiếp tục bị thay đổi khi quay lui; quên sao chép là lỗi rất phổ biến và cho kết quả toàn rỗng hoặc trùng nhau.",
+    "terms": [
+     "sao chép nghiệm",
+     "copy danh sách hiện tại",
+     "lưu tham chiếu thay vì bản sao",
+     "kết quả rỗng",
+     "quên copy",
+     "shallow copy"
+    ]
+   },
+   {
+    "text": "Có hai phong cách: mỗi mức đệ quy quyết định một phần tử (chọn hoặc không) hoặc mỗi mức chọn phần tử tiếp theo từ một danh sách ứng viên (có chỉ số bắt đầu để tránh trùng thứ tự).",
+    "terms": [
+     "chọn hoặc không chọn",
+     "include exclude",
+     "chỉ số bắt đầu start",
+     "danh sách ứng viên",
+     "hai phong cách quay lui",
+     "mỗi mức một quyết định"
+    ]
+   },
+   {
+    "text": "Độ phức tạp thường là hàm mũ hoặc giai thừa theo kích thước đầu vào vì không gian nghiệm lớn, nên phải kèm cắt tỉa và chỉ dùng được khi n nhỏ.",
+    "terms": [
+     "độ phức tạp hàm mũ",
+     "không gian nghiệm lớn",
+     "chỉ dùng cho n nhỏ",
+     "kèm cắt tỉa",
+     "giai thừa theo n",
+     "np khó"
+    ]
+   },
+   {
+    "text": "Có thể dùng quay lui để tìm một nghiệm (dừng ngay khi tìm được) hoặc tất cả nghiệm hoặc đếm nghiệm; mỗi mục đích dùng giá trị trả về khác nhau (boolean hay không trả về).",
+    "terms": [
+     "tìm một nghiệm",
+     "tìm mọi nghiệm",
+     "đếm số nghiệm",
+     "trả về boolean",
+     "dừng khi tìm được",
+     "thoát sớm"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao đệ quy sâu có thể gây stack overflow? Có những cách nào để tránh?",
+  "moreTerms": [
+   [
+    "mỗi lời gọi chiếm một frame",
+    "stack nhỏ",
+    "địa chỉ trả về",
+    "ngăn xếp cuộc gọi",
+    "lưu tham số và biến cục bộ",
+    "vài mb stack"
+   ],
+   [
+    "đệ quy mười nghìn tầng",
+    "danh sách dài",
+    "recursion depth exceeded",
+    "maximum recursion depth",
+    "rangeerror",
+    "stackoverflowerror"
+   ],
+   [
+    "viết lại bằng for",
+    "dùng stack trên heap",
+    "dfs lặp",
+    "tự quản lý ngăn xếp",
+    "chuyển sang vòng lặp",
+    "dùng deque"
+   ],
+   [
+    "tối ưu lời gọi cuối",
+    "tail call optimization",
+    "đệ quy đuôi trong ngôn ngữ hỗ trợ",
+    "tail recursive",
+    "không tạo frame mới",
+    "python không hỗ trợ"
+   ],
+   [
+    "tăng giới hạn đệ quy",
+    "chạy thread với stack lớn",
+    "sys setrecursionlimit",
+    "xms xss",
+    "ulimit s",
+    "chia nhỏ bài toán"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể giảm số tầng bằng cách đổi thuật toán, ví dụ dùng chia để trị cân bằng thay vì đệ quy tuyến tính trên từng phần tử (tổng mảng chia đôi cho độ sâu log n thay vì n).",
+    "terms": [
+     "chia để trị cân bằng",
+     "tổng mảng chia đôi",
+     "giảm độ sâu xuống log n",
+     "đệ quy cân bằng",
+     "đổi thuật toán",
+     "chia đôi đầu vào"
+    ]
+   },
+   {
+    "text": "Trong đồ thị, DFS đệ quy trên đồ thị dạng chuỗi dài cho độ sâu bằng số đỉnh nên dễ tràn; giải pháp là DFS lặp bằng stack hoặc dùng thuật toán không dùng đệ quy như BFS cho bài toán tương đương.",
+    "terms": [
+     "dfs đệ quy trên đồ thị dài",
+     "đồ thị dạng chuỗi",
+     "độ sâu bằng số đỉnh",
+     "dfs bằng stack",
+     "union find thay thế",
+     "bfs thay thế"
+    ]
+   },
+   {
+    "text": "Stack overflow thường chỉ bắt được ở một số ngôn ngữ (RecursionError ở Python, StackOverflowError ở Java); trong C hoặc C++ nó gây segmentation fault và không bắt được, nên phải phòng ngừa từ trước.",
+    "terms": [
+     "recursionerror ở python",
+     "stackoverflowerror ở java",
+     "segmentation fault trong c",
+     "không bắt được",
+     "phòng ngừa từ trước",
+     "crash chương trình"
+    ]
+   },
+   {
+    "text": "Cũng nên ước lượng độ sâu tối đa theo ràng buộc đề bài (ví dụ n lên tới 10^5 hoặc 10^6) để quyết định có thể dùng đệ quy hay phải dùng vòng lặp; giới hạn mặc định thường khoảng một nghìn tầng với Python.",
+    "terms": [
+     "ước lượng độ sâu theo ràng buộc",
+     "n lên tới 100000",
+     "giới hạn mặc định python",
+     "khoảng một nghìn tầng",
+     "xem ràng buộc đề bài",
+     "quyết định đệ quy hay lặp"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Memoization là gì? Giải thích bằng ví dụ Fibonacci và nêu mối liên hệ với quy hoạch động.",
+  "moreTerms": [
+   [
+    "fib(n) gọi fib(n-1) và fib(n-2)",
+    "cây đệ quy lặp lại nút",
+    "tính lại cùng một fib",
+    "độ phức tạp theo hàm mũ",
+    "số lời gọi tăng nhanh",
+    "rất chậm với n lớn"
+   ],
+   [
+    "bảng nhớ",
+    "mảng ghi nhớ",
+    "kiểm tra cache trước khi tính",
+    "lưu giá trị đã tính",
+    "dictionary lưu kết quả",
+    "dùng map để nhớ"
+   ],
+   [
+    "mỗi giá trị tính một lần",
+    "n lời gọi có ý nghĩa",
+    "tuyến tính theo n",
+    "giảm từ mũ xuống tuyến tính",
+    "o(n) thời gian và bộ nhớ"
+   ],
+   [
+    "bài toán con chồng lặp",
+    "hàm không có tác dụng phụ",
+    "kết quả chỉ phụ thuộc tham số",
+    "tính tất định",
+    "không phụ thuộc trạng thái ngoài",
+    "referential transparency"
+   ],
+   [
+    "quy hoạch động từ trên xuống",
+    "bảng từ dưới lên",
+    "tabulation",
+    "dp bottom up",
+    "đệ quy có nhớ là dp",
+    "memo là một dạng dp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Memoization chỉ đúng khi kết quả hàm chỉ phụ thuộc vào tham số; nếu hàm phụ thuộc trạng thái toàn cục hay có tác dụng phụ (đọc giờ, số ngẫu nhiên) thì cache trả sai kết quả.",
+    "terms": [
+     "tác dụng phụ",
+     "side effect",
+     "trạng thái toàn cục",
+     "cache trả sai",
+     "số ngẫu nhiên",
+     "hàm không thuần"
+    ]
+   },
+   {
+    "text": "Có thể cài đặt nhanh bằng decorator như functools.lru_cache trong Python, Map trong JavaScript hay HashMap trong Java; khi tham số nhiều chiều thì dùng tuple hoặc khóa ghép.",
+    "terms": [
+     "lru cache",
+     "functools cache",
+     "decorator memo",
+     "hashmap trong java",
+     "khóa ghép",
+     "tuple làm khóa"
+    ]
+   },
+   {
+    "text": "Memo cũng áp dụng cho nhiều bài đệ quy khác ngoài Fibonacci như đường đi trên lưới, đổi tiền, leo cầu thang, chia chuỗi (word break), nhưng cần xác định đúng tập tham số làm khóa của trạng thái.",
+    "terms": [
+     "đường đi trên lưới",
+     "leo cầu thang",
+     "word break",
+     "đổi tiền",
+     "tập tham số làm khóa",
+     "unique paths"
+    ]
+   },
+   {
+    "text": "Đánh đổi: memo tốn thêm bộ nhớ theo số trạng thái và vẫn dùng stack đệ quy (có thể tràn); bottom-up có thể tối ưu bộ nhớ khi chỉ cần vài trạng thái gần nhất.",
+    "terms": [
+     "tốn thêm bộ nhớ",
+     "vẫn tốn stack",
+     "tối ưu bộ nhớ bottom up",
+     "chỉ cần vài trạng thái gần nhất",
+     "đánh đổi memo",
+     "số trạng thái"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Độ phức tạp của việc sinh tất cả hoán vị, tất cả tập con và tất cả tổ hợp chọn k phần tử của n phần tử là bao nhiêu? Vì sao không thể làm tốt hơn đáng kể?",
+  "moreTerms": [
+   [
+    "n giai thừa hoán vị",
+    "mỗi hoán vị n phần tử",
+    "tổng là n nhân n giai thừa",
+    "số cách xếp n phần tử",
+    "thời gian giai thừa",
+    "sinh hoán vị tốn giai thừa"
+   ],
+   [
+    "hai mũ n tập con",
+    "mỗi phần tử có hai lựa chọn",
+    "tập lũy thừa",
+    "power set",
+    "chọn hay không chọn",
+    "n nhân hai mũ n"
+   ],
+   [
+    "số tổ hợp chập k của n",
+    "n chọn k",
+    "binomial coefficient",
+    "tổ hợp chập k",
+    "n giai thừa chia k giai thừa",
+    "tổ hợp chập k"
+   ],
+   [
+    "đầu ra quá lớn",
+    "phải in ra từng kết quả",
+    "kích thước kết quả quyết định",
+    "cận dưới bằng kích thước đầu ra",
+    "chỉ làm được với n bé",
+    "giới hạn n vài chục"
+   ],
+   [
+    "độ sâu đệ quy n",
+    "bộ nhớ phụ nhỏ",
+    "in từng nghiệm",
+    "không lưu toàn bộ nghiệm",
+    "dùng generator",
+    "yield từng kết quả"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tổng số tổ hợp C(n, k) theo mọi k bằng 2^n (tổng hàng tam giác Pascal), nên sinh mọi tổ hợp thuộc mọi kích thước cũng chính là sinh tập con; tổ hợp chọn k cố định thì C(n, k) cực đại khi k gần n/2.",
+    "terms": [
+     "tam giác pascal",
+     "tổng c(n k) bằng 2 mũ n",
+     "k gần n chia 2",
+     "cực đại khi k bằng n chia 2",
+     "hệ số nhị thức trung tâm",
+     "tổng hàng pascal"
+    ]
+   },
+   {
+    "text": "Nếu phần tử có trùng nhau thì số kết quả khác nhau nhỏ hơn: hoán vị đa tập có n! chia tích các giai thừa của số lần lặp; vì vậy cần xử lý trùng để không in lặp.",
+    "terms": [
+     "hoán vị đa tập",
+     "multiset permutation",
+     "chia cho giai thừa số lần lặp",
+     "phần tử trùng làm giảm số kết quả",
+     "tránh in lặp",
+     "n giai thừa chia tích"
+    ]
+   },
+   {
+    "text": "Có thuật toán sinh theo thứ tự từ điển hoặc sinh bằng đổi chỗ tối thiểu (Heap's algorithm, Steinhaus-Johnson-Trotter, mã Gray cho tập con) với chi phí khấu trừ O(1) cho mỗi kết quả, nhưng vẫn không thoát khỏi kích thước đầu ra.",
+    "terms": [
+     "heap s algorithm",
+     "next permutation",
+     "mã gray",
+     "steinhaus johnson trotter",
+     "chi phí khấu trừ o(1)",
+     "sinh theo thứ tự từ điển"
+    ]
+   },
+   {
+    "text": "Khi bài chỉ cần đếm hay tối ưu thay vì liệt kê thì không cần sinh hết: dùng công thức tổ hợp hoặc quy hoạch động để đếm trong thời gian đa thức.",
+    "terms": [
+     "chỉ cần đếm",
+     "công thức tổ hợp",
+     "quy hoạch động để đếm",
+     "không cần liệt kê",
+     "thời gian đa thức",
+     "đếm thay vì sinh"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Cắt tỉa (pruning) trong quay lui là gì? Cho ví dụ cụ thể làm giảm mạnh số nhánh phải duyệt.",
+  "moreTerms": [
+   [
+    "loại bỏ nhánh sớm",
+    "không đi tiếp khi chắc chắn sai",
+    "tỉa nhánh vô vọng",
+    "dừng nhánh không có nghiệm",
+    "bỏ những nhánh vô ích",
+    "giảm không gian tìm kiếm"
+   ],
+   [
+    "tám quân hậu",
+    "đặt hậu mới không bị ăn",
+    "kiểm tra cột và hai đường chéo",
+    "ô bị tấn công",
+    "đường chéo chính phụ",
+    "queens"
+   ],
+   [
+    "sắp xếp trước rồi break",
+    "tổng vượt mục tiêu thì dừng",
+    "cận trên cận dưới",
+    "branch and bound",
+    "nhánh cận",
+    "tổng còn lại không đủ"
+   ],
+   [
+    "bitmask kiểm tra nhanh",
+    "mảng boolean đánh dấu cột",
+    "kiểm tra ràng buộc hằng số",
+    "chọn ô có ít lựa chọn nhất",
+    "minimum remaining values",
+    "ràng buộc lan truyền"
+   ],
+   [
+    "trường hợp xấu vẫn mũ",
+    "tốc độ thực tế nhanh hơn nhiều",
+    "không thay đổi độ phức tạp lý thuyết",
+    "hiệu quả phụ thuộc dữ liệu",
+    "tốt trong thực nghiệm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cắt tỉa theo trùng lặp: bỏ qua giá trị bằng với giá trị trước ở cùng mức khi sinh tập con hoặc tổ hợp có phần tử trùng, giúp loại cả nhánh giống hệt nhau chứ không chỉ lọc kết quả cuối.",
+    "terms": [
+     "bỏ qua giá trị trùng cùng mức",
+     "loại nhánh giống hệt nhau",
+     "sắp xếp rồi bỏ trùng",
+     "không lọc ở cuối",
+     "cắt tỉa trùng lặp",
+     "combination sum ii"
+    ]
+   },
+   {
+    "text": "Có thể cắt tỉa theo đối xứng: ví dụ với N quân hậu chỉ cần xét nửa số cột ở hàng đầu rồi nhân đôi, hoặc cố định phần tử đầu để tránh sinh các nghiệm là phép quay lật của nhau.",
+    "terms": [
+     "cắt tỉa theo đối xứng",
+     "chỉ xét nửa đầu rồi nhân đôi",
+     "nghiệm đối xứng",
+     "phép quay và lật",
+     "giảm một nửa số nhánh",
+     "symmetry breaking"
+    ]
+   },
+   {
+    "text": "Cắt tỉa bằng ước lượng cận (branch and bound): tính cận trên tối ưu có thể đạt từ trạng thái hiện tại; nếu không thể tốt hơn nghiệm tốt nhất đã biết thì bỏ nhánh, hiệu quả với bài tối ưu như TSP hay balo.",
+    "terms": [
+     "branch and bound",
+     "nghiệm tốt nhất đã biết",
+     "cận trên tối ưu",
+     "ước lượng cận",
+     "tsp nhánh cận",
+     "bài tối ưu"
+    ]
+   },
+   {
+    "text": "Thứ tự thử các lựa chọn cũng ảnh hưởng: thử lựa chọn ít khả năng nhất hoặc khả năng cao nhất trước giúp phát hiện ngõ cụt hay tìm được nghiệm sớm hơn (heuristic MRV, sắp xếp ứng viên).",
+    "terms": [
+     "thứ tự thử các lựa chọn",
+     "mrv",
+     "ngõ cụt",
+     "tìm nghiệm sớm",
+     "sắp xếp ứng viên",
+     "ưu tiên ô ít lựa chọn"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân tích độ phức tạp của các hàm đệ quy: T(n) = T(n-1) + T(n-2) + O(1) (Fibonacci), T(n) = 2T(n-1) + 1 (Tháp Hà Nội) và T(n) = 2T(n/2) + O(n) (merge sort). Trình bày phương pháp dùng.",
+  "moreTerms": [
+   [
+    "cộng công việc từng tầng",
+    "đếm số nút của cây",
+    "tổng chi phí mỗi mức",
+    "vẽ cây gọi hàm",
+    "số nút nhân chi phí mỗi nút",
+    "phân tích bằng cây"
+   ],
+   [
+    "fibonacci chậm",
+    "tỷ lệ vàng mũ n",
+    "hàm mũ xấp xỉ 1,6 mũ n",
+    "cây không cân bằng",
+    "cận trên 2 mũ n",
+    "độ phức tạp mũ"
+   ],
+   [
+    "hanoi cần hai mũ n trừ một",
+    "chuyển n đĩa",
+    "số lần di chuyển",
+    "giải hệ thức",
+    "mỗi tầng gấp đôi",
+    "tổng cấp số nhân"
+   ],
+   [
+    "a bằng 2 b bằng 2",
+    "log n tầng mỗi tầng n",
+    "mỗi tầng tốn n",
+    "áp dụng master",
+    "trường hợp hai của định lý master",
+    "chia đôi và trộn"
+   ],
+   [
+    "độ sâu cây",
+    "bộ nhớ stack theo độ sâu",
+    "không gian đệ quy",
+    "stack o(log n) cho merge sort",
+    "stack o(n) cho tháp hà nội",
+    "mảng phụ của merge sort"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ngoài cây đệ quy và định lý Master, còn có phương pháp thế (đoán nghiệm rồi chứng minh bằng quy nạp) và giải phương trình đặc trưng cho hệ thức tuyến tính như Fibonacci.",
+    "terms": [
+     "phương pháp thế",
+     "đoán nghiệm",
+     "chứng minh bằng quy nạp",
+     "phương trình đặc trưng",
+     "substitution method",
+     "hệ thức tuyến tính"
+    ]
+   },
+   {
+    "text": "Định lý Master áp dụng cho dạng T(n) = aT(n/b) + f(n); so sánh f(n) với n^(log_b a) để biết phần nào chi phối: lá (nhiều nút), mọi tầng cân bằng (cho thêm hệ số log), hoặc gốc.",
+    "terms": [
+     "định lý master",
+     "so sánh f(n) với n mũ log b a",
+     "ba trường hợp master",
+     "master theorem",
+     "chi phối bởi lá",
+     "chi phối bởi gốc"
+    ]
+   },
+   {
+    "text": "Nếu thêm memoization, Fibonacci chỉ còn n trạng thái nên T(n) = O(n); điều này minh họa độ phức tạp của đệ quy phụ thuộc vào số trạng thái phân biệt chứ không chỉ số lời gọi.",
+    "terms": [
+     "thêm memo thì o(n)",
+     "số trạng thái phân biệt",
+     "fibonacci có nhớ",
+     "số lời gọi so với số trạng thái",
+     "độ phức tạp sau memoization"
+    ]
+   },
+   {
+    "text": "Ví dụ khác để so sánh: tìm kiếm nhị phân T(n) = T(n/2) + O(1) cho O(log n), duyệt cây T(n) = T(left) + T(right) + O(1) cho O(n), và quick sort xấu nhất T(n) = T(n-1) + O(n) cho O(n^2).",
+    "terms": [
+     "tìm kiếm nhị phân t(n/2)",
+     "duyệt cây o(n)",
+     "quick sort xấu nhất bình phương",
+     "t(n-1) cộng n",
+     "ví dụ hệ thức khác",
+     "log n cho nhị phân"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi sinh tập con hoặc hoán vị của mảng có phần tử trùng nhau, làm sao để không in kết quả trùng lặp mà vẫn theo thứ tự từ điển? Giải thích vì sao cách đó đúng.",
+  "moreTerms": [
+   [
+    "sort mảng trước",
+    "đếm số lần xuất hiện mỗi giá trị",
+    "map đếm",
+    "mảng tần suất theo giá trị",
+    "các giá trị trùng đứng cạnh nhau",
+    "chuẩn bị bằng sắp xếp"
+   ],
+   [
+    "bỏ qua nếu bằng phần tử liền trước",
+    "nums[i] == nums[i-1]",
+    "skip duplicate",
+    "chỉ lấy lần đầu ở mức này",
+    "không chọn giá trị cũ ở cùng vị trí",
+    "subsets ii"
+   ],
+   [
+    "duyệt theo các giá trị riêng biệt",
+    "giảm đếm rồi tăng lại",
+    "chỉ dùng phần tử trùng nếu cái trước đã dùng",
+    "permutations ii",
+    "mảng visited",
+    "ràng buộc thứ tự cho phần tử trùng"
+   ],
+   [
+    "nhánh bắt đầu bằng cùng giá trị cho kết quả giống nhau",
+    "chỉ cần một nhánh",
+    "đúng vì các phần tử giống nhau hoán đổi được",
+    "sắp xếp tăng dần cho thứ tự từ điển",
+    "không bỏ sót kết quả nào",
+    "duyệt có thứ tự"
+   ],
+   [
+    "dùng set để lọc",
+    "hashset kết quả",
+    "set of tuple",
+    "tốn thêm bộ nhớ",
+    "vẫn sinh các nhánh trùng",
+    "lọc ở cuối là lãng phí"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể chứng minh số kết quả khác nhau bằng công thức hoán vị đa tập và kiểm tra rằng cách bỏ qua phần tử trùng sinh đúng số đó, không thiếu và không thừa; điều này giúp kiểm thử bằng bài nhỏ như [1,1,2].",
+    "terms": [
+     "hoán vị đa tập",
+     "kiểm thử với 1 1 2",
+     "không thiếu không thừa",
+     "chia cho giai thừa số lần lặp",
+     "ví dụ mảng 1 1 2",
+     "đếm số kết quả khác nhau"
+    ]
+   },
+   {
+    "text": "Với hoán vị dùng mảng đánh dấu, điều kiện bỏ qua thường là a[i] == a[i-1] và a[i-1] chưa được dùng, để các phần tử trùng luôn được chọn theo cùng thứ tự tương đối; điều kiện sai gây mất kết quả hoặc vẫn sinh trùng.",
+    "terms": [
+     "a[i-1] chưa được dùng",
+     "thứ tự tương đối của phần tử trùng",
+     "điều kiện bỏ qua sai",
+     "mất kết quả",
+     "vẫn sinh trùng",
+     "used của phần tử trước"
+    ]
+   },
+   {
+    "text": "Với hoán vị theo thứ tự từ điển còn có cách khác không dùng đệ quy: thuật toán next permutation (tìm phần tử đầu tiên giảm từ phải sang, đổi chỗ với phần tử lớn hơn nhỏ nhất rồi đảo đuôi) tự xử lý phần tử trùng và sinh từng hoán vị khác nhau.",
+    "terms": [
+     "next permutation",
+     "thuật toán hoán vị kế tiếp",
+     "đổi chỗ rồi đảo đuôi",
+     "xử lý phần tử trùng tự nhiên",
+     "không cần đệ quy",
+     "std next_permutation"
+    ]
+   },
+   {
+    "text": "Cho tổ hợp có tổng (combination sum II) cũng dùng đúng ý này: sắp xếp, bỏ qua giá trị trùng ở cùng mức, và có thể cắt tỉa thêm khi phần tử đã vượt phần còn lại.",
+    "terms": [
+     "combination sum ii",
+     "tổ hợp có tổng",
+     "sắp xếp rồi bỏ trùng cùng mức",
+     "cắt tỉa khi vượt phần còn lại",
+     "bài tương tự",
+     "tổ hợp không trùng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Quay lui thực chất là DFS trên cây trạng thái ngầm. Khi nào cách này quá chậm và nên chuyển sang kỹ thuật khác (quy hoạch động, memoization, meet in the middle, tham lam)? Cho ví dụ.",
+  "moreTerms": [
+   [
+    "duyệt chiều sâu trên không gian trạng thái",
+    "cây quyết định ngầm",
+    "nút là nghiệm một phần",
+    "mỗi cạnh là một lựa chọn",
+    "không xây cây tường minh",
+    "không gian tìm kiếm ngầm"
+   ],
+   [
+    "trạng thái lặp lại nhiều lần",
+    "bài toán con trùng nhau",
+    "thêm cache vào quay lui",
+    "chuyển sang dp",
+    "tổng tập con với tổng nhỏ",
+    "cái túi"
+   ],
+   [
+    "tách thành hai nửa",
+    "liệt kê hai nửa rồi ghép",
+    "n bằng 40",
+    "căn của không gian tìm kiếm",
+    "meet in the middle cho subset sum",
+    "hai mũ n chia hai"
+   ],
+   [
+    "chọn tốt nhất mỗi bước",
+    "lựa chọn cục bộ",
+    "đổi tiền hệ chuẩn",
+    "xếp lịch hoạt động",
+    "không cần thử mọi khả năng",
+    "greedy đúng"
+   ],
+   [
+    "cần mọi nghiệm",
+    "liệt kê tất cả",
+    "ràng buộc khó mô hình hóa",
+    "n rất nhỏ",
+    "có cắt tỉa mạnh",
+    "bài toán thỏa mãn ràng buộc"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dấu hiệu nên chuyển sang quy hoạch động là khi đề chỉ hỏi đếm hay giá trị tối ưu (không cần liệt kê nghiệm cụ thể) và số trạng thái phân biệt nhỏ, ví dụ ràng buộc n khoảng vài nghìn hoặc tổng khoảng 10^5.",
+    "terms": [
+     "chỉ hỏi đếm hoặc tối ưu",
+     "không cần liệt kê nghiệm",
+     "số trạng thái nhỏ",
+     "tổng khoảng 100000",
+     "dấu hiệu chuyển sang dp",
+     "n vài nghìn"
+    ]
+   },
+   {
+    "text": "Khi n cỡ 20 đến 25 và trạng thái là tập con thì bitmask DP thay quay lui bằng bảng 2^n trạng thái, cho cùng độ phức tạp mũ nhưng loại bỏ lặp lại (ví dụ TSP O(2^n * n^2) so với O(n!)).",
+    "terms": [
+     "bitmask dp",
+     "tsp 2 mũ n",
+     "thay n giai thừa",
+     "trạng thái là tập con",
+     "n cỡ 20",
+     "nén bằng bitmask"
+    ]
+   },
+   {
+    "text": "Với bài tối ưu có thể dùng branch and bound hoặc A* (tìm kiếm có heuristic) để giữ tính chính xác nhưng duyệt ít hơn nhiều so với quay lui mù.",
+    "terms": [
+     "branch and bound",
+     "tìm kiếm a sao",
+     "heuristic",
+     "tìm kiếm có hướng dẫn",
+     "quay lui mù",
+     "best first search"
+    ]
+   },
+   {
+    "text": "Với bài quá lớn cho mọi thuật toán chính xác (NP-khó), chuyển sang thuật toán xấp xỉ, heuristic hoặc tìm kiếm cục bộ (simulated annealing, genetic algorithm) hoặc dùng bộ giải SAT hay ILP chuyên dụng.",
+    "terms": [
+     "thuật toán xấp xỉ",
+     "simulated annealing",
+     "genetic algorithm",
+     "bộ giải sat",
+     "tìm kiếm cục bộ",
+     "np khó"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1333 @@
+[
+ {
+  "question": "Khóa chính (primary key) và khóa ngoại (foreign key) là gì? Chúng đảm bảo điều gì?",
+  "moreTerms": [
+   [
+    "primary key",
+    "pk",
+    "định danh dòng",
+    "không được trùng",
+    "không được rỗng",
+    "khóa chính duy nhất",
+    "mỗi dòng một giá trị khóa"
+   ],
+   [
+    "khóa chính tổ hợp",
+    "composite key",
+    "khóa chính nhiều cột",
+    "chỉ có một khóa chính",
+    "mỗi bảng một khóa chính",
+    "khóa chính gồm nhiều cột"
+   ],
+   [
+    "foreign key",
+    "fk",
+    "cột tham chiếu",
+    "tham chiếu tới khóa chính",
+    "liên kết giữa hai bảng",
+    "trỏ đến bảng cha",
+    "khóa duy nhất của bảng khác"
+   ],
+   [
+    "toàn vẹn tham chiếu",
+    "không cho dòng mồ côi",
+    "orphan",
+    "on delete cascade",
+    "on delete restrict",
+    "set null",
+    "xóa dòng cha",
+    "không trỏ tới dòng không có"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khóa chính có thể là khóa tự nhiên (như mã sản phẩm) hoặc khóa thay thế (surrogate key) như số tự tăng hay UUID; khóa thay thế ổn định vì không đổi theo nghiệp vụ, còn UUID tiện cho hệ thống phân tán nhưng lớn hơn và có thể làm chỉ mục phân mảnh.",
+    "terms": [
+     "surrogate key",
+     "khóa tự nhiên",
+     "natural key",
+     "uuid làm khóa chính",
+     "auto increment",
+     "khóa thay thế",
+     "số tự tăng"
+    ]
+   },
+   {
+    "text": "Khóa chính thường được tạo chỉ mục duy nhất tự động; khóa ngoại thì nên tự đánh chỉ mục thủ công trong nhiều hệ quản trị (như PostgreSQL) để JOIN và thao tác xóa bảng cha không phải quét toàn bảng con.",
+    "terms": [
+     "index cho khóa ngoại",
+     "chỉ mục tự động cho khóa chính",
+     "unique index",
+     "join nhanh hơn",
+     "quét toàn bảng con",
+     "đánh chỉ mục khóa ngoại"
+    ]
+   },
+   {
+    "text": "Khóa ngoại cho phép NULL nếu quan hệ là tùy chọn (ví dụ đơn hàng chưa gán nhân viên); khi muốn bắt buộc phải thêm NOT NULL, và quan hệ nhiều-nhiều cần bảng trung gian chứa hai khóa ngoại.",
+    "terms": [
+     "khóa ngoại cho phép null",
+     "quan hệ tùy chọn",
+     "bảng trung gian",
+     "quan hệ nhiều nhiều",
+     "junction table",
+     "bảng liên kết",
+     "not null"
+    ]
+   },
+   {
+    "text": "Khóa duy nhất (UNIQUE) khác khóa chính ở chỗ một bảng có thể có nhiều ràng buộc UNIQUE và tùy hệ quản trị có thể cho phép giá trị NULL; khóa ứng viên (candidate key) là mọi tập cột có thể định danh dòng, trong đó một cái được chọn làm khóa chính.",
+    "terms": [
+     "candidate key",
+     "khóa ứng viên",
+     "nhiều ràng buộc unique",
+     "unique cho phép null",
+     "khóa duy nhất khác khóa chính",
+     "unique constraint"
+    ]
+   },
+   {
+    "text": "Ràng buộc khóa ngoại làm tăng chi phí ghi và có thể gây khó khăn khi phân mảnh hoặc nhập dữ liệu hàng loạt, nên một số hệ thống lớn bỏ khóa ngoại và kiểm tra ở tầng ứng dụng; đổi lại mất bảo đảm toàn vẹn do chính cơ sở dữ liệu thực thi.",
+    "terms": [
+     "bỏ khóa ngoại",
+     "kiểm tra ở tầng ứng dụng",
+     "chi phí ghi của khóa ngoại",
+     "nhập dữ liệu hàng loạt",
+     "đánh đổi khóa ngoại",
+     "sharding không dùng khóa ngoại"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân biệt DELETE, TRUNCATE và DROP trong SQL.",
+  "moreTerms": [
+   [
+    "xóa theo điều kiện",
+    "delete from",
+    "xóa một số dòng",
+    "hoàn tác được",
+    "ghi log từng dòng",
+    "chạy trigger",
+    "delete where"
+   ],
+   [
+    "xóa hết dòng",
+    "truncate table",
+    "giữ lại bảng",
+    "nhanh hơn delete",
+    "reset identity",
+    "đặt lại auto increment",
+    "không ghi log từng dòng"
+   ],
+   [
+    "drop table",
+    "xóa bảng hoàn toàn",
+    "mất cả cấu trúc lẫn dữ liệu",
+    "bảng không còn tồn tại",
+    "xóa luôn cấu trúc"
+   ],
+   [
+    "data manipulation language",
+    "data definition language",
+    "lệnh thao tác dữ liệu",
+    "lệnh định nghĩa dữ liệu",
+    "truncate là ddl",
+    "delete là dml"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "TRUNCATE thường không dùng được với mệnh đề WHERE và không kích hoạt trigger theo từng dòng; với bảng bị khóa ngoại tham chiếu thì bị chặn hoặc cần CASCADE, còn DROP bị chặn nếu còn đối tượng phụ thuộc.",
+    "terms": [
+     "truncate không có where",
+     "không kích hoạt trigger",
+     "truncate cascade",
+     "bảng bị tham chiếu",
+     "đối tượng phụ thuộc",
+     "không xóa theo điều kiện"
+    ]
+   },
+   {
+    "text": "Khả năng rollback của TRUNCATE và DROP phụ thuộc hệ quản trị: PostgreSQL và SQL Server cho phép rollback trong transaction, còn MySQL và Oracle tự commit ngầm với DDL nên không hoàn tác được.",
+    "terms": [
+     "ddl tự commit",
+     "implicit commit",
+     "postgresql truncate rollback",
+     "mysql không rollback ddl",
+     "hoàn tác phụ thuộc hệ quản trị",
+     "oracle ddl commit"
+    ]
+   },
+   {
+    "text": "Trước khi chạy DELETE hoặc DROP trên production nên sao lưu, chạy SELECT cùng điều kiện để kiểm tra số dòng ảnh hưởng và thực hiện trong transaction; DELETE bảng lớn nên xóa theo lô để tránh khóa lâu và đầy log giao dịch.",
+    "terms": [
+     "sao lưu trước khi xóa",
+     "select kiểm tra trước",
+     "xóa theo lô",
+     "batch delete",
+     "đầy transaction log",
+     "khóa lâu khi xóa nhiều",
+     "quên where"
+    ]
+   },
+   {
+    "text": "Xóa mềm (soft delete) với cột như deleted_at là phương án khác DELETE thật khi cần khôi phục hoặc lưu vết, đổi lại mọi truy vấn phải lọc bản ghi đã xóa và các ràng buộc unique cần xử lý thêm.",
+    "terms": [
+     "soft delete",
+     "xóa mềm",
+     "deleted_at",
+     "cờ đã xóa",
+     "khôi phục bản ghi",
+     "lọc bản ghi đã xóa"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "WHERE và HAVING khác nhau thế nào?",
+  "moreTerms": [
+   [
+    "lọc từng dòng",
+    "áp dụng trên dòng gốc",
+    "chạy trước group by",
+    "điều kiện cột thường",
+    "lọc trước khi gom"
+   ],
+   [
+    "lọc kết quả nhóm",
+    "điều kiện trên nhóm",
+    "chạy sau group by",
+    "having count",
+    "having sum",
+    "điều kiện sau khi gom"
+   ],
+   [
+    "where count lỗi",
+    "không dùng where với hàm tổng hợp",
+    "điều kiện trên sum",
+    "điều kiện trên avg",
+    "having cho aggregate"
+   ],
+   [
+    "đặt điều kiện ở where nếu được",
+    "ít dòng hơn khi nhóm",
+    "tối ưu truy vấn",
+    "tận dụng index",
+    "lọc càng sớm càng tốt"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "HAVING có thể dùng mà không có GROUP BY, khi đó toàn bộ kết quả được coi là một nhóm duy nhất; thực tế điều kiện không chứa hàm tổng hợp nên viết ở WHERE vì hiệu quả hơn.",
+    "terms": [
+     "having không có group by",
+     "một nhóm duy nhất",
+     "toàn bộ bảng là một nhóm",
+     "điều kiện không có aggregate",
+     "nên viết ở where"
+    ]
+   },
+   {
+    "text": "Ví dụ: tìm phòng ban có hơn 5 nhân viên đang làm việc, dùng WHERE status = 'active' để loại nhân viên đã nghỉ trước khi nhóm, rồi HAVING COUNT(*) > 5 để lọc các nhóm.",
+    "terms": [
+     "phòng ban có hơn 5 nhân viên",
+     "having count > 5",
+     "ví dụ where và having cùng lúc",
+     "lọc nhân viên đang làm việc",
+     "count(*) >",
+     "kết hợp where having"
+    ]
+   },
+   {
+    "text": "Có thể thay HAVING bằng truy vấn con hoặc CTE: nhóm trước trong truy vấn con rồi lọc bằng WHERE ở truy vấn ngoài, và hàm cửa sổ (window function) cho phép tính tổng hợp mà không gom dòng, nhưng phải lọc bằng truy vấn ngoài.",
+    "terms": [
+     "truy vấn con",
+     "cte",
+     "with as",
+     "window function",
+     "hàm cửa sổ",
+     "lọc ở truy vấn ngoài",
+     "subquery thay having"
+    ]
+   },
+   {
+    "text": "Bí danh trong SELECT như alias của COUNT thường không dùng được trong HAVING ở chuẩn SQL và một số hệ quản trị (dù MySQL cho phép), nên cần lặp lại biểu thức tổng hợp.",
+    "terms": [
+     "alias trong having",
+     "lặp lại biểu thức",
+     "mysql cho phép alias",
+     "bí danh cột select",
+     "dùng lại count(*)"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "INNER JOIN và LEFT JOIN khác nhau thế nào? Cho ví dụ khi dùng mỗi loại.",
+  "moreTerms": [
+   [
+    "chỉ giữ dòng khớp",
+    "giao của hai bảng",
+    "phải có ở cả hai bảng",
+    "dòng không khớp bị loại",
+    "join mặc định",
+    "inner join on"
+   ],
+   [
+    "giữ mọi dòng bên trái",
+    "left outer join",
+    "phía phải null",
+    "không khớp thì điền null",
+    "bảng trái luôn đủ",
+    "bên phải thiếu thì null"
+   ],
+   [
+    "liệt kê khách chưa mua hàng",
+    "khách hàng không có đơn",
+    "tìm bản ghi mồ côi",
+    "anti join",
+    "where cột phải is null",
+    "báo cáo gồm cả dòng trống",
+    "bản ghi không có quan hệ"
+   ],
+   [
+    "điều kiện bảng phải đặt trong on",
+    "where làm mất dòng null",
+    "biến thành inner join",
+    "lọc bảng phải trong on",
+    "left join mất tác dụng",
+    "đặt sai chỗ điều kiện"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ngoài hai loại này còn RIGHT JOIN (giữ mọi dòng bảng phải, thường viết lại thành LEFT JOIN bằng cách đổi thứ tự bảng), FULL OUTER JOIN (giữ cả hai phía) và CROSS JOIN (tích Descartes, mọi cặp dòng).",
+    "terms": [
+     "right join",
+     "full outer join",
+     "cross join",
+     "tích descartes",
+     "cartesian product",
+     "giữ cả hai phía",
+     "đổi thứ tự bảng"
+    ]
+   },
+   {
+    "text": "Tìm các dòng của bảng trái không có dòng khớp ở bảng phải có thể viết bằng LEFT JOIN ... WHERE cột_phải IS NULL, hoặc NOT EXISTS; NOT EXISTS thường an toàn hơn NOT IN khi cột có NULL.",
+    "terms": [
+     "left join where is null",
+     "not exists",
+     "not in và null",
+     "anti join",
+     "tìm dòng không có quan hệ",
+     "khách chưa có đơn hàng"
+    ]
+   },
+   {
+    "text": "JOIN trên quan hệ một-nhiều nhân bản dòng bảng một, nên khi kết hợp với hàm tổng hợp (SUM, COUNT) có thể tính trùng; cần COUNT(DISTINCT ...) hoặc gom trước trong truy vấn con.",
+    "terms": [
+     "nhân bản dòng",
+     "tính trùng khi join",
+     "count distinct",
+     "gom trước rồi join",
+     "một nhiều làm sai tổng",
+     "sum bị nhân đôi"
+    ]
+   },
+   {
+    "text": "Hiệu năng JOIN phụ thuộc chỉ mục trên cột nối và thuật toán (nested loop, hash join, merge join); cột nối nên cùng kiểu dữ liệu và có chỉ mục, và có thể kiểm tra bằng EXPLAIN.",
+    "terms": [
+     "hash join",
+     "nested loop",
+     "merge join",
+     "chỉ mục cột nối",
+     "cùng kiểu dữ liệu cột nối",
+     "explain join"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "NULL trong SQL hoạt động thế nào? Vì sao WHERE cột = NULL không cho kết quả mong muốn?",
+  "moreTerms": [
+   [
+    "giá trị chưa biết",
+    "không có giá trị",
+    "khác với số 0",
+    "khác chuỗi rỗng",
+    "không biết hoặc chưa có",
+    "vắng mặt"
+   ],
+   [
+    "= null luôn sai",
+    "kết quả unknown",
+    "logic ba giá trị",
+    "dùng is null",
+    "null không bằng null",
+    "so sánh với null cho null",
+    "three-valued logic"
+   ],
+   [
+    "count cột bỏ qua null",
+    "count sao đếm tất cả",
+    "sum bỏ qua null",
+    "avg bỏ qua null",
+    "hàm tổng hợp không tính null"
+   ],
+   [
+    "thay null bằng giá trị khác",
+    "nvl",
+    "nullif",
+    "giá trị thay thế"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phép tính số học hoặc nối chuỗi với NULL cho kết quả NULL (ví dụ 5 + NULL = NULL), nên cần COALESCE trước khi tính; riêng Oracle coi chuỗi rỗng như NULL.",
+    "terms": [
+     "cộng với null",
+     "phép cộng với null",
+     "nối chuỗi với null",
+     "kết quả null lan truyền",
+     "oracle chuỗi rỗng là null",
+     "null lan truyền"
+    ]
+   },
+   {
+    "text": "NOT IN với danh sách hoặc truy vấn con có chứa NULL trả về không dòng nào (vì so sánh UNKNOWN), là lỗi thường gặp; nên dùng NOT EXISTS hoặc loại NULL khỏi truy vấn con.",
+    "terms": [
+     "not in chứa null",
+     "not in trả về rỗng",
+     "not exists thay not in",
+     "lỗi not in",
+     "loại null khỏi truy vấn con",
+     "so sánh unknown"
+    ]
+   },
+   {
+    "text": "Để so sánh có cả NULL nên dùng IS DISTINCT FROM (chuẩn SQL, PostgreSQL) hoặc toán tử an toàn với NULL như <=> trong MySQL.",
+    "terms": [
+     "is distinct from",
+     "<=>",
+     "so sánh an toàn với null",
+     "null-safe",
+     "is not distinct from"
+    ]
+   },
+   {
+    "text": "Trong ràng buộc UNIQUE, nhiều hệ quản trị cho phép nhiều dòng NULL vì mỗi NULL được coi là khác nhau (SQL Server chỉ cho một); ORDER BY đặt NULL trước hoặc sau tùy hệ, có thể chỉ định NULLS FIRST hoặc NULLS LAST.",
+    "terms": [
+     "nhiều null trong unique",
+     "nulls first",
+     "nulls last",
+     "sắp xếp null",
+     "unique cho phép null",
+     "sql server một null"
+    ]
+   },
+   {
+    "text": "Thiết kế nên cân nhắc NOT NULL kèm giá trị mặc định cho cột bắt buộc để giảm lỗi xử lý NULL ở ứng dụng, và chỉ dùng NULL khi thật sự có ý nghĩa 'chưa biết'.",
+    "terms": [
+     "not null default",
+     "cột bắt buộc",
+     "giá trị mặc định",
+     "thiết kế cột nullable",
+     "giảm lỗi null",
+     "ý nghĩa chưa biết"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Chỉ mục (index) là gì? Ưu và nhược điểm, và khi nào không nên đánh chỉ mục?",
+  "moreTerms": [
+   [
+    "cây b",
+    "cấu trúc cây cân bằng",
+    "tra cứu nhanh",
+    "tránh quét toàn bảng",
+    "chỉ mục",
+    "tìm theo khóa",
+    "index scan"
+   ],
+   [
+    "tăng tốc where",
+    "tăng tốc join",
+    "tăng tốc order by",
+    "insert chậm hơn",
+    "update chậm hơn",
+    "tốn bộ nhớ và đĩa",
+    "đánh đổi đọc ghi"
+   ],
+   [
+    "cột nhiều giá trị khác nhau",
+    "độ chọn lọc cao",
+    "cardinality cao",
+    "trả về ít dòng",
+    "cột khóa duy nhất",
+    "email",
+    "chỉ mục hiệu quả"
+   ],
+   [
+    "bảng ít dòng",
+    "cột giới tính",
+    "cột boolean",
+    "cột ít giá trị phân biệt",
+    "bảng ghi liên tục",
+    "log ghi nhiều",
+    "chỉ mục thừa"
+   ],
+   [
+    "index nhiều cột",
+    "thứ tự cột quan trọng",
+    "leftmost prefix",
+    "cột đầu tiên",
+    "chỉ mục kép",
+    "composite index",
+    "tiền tố trái nhất"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ngoài B-tree còn có hash index (chỉ cho so sánh bằng), GIN hoặc full-text cho tìm kiếm văn bản và mảng, GiST cho dữ liệu không gian, và bitmap index cho cột ít giá trị trong kho dữ liệu phân tích.",
+    "terms": [
+     "hash index",
+     "gin index",
+     "gist",
+     "full-text index",
+     "bitmap index",
+     "index không gian",
+     "chỉ mục văn bản"
+    ]
+   },
+   {
+    "text": "Covering index (chỉ mục bao phủ) chứa mọi cột truy vấn cần nên có thể trả kết quả chỉ từ chỉ mục (index-only scan) mà không đọc bảng; partial index chỉ đánh chỉ mục tập con dòng để giảm kích thước.",
+    "terms": [
+     "covering index",
+     "index only scan",
+     "chỉ mục bao phủ",
+     "partial index",
+     "chỉ mục một phần",
+     "include columns",
+     "chỉ mục có điều kiện"
+    ]
+   },
+   {
+    "text": "Chỉ mục có thể không được dùng nếu bọc cột trong hàm (WHERE LOWER(email) = ...), so sánh khác kiểu dữ liệu, dùng LIKE '%abc' bắt đầu bằng ký tự đại diện, hoặc trình tối ưu thấy quét toàn bảng rẻ hơn; khi đó cần chỉ mục theo biểu thức hoặc sửa truy vấn.",
+    "terms": [
+     "bọc cột trong hàm",
+     "like bắt đầu bằng %",
+     "không dùng được index",
+     "chỉ mục theo biểu thức",
+     "sargable",
+     "ép kiểu ngầm",
+     "function based index"
+    ]
+   },
+   {
+    "text": "Nên dựa trên truy vấn thực tế: dùng EXPLAIN, thống kê truy vấn chậm và theo dõi chỉ mục không dùng đến để thêm hoặc xóa chỉ mục, thay vì đánh chỉ mục tràn lan; chỉ mục cũng phân mảnh và cần bảo trì (rebuild, vacuum).",
+    "terms": [
+     "chỉ mục không dùng đến",
+     "slow query log",
+     "đánh chỉ mục tràn lan",
+     "rebuild index",
+     "vacuum",
+     "bảo trì chỉ mục",
+     "phân mảnh chỉ mục"
+    ]
+   },
+   {
+    "text": "Clustered index quyết định thứ tự lưu trữ vật lý của dòng (mỗi bảng chỉ có một), còn non-clustered index là cấu trúc riêng trỏ về dòng; khóa chính thường là clustered index trong SQL Server và InnoDB.",
+    "terms": [
+     "clustered index",
+     "non-clustered",
+     "chỉ mục cụm",
+     "thứ tự lưu vật lý",
+     "innodb khóa chính",
+     "một clustered mỗi bảng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "ACID trong cơ sở dữ liệu là gì? Giải thích từng chữ cái.",
+  "moreTerms": [
+   [
+    "tính nguyên tử",
+    "làm hết hoặc không",
+    "không làm dở",
+    "rollback toàn bộ",
+    "đơn vị không chia nhỏ",
+    "hoặc tất cả hoặc không gì"
+   ],
+   [
+    "tính nhất quán",
+    "ràng buộc luôn đúng",
+    "từ hợp lệ sang hợp lệ",
+    "không vi phạm khóa ngoại",
+    "không vi phạm check",
+    "giữ quy tắc dữ liệu"
+   ],
+   [
+    "tính cô lập",
+    "giao dịch song song",
+    "như thể chạy tuần tự",
+    "không thấy dữ liệu dở của nhau",
+    "không can thiệp lẫn nhau",
+    "mức cô lập"
+   ],
+   [
+    "tính bền vững",
+    "đã commit thì còn",
+    "chịu được sự cố mất điện",
+    "write ahead log",
+    "nhật ký giao dịch",
+    "ghi xuống đĩa",
+    "redo log"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ví dụ chuyển tiền: trừ tài khoản A và cộng tài khoản B là một transaction; Atomicity bảo đảm không mất tiền khi lỗi giữa chừng, Consistency giữ tổng số dư và ràng buộc số dư không âm, Isolation tránh hai chuyển khoản đồng thời đọc cùng số dư cũ, Durability giữ kết quả sau khi commit.",
+    "terms": [
+     "chuyển tiền",
+     "trừ tài khoản a cộng tài khoản b",
+     "ví dụ ngân hàng",
+     "số dư không âm",
+     "hai chuyển khoản đồng thời",
+     "ví dụ acid"
+    ]
+   },
+   {
+    "text": "Isolation có nhiều mức (READ COMMITTED, REPEATABLE READ, SERIALIZABLE); không phải hệ thống nào cũng chạy ở mức cao nhất vì đánh đổi hiệu năng, và 'Consistency' trong ACID khác với 'Consistency' trong định lý CAP.",
+    "terms": [
+     "đánh đổi hiệu năng cô lập",
+     "consistency trong cap",
+     "khác consistency của cap",
+     "mức cô lập mặc định",
+     "read committed mặc định",
+     "serializable chậm"
+    ]
+   },
+   {
+    "text": "Nhiều cơ sở dữ liệu NoSQL ưu tiên khả dụng và mở rộng nên chọn mô hình BASE (nhất quán cuối cùng) thay cho ACID đầy đủ, dù nhiều hệ hiện đại đã hỗ trợ transaction trong phạm vi nhất định.",
+    "terms": [
+     "base",
+     "nhất quán cuối cùng",
+     "eventual consistency",
+     "nosql không acid",
+     "mongodb transaction",
+     "đánh đổi nosql"
+    ]
+   },
+   {
+    "text": "Durability thường dựa vào ghi log trước khi ghi dữ liệu (write-ahead logging) và fsync xuống đĩa, nên tắt fsync hoặc chỉ ghi lên bộ nhớ đệm sẽ làm mất bảo đảm này khi mất điện.",
+    "terms": [
+     "fsync",
+     "write-ahead logging",
+     "ghi log trước",
+     "tắt fsync",
+     "mất điện mất dữ liệu",
+     "bộ nhớ đệm chưa ghi đĩa"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Chuẩn hóa dữ liệu (1NF, 2NF, 3NF) là gì và vì sao cần? Khi nào nên phi chuẩn hóa?",
+  "moreTerms": [
+   [
+    "giá trị nguyên tử",
+    "mỗi ô một giá trị",
+    "không lưu danh sách trong một ô",
+    "không có cột lặp",
+    "dạng chuẩn thứ nhất",
+    "mỗi cột một giá trị"
+   ],
+   [
+    "phụ thuộc đầy đủ vào khóa chính",
+    "toàn bộ khóa chính",
+    "khóa chính tổ hợp",
+    "dạng chuẩn thứ hai",
+    "thuộc tính phụ thuộc cả khóa"
+   ],
+   [
+    "phụ thuộc bắc cầu",
+    "thuộc tính không khóa phụ thuộc thuộc tính không khóa",
+    "dạng chuẩn thứ ba",
+    "chỉ phụ thuộc khóa",
+    "tách bảng riêng"
+   ],
+   [
+    "dư thừa dữ liệu",
+    "dị thường cập nhật",
+    "dị thường thêm",
+    "dị thường xóa",
+    "đọc nhanh hơn",
+    "giảm join",
+    "dữ liệu báo cáo",
+    "lưu bản sao có chủ đích"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ví dụ vi phạm: lưu nhiều số điện thoại trong một cột phân tách bằng dấu phẩy vi phạm 1NF (nên tách thành bảng riêng); lưu tên khách hàng và địa chỉ khách trong bảng đơn hàng vi phạm 3NF vì phụ thuộc vào mã khách chứ không vào mã đơn.",
+    "terms": [
+     "nhiều số điện thoại trong một cột",
+     "tên khách trong bảng đơn hàng",
+     "ví dụ vi phạm chuẩn",
+     "tách thành bảng riêng",
+     "mã khách hàng",
+     "vi phạm 1nf"
+    ]
+   },
+   {
+    "text": "Còn có BCNF (chặt hơn 3NF: mọi định thức phải là khóa) và 4NF, 5NF xử lý phụ thuộc đa trị; trong thực tế thường dừng ở 3NF hoặc BCNF.",
+    "terms": [
+     "bcnf",
+     "boyce codd",
+     "4nf",
+     "5nf",
+     "phụ thuộc đa trị",
+     "định thức là khóa"
+    ]
+   },
+   {
+    "text": "Phi chuẩn hóa hợp lý khi tải đọc rất lớn so với ghi, như bảng báo cáo, kho dữ liệu, cột tổng hợp lưu sẵn (số lượng bình luận), hay bản sao trong tài liệu NoSQL; đổi lại phải duy trì đồng bộ bằng trigger, job hoặc ứng dụng và chấp nhận dư thừa.",
+    "terms": [
+     "kho dữ liệu",
+     "data warehouse",
+     "cột tổng hợp lưu sẵn",
+     "đồng bộ bản sao",
+     "tải đọc lớn hơn ghi",
+     "dư thừa có chủ đích",
+     "materialized view"
+    ]
+   },
+   {
+    "text": "Nên chuẩn hóa trước rồi chỉ phi chuẩn hóa khi đo được vấn đề hiệu năng thật, vì tối ưu sớm làm tăng nguy cơ sai lệch dữ liệu; thay thế khác là chỉ mục, cache hoặc materialized view mà vẫn giữ dữ liệu gốc chuẩn hóa.",
+    "terms": [
+     "chuẩn hóa trước",
+     "tối ưu sớm",
+     "đo hiệu năng trước",
+     "cache thay vì phi chuẩn hóa",
+     "dữ liệu gốc chuẩn hóa",
+     "vấn đề hiệu năng thật"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "GROUP BY và các hàm tổng hợp hoạt động thế nào? Thứ tự xử lý logic của một truy vấn SELECT là gì?",
+  "moreTerms": [
+   [
+    "nhóm theo cột",
+    "gom các dòng giống nhau",
+    "tính theo từng nhóm",
+    "count sum avg",
+    "tổng hợp theo nhóm",
+    "đếm số dòng mỗi nhóm"
+   ],
+   [
+    "cột không có trong group by",
+    "phải nằm trong hàm tổng hợp",
+    "select cột ngoài nhóm bị lỗi",
+    "only_full_group_by",
+    "cột không tổng hợp phải nhóm",
+    "lỗi nonaggregated column"
+   ],
+   [
+    "thứ tự xử lý logic",
+    "from rồi where",
+    "where rồi group by",
+    "having rồi select",
+    "order by sau cùng",
+    "limit cuối cùng",
+    "thứ tự thực thi truy vấn"
+   ],
+   [
+    "bí danh không dùng được trong where",
+    "alias select chưa tồn tại",
+    "chạy sau where",
+    "alias dùng được trong order by",
+    "select chạy sau where"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể GROUP BY nhiều cột (mỗi tổ hợp giá trị là một nhóm), và GROUP BY ROLLUP, CUBE hoặc GROUPING SETS cho tổng phụ và tổng cộng trong cùng một truy vấn.",
+    "terms": [
+     "group by nhiều cột",
+     "rollup",
+     "cube",
+     "grouping sets",
+     "tổng phụ",
+     "tổng cộng",
+     "tổ hợp giá trị"
+    ]
+   },
+   {
+    "text": "COUNT(DISTINCT cột) đếm giá trị khác nhau, và các hàm tổng hợp bỏ qua NULL; hàm cửa sổ (OVER, PARTITION BY) tính tổng hợp mà vẫn giữ từng dòng, khác với GROUP BY gom dòng lại.",
+    "terms": [
+     "count distinct",
+     "over partition by",
+     "window function",
+     "hàm cửa sổ",
+     "giữ nguyên từng dòng",
+     "tổng hợp không gom dòng",
+     "row_number"
+    ]
+   },
+   {
+    "text": "Thứ tự thực thi thực tế do bộ tối ưu quyết định có thể khác, nhưng kết quả phải tương đương thứ tự logic; DISTINCT chạy sau SELECT và trước ORDER BY, còn ORDER BY dùng được bí danh vì chạy sau SELECT.",
+    "terms": [
+     "distinct chạy sau select",
+     "order by dùng alias",
+     "bộ tối ưu",
+     "thứ tự thực tế",
+     "kết quả tương đương",
+     "logical query processing"
+    ]
+   },
+   {
+    "text": "Lọc tổng hợp có điều kiện có thể dùng COUNT với CASE WHEN hoặc FILTER (WHERE ...) trong cùng một truy vấn thay vì chạy nhiều truy vấn.",
+    "terms": [
+     "case when trong sum",
+     "filter where",
+     "đếm có điều kiện",
+     "sum case",
+     "pivot bằng case",
+     "tổng hợp có điều kiện"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Các mức cô lập (isolation level) của transaction và những hiện tượng nào có thể xảy ra?",
+  "moreTerms": [
+   [
+    "đọc dữ liệu chưa commit",
+    "dữ liệu có thể bị rollback",
+    "transaction khác chưa xác nhận",
+    "đọc giá trị chưa chốt"
+   ],
+   [
+    "đọc lại thấy khác",
+    "hai lần đọc cùng dòng",
+    "giá trị bị sửa giữa chừng",
+    "đọc không lặp lại được",
+    "transaction khác đã commit sửa",
+    "kết quả đọc thay đổi"
+   ],
+   [
+    "đọc lại tập dòng thấy thêm",
+    "dòng mới xuất hiện",
+    "dòng biến mất",
+    "truy vấn lặp lại khác số dòng",
+    "chèn thêm dòng khớp điều kiện"
+   ],
+   [
+    "bốn mức cô lập",
+    "mức cô lập càng cao",
+    "ít bất thường hơn",
+    "hiệu năng giảm",
+    "đánh đổi giữa an toàn và tốc độ",
+    "mức mặc định",
+    "tuần tự hóa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Mức cô lập mặc định thường là READ COMMITTED (PostgreSQL, SQL Server, Oracle) hoặc REPEATABLE READ (MySQL InnoDB); chọn mức phù hợp theo nghiệp vụ, ví dụ SERIALIZABLE cho đối soát tài chính nhạy cảm.",
+    "terms": [
+     "mặc định read committed",
+     "mysql repeatable read",
+     "postgresql mặc định",
+     "serializable cho tài chính",
+     "mức mặc định của hệ quản trị",
+     "oracle read committed"
+    ]
+   },
+   {
+    "text": "Nhiều hệ quản trị dùng MVCC (đa phiên bản) cho phép đọc không chặn ghi: mỗi transaction thấy một ảnh chụp (snapshot) dữ liệu, giúp tránh khóa đọc nhưng vẫn có thể gặp các bất thường như write skew ở mức snapshot isolation.",
+    "terms": [
+     "mvcc",
+     "snapshot isolation",
+     "ảnh chụp dữ liệu",
+     "đọc không chặn ghi",
+     "write skew",
+     "đa phiên bản",
+     "multi version"
+    ]
+   },
+   {
+    "text": "Ngoài ba hiện tượng kể trên còn lost update (hai transaction ghi đè lẫn nhau); để tránh có thể dùng SELECT FOR UPDATE, cột phiên bản hoặc mức cô lập cao hơn, và ứng dụng cần thử lại khi gặp lỗi serialization.",
+    "terms": [
+     "lost update",
+     "select for update",
+     "lỗi serialization",
+     "thử lại khi xung đột",
+     "ghi đè lẫn nhau",
+     "khóa dòng"
+    ]
+   },
+   {
+    "text": "Ví dụ: ở READ COMMITTED một báo cáo chạy hai lần trong cùng transaction có thể ra số khác nhau vì có commit xen giữa; muốn nhất quán phải dùng REPEATABLE READ hoặc SERIALIZABLE hoặc đọc từ một snapshot.",
+    "terms": [
+     "báo cáo chạy hai lần",
+     "commit xen giữa",
+     "số liệu khác nhau trong transaction",
+     "đọc từ snapshot",
+     "ví dụ mức cô lập",
+     "read committed báo cáo"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vấn đề N+1 truy vấn là gì và cách khắc phục?",
+  "moreTerms": [
+   [
+    "n cộng một",
+    "một truy vấn cha và n truy vấn con",
+    "truy vấn riêng cho từng bản ghi",
+    "nplus1",
+    "lặp truy vấn theo từng dòng cha",
+    "câu lệnh lặp lại cho mỗi dòng"
+   ],
+   [
+    "nhiều lượt gọi db",
+    "độ trễ mạng nhân lên",
+    "chậm khi n lớn",
+    "số truy vấn tăng tuyến tính",
+    "quá nhiều round trip",
+    "nghẽn cơ sở dữ liệu"
+   ],
+   [
+    "eager load",
+    "lấy kèm quan hệ",
+    "join một lần",
+    "fetch join",
+    "select related",
+    "prefetch",
+    "tải trước quan hệ"
+   ],
+   [
+    "truy vấn gộp",
+    "in danh sách id",
+    "gom theo lô",
+    "batching",
+    "tải theo lô rồi ghép",
+    "batch loading"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "N+1 thường do ORM tải lười (lazy loading) khi truy cập quan hệ trong vòng lặp; nhận biết bằng bật log SQL hoặc công cụ APM và đếm số truy vấn cho mỗi request.",
+    "terms": [
+     "lazy loading",
+     "orm tải lười",
+     "log sql",
+     "apm",
+     "đếm số truy vấn",
+     "truy cập quan hệ trong vòng lặp",
+     "phát hiện nplus1"
+    ]
+   },
+   {
+    "text": "JOIN lấy dữ liệu liên quan có thể nhân bản dòng cha với quan hệ một-nhiều và kéo nhiều dữ liệu dư; khi đó tách thành hai truy vấn (một cho cha, một WHERE id IN cho con) thường nhẹ hơn một JOIN lớn.",
+    "terms": [
+     "join nhân bản dòng cha",
+     "hai truy vấn thay vì join",
+     "tách truy vấn",
+     "kéo dữ liệu dư",
+     "cartesian explosion",
+     "join quan hệ một nhiều"
+    ]
+   },
+   {
+    "text": "Chỉ chọn các cột cần thiết, phân trang danh sách cha, và có chỉ mục trên khóa ngoại để truy vấn gom lô nhanh; cache kết quả quan hệ ít đổi cũng giảm số lần gọi DB.",
+    "terms": [
+     "chỉ chọn cột cần",
+     "phân trang danh sách cha",
+     "chỉ mục khóa ngoại",
+     "cache quan hệ ít đổi",
+     "giảm số lần gọi db"
+    ]
+   },
+   {
+    "text": "Với GraphQL và resolver lồng nhau, DataLoader gom và loại trùng các yêu cầu trong cùng một tick của vòng lặp sự kiện thành một truy vấn theo lô.",
+    "terms": [
+     "graphql resolver",
+     "gom trong cùng tick",
+     "event loop",
+     "loại trùng yêu cầu",
+     "dataloader graphql",
+     "truy vấn theo lô"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Deadlock trong cơ sở dữ liệu là gì? Nguyên nhân và cách giảm thiểu?",
+  "moreTerms": [
+   [
+    "bế tắc giao dịch",
+    "hai transaction chờ nhau",
+    "vòng chờ khóa",
+    "giữ khóa chờ khóa",
+    "không ai tiến tiếp được",
+    "khóa chéo nhau"
+   ],
+   [
+    "phát hiện deadlock tự động",
+    "chọn giao dịch nạn nhân",
+    "rollback giao dịch nạn nhân",
+    "lỗi deadlock detected",
+    "error 1213",
+    "hủy một transaction"
+   ],
+   [
+    "khóa theo cùng thứ tự",
+    "khóa theo id tăng dần",
+    "lấy khóa cùng thứ tự",
+    "tránh vòng chờ"
+   ],
+   [
+    "giữ giao dịch ngắn",
+    "không chờ người dùng trong transaction",
+    "retry khi deadlock",
+    "thử lại giao dịch",
+    "giảm thời gian giữ khóa",
+    "lock timeout"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ví dụ kinh điển: transaction 1 cập nhật tài khoản A rồi muốn cập nhật B, trong khi transaction 2 cập nhật B rồi muốn cập nhật A; mỗi bên giữ khóa mà bên kia cần.",
+    "terms": [
+     "tài khoản a rồi b",
+     "tài khoản b rồi a",
+     "ví dụ deadlock",
+     "hai chuyển khoản ngược chiều",
+     "giữ khóa mà bên kia cần",
+     "cập nhật chéo"
+    ]
+   },
+   {
+    "text": "Chỉ mục phù hợp giúp giảm số dòng bị khóa (tránh khóa cả phạm vi hoặc cả bảng) nên giảm xác suất deadlock; thao tác nhiều dòng nên sắp xếp theo thứ tự cố định.",
+    "terms": [
+     "chỉ mục giảm khóa",
+     "khóa phạm vi",
+     "gap lock",
+     "khóa cả bảng",
+     "sắp xếp thao tác cố định",
+     "giảm số dòng bị khóa"
+    ]
+   },
+   {
+    "text": "Có thể giảm deadlock bằng cách khóa sớm toàn bộ dòng cần thiết bằng SELECT FOR UPDATE theo thứ tự, dùng mức cô lập thấp hơn, hoặc dùng SKIP LOCKED và NOWAIT để không chờ khóa.",
+    "terms": [
+     "select for update theo thứ tự",
+     "skip locked",
+     "nowait",
+     "mức cô lập thấp hơn",
+     "khóa sớm",
+     "không chờ khóa"
+    ]
+   },
+   {
+    "text": "Chẩn đoán deadlock bằng log deadlock của hệ quản trị (như SHOW ENGINE INNODB STATUS, log PostgreSQL, deadlock graph trong SQL Server) để biết câu lệnh nào tham gia vòng chờ.",
+    "terms": [
+     "show engine innodb status",
+     "deadlock graph",
+     "log deadlock",
+     "chẩn đoán deadlock",
+     "câu lệnh tham gia vòng chờ",
+     "pg_locks"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao phân tích và tối ưu một truy vấn SQL chậm? Bạn đọc kết quả EXPLAIN thế nào?",
+  "moreTerms": [
+   [
+    "xem kế hoạch thực thi",
+    "explain analyze",
+    "kế hoạch truy vấn",
+    "chi phí ước lượng",
+    "số dòng ước lượng lệch thực tế",
+    "đọc plan"
+   ],
+   [
+    "quét tuần tự bảng lớn",
+    "không có index",
+    "thiếu chỉ mục cho join",
+    "thiếu chỉ mục cho order by",
+    "bước tốn nhiều thời gian nhất",
+    "sequential scan"
+   ],
+   [
+    "tạo chỉ mục phù hợp",
+    "covering index",
+    "hàm bọc cột lọc",
+    "like bắt đầu bằng %",
+    "chỉ mục theo biểu thức",
+    "viết lại điều kiện sargable"
+   ],
+   [
+    "không select sao",
+    "chỉ lấy cột cần",
+    "giảm dữ liệu trả về",
+    "limit offset",
+    "keyset pagination",
+    "analyze cập nhật thống kê",
+    "vacuum analyze"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Tìm truy vấn chậm trước khi tối ưu bằng slow query log, pg_stat_statements hoặc APM; ưu tiên truy vấn tốn nhiều tổng thời gian nhất thay vì chỉ truy vấn chậm nhất một lần.",
+    "terms": [
+     "slow query log",
+     "pg_stat_statements",
+     "tìm truy vấn chậm",
+     "tổng thời gian",
+     "ưu tiên truy vấn tốn nhất",
+     "performance schema"
+    ]
+   },
+   {
+    "text": "Kiểu join trong kế hoạch (nested loop, hash join, merge join) và sort tốn bộ nhớ cho biết điểm nghẽn; ước lượng số dòng lệch xa thực tế thường do thống kê cũ hoặc dữ liệu phân bố lệch.",
+    "terms": [
+     "hash join",
+     "nested loop",
+     "merge join",
+     "thống kê cũ",
+     "phân bố lệch",
+     "sort tốn bộ nhớ",
+     "cardinality estimation"
+    ]
+   },
+   {
+    "text": "Viết lại truy vấn: thay truy vấn con tương quan bằng JOIN, tránh OR trên nhiều cột khác nhau, dùng EXISTS thay vì IN lớn, và tránh ép kiểu ngầm làm mất chỉ mục.",
+    "terms": [
+     "truy vấn con tương quan",
+     "exists thay in",
+     "ép kiểu ngầm",
+     "tránh or nhiều cột",
+     "viết lại truy vấn",
+     "đổi subquery thành join"
+    ]
+   },
+   {
+    "text": "Ngoài truy vấn còn có thể tối ưu bằng cache, bảng tổng hợp hoặc materialized view, phân vùng bảng (partitioning), tăng tài nguyên, hoặc chuyển báo cáo nặng sang replica; luôn đo trước và sau khi thay đổi.",
+    "terms": [
+     "materialized view",
+     "partitioning",
+     "phân vùng bảng",
+     "bảng tổng hợp",
+     "replica cho báo cáo",
+     "đo trước và sau"
+    ]
+   },
+   {
+    "text": "Khi phân trang sâu, OFFSET lớn phải quét và bỏ qua nhiều dòng nên chậm; keyset pagination (WHERE id > giá trị cuối) ổn định và nhanh hơn.",
+    "terms": [
+     "offset lớn chậm",
+     "keyset pagination",
+     "phân trang sâu",
+     "where id lớn hơn",
+     "cursor pagination",
+     "bỏ qua nhiều dòng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "So sánh khóa lạc quan (optimistic locking) và khóa bi quan (pessimistic locking). Khi nào dùng loại nào?",
+  "moreTerms": [
+   [
+    "khóa bi quan",
+    "select for update",
+    "khóa ngay lúc đọc",
+    "người khác phải chờ",
+    "khóa dòng để sửa",
+    "giữ khóa đến khi commit"
+   ],
+   [
+    "khóa lạc quan",
+    "cột version",
+    "kiểm tra phiên bản khi cập nhật",
+    "where version =",
+    "báo xung đột khi phiên bản đổi",
+    "so sánh và cập nhật",
+    "row version"
+   ],
+   [
+    "đọc nhiều ghi ít",
+    "ít tranh chấp",
+    "xung đột hiếm",
+    "tranh chấp cao",
+    "thử lại tốn kém",
+    "tài nguyên nóng như tồn kho"
+   ],
+   [
+    "nguy cơ deadlock",
+    "giảm khả năng song song",
+    "phải xử lý thử lại",
+    "retry khi xung đột",
+    "giữ khóa lâu làm nghẽn",
+    "thông lượng giảm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phiên bản có thể là một cột số tăng dần hoặc timestamp, và câu cập nhật dạng UPDATE ... SET version = version + 1 WHERE id = ? AND version = ?; nếu số dòng ảnh hưởng bằng 0 thì có xung đột.",
+    "terms": [
+     "tăng version lên một",
+     "số dòng ảnh hưởng bằng 0",
+     "affected rows",
+     "timestamp làm phiên bản",
+     "câu update kèm version",
+     "kiểm tra số dòng bị cập nhật"
+    ]
+   },
+   {
+    "text": "Trong API có thể dùng ETag cùng If-Match để áp dụng khóa lạc quan qua HTTP, trả 412 Precondition Failed khi dữ liệu đã bị thay đổi.",
+    "terms": [
+     "etag",
+     "if-match",
+     "412",
+     "precondition failed",
+     "khóa lạc quan qua http",
+     "api khóa lạc quan"
+    ]
+   },
+   {
+    "text": "Cập nhật nguyên tử một câu lệnh như UPDATE stock = stock - 1 WHERE stock > 0 là phương án thứ ba đơn giản, không cần khóa tường minh cho nhiều trường hợp trừ số lượng.",
+    "terms": [
+     "update nguyên tử",
+     "stock = stock - 1",
+     "stock lớn hơn 0",
+     "không cần khóa tường minh",
+     "một câu lệnh cập nhật",
+     "trừ tồn kho an toàn"
+    ]
+   },
+   {
+    "text": "Với bi quan nên giữ transaction ngắn, khóa theo thứ tự cố định, và cân nhắc NOWAIT hoặc SKIP LOCKED (hữu ích cho hàng đợi công việc trong cơ sở dữ liệu); khóa bi quan cần giao dịch mở nên không phù hợp khi người dùng suy nghĩ lâu giữa hai bước.",
+    "terms": [
+     "nowait",
+     "skip locked",
+     "hàng đợi trong cơ sở dữ liệu",
+     "người dùng suy nghĩ lâu",
+     "giữ transaction ngắn",
+     "khóa theo thứ tự cố định"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phân biệt replication (sao chép) và sharding (phân mảnh) cơ sở dữ liệu. Mỗi cách giải quyết vấn đề gì?",
+  "moreTerms": [
+   [
+    "sao chép dữ liệu",
+    "nhiều bản sao",
+    "master slave",
+    "primary replica",
+    "tăng khả năng đọc",
+    "tách đọc ghi",
+    "dự phòng khi máy hỏng",
+    "failover"
+   ],
+   [
+    "chia nhỏ dữ liệu",
+    "phân vùng ngang",
+    "mỗi shard một phần dữ liệu",
+    "mở rộng theo chiều ngang",
+    "tăng dung lượng và thông lượng ghi",
+    "horizontal partitioning"
+   ],
+   [
+    "replica bị trễ",
+    "độ trễ sao chép",
+    "đọc dữ liệu cũ",
+    "đọc sau khi ghi",
+    "read your writes",
+    "nhất quán cuối cùng",
+    "bất đồng bộ"
+   ],
+   [
+    "truy vấn nhiều shard",
+    "join xuyên shard",
+    "transaction phân tán",
+    "shard nóng",
+    "chọn sai khóa phân mảnh",
+    "resharding"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Replication có thể đồng bộ (chờ replica xác nhận, an toàn hơn nhưng chậm hơn) hoặc bất đồng bộ (nhanh hơn nhưng có thể mất dữ liệu gần nhất khi primary sập); có mô hình một primary hoặc nhiều primary với việc xử lý xung đột ghi.",
+    "terms": [
+     "đồng bộ và bất đồng bộ",
+     "synchronous replication",
+     "mất dữ liệu khi primary sập",
+     "multi-master",
+     "nhiều primary",
+     "xung đột ghi",
+     "semi-sync"
+    ]
+   },
+   {
+    "text": "Sharding có thể theo dải khóa (range), theo băm (hash) hoặc theo thư mục tra cứu; băm phân bố đều nhưng khó truy vấn theo dải, còn range dễ tạo điểm nóng; consistent hashing giảm lượng dữ liệu phải di chuyển khi thêm shard.",
+    "terms": [
+     "range sharding",
+     "hash sharding",
+     "consistent hashing",
+     "directory based",
+     "điểm nóng",
+     "thêm shard",
+     "phân mảnh theo băm"
+    ]
+   },
+   {
+    "text": "Nên thử các biện pháp đơn giản trước khi sharding như chỉ mục, cache, nâng cấp phần cứng (scale up), replica đọc và partitioning trong một máy, vì sharding làm tăng đáng kể độ phức tạp vận hành.",
+    "terms": [
+     "scale up",
+     "nâng cấp phần cứng",
+     "read replica",
+     "partitioning",
+     "độ phức tạp vận hành",
+     "thử trước khi sharding"
+    ]
+   },
+   {
+    "text": "Ngoài ra có partitioning (chia bảng thành nhiều phần trong cùng một máy chủ) khác với sharding (chia qua nhiều máy), và các cơ sở dữ liệu phân tán như Cassandra, CockroachDB, Vitess tự động hóa một phần việc phân mảnh và sao chép.",
+    "terms": [
+     "partitioning trong một máy",
+     "cassandra",
+     "cockroachdb",
+     "vitess",
+     "cơ sở dữ liệu phân tán",
+     "khác sharding"
+    ]
+   },
+   {
+    "text": "Replication cũng phục vụ sao lưu, đọc báo cáo, và phục hồi thảm họa qua nhiều vùng (multi-region), nhưng không thay cho sao lưu vì thao tác xóa nhầm cũng được sao chép sang replica.",
+    "terms": [
+     "sao lưu",
+     "backup",
+     "phục hồi thảm họa",
+     "multi-region",
+     "xóa nhầm cũng sao chép",
+     "point in time recovery",
+     "replication không thay backup"
+    ]
+   }
+  ]
+ }
+]

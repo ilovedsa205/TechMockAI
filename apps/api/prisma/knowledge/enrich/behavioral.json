@@ -1,0 +1,1805 @@
+[
+ {
+  "question": "Bạn hãy giới thiệu ngắn gọn về bản thân trong khoảng hai phút.",
+  "moreTerms": [
+   [
+    "tôi là lập trình viên",
+    "tôi làm việc được",
+    "hiện tại tôi đang làm",
+    "kinh nghiệm hơn",
+    "vừa tốt nghiệp",
+    "sinh viên năm cuối"
+   ],
+   [
+    "tôi chuyên về",
+    "mảng chuyên môn",
+    "thế mạnh kỹ thuật",
+    "tôi làm backend",
+    "tôi làm frontend",
+    "ngôn ngữ tôi dùng nhiều"
+   ],
+   [
+    "dự án tôi tự hào",
+    "tôi đã xây dựng",
+    "tôi đã triển khai",
+    "giúp giảm thời gian",
+    "nâng hiệu suất lên",
+    "tiết kiệm được"
+   ],
+   [
+    "lý do tôi ứng tuyển",
+    "tôi quan tâm vị trí này",
+    "tôi muốn học hỏi",
+    "sản phẩm của công ty",
+    "phù hợp với định hướng",
+    "mục tiêu của tôi"
+   ],
+   [
+    "quá khứ hiện tại tương lai",
+    "theo thứ tự thời gian",
+    "tóm tắt trong hai phút",
+    "không kể lể dài",
+    "sẵn sàng trả lời thêm",
+    "nói gọn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cấu trúc kể theo trục thời gian ngắn: bắt đầu từ nền tảng học vấn hoặc công việc trước, chuyển qua vị trí hiện tại, rồi dẫn tới lý do đang tìm cơ hội mới ở công ty này.",
+    "terms": [
+     "trục thời gian",
+     "từ trường đại học",
+     "công việc trước đó",
+     "chuyển sang vị trí hiện tại",
+     "lý do tìm cơ hội mới",
+     "hành trình của tôi"
+    ]
+   },
+   {
+    "text": "Có thể nhấn vào giá trị mình mang lại cho vị trí thay vì chỉ kể tiểu sử: chọn 2-3 kỹ năng hoặc kinh nghiệm khớp mô tả công việc nhất và nêu một ví dụ ngắn cho mỗi điểm.",
+    "terms": [
+     "khớp mô tả công việc",
+     "giá trị tôi mang lại",
+     "kỹ năng phù hợp jd",
+     "ví dụ ngắn cho từng kỹ năng",
+     "đáp ứng yêu cầu vị trí"
+    ]
+   },
+   {
+    "text": "Thêm một chi tiết cá nhân ngắn liên quan đến nghề (dự án mã nguồn mở, cộng đồng, sở thích kỹ thuật) giúp người phỏng vấn nhớ mình và có thêm chủ đề để hỏi, nhưng không lan man sang chuyện riêng tư.",
+    "terms": [
+     "mã nguồn mở",
+     "open source",
+     "cộng đồng lập trình",
+     "sở thích kỹ thuật",
+     "chi tiết cá nhân ngắn",
+     "dự án cá nhân"
+    ]
+   },
+   {
+    "text": "Với người mới ra trường hoặc ít kinh nghiệm, dùng đồ án, thực tập, cuộc thi hoặc dự án cá nhân làm bằng chứng năng lực thay cho kinh nghiệm đi làm.",
+    "terms": [
+     "đồ án tốt nghiệp",
+     "thực tập",
+     "cuộc thi lập trình",
+     "chưa có kinh nghiệm đi làm",
+     "fresher",
+     "dự án ở trường"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Phương pháp STAR là gì và bạn dùng nó thế nào khi trả lời câu hỏi hành vi?",
+  "moreTerms": [
+   [
+    "bốn chữ cái star",
+    "tình huống nhiệm vụ hành động kết quả",
+    "khung trả lời hành vi",
+    "kể chuyện có cấu trúc",
+    "phương pháp star",
+    "cấu trúc câu trả lời"
+   ],
+   [
+    "nêu bối cảnh ngắn",
+    "mục tiêu tôi phải đạt",
+    "tôi được giao",
+    "vai trò của mình",
+    "bối cảnh vừa đủ",
+    "không kể quá dài phần đầu"
+   ],
+   [
+    "tôi đã trực tiếp",
+    "tôi chủ động",
+    "tôi quyết định",
+    "chúng tôi làm gì và tôi làm gì",
+    "không nói chung chung chúng tôi",
+    "từng bước tôi làm"
+   ],
+   [
+    "kết quả đạt được",
+    "con số cụ thể",
+    "phần trăm cải thiện",
+    "tác động đến sản phẩm",
+    "điều tôi học được",
+    "tóm lại kết quả"
+   ],
+   [
+    "chuẩn bị sẵn câu chuyện",
+    "bộ sưu tập ví dụ",
+    "tái sử dụng câu chuyện",
+    "luyện tập trước",
+    "ví dụ thật của mình",
+    "một câu chuyện cho nhiều câu hỏi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Biến thể mở rộng như STARL hoặc CAR (Context, Action, Result) có thêm phần bài học (Learning) hoặc gọn hơn; điều quan trọng là có đủ bối cảnh, hành động của cá nhân và kết quả chứ không phải thuộc tên khung.",
+    "terms": [
+     "starl",
+     "car context action result",
+     "star kèm bài học",
+     "biến thể của star",
+     "context action result",
+     "star mở rộng"
+    ]
+   },
+   {
+    "text": "Lỗi thường gặp: dành quá nhiều thời gian cho tình huống, dùng chữ chúng tôi thay vì tôi, bịa chuyện hoặc không có kết quả; nên giữ phần tình huống ngắn và phần hành động chiếm đa số thời lượng.",
+    "terms": [
+     "lỗi thường gặp khi dùng star",
+     "dùng chữ chúng tôi",
+     "kể dài phần tình huống",
+     "thiếu kết quả",
+     "câu chuyện không thật",
+     "phần hành động chiếm nhiều nhất"
+    ]
+   },
+   {
+    "text": "Khi người phỏng vấn đào sâu (vì sao chọn cách đó, nếu làm lại thì thế nào), câu chuyện thật sẽ có đủ chi tiết để trả lời, nên cần nhớ rõ số liệu, quyết định và hoàn cảnh.",
+    "terms": [
+     "người phỏng vấn hỏi sâu",
+     "nếu làm lại tôi sẽ",
+     "câu hỏi đào sâu",
+     "vì sao tôi chọn cách đó",
+     "nhớ rõ chi tiết",
+     "follow up question"
+    ]
+   },
+   {
+    "text": "Nên chọn câu chuyện phù hợp với giá trị mà câu hỏi muốn đánh giá (làm việc nhóm, xử lý xung đột, dẫn dắt, thất bại) và đa dạng hóa ví dụ, không lặp cùng một dự án cho mọi câu.",
+    "terms": [
+     "giá trị câu hỏi muốn đánh giá",
+     "đa dạng ví dụ",
+     "không lặp lại một dự án",
+     "chọn câu chuyện phù hợp",
+     "năng lực cần đánh giá",
+     "competency"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Vì sao bạn chọn nghề lập trình và trong ba đến năm năm tới bạn muốn đi theo hướng nào?",
+  "moreTerms": [
+   [
+    "điều thu hút tôi",
+    "tôi bắt đầu lập trình từ",
+    "lần đầu viết code",
+    "thích tạo ra sản phẩm",
+    "thích giải quyết vấn đề",
+    "niềm vui khi chạy được"
+   ],
+   [
+    "trở thành senior",
+    "hướng quản lý hay chuyên gia",
+    "kiến trúc sư phần mềm",
+    "dẫn dắt nhóm",
+    "chuyên sâu một mảng",
+    "technical lead"
+   ],
+   [
+    "tôi đang học",
+    "khóa học tôi theo",
+    "tự làm dự án",
+    "đóng góp mã nguồn mở",
+    "mỗi tuần dành thời gian học",
+    "lấy chứng chỉ"
+   ],
+   [
+    "công ty cho phép tôi",
+    "môi trường học hỏi",
+    "bài toán lớn hơn",
+    "đóng góp cho sản phẩm",
+    "cùng tăng trưởng",
+    "gắn bó lâu dài"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể kể một khoảnh khắc cụ thể làm mình chọn nghề (làm một trang web đầu tiên, sửa một lỗi giúp ích cho người khác) thay vì câu chung chung như lương cao hay nghề đang hot, vì câu chuyện thật thể hiện động lực bền.",
+    "terms": [
+     "khoảnh khắc cụ thể",
+     "trang web đầu tiên",
+     "chương trình đầu tiên",
+     "không phải vì lương cao",
+     "ngành đang hot",
+     "động lực bền vững"
+    ]
+   },
+   {
+    "text": "Mục tiêu 3-5 năm nên thực tế và gắn với vị trí: ví dụ làm chủ một mảng kỹ thuật, tham gia thiết kế hệ thống, hoặc chuyển dần sang dẫn dắt; thể hiện sẵn sàng linh hoạt hướng đi tùy cơ hội thay vì cứng nhắc.",
+    "terms": [
+     "mục tiêu thực tế",
+     "linh hoạt hướng đi",
+     "làm chủ một mảng",
+     "tham gia thiết kế hệ thống",
+     "chuyển sang dẫn dắt",
+     "tùy theo cơ hội"
+    ]
+   },
+   {
+    "text": "Tránh các câu trả lời gây lo ngại như chỉ muốn làm vị trí này để nhảy sang công ty khác, hoặc không có định hướng gì; nên cho thấy cam kết đủ lâu để đóng góp.",
+    "terms": [
+     "tránh nhảy việc",
+     "không có định hướng",
+     "cam kết lâu dài",
+     "chỉ làm bước đệm",
+     "đóng góp lâu dài",
+     "ổn định công việc"
+    ]
+   },
+   {
+    "text": "Cho thấy sự cân bằng giữa phát triển cá nhân và giá trị cho công ty bằng ví dụ về việc đã tự nâng cấp kỹ năng, như chuyển từ làm tính năng sang tối ưu hiệu năng hay viết tài liệu cho nhóm.",
+    "terms": [
+     "tự nâng cấp kỹ năng",
+     "giá trị cho công ty",
+     "cân bằng phát triển cá nhân",
+     "tối ưu hiệu năng",
+     "viết tài liệu cho nhóm"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi nhận phản hồi tiêu cực về code hoặc cách làm việc của bạn, bạn phản ứng thế nào?",
+  "moreTerms": [
+   [
+    "nghe hết trước khi trả lời",
+    "giữ bình tĩnh",
+    "không bào chữa",
+    "không cảm thấy bị tấn công",
+    "tách code khỏi bản thân",
+    "tiếp nhận phản hồi"
+   ],
+   [
+    "hỏi thêm chi tiết",
+    "nhờ chỉ ra ví dụ",
+    "làm rõ ý của họ",
+    "đặt câu hỏi để hiểu",
+    "xác nhận lại điều họ nói",
+    "nhờ cho dẫn chứng"
+   ],
+   [
+    "biết ơn góp ý",
+    "đồng ý với điểm đúng",
+    "ghi nhận phần hợp lý",
+    "nếu tôi thấy khác thì nói lý do",
+    "trao đổi trên tinh thần xây dựng",
+    "lịch sự giải thích"
+   ],
+   [
+    "tôi sửa ngay",
+    "đặt mục tiêu cải thiện",
+    "theo dõi tiến bộ",
+    "hỏi lại sau vài tuần",
+    "ghi vào danh sách việc cần cải thiện",
+    "thay đổi thói quen"
+   ],
+   [
+    "một lần được nhận xét",
+    "pr bị góp ý",
+    "phản hồi từ quản lý",
+    "kết quả sau đó",
+    "giảm lỗi",
+    "tôi đã thay đổi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chủ động xin phản hồi định kỳ thay vì chờ bị góp ý, ví dụ hỏi đồng đội hay quản lý sau mỗi dự án, cho thấy tư duy phát triển (growth mindset).",
+    "terms": [
+     "chủ động xin phản hồi",
+     "growth mindset",
+     "tư duy phát triển",
+     "hỏi quản lý định kỳ",
+     "xin feedback",
+     "sau mỗi dự án"
+    ]
+   },
+   {
+    "text": "Cần phân biệt phản hồi có giá trị với ý kiến mang tính cảm tính: lọc ra những điểm lặp lại từ nhiều người hoặc có bằng chứng, và vẫn giữ lập trường nếu có cơ sở kỹ thuật vững, trao đổi tôn trọng.",
+    "terms": [
+     "lọc phản hồi",
+     "điểm lặp lại từ nhiều người",
+     "giữ quan điểm có cơ sở",
+     "ý kiến cảm tính",
+     "phân biệt góp ý",
+     "dựa trên bằng chứng"
+    ]
+   },
+   {
+    "text": "Khi phản hồi gay gắt hoặc chưa phù hợp, cho bản thân thời gian bình tĩnh rồi mới trả lời, tránh phản ứng ngay trong lúc cảm xúc, và tìm cách trao đổi riêng nếu cần.",
+    "terms": [
+     "tránh phản ứng ngay",
+     "để bình tĩnh rồi trả lời",
+     "kiểm soát cảm xúc",
+     "phản hồi gay gắt",
+     "trao đổi riêng",
+     "hít thở"
+    ]
+   },
+   {
+    "text": "Biết cách chuyển phản hồi thành thói quen cụ thể: thêm checklist trước khi mở pull request, viết test, tự review lại, và biến sai sót thành bài học chia sẻ cho cả nhóm.",
+    "terms": [
+     "checklist trước khi mở pr",
+     "tự review",
+     "viết test",
+     "thói quen mới",
+     "chia sẻ bài học cho nhóm",
+     "pull request"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bạn cập nhật kiến thức và học một công nghệ mới như thế nào?",
+  "moreTerms": [
+   [
+    "đọc docs",
+    "xem video hướng dẫn",
+    "khóa học trực tuyến",
+    "đọc sách kỹ thuật",
+    "theo dõi newsletter",
+    "tham gia diễn đàn"
+   ],
+   [
+    "làm dự án thử",
+    "viết bản demo",
+    "thử nghiệm nhanh",
+    "học qua làm",
+    "tự code lại",
+    "xây dựng ứng dụng nhỏ"
+   ],
+   [
+    "học theo nhu cầu",
+    "không chạy theo trào lưu",
+    "chọn thứ liên quan đến công việc",
+    "đánh giá có đáng học không",
+    "tập trung nền tảng trước",
+    "ưu tiên kiến thức cốt lõi"
+   ],
+   [
+    "chia sẻ với đồng đội",
+    "buổi chia sẻ nội bộ",
+    "viết blog",
+    "ghi chú lại",
+    "giảng lại cho người khác",
+    "làm tài liệu hướng dẫn"
+   ],
+   [
+    "tôi vừa học",
+    "gần đây tôi tìm hiểu",
+    "đưa vào dự án",
+    "đã dùng trong công việc",
+    "ví dụ công nghệ tôi học",
+    "kết quả khi áp dụng"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có phương pháp học rõ ràng: bắt đầu từ vấn đề mà công nghệ giải quyết và so sánh với cái đã biết, nắm khái niệm cốt lõi trước rồi mới đến chi tiết cú pháp.",
+    "terms": [
+     "so sánh với công nghệ đã biết",
+     "vấn đề công nghệ giải quyết",
+     "khái niệm cốt lõi",
+     "hiểu bản chất trước",
+     "học từ nền tảng",
+     "đọc kiến trúc"
+    ]
+   },
+   {
+    "text": "Dành thời gian đều đặn, ví dụ một giờ mỗi ngày hoặc buổi cuối tuần, và theo dõi nguồn tin chọn lọc thay vì đọc mọi thứ, để học bền vững thay vì dồn vào một đợt.",
+    "terms": [
+     "mỗi ngày một giờ",
+     "thời gian đều đặn",
+     "học bền vững",
+     "cuối tuần dành thời gian",
+     "nguồn tin chọn lọc",
+     "thói quen học"
+    ]
+   },
+   {
+    "text": "Học từ người khác bằng cách đọc code review, đọc mã nguồn của thư viện, tham gia cộng đồng, hội thảo hoặc nhờ đồng nghiệp giàu kinh nghiệm hướng dẫn.",
+    "terms": [
+     "đọc mã nguồn thư viện",
+     "tham gia meetup",
+     "hội thảo",
+     "nhờ đồng nghiệp hướng dẫn",
+     "học từ code review",
+     "stack overflow"
+    ]
+   },
+   {
+    "text": "Cân nhắc rủi ro khi đưa công nghệ mới vào sản phẩm thật: thử trong phạm vi nhỏ, đánh giá độ ổn định và cộng đồng hỗ trợ, và có kế hoạch quay lại nếu không phù hợp.",
+    "terms": [
+     "đánh giá độ ổn định",
+     "cộng đồng hỗ trợ",
+     "thử trong phạm vi nhỏ",
+     "rủi ro khi dùng công nghệ mới",
+     "kế hoạch quay lại",
+     "technology radar"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Điểm mạnh và điểm yếu lớn nhất của bạn khi làm việc là gì?",
+  "moreTerms": [
+   [
+    "tôi mạnh ở",
+    "thế mạnh lớn nhất",
+    "người khác nhận xét tôi",
+    "kỹ năng nổi bật",
+    "ví dụ minh họa điểm mạnh",
+    "bằng chứng cho điểm mạnh"
+   ],
+   [
+    "điều tôi còn yếu",
+    "tôi nhận ra mình",
+    "tôi thường gặp khó khăn",
+    "điểm cần cải thiện",
+    "tôi chưa giỏi",
+    "nhìn nhận bản thân"
+   ],
+   [
+    "tôi đã đặt ra cách",
+    "tôi đang rèn luyện",
+    "tôi dùng checklist",
+    "tôi nhờ đồng nghiệp góp ý",
+    "tôi tham gia khóa học",
+    "biện pháp khắc phục"
+   ],
+   [
+    "đã thấy tiến bộ",
+    "kết quả nhìn thấy được",
+    "tránh câu sáo rỗng",
+    "không nói tôi làm việc quá chăm chỉ",
+    "cải thiện rõ rệt",
+    "so với trước đây"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Điểm yếu nên thật nhưng có thể quản lý được và không phải kỹ năng cốt lõi của vị trí (ví dụ ngại nói trước đông người với vị trí kỹ thuật); tránh những điểm yếu chí mạng như không làm việc nhóm được.",
+    "terms": [
+     "điểm yếu có thể quản lý",
+     "không phải kỹ năng cốt lõi",
+     "ngại nói trước đám đông",
+     "không chí mạng",
+     "điểm yếu thật",
+     "tránh điểm yếu chí mạng"
+    ]
+   },
+   {
+    "text": "Cấu trúc ba bước cho điểm yếu: nêu điểm yếu, kể một tình huống nó từng gây ảnh hưởng, rồi mô tả bước đã làm và tiến bộ hiện tại; cho thấy khả năng tự nhận thức và tự cải thiện.",
+    "terms": [
+     "ba bước cho điểm yếu",
+     "tình huống nó gây ảnh hưởng",
+     "bước đã làm",
+     "tiến bộ hiện tại",
+     "khả năng tự cải thiện",
+     "tự nhận thức"
+    ]
+   },
+   {
+    "text": "Điểm mạnh nên chọn theo mô tả công việc và có thể kiểm chứng bằng số liệu hay phản hồi của người khác, ví dụ giỏi gỡ lỗi, giao tiếp rõ ràng hoặc chủ động nhận trách nhiệm.",
+    "terms": [
+     "theo mô tả công việc",
+     "giỏi gỡ lỗi",
+     "giao tiếp rõ ràng",
+     "chủ động nhận trách nhiệm",
+     "kiểm chứng bằng phản hồi",
+     "đồng nghiệp đánh giá"
+    ]
+   },
+   {
+    "text": "Có thể kể điểm yếu liên quan đến kỹ năng mềm hay thói quen như ước lượng thời gian, ủy thác công việc, hoặc ngại hỏi, và nêu công cụ hoặc thói quen đã áp dụng như time-boxing hay hỏi sau một khoảng thời gian cố định.",
+    "terms": [
+     "ước lượng thời gian",
+     "ủy thác công việc",
+     "ngại nhờ giúp đỡ",
+     "time boxing",
+     "giới hạn thời gian tự mò",
+     "thói quen đã áp dụng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hãy kể về một lần bạn bất đồng quan điểm kỹ thuật với đồng đội và cách bạn xử lý.",
+  "moreTerms": [
+   [
+    "tình huống bất đồng",
+    "hai cách tiếp cận",
+    "đồng nghiệp muốn dùng",
+    "tôi đề xuất",
+    "trình bày ưu nhược của cả hai",
+    "hiểu cách nghĩ của họ"
+   ],
+   [
+    "nghe lý do của họ",
+    "không cá nhân hóa",
+    "tập trung vào vấn đề kỹ thuật",
+    "giữ thái độ tôn trọng",
+    "đặt câu hỏi để hiểu",
+    "bàn bằng dữ liệu"
+   ],
+   [
+    "chạy thử so sánh",
+    "đo hiệu năng",
+    "làm bản thử nghiệm",
+    "đặt tiêu chí chung",
+    "hỏi ý kiến tech lead",
+    "để số liệu quyết định"
+   ],
+   [
+    "đi đến thống nhất",
+    "chốt phương án chung",
+    "ủng hộ quyết định cuối",
+    "dù không chọn hướng của tôi",
+    "cùng chịu trách nhiệm",
+    "đồng ý và cam kết"
+   ],
+   [
+    "bài học tôi rút ra",
+    "mối quan hệ tốt hơn",
+    "quy trình thảo luận mới",
+    "kết quả dự án",
+    "áp dụng cho lần sau",
+    "tài liệu hóa quyết định"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể ghi lại quyết định và lý do vào tài liệu thiết kế hoặc ADR (architecture decision record) để nhóm không phải tranh luận lại và người sau hiểu bối cảnh.",
+    "terms": [
+     "adr",
+     "architecture decision record",
+     "ghi lại quyết định",
+     "tài liệu thiết kế",
+     "design doc",
+     "không tranh luận lại"
+    ]
+   },
+   {
+    "text": "Khi hai bên không thống nhất được, nhờ một bên thứ ba có thẩm quyền như tech lead hoặc kiến trúc sư làm trọng tài; đó là cách hợp lệ chứ không phải thất bại, miễn là mình trình bày công bằng.",
+    "terms": [
+     "bên thứ ba",
+     "nhờ tech lead quyết định",
+     "trọng tài kỹ thuật",
+     "kiến trúc sư quyết định",
+     "người có thẩm quyền",
+     "leo thang hợp lý"
+    ]
+   },
+   {
+    "text": "Cho thấy mình sẵn sàng thừa nhận khi mình sai và đổi ý khi có bằng chứng mới, vì đó là dấu hiệu của sự trưởng thành chứ không phải thua cuộc.",
+    "terms": [
+     "thừa nhận mình sai",
+     "đổi ý khi có bằng chứng",
+     "chấp nhận phương án của họ",
+     "không coi là thua",
+     "trưởng thành trong tranh luận",
+     "strong opinions loosely held"
+    ]
+   },
+   {
+    "text": "Nên kể cách giữ quan hệ sau bất đồng: tiếp tục hợp tác bình thường, ghi nhận ý tưởng hay của đối phương và không nhắc lại để chứng minh mình đúng.",
+    "terms": [
+     "giữ quan hệ sau bất đồng",
+     "ghi nhận ý hay của họ",
+     "không nhắc lại để chứng minh",
+     "tiếp tục hợp tác",
+     "không để bụng"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Khi được giao nhiều việc cùng lúc và không thể làm hết, bạn ưu tiên thế nào?",
+  "moreTerms": [
+   [
+    "ghi ra danh sách việc",
+    "xem việc nào gấp",
+    "đánh giá tác động",
+    "việc nào có hạn sớm",
+    "phân loại công việc",
+    "xác định việc quan trọng nhất"
+   ],
+   [
+    "khẩn cấp và quan trọng",
+    "ma trận ưu tiên",
+    "giá trị trên công sức",
+    "moscow",
+    "rice",
+    "việc nào mang lại nhiều giá trị nhất"
+   ],
+   [
+    "hỏi quản lý thứ tự",
+    "nói chuyện với người giao việc",
+    "xác nhận ưu tiên",
+    "đồng bộ với pm",
+    "không tự quyết một mình",
+    "làm rõ kỳ vọng"
+   ],
+   [
+    "thông báo việc bị lùi",
+    "nói rõ tác động khi dời",
+    "chủ động từ chối khéo",
+    "xin gia hạn",
+    "không nhận hết rồi trễ",
+    "thỏa thuận phạm vi"
+   ],
+   [
+    "theo dõi trên board",
+    "cập nhật tiến độ thường xuyên",
+    "xem lại mỗi ngày",
+    "điều chỉnh khi có việc gấp",
+    "sắp xếp lại ưu tiên",
+    "danh sách việc cần làm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Khi có sự cố khẩn cấp (production lỗi) thì chúng thường được ưu tiên hơn việc phát triển tính năng, nên cần phân biệt việc đột xuất thật sự với việc chỉ nghe có vẻ gấp.",
+    "terms": [
+     "sự cố khẩn cấp",
+     "production lỗi ưu tiên trước",
+     "việc đột xuất",
+     "gấp thật hay giả",
+     "xử lý sự cố trước",
+     "on call"
+    ]
+   },
+   {
+    "text": "Có thể tối ưu bằng cách nhóm các việc nhỏ cùng loại, ủy quyền hoặc nhờ đồng đội hỗ trợ, và bảo vệ thời gian tập trung (deep work) cho việc quan trọng.",
+    "terms": [
+     "nhóm việc nhỏ",
+     "ủy quyền",
+     "nhờ đồng đội giúp",
+     "deep work",
+     "thời gian tập trung",
+     "tránh chuyển ngữ cảnh liên tục"
+    ]
+   },
+   {
+    "text": "Tránh chuyển đổi ngữ cảnh liên tục giữa nhiều việc vì làm mất hiệu suất; nên hoàn thành từng việc theo thứ tự hoặc theo khung thời gian cố định.",
+    "terms": [
+     "chuyển đổi ngữ cảnh",
+     "context switching",
+     "làm một việc cho xong",
+     "khung thời gian cố định",
+     "pomodoro",
+     "giới hạn việc dở dang"
+    ]
+   },
+   {
+    "text": "Rút kinh nghiệm sau mỗi đợt quá tải để nhận ra nguyên nhân, như ước lượng thiếu hoặc nhận việc không qua kênh, và đề xuất quy trình để tránh lặp lại.",
+    "terms": [
+     "nguyên nhân quá tải",
+     "rút kinh nghiệm sau đợt quá tải",
+     "quy trình nhận việc",
+     "work in progress limit",
+     "wip limit",
+     "tránh lặp lại"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bạn ước lượng thời gian hoàn thành một task hoặc một tính năng như thế nào?",
+  "moreTerms": [
+   [
+    "hỏi lại yêu cầu",
+    "xác định rõ đầu vào đầu ra",
+    "chốt phạm vi",
+    "điều kiện hoàn thành",
+    "definition of done",
+    "yêu cầu mơ hồ thì ước lượng sai"
+   ],
+   [
+    "tách thành các bước nhỏ",
+    "chia task lớn",
+    "ước lượng từng phần",
+    "cộng dồn lại",
+    "wbs",
+    "phân rã công việc"
+   ],
+   [
+    "dựa trên kinh nghiệm trước",
+    "so với task đã làm",
+    "số liệu của nhóm",
+    "story points",
+    "lịch sử sprint",
+    "không đoán cảm tính"
+   ],
+   [
+    "thời gian test",
+    "thời gian code review",
+    "thời gian deploy",
+    "rủi ro bất ngờ",
+    "dành thêm thời gian dự phòng",
+    "phụ thuộc bên ngoài"
+   ],
+   [
+    "đưa ra khoảng thời gian",
+    "từ đến ngày",
+    "nêu giả định",
+    "cập nhật ước lượng",
+    "báo ngay nếu chậm",
+    "ước lượng ba điểm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Có thể dùng ước lượng ba điểm (lạc quan, thông thường, bi quan) hoặc planning poker trong nhóm để phát hiện khác biệt hiểu biết về công việc và đạt đồng thuận.",
+    "terms": [
+     "planning poker",
+     "ước lượng ba điểm",
+     "pert",
+     "lạc quan thông thường bi quan",
+     "ước lượng cả nhóm",
+     "story point"
+    ]
+   },
+   {
+    "text": "Ước lượng thường thấp hơn thực tế do thiên kiến lạc quan (planning fallacy); nên đối chiếu với thời gian thực tế của lần trước và điều chỉnh hệ số cho lần sau.",
+    "terms": [
+     "planning fallacy",
+     "thiên kiến lạc quan",
+     "ước lượng thấp hơn thực tế",
+     "đối chiếu thời gian thực",
+     "điều chỉnh hệ số",
+     "luôn trễ hơn dự kiến"
+    ]
+   },
+   {
+    "text": "Với công việc nhiều ẩn số, dùng spike (nghiên cứu có giới hạn thời gian) hoặc prototype để giảm bất định trước khi cam kết một con số.",
+    "terms": [
+     "spike",
+     "nghiên cứu có giới hạn thời gian",
+     "prototype để giảm bất định",
+     "nhiều ẩn số",
+     "tìm hiểu trước khi cam kết",
+     "khảo sát kỹ thuật"
+    ]
+   },
+   {
+    "text": "Phân biệt ước lượng công sức với thời gian lịch: một task 2 ngày công có thể mất cả tuần vì họp, review, bị gián đoạn, nên cần tính hiệu suất thực tế.",
+    "terms": [
+     "công sức và thời gian lịch",
+     "ngày công",
+     "bị gián đoạn",
+     "họp hành",
+     "hiệu suất thực tế",
+     "effort và duration"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm sao bạn giải thích một vấn đề kỹ thuật phức tạp cho người không chuyên như PM hay khách hàng?",
+  "moreTerms": [
+   [
+    "họ là ai",
+    "họ cần biết gì",
+    "mức hiểu biết của họ",
+    "điều họ cần quyết định",
+    "nói theo góc nhìn của họ",
+    "hiểu nhu cầu người nghe"
+   ],
+   [
+    "nói kết luận trước",
+    "tác động đến doanh thu",
+    "ảnh hưởng người dùng",
+    "lợi ích kinh doanh",
+    "đi từ tổng quan",
+    "bottom line up front"
+   ],
+   [
+    "không dùng từ chuyên ngành",
+    "ví dụ đời sống",
+    "so sánh với thứ quen thuộc",
+    "ngôn ngữ dễ hiểu",
+    "giải thích như cho người ngoài ngành",
+    "ví như"
+   ],
+   [
+    "vẽ sơ đồ",
+    "dùng hình minh họa",
+    "biểu đồ đơn giản",
+    "slide trực quan",
+    "demo trực tiếp",
+    "vẽ lên bảng"
+   ],
+   [
+    "hỏi họ hiểu chưa",
+    "tóm tắt lại cho họ",
+    "đưa các lựa chọn",
+    "ưu nhược từng lựa chọn",
+    "để họ quyết định",
+    "kiểm tra mức hiểu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Ví dụ ẩn dụ hay dùng: cache như để sách hay dùng trên bàn thay vì chạy vào kho, nợ kỹ thuật như khoản vay có lãi, API như thực đơn nhà hàng; ẩn dụ phải đúng bản chất và không gây hiểu lầm.",
+    "terms": [
+     "cache như",
+     "nợ kỹ thuật như khoản vay",
+     "api như thực đơn",
+     "ẩn dụ nhà hàng",
+     "ví dụ quen thuộc",
+     "ẩn dụ đúng bản chất"
+    ]
+   },
+   {
+    "text": "Dịch rủi ro kỹ thuật thành ngôn ngữ kinh doanh: thời gian, chi phí, trải nghiệm người dùng, rủi ro bảo mật; ví dụ thay vì nói thiếu index thì nói trang thanh toán chậm làm giảm đơn hàng.",
+    "terms": [
+     "ngôn ngữ kinh doanh",
+     "chi phí và thời gian",
+     "trải nghiệm người dùng",
+     "làm giảm đơn hàng",
+     "dịch rủi ro kỹ thuật",
+     "thiệt hại cho doanh nghiệp"
+    ]
+   },
+   {
+    "text": "Lắng nghe câu hỏi và điều chỉnh độ sâu theo phản ứng của người nghe, không đi vào chi tiết khi họ không cần, và sẵn sàng có tài liệu chi tiết kèm theo cho ai muốn đọc thêm.",
+    "terms": [
+     "điều chỉnh độ sâu",
+     "theo phản ứng người nghe",
+     "tài liệu chi tiết đính kèm",
+     "không sa vào chi tiết",
+     "lắng nghe câu hỏi",
+     "sẵn sàng giải thích thêm"
+    ]
+   },
+   {
+    "text": "Gửi tóm tắt bằng văn bản sau cuộc họp với quyết định và bước tiếp theo để tránh hiểu nhầm và có tài liệu tham chiếu.",
+    "terms": [
+     "tóm tắt sau cuộc họp",
+     "biên bản họp",
+     "gửi email tóm tắt",
+     "bước tiếp theo",
+     "tránh hiểu nhầm",
+     "tài liệu tham chiếu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Làm việc nhóm từ xa, bạn làm gì để phối hợp hiệu quả với đồng đội ở nhiều múi giờ?",
+  "moreTerms": [
+   [
+    "giao tiếp không đồng bộ",
+    "viết rõ ràng",
+    "ghi chú cuộc họp",
+    "đưa quyết định vào tài liệu",
+    "viết ngữ cảnh đầy đủ",
+    "không cần họp mọi lúc"
+   ],
+   [
+    "thống nhất giờ trùng",
+    "overlap hours",
+    "quy tắc trả lời tin nhắn",
+    "kênh chat riêng cho từng chủ đề",
+    "lịch chung",
+    "chọn công cụ chung"
+   ],
+   [
+    "báo cáo tiến độ",
+    "cập nhật hằng ngày bằng văn bản",
+    "ai cũng thấy việc đang làm",
+    "bảng công việc chung",
+    "ghi trạng thái",
+    "standup bằng chữ"
+   ],
+   [
+    "báo khi bị kẹt",
+    "chủ động hỏi sớm",
+    "gọi video ngắn",
+    "họp nhanh khi phức tạp",
+    "tránh tranh luận qua chat dài",
+    "pair qua màn hình chia sẻ"
+   ],
+   [
+    "xây dựng sự tin tưởng",
+    "trò chuyện không về công việc",
+    "cà phê ảo",
+    "giữ cam kết",
+    "thân thiện với đồng đội",
+    "tạo sự gắn kết từ xa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Viết tài liệu và pull request mô tả đầy đủ ngữ cảnh (vì sao, thay đổi gì, cách kiểm thử) để người ở múi giờ khác review và tiếp tục công việc mà không phải chờ hỏi lại.",
+    "terms": [
+     "mô tả pull request đầy đủ",
+     "ngữ cảnh vì sao",
+     "cách kiểm thử trong pr",
+     "review khác múi giờ",
+     "không phải chờ hỏi lại",
+     "handoff"
+    ]
+   },
+   {
+    "text": "Chuyển giao công việc cuối ngày (handoff) theo kiểu follow-the-sun: ghi rõ đã làm gì, đang bị kẹt gì và việc tiếp theo, để đồng đội ở múi giờ khác nối tiếp liền mạch.",
+    "terms": [
+     "follow the sun",
+     "bàn giao cuối ngày",
+     "ghi rõ đang kẹt gì",
+     "nối tiếp công việc",
+     "handoff note",
+     "việc tiếp theo"
+    ]
+   },
+   {
+    "text": "Tôn trọng thời gian cá nhân: tránh gọi họp ngoài giờ làm của người khác, ghi rõ múi giờ trong lịch và dùng lịch luân phiên để không ai luôn phải họp vào giờ bất tiện.",
+    "terms": [
+     "họp ngoài giờ",
+     "luân phiên giờ họp",
+     "ghi rõ múi giờ",
+     "tôn trọng thời gian cá nhân",
+     "giờ bất tiện",
+     "cân bằng công việc"
+    ]
+   },
+   {
+    "text": "Chủ động chăm sóc sự kết nối và sức khỏe tinh thần, như check-in 1-1, ghi nhận đóng góp công khai và để ý dấu hiệu cô lập khi làm từ xa.",
+    "terms": [
+     "check in 1 1",
+     "ghi nhận đóng góp công khai",
+     "cô lập khi làm từ xa",
+     "sức khỏe tinh thần",
+     "hỏi thăm đồng đội",
+     "kết nối từ xa"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hãy kể về một lần bạn gây ra lỗi trên production. Bạn xử lý thế nào?",
+  "moreTerms": [
+   [
+    "tôi thừa nhận lỗi",
+    "tôi báo ngay cho nhóm",
+    "không giấu lỗi",
+    "tôi chịu trách nhiệm",
+    "nói thẳng là lỗi của tôi",
+    "thông báo cho quản lý"
+   ],
+   [
+    "quay lại bản trước",
+    "tắt tính năng",
+    "cứu hệ thống trước",
+    "ổn định dịch vụ",
+    "vá nóng",
+    "khôi phục nhanh"
+   ],
+   [
+    "xem log",
+    "xem biểu đồ",
+    "tái hiện lỗi",
+    "điều tra nguyên nhân",
+    "tìm ra gốc rễ",
+    "không chỉ sửa bề mặt"
+   ],
+   [
+    "thêm kiểm thử",
+    "thêm cảnh báo",
+    "thêm bước review",
+    "quy trình deploy an toàn",
+    "triển khai từng phần",
+    "ngăn lỗi tương tự"
+   ],
+   [
+    "buổi rút kinh nghiệm",
+    "chia sẻ cho cả nhóm",
+    "ghi lại sự cố",
+    "viết báo cáo sự cố",
+    "thay đổi sau sự cố",
+    "kết quả sau khi sửa"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cho thấy thứ tự ưu tiên khi xử lý sự cố: phát hiện, phân loại mức độ, giảm thiểu tác động, khôi phục, rồi mới điều tra gốc; và giao tiếp rõ ràng với khách hàng hoặc các bên liên quan trong suốt thời gian đó.",
+    "terms": [
+     "phân loại mức độ sự cố",
+     "incident response",
+     "giao tiếp với khách hàng",
+     "status page",
+     "phát hiện rồi giảm thiểu",
+     "khôi phục rồi điều tra"
+    ]
+   },
+   {
+    "text": "Nêu rõ tác động thực tế của lỗi (bao nhiêu người dùng, bao lâu, thiệt hại gì) và thời gian phát hiện cũng như khôi phục, vì số liệu cho thấy mình hiểu mức độ nghiêm trọng.",
+    "terms": [
+     "số người dùng bị ảnh hưởng",
+     "thời gian ngừng hoạt động",
+     "mttr",
+     "thiệt hại",
+     "tác động thực tế",
+     "thời gian phát hiện"
+    ]
+   },
+   {
+    "text": "Biện pháp phòng ngừa tốt là thay đổi hệ thống thay vì chỉ cố gắng cẩn thận hơn: thêm kiểm thử tự động, canary hoặc blue-green deploy, feature flag, review bắt buộc và giám sát.",
+    "terms": [
+     "blue green",
+     "canary deploy",
+     "kiểm thử tự động",
+     "không chỉ hứa cẩn thận hơn",
+     "review bắt buộc",
+     "thay đổi hệ thống"
+    ]
+   },
+   {
+    "text": "Có thể kể về văn hóa không đổ lỗi và cách nhóm phản ứng, nhưng vẫn nhấn mạnh phần mình nhận trách nhiệm và đã học được gì, không đổ cho quy trình hay đồng đội.",
+    "terms": [
+     "văn hóa không đổ lỗi",
+     "không đổ cho đồng đội",
+     "phần trách nhiệm của tôi",
+     "nhóm hỗ trợ tôi",
+     "không đổ cho quy trình"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bạn hướng dẫn (mentor) một thành viên mới hoặc junior như thế nào?",
+  "moreTerms": [
+   [
+    "tìm hiểu năng lực của bạn ấy",
+    "hỏi mục tiêu của họ",
+    "cách họ học tốt nhất",
+    "đặt kỳ vọng rõ ràng",
+    "đánh giá điểm xuất phát",
+    "nói chuyện làm quen"
+   ],
+   [
+    "giao task phù hợp",
+    "tăng độ khó dần",
+    "cho tự làm",
+    "không làm hộ",
+    "việc có tính thử thách vừa phải",
+    "giao việc nhỏ trước"
+   ],
+   [
+    "đặt câu hỏi dẫn dắt",
+    "pair coding",
+    "ngồi code cùng",
+    "gợi ý hướng đi",
+    "để họ tự tìm câu trả lời",
+    "không đưa đáp án ngay"
+   ],
+   [
+    "nhận xét code có giải thích",
+    "góp ý tích cực",
+    "chỉ ra điểm tốt",
+    "giải thích vì sao",
+    "review mang tính học hỏi",
+    "không chỉ sửa giùm"
+   ],
+   [
+    "họp 1 1 hằng tuần",
+    "phản hồi thường xuyên",
+    "tạo không khí thoải mái",
+    "khuyến khích đặt câu hỏi",
+    "không sợ hỏi",
+    "an toàn khi mắc lỗi"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Cân bằng giữa hỗ trợ và để người mới tự giải quyết: đặt quy tắc như cố gắng tự tìm trong một khoảng thời gian rồi hỏi, để họ vừa học cách tự xử lý vừa không bị kẹt quá lâu.",
+    "terms": [
+     "tự tìm trước rồi hỏi",
+     "khoảng thời gian tự thử",
+     "không bị kẹt quá lâu",
+     "cân bằng hỗ trợ và tự lập",
+     "để họ tự giải quyết",
+     "tự lực"
+    ]
+   },
+   {
+    "text": "Chia sẻ ngữ cảnh và văn hóa nhóm, như kiến trúc hệ thống, quy trình, ai là người liên hệ, và giới thiệu họ với đồng đội để họ hòa nhập nhanh (onboarding).",
+    "terms": [
+     "onboarding",
+     "hòa nhập nhanh",
+     "tài liệu giới thiệu hệ thống",
+     "giới thiệu với đồng đội",
+     "văn hóa nhóm",
+     "quy trình làm việc"
+    ]
+   },
+   {
+    "text": "Đo hiệu quả mentoring bằng tiến bộ cụ thể của người được hướng dẫn, như tự hoàn thành task độc lập, chất lượng pull request tốt hơn, thời gian để hoàn thành giảm; và điều chỉnh cách hướng dẫn theo từng người.",
+    "terms": [
+     "tự hoàn thành task độc lập",
+     "chất lượng pr tốt hơn",
+     "đo hiệu quả mentoring",
+     "tiến bộ cụ thể",
+     "điều chỉnh theo từng người",
+     "thời gian hoàn thành giảm"
+    ]
+   },
+   {
+    "text": "Mentor cũng học được từ người được hướng dẫn: giải thích lại giúp hiểu sâu hơn và câu hỏi của người mới lộ ra những chỗ tài liệu hay code còn khó hiểu để cải thiện.",
+    "terms": [
+     "tôi cũng học được",
+     "câu hỏi của người mới",
+     "giải thích lại để hiểu sâu",
+     "cải thiện tài liệu",
+     "học hai chiều",
+     "phát hiện chỗ khó hiểu"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Hãy kể về một dự án hoặc nhiệm vụ không đạt kết quả như mong đợi. Bạn rút ra điều gì?",
+  "moreTerms": [
+   [
+    "dự án đã thất bại",
+    "không đạt mục tiêu",
+    "kết quả không như kỳ vọng",
+    "kể thẳng thắn",
+    "mô tả đúng sự thật",
+    "điều đã xảy ra"
+   ],
+   [
+    "lỗi của tôi là",
+    "tôi đã đánh giá sai",
+    "tôi bỏ qua",
+    "nguyên nhân thật sự",
+    "không đổ lỗi cho người khác",
+    "nhìn lại phần của mình"
+   ],
+   [
+    "tôi đã cố gắng cứu",
+    "giảm bớt phạm vi",
+    "đổi cách làm",
+    "thông báo sớm",
+    "tìm cách khắc phục",
+    "điều chỉnh kế hoạch"
+   ],
+   [
+    "bài học lớn nhất",
+    "từ đó tôi luôn",
+    "lần sau tôi làm khác",
+    "tôi đã áp dụng vào dự án sau",
+    "thói quen mới",
+    "thay đổi quy trình làm việc"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Chọn thất bại có thật nhưng không quá nghiêm trọng về đạo đức hay thiếu năng lực cốt lõi, và kể đủ chi tiết (bối cảnh, mốc thời gian, hậu quả) để đáng tin.",
+    "terms": [
+     "thất bại có thật",
+     "không quá nghiêm trọng",
+     "đủ chi tiết đáng tin",
+     "bối cảnh và mốc thời gian",
+     "hậu quả cụ thể",
+     "chọn ví dụ phù hợp"
+    ]
+   },
+   {
+    "text": "Nêu tác động thật (trễ bao lâu, mất bao nhiêu công sức, ảnh hưởng ai) rồi mới đến phần học hỏi; không giảm nhẹ để cho thấy mình trung thực và hiểu mức độ vấn đề.",
+    "terms": [
+     "trễ bao lâu",
+     "mất bao nhiêu công sức",
+     "ảnh hưởng đến ai",
+     "không giảm nhẹ",
+     "hiểu mức độ vấn đề",
+     "hậu quả thật"
+    ]
+   },
+   {
+    "text": "Cho thấy bài học được áp dụng thật bằng ví dụ về lần sau gặp tình huống tương tự mình làm khác đi và kết quả tốt hơn, thay vì chỉ nói rút kinh nghiệm.",
+    "terms": [
+     "lần sau gặp tình huống tương tự",
+     "làm khác đi",
+     "kết quả tốt hơn",
+     "áp dụng thật",
+     "không chỉ nói rút kinh nghiệm",
+     "ví dụ lần tiếp theo"
+    ]
+   },
+   {
+    "text": "Phân biệt thất bại do quyết định sai, do thiếu thông tin hay do yếu tố ngoài tầm kiểm soát; nhận phần mình kiểm soát được và rút bài học về cách giảm rủi ro cho phần còn lại.",
+    "terms": [
+     "quyết định sai",
+     "thiếu thông tin",
+     "ngoài tầm kiểm soát",
+     "phần tôi kiểm soát được",
+     "giảm rủi ro cho lần sau",
+     "phân tích nguyên nhân thất bại"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bạn tổ chức một buổi post-mortem sau sự cố production theo hướng không đổ lỗi (blameless) như thế nào và vì sao điều đó quan trọng?",
+  "moreTerms": [
+   [
+    "không quy trách nhiệm cá nhân",
+    "không tìm người có lỗi",
+    "hỏi như thế nào chứ không phải ai",
+    "tập trung vào hệ thống",
+    "lỗi do quy trình",
+    "văn hóa không đổ lỗi"
+   ],
+   [
+    "dựng lại dòng sự kiện",
+    "ghi lại mốc thời gian",
+    "phát hiện lúc nào",
+    "ai làm gì lúc nào",
+    "dữ kiện từ log",
+    "sự kiện trước đánh giá"
+   ],
+   [
+    "hỏi tại sao năm lần",
+    "phân tích nguyên nhân sâu",
+    "nhiều nguyên nhân cùng góp phần",
+    "lỗ hổng trong quy trình",
+    "fishbone",
+    "không có nguyên nhân duy nhất"
+   ],
+   [
+    "việc cần làm sau sự cố",
+    "giao cho từng người",
+    "đặt hạn hoàn thành",
+    "theo dõi đến khi xong",
+    "tăng giám sát",
+    "thêm kiểm thử tự động"
+   ],
+   [
+    "mọi người dám nói thật",
+    "không sợ bị phạt",
+    "báo lỗi sớm",
+    "chia sẻ biên bản",
+    "tổ chức cùng học",
+    "tránh giấu sự cố"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Người điều phối (facilitator) nên là người không bị ảnh hưởng trực tiếp, giữ buổi họp đúng trọng tâm, nhắc ngôn ngữ trung tính (hệ thống cho phép, thay vì anh X làm sai) và mời mọi bên liên quan, kể cả người trực sự cố.",
+    "terms": [
+     "facilitator",
+     "người điều phối",
+     "ngôn ngữ trung tính",
+     "mời người trực sự cố",
+     "giữ đúng trọng tâm",
+     "bên liên quan tham dự"
+    ]
+   },
+   {
+    "text": "Nên họp sớm sau sự cố khi trí nhớ còn mới nhưng khi mọi người đã bình tĩnh, thường trong vài ngày, và có biên bản viết sẵn để thảo luận hiệu quả.",
+    "terms": [
+     "họp sớm sau sự cố",
+     "trong vài ngày",
+     "khi trí nhớ còn mới",
+     "biên bản viết sẵn",
+     "sau khi bình tĩnh",
+     "thời điểm tổ chức"
+    ]
+   },
+   {
+    "text": "Ghi cả những gì đã diễn ra tốt (phát hiện nhanh, rollback hiệu quả, giao tiếp tốt) và những điều may mắn, để biết giữ lại điều đúng chứ không chỉ liệt kê điều sai.",
+    "terms": [
+     "điều đã làm tốt",
+     "những điều may mắn",
+     "giữ lại điều đúng",
+     "what went well",
+     "không chỉ liệt kê lỗi",
+     "điểm sáng"
+    ]
+   },
+   {
+    "text": "Theo dõi action item đến khi hoàn thành và xem lại sau một thời gian xem sự cố tương tự có tái diễn không; nếu không hành động thì buổi post-mortem mất ý nghĩa.",
+    "terms": [
+     "theo dõi action item",
+     "xem lại sau một thời gian",
+     "sự cố tái diễn",
+     "không hành động thì vô nghĩa",
+     "kiểm tra hiệu quả sửa chữa",
+     "follow up"
+    ]
+   },
+   {
+    "text": "Chia sẻ báo cáo rộng rãi trong tổ chức (và với khách hàng nếu cần) giúp các nhóm khác tránh lỗi tương tự, thể hiện sự minh bạch và xây dựng niềm tin.",
+    "terms": [
+     "chia sẻ báo cáo rộng rãi",
+     "nhóm khác tránh lỗi tương tự",
+     "minh bạch với khách hàng",
+     "xây dựng niềm tin",
+     "kho tri thức sự cố",
+     "học cả tổ chức"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Còn hai tuần là đến deadline và bạn nhận ra dự án không thể hoàn thành đầy đủ phạm vi. Bạn làm gì?",
+  "moreTerms": [
+   [
+    "thông báo ngay",
+    "nói thật với quản lý",
+    "không giấu tiến độ",
+    "báo cáo sớm",
+    "cảnh báo sớm",
+    "không để sát hạn mới nói"
+   ],
+   [
+    "tiến độ hiện tại",
+    "phần việc còn lại",
+    "vì sao chậm",
+    "ước lượng lại",
+    "độ tin cậy của ước lượng",
+    "bảng tiến độ thực tế"
+   ],
+   [
+    "giảm phạm vi",
+    "lùi hạn",
+    "bổ sung người",
+    "đề xuất nhiều phương án",
+    "ưu nhược từng phương án",
+    "đổi giữa phạm vi và thời gian"
+   ],
+   [
+    "bản tối thiểu dùng được",
+    "tính năng cốt lõi trước",
+    "phát hành theo giai đoạn",
+    "chia thành nhiều đợt",
+    "ưu tiên theo giá trị",
+    "minimum viable product"
+   ],
+   [
+    "định luật brooks",
+    "thêm người làm chậm hơn",
+    "làm thêm giờ liên tục",
+    "hy sinh chất lượng",
+    "bỏ qua kiểm thử",
+    "kiệt sức cả nhóm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Làm rõ với các bên liên quan điều gì thực sự không thể thương lượng (ngày ra mắt cố định do sự kiện hay hợp đồng, yêu cầu pháp lý hay an toàn) và điều gì có thể linh hoạt để chọn phương án đúng.",
+    "terms": [
+     "không thể thương lượng",
+     "ngày ra mắt cố định",
+     "yêu cầu pháp lý",
+     "điều gì linh hoạt",
+     "ràng buộc cứng",
+     "hợp đồng với khách hàng"
+    ]
+   },
+   {
+    "text": "Tìm gốc nguyên nhân trễ (ước lượng thấp, yêu cầu thay đổi, phụ thuộc bên ngoài) để cập nhật kế hoạch thực tế, chứ không chỉ chạy nước rút nhưng lặp lại vấn đề.",
+    "terms": [
+     "gốc nguyên nhân trễ",
+     "yêu cầu thay đổi liên tục",
+     "phụ thuộc bên ngoài",
+     "ước lượng thấp từ đầu",
+     "kế hoạch thực tế",
+     "không lặp lại vấn đề"
+    ]
+   },
+   {
+    "text": "Nếu có thể, dùng giải pháp tạm có kiểm soát như feature flag, ẩn tính năng chưa xong, hoặc ghi nợ kỹ thuật rõ ràng để giao đúng hạn mà vẫn có kế hoạch trả nợ sau.",
+    "terms": [
+     "feature flag ẩn tính năng",
+     "giải pháp tạm có kiểm soát",
+     "ghi nhận nợ kỹ thuật",
+     "kế hoạch trả nợ",
+     "giao đúng hạn tạm",
+     "workaround"
+    ]
+   },
+   {
+    "text": "Giao tiếp thường xuyên hơn trong hai tuần cuối (cập nhật hằng ngày hoặc cách ngày), và sau đó làm retrospective để rút kinh nghiệm cho dự án sau.",
+    "terms": [
+     "cập nhật hằng ngày",
+     "retrospective",
+     "họp nhìn lại",
+     "giao tiếp thường xuyên hơn",
+     "rút kinh nghiệm dự án sau",
+     "họp ngắn mỗi ngày"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Quản lý yêu cầu bạn làm theo một hướng kỹ thuật mà bạn tin là sai. Bạn xử lý thế nào?",
+  "moreTerms": [
+   [
+    "hỏi vì sao chọn hướng này",
+    "tìm hiểu ràng buộc",
+    "có thể họ biết điều tôi không biết",
+    "áp lực thời hạn",
+    "bối cảnh kinh doanh",
+    "đặt câu hỏi trước khi phản đối"
+   ],
+   [
+    "nêu lo ngại với dữ liệu",
+    "nói riêng với quản lý",
+    "nêu rủi ro cụ thể",
+    "nói về tác động",
+    "không phản đối trước đám đông",
+    "thái độ tôn trọng"
+   ],
+   [
+    "đưa phương án khác",
+    "đề xuất làm thử",
+    "cách giảm thiểu rủi ro",
+    "đề xuất bước kiểm chứng",
+    "giải pháp trung gian",
+    "không chỉ nói không"
+   ],
+   [
+    "làm theo quyết định cuối",
+    "ghi lại cuộc trao đổi",
+    "gửi email xác nhận",
+    "không làm cho có",
+    "ủng hộ hết mình",
+    "disagree commit"
+   ],
+   [
+    "đo lường kết quả",
+    "theo dõi các chỉ số",
+    "điều chỉnh khi cần",
+    "không nói tôi đã bảo rồi",
+    "chỉ báo cấp trên khi vấn đề bảo mật",
+    "vi phạm đạo đức hoặc an toàn"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Phân biệt giữa bất đồng về sở thích hay cách làm (có thể chấp nhận) và vấn đề nghiêm trọng về an toàn, bảo mật, pháp lý hoặc đạo đức (phải phản đối rõ ràng và leo thang); mức độ phản ứng nên tương xứng.",
+    "terms": [
+     "bất đồng về sở thích",
+     "vấn đề pháp lý",
+     "phản đối rõ ràng",
+     "mức phản ứng tương xứng",
+     "vi phạm quy định",
+     "chọn trận để đánh"
+    ]
+   },
+   {
+    "text": "Có thể đề xuất ghi lại quyết định và các rủi ro đã trao đổi (ví dụ trong tài liệu thiết kế hoặc ADR) và hẹn thời điểm xem lại để quyết định được đánh giá bằng dữ liệu thực tế.",
+    "terms": [
+     "hẹn xem lại quyết định",
+     "adr",
+     "ghi lại rủi ro đã trao đổi",
+     "đánh giá lại sau",
+     "tài liệu quyết định",
+     "review quyết định"
+    ]
+   },
+   {
+    "text": "Đôi khi mình mới là bên chưa đủ thông tin; cần sẵn sàng thừa nhận khi quản lý đúng và học từ bối cảnh rộng hơn mà họ nhìn thấy.",
+    "terms": [
+     "tôi chưa đủ thông tin",
+     "thừa nhận quản lý đúng",
+     "bối cảnh rộng hơn",
+     "khiêm tốn",
+     "tôi có thể sai",
+     "học từ góc nhìn của họ"
+    ]
+   },
+   {
+    "text": "Nếu quản lý vẫn giữ quyết định, hãy làm cho đúng chất lượng, chuẩn bị sẵn kế hoạch dự phòng cho rủi ro đã nêu thay vì làm ngầm theo ý mình.",
+    "terms": [
+     "kế hoạch dự phòng",
+     "không làm ngầm",
+     "làm đúng chất lượng",
+     "chuẩn bị phương án B",
+     "không tự ý làm khác",
+     "tôn trọng quyết định"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Product manager muốn thêm một tính năng lớn vào sát ngày phát hành. Bạn đàm phán phạm vi với họ như thế nào?",
+  "moreTerms": [
+   [
+    "hỏi tại sao cần",
+    "giá trị cho người dùng",
+    "tính năng này giải quyết gì",
+    "mức độ cấp bách",
+    "mục tiêu phía sau yêu cầu",
+    "áp lực từ khách hàng"
+   ],
+   [
+    "ước lượng thời gian thêm",
+    "tác động tới lịch",
+    "rủi ro chất lượng",
+    "ảnh hưởng các tính năng khác",
+    "tính toán chi phí",
+    "đánh giá khả thi"
+   ],
+   [
+    "phiên bản đơn giản",
+    "làm trong bản kế tiếp",
+    "bỏ bớt cái khác",
+    "lùi ngày phát hành",
+    "phương án thay thế",
+    "chọn một trong hai"
+   ],
+   [
+    "ghi lại thỏa thuận",
+    "thống nhất bằng văn bản",
+    "nêu hậu quả kỹ thuật",
+    "chấp nhận rủi ro rõ ràng",
+    "đồng thuận với các bên",
+    "nợ kỹ thuật phát sinh"
+   ],
+   [
+    "làm việc như đồng đội",
+    "cùng một mục tiêu sản phẩm",
+    "quy trình thay đổi yêu cầu",
+    "đóng băng phạm vi",
+    "feature freeze",
+    "tránh phát sinh yêu cầu"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Dùng một tam giác đánh đổi phạm vi, thời gian, nguồn lực (và chất lượng) để minh họa: muốn thêm phạm vi thì phải đổi bằng thời gian, người hoặc cắt chỗ khác, giúp cuộc trao đổi mang tính khách quan.",
+    "terms": [
+     "tam giác phạm vi thời gian",
+     "phạm vi thời gian nguồn lực",
+     "iron triangle",
+     "muốn thêm phải đổi",
+     "đánh đổi khách quan",
+     "cắt chỗ khác"
+    ]
+   },
+   {
+    "text": "Đề xuất cách giao theo mốc nhỏ: phát hành lõi đúng hạn, tính năng mới ẩn sau feature flag hoặc ra theo bản cập nhật kế tiếp để vẫn đáp ứng nhu cầu mà ít rủi ro.",
+    "terms": [
+     "feature flag",
+     "phát hành lõi đúng hạn",
+     "ra trong bản cập nhật tiếp theo",
+     "giao theo mốc nhỏ",
+     "phát hành từng phần",
+     "ẩn tính năng mới"
+    ]
+   },
+   {
+    "text": "Dùng dữ liệu để đánh giá độ ưu tiên như số người dùng bị ảnh hưởng, doanh thu tiềm năng hoặc phản hồi khách hàng, và cùng PM so sánh với các việc đang có trong sprint.",
+    "terms": [
+     "số người dùng bị ảnh hưởng",
+     "doanh thu tiềm năng",
+     "phản hồi khách hàng",
+     "so với việc đang có trong sprint",
+     "đánh giá độ ưu tiên bằng dữ liệu",
+     "backlog"
+    ]
+   },
+   {
+    "text": "Nếu yêu cầu thực sự cấp bách thì cam kết hỗ trợ tối đa nhưng nói rõ cái giá phải trả (giảm kiểm thử, rủi ro lỗi) và để người ra quyết định chịu trách nhiệm có hiểu biết.",
+    "terms": [
+     "cái giá phải trả",
+     "giảm kiểm thử",
+     "rủi ro lỗi",
+     "người ra quyết định",
+     "quyết định có hiểu biết",
+     "cam kết hỗ trợ"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Trong nhóm có một đồng nghiệp hiệu suất thấp hoặc hay xung đột với người khác và ảnh hưởng tiến độ chung. Bạn xử lý thế nào khi bạn không phải là quản lý của họ?",
+  "moreTerms": [
+   [
+    "nhìn vào hành vi cụ thể",
+    "không gán nhãn",
+    "không vội kết luận",
+    "có thể họ đang gặp khó khăn",
+    "tìm hiểu lý do",
+    "đặt mình vào vị trí họ"
+   ],
+   [
+    "nói chuyện riêng với bạn ấy",
+    "nói thẳng nhưng tôn trọng",
+    "dùng câu tôi thấy",
+    "nêu ảnh hưởng đến nhóm",
+    "không chỉ trích",
+    "chọn thời điểm phù hợp"
+   ],
+   [
+    "đề nghị giúp đỡ",
+    "hướng dẫn thêm",
+    "chia sẻ cách làm",
+    "ngồi cùng làm",
+    "điều chỉnh việc phối hợp",
+    "hỗ trợ trước khi báo"
+   ],
+   [
+    "báo cho quản lý trực tiếp",
+    "đưa dữ kiện cụ thể",
+    "đề xuất giải pháp",
+    "không phàn nàn suông",
+    "khi không cải thiện",
+    "nhờ quản lý hỗ trợ"
+   ],
+   [
+    "giữ kín chuyện riêng",
+    "không bàn tán",
+    "đối xử công bằng",
+    "bảo vệ tiến độ nhóm",
+    "không bêu xấu",
+    "giữ chuyên nghiệp"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Với xung đột giữa đồng nghiệp, có thể làm trung gian: mời hai bên nói chuyện, làm rõ mục tiêu chung và thống nhất quy tắc phối hợp, thay vì đứng về một phía.",
+    "terms": [
+     "làm trung gian",
+     "mời hai bên nói chuyện",
+     "không đứng về một phía",
+     "mục tiêu chung",
+     "quy tắc phối hợp",
+     "hòa giải"
+    ]
+   },
+   {
+    "text": "Điều chỉnh quy trình để giảm tác động trong lúc chờ cải thiện: chia lại công việc rõ ràng, giảm phụ thuộc vào người đó cho phần quan trọng, hoặc thêm bước kiểm tra sớm.",
+    "terms": [
+     "chia lại công việc",
+     "giảm phụ thuộc",
+     "kiểm tra sớm",
+     "tránh để ảnh hưởng tiến độ",
+     "phân vai rõ ràng",
+     "bước kiểm tra trung gian"
+    ]
+   },
+   {
+    "text": "Nhận ra nguyên nhân có thể là hệ thống thay vì cá nhân, như mục tiêu không rõ, quá tải hay thiếu đào tạo, và đề xuất cải thiện ở cấp nhóm, như làm rõ vai trò, onboarding, chia sẻ kiến thức.",
+    "terms": [
+     "nguyên nhân do hệ thống",
+     "mục tiêu không rõ",
+     "thiếu đào tạo",
+     "làm rõ vai trò",
+     "cải thiện ở cấp nhóm",
+     "chia sẻ kiến thức"
+    ]
+   },
+   {
+    "text": "Nếu hành vi vi phạm chuẩn mực như quấy rối hay thiếu tôn trọng nghiêm trọng thì báo ngay cho quản lý hoặc bộ phận nhân sự thay vì tự xử lý.",
+    "terms": [
+     "quấy rối",
+     "thiếu tôn trọng nghiêm trọng",
+     "báo nhân sự",
+     "hr",
+     "hành vi vi phạm",
+     "không tự xử lý"
+    ]
+   }
+  ]
+ },
+ {
+  "question": "Bạn muốn nhóm áp dụng một thay đổi lớn, ví dụ refactor lại module cốt lõi hoặc đổi công cụ, nhưng bạn không có quyền quyết định. Bạn thuyết phục mọi người thế nào?",
+  "moreTerms": [
+   [
+    "đưa số liệu",
+    "đo mức độ vấn đề",
+    "số lần lỗi",
+    "thời gian nhóm mất",
+    "chi phí duy trì",
+    "chứng minh bằng ví dụ thật"
+   ],
+   [
+    "lợi ích cho nhóm",
+    "gắn với mục tiêu quý",
+    "ảnh hưởng tới doanh nghiệp",
+    "hiểu lo lắng của từng người",
+    "tiết kiệm chi phí dài hạn",
+    "giá trị kinh doanh"
+   ],
+   [
+    "làm thử ở quy mô nhỏ",
+    "triển khai từng giai đoạn",
+    "chiến lược di chuyển dần",
+    "có đường lui",
+    "chạy song song",
+    "đặt tiêu chí thành công"
+   ],
+   [
+    "viết đề xuất",
+    "xin ý kiến",
+    "tìm đồng minh",
+    "chấp nhận phản biện",
+    "chỉnh sửa theo góp ý",
+    "thảo luận mở"
+   ],
+   [
+    "tôn trọng quyết định nhóm",
+    "không ép buộc",
+    "đo kết quả sau khi làm",
+    "chứng minh hiệu quả",
+    "đánh giá sau triển khai",
+    "rút kinh nghiệm"
+   ]
+  ],
+  "extra": [
+   {
+    "text": "Giải thích chi phí cơ hội và chi phí của việc không làm: nợ kỹ thuật tích lũy làm mọi tính năng sau chậm hơn, nên cho thấy khoản đầu tư sẽ được hoàn lại thế nào, ví dụ giảm thời gian build hoặc số bug.",
+    "terms": [
+     "chi phí cơ hội",
+     "chi phí của việc không làm",
+     "nợ kỹ thuật tích lũy",
+     "khoản đầu tư hoàn lại",
+     "giảm thời gian build",
+     "tính năng sau chậm hơn"
+    ]
+   },
+   {
+    "text": "Làm demo hoặc proof of concept nhỏ cho thấy lợi ích thực tế, vì ví dụ chạy được thuyết phục hơn thuyết trình; có thể làm trong thời gian riêng hoặc trong một phần nhỏ công việc được duyệt.",
+    "terms": [
+     "demo cho nhóm",
+     "ví dụ chạy được",
+     "thuyết phục bằng sản phẩm",
+     "làm thử trong thời gian riêng",
+     "poc nhỏ",
+     "cho thấy lợi ích thực tế"
+    ]
+   },
+   {
+    "text": "Tìm người ủng hộ có ảnh hưởng (tech lead, đồng nghiệp lâu năm) và lắng nghe người phản đối để hiểu lo ngại thật, có thể điều chỉnh đề xuất để giải quyết lo ngại đó.",
+    "terms": [
+     "người ủng hộ có ảnh hưởng",
+     "tech lead ủng hộ",
+     "hiểu lo ngại của người phản đối",
+     "điều chỉnh đề xuất",
+     "đồng minh trong nhóm",
+     "xây dựng đồng thuận"
+    ]
+   },
+   {
+    "text": "Chọn thời điểm phù hợp để đề xuất, như sau khi phát hành hoặc khi lên kế hoạch sprint, và đề xuất kèm ước lượng công sức, rủi ro, cách đo thành công để ban lãnh đạo dễ duyệt.",
+    "terms": [
+     "chọn thời điểm phù hợp",
+     "sau khi phát hành",
+     "lên kế hoạch sprint",
+     "kèm ước lượng công sức",
+     "cách đo thành công",
+     "dễ được duyệt"
+    ]
+   }
+  ]
+ }
+]
