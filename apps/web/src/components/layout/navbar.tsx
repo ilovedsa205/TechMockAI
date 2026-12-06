@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { MobileMenu } from "@/components/layout/mobile-menu";
+import { logoutAction } from "@/features/auth/actions";
 import { getOptionalUser, homeFor } from "@/lib/auth";
 
 const navItems = [
@@ -36,11 +37,18 @@ async function Actions() {
 
   const home = homeFor(user.role);
   const label = user.role === "ADMIN" ? "Vào trang quản trị" : "Vào ứng dụng";
+  const name = user.fullName || user.email;
 
   return (
     <>
-      <span className="hidden max-w-40 truncate text-sm text-muted-foreground sm:inline">{user.fullName || user.email}</span>
+      <span title={`Đang đăng nhập: ${name}`} className="flex items-center gap-2 text-sm text-muted-foreground">
+        <span aria-hidden="true" className="avatar">{name.trim().charAt(0).toUpperCase()}</span>
+        <span className="hidden max-w-60 truncate sm:inline">Đang đăng nhập: {name}</span>
+      </span>
       <Link href={home} className="btn btn-primary btn-sm">{label}</Link>
+      <form action={logoutAction} className="hidden sm:block">
+        <button type="submit" className="btn btn-quiet btn-sm">Đăng xuất</button>
+      </form>
       <MobileMenu items={[...navItems, { label, href: home }]} />
     </>
   );
