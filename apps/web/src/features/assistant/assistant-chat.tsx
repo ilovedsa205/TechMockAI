@@ -88,6 +88,18 @@ export function AssistantChat() {
                   Câu trả lời được tra từ ngân hàng kiến thức và tài liệu hệ thống của TechMock, không phải do mô hình AI viết. Nếu chưa đúng ý, hãy hỏi lại bằng từ khóa cụ thể hơn.
                 </p>
               )}
+              {exchange.answer.related && (
+                <div className="space-y-2 border-t border-border pt-3">
+                  <p className="text-xs text-muted-foreground">Câu hỏi liên quan, bấm để xem câu trả lời riêng:</p>
+                  <div className="flex flex-wrap gap-2">
+                    {exchange.answer.related.map((text) => (
+                      <button key={text} type="button" className="btn btn-secondary btn-sm text-left" onClick={() => void ask(text)}>
+                        {text}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </>
           )}
         </article>

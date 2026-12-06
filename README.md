@@ -201,7 +201,7 @@ Giới hạn đã đo: nhận diện ý bằng từ khóa bắt được phần 
 
 ## Trợ lý hỏi đáp về hệ thống
 
-Trang `/assistant` (mục "Trợ lý" trên thanh điều hướng của người dùng) trả lời câu hỏi về cách TechMock AI hoạt động: các bước của phiên, cách tính điểm, lượt dùng và hết hạn, gợi ý, ngôn ngữ, CV, bảo mật, quản trị. Nguồn tri thức là `apps/api/src/assistant/project-knowledge.ts` (mỗi mục là một quy tắc của hệ thống đang chạy, con số lấy từ mã nguồn) cộng danh mục sống lấy từ cơ sở dữ liệu (số câu hỏi và bài lập trình theo chủ đề, các gói dịch vụ). Mẫu prompt `PROJECT_ASSISTANT` (mục đích `ASSISTANT`, migration `20261130050000_assistant_purpose`) bắt AI chỉ trả lời theo tài liệu, không bịa, từ chối câu hỏi ngoài phạm vi.
+Trang `/assistant` (mục "Trợ lý" trên thanh điều hướng của người dùng) trả lời câu hỏi về cách TechMock AI hoạt động: các bước của phiên, cách tính điểm, lượt dùng và hết hạn, gợi ý, ngôn ngữ, CV, bảo mật, quản trị. Nguồn tri thức là `apps/api/src/assistant/project-knowledge.ts` (mỗi mục là một quy tắc của hệ thống đang chạy, con số lấy từ mã nguồn) cộng danh mục sống lấy từ cơ sở dữ liệu (số câu hỏi và bài lập trình theo chủ đề, các gói dịch vụ). Mẫu prompt `PROJECT_ASSISTANT` (mục đích `ASSISTANT`, migration `20261130050000_assistant_purpose`) bắt AI chỉ trả lời theo tài liệu, không bịa, từ chối câu hỏi ngoài phạm vi. Khi trả lời bằng tài liệu hệ thống, trợ lý chỉ trích những câu của tài liệu khớp với câu hỏi (tối đa ba câu của cùng một mục), không đưa cả mục hay một mục khác kèm theo; các câu hỏi gần với câu hỏi ngân hàng kiến thức được đặt riêng thành nút bấm, mỗi nút cho một câu trả lời riêng.
 
 Trang chỉ hiển thị câu hỏi mới nhất cùng câu trả lời của nó: mỗi lần bấm **Hỏi** hoặc chọn câu gợi ý, kết quả cũ được thay bằng kết quả mới nên khung kết quả không dài thêm.
 
@@ -215,7 +215,7 @@ Cấu hình AI đang hiệu lực mặc định là nhà cung cấp `builtin` (`
 | --- | --- | --- |
 | Câu hỏi phỏng vấn | Lấy nguyên văn từ ngân hàng theo chủ đề và độ khó | Không diễn đạt lại theo CV |
 | Phản hồi câu trả lời | Máy chủ đối chiếu từng ý chính (đã nêu / còn thiếu) | Bỏ sót cách diễn đạt lạ |
-| Gợi ý | Câu thảo luận: dẫn dắt dần vào ý còn thiếu (lần 1 chỉ nêu khía cạnh, lần 3 nêu ý). Bài lập trình: 3 gợi ý lưu sẵn của bài, theo thứ tự | Chỉ cho bài trong ngân hàng |
+| Gợi ý | Câu thảo luận: dẫn dắt dần vào ý còn thiếu (lần 1 chỉ nêu khía cạnh, lần 3 nêu ý). Bài lập trình: thang 6 mức của chính bài đó (làm rõ đề, quan sát then chốt, tên kỹ thuật, phác thảo, độ phức tạp và biên, chi tiết cài đặt) cùng 3 đến 5 lỗi và trường hợp biên thường gặp; mô hình AI diễn đạt lại mức đang xin theo mã nháp và lần chạy thử gần nhất, không nói trước các mức sau | Chỉ cho bài trong ngân hàng |
 | Báo cáo cuối phiên | Điểm từng tiêu chí tính từ tỉ lệ Test Case đạt và tỉ lệ ý chính đã nêu, trừ nhẹ khi dùng gợi ý; điểm mạnh, điểm cần cải thiện và đề xuất ôn tập liệt kê từ các ý còn thiếu | Không có nhận xét ngôn ngữ tự nhiên; chất lượng mã (độ dễ đọc) chỉ ước lượng theo tỉ lệ Test Case |
 | Đề xuất tối ưu mã | Trả lời giải mẫu của đúng bài và ngôn ngữ, kèm ý tưởng giải và cảnh báo vòng lặp lồng nhau | Chỉ áp dụng khi bài đó có lời giải mẫu cho ngôn ngữ đã chọn |
 | Phân tích CV | Nhận diện khoảng 50 công nghệ, mục học vấn, kinh nghiệm bằng từ khóa; gợi ý chủ đề nên hỏi | Không đánh giá chất lượng; người dùng phải kiểm tra rồi mới xác nhận |
@@ -233,7 +233,7 @@ Ngân hàng mặc định có **122 bài lập trình**: 120 bài sinh theo 10 c
 
 - Tại `/problems`, tìm nhanh theo tên hoặc nội dung. Mở **Bộ lọc nâng cao** để kết hợp chủ đề, độ khó, vị trí và bài yêu thích. Trên điện thoại, chủ đề và độ khó nằm ngay dưới tên bài, không cần cuộn bảng sang ngang.
 - Kết quả mong đợi của các bài sinh lấy từ chương trình tham chiếu. Dữ liệu nằm ở `apps/api/prisma/problems/bank.json` và `solutions.json`; để sinh lại, chạy `python export.py ../bank.json` rồi `python export_extras.py ../solutions.json ../bank.json` trong thư mục `apps/api/prisma/problems/generator/`.
-- Mỗi bài có ba gợi ý tăng dần, ý tưởng giải và mã mẫu Python, JavaScript. Cả 84 bài thuộc bảy chủ đề mới còn có mã mẫu Java, C++ và Go: tổng cộng **496 lời giải**. Danh sách này là ngôn ngữ của lời giải mẫu, không phải giới hạn ngôn ngữ được nộp.
+- Mỗi bài có thang sáu gợi ý tăng dần, 3 đến 5 lỗi và trường hợp biên thường gặp (`bai_toan.loi_thuong_gap`), ý tưởng giải và mã mẫu Python, JavaScript. Cả 84 bài thuộc bảy chủ đề mới còn có mã mẫu Java, C++ và Go: tổng cộng **496 lời giải**. Danh sách này là ngôn ngữ của lời giải mẫu, không phải giới hạn ngôn ngữ được nộp.
 - Trên cơ sở dữ liệu đã khởi tạo, chạy `pnpm --filter api exec tsx prisma/seed.ts --catalog-only` ở thư mục gốc để **chỉ bổ sung dữ liệu ngân hàng**. Lệnh dùng tài khoản quản trị đã cấu hình để gắn tác giả cho bài mới, không tạo tài khoản, không cập nhật gói, AI, prompt, rubric hay lịch sử người dùng. Bài trùng tiêu đề nhưng không xác định được đúng bản gốc sẽ được báo và bỏ qua.
 - Chủ đề JavaScript và TypeScript gồm các bài mô phỏng khái niệm của ngôn ngữ (event loop, Promise, truthy/falsy, debounce, so sánh sâu JSON) nhưng vẫn là chương trình đọc stdin, nên chạy được cả bằng Python.
 - Chưa có người thật làm thử để chỉnh độ khó. Nhãn Test Case ẩn phân loại theo kích thước dữ liệu (biên nhỏ, cỡ nhỏ, cỡ vừa, dữ liệu lớn), không mô tả riêng từng test.

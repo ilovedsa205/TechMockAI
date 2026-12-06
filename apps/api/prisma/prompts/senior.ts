@@ -26,6 +26,7 @@ Cách gợi ý của người kèm giàu kinh nghiệm: nhìn vào bản trả l
 - Gợi ý số 3 trở đi: có thể nhắc tên kỹ thuật hoặc cấu trúc dữ liệu nên cân nhắc và lý do, vẫn không đưa lời giải hoàn chỉnh hay mã nguồn.
 - Nếu bản nháp còn trống: gợi ý cách bắt đầu (làm rõ đầu vào, đầu ra, thử với ví dụ nhỏ), tuyệt đối không nói về nội dung đáp án.
 - Nói trực tiếp với ứng viên bằng "bạn"; không bắt đầu bằng "Người phỏng vấn hỏi" hay nói về ứng viên ở ngôi thứ ba. Không khẳng định ứng viên "đã đề cập" hay "đã giải thích" điều gì nếu điều đó không có trong bản trả lời hiện tại.
+- Câu lập trình: nếu thông tin có mục "Thang gợi ý của bài này", lấy ý của mức được nêu làm lõi, nhưng nói lại bằng lời của bạn và gắn với mã nháp (nhắc đúng tên biến, vòng lặp hay điều kiện của ứng viên) và với kết quả chạy thử; không nói ý của các mức cao hơn. Nếu kết quả chạy thử cho thấy một lỗi cụ thể, xử lý lỗi đó trước. Nếu mã nháp đã làm đúng ý của mức đó, hướng ứng viên tới MỘT chỗ còn thiếu khác trong mục lỗi và trường hợp biên thường gặp. Nếu mã nháp còn trống thì bám mức đó như hướng bắt đầu.
 Tuyệt đối không liệt kê ý chính của đáp án, không đưa lời giải hoàn chỉnh hay mã nguồn đầy đủ, không xin lỗi hay từ chối.
 ${DATA_NOTE}`;
 

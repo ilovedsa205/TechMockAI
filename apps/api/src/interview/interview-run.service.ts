@@ -3,6 +3,7 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException, 
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CodeRunnerService, LANGUAGES, outputsMatch, type Language } from '../sandbox/code-runner.service.js';
+import { diagnose } from '../problems/practice-diagnosis.js';
 import { lockSession, MAX_SAMPLE_RUNS_PER_SESSION, type Tx } from './interview.common.js';
 import type { RunCodeDto } from './interview.dto.js';
 
@@ -195,6 +196,46 @@ export class InterviewRunService {
     const counts = this.count(run);
 
     return `Lần chạy thử gần nhất: đạt ${counts.passed}/${counts.total} Test Case mẫu.`;
+  }
+
+  /**
+   * What the latest sample run showed, in words a hint can answer: which example failed and why. Only examples are quoted
+   * (the candidate has seen them); a hidden test is never run before submitting, so none of its data can appear here.
+   */
+  async sampleDiagnosis(questionId: string): Promise<string> {
+    const run = await this.prisma.codeExecutionRun.findFirst({
+      where: { questionId, purpose: 'SAMPLE', status: 'READY' },
+      orderBy: { createdAt: 'desc' },
+      include: runInclude,
+    });
+
+    if (!run) {
+      return 'Ứng viên chưa chạy thử mã.';
+    }
+
+    const failed = run.testResults.filter((result) => result.status !== 'PASS');
+
+    if (failed.length === 0) {
+      return `Lần chạy thử gần nhất: đạt ${run.testResults.length}/${run.testResults.length} Test Case mẫu; còn lại là Test Case ẩn (trường hợp biên và dữ liệu lớn). Mã có thể đã được sửa sau lần chạy đó.`;
+    }
+
+    const lines = failed.slice(0, 2).map((result) => {
+      const actual = result.actualOutput ?? '';
+      const status = result.status as TestStatus;
+      const why = diagnose({
+        status,
+        isSample: true,
+        label: null,
+        limitMs: result.timeLimitMsSnapshot,
+        expected: result.expectedOutputSnapshot,
+        stdout: status === 'ERROR' ? '' : actual,
+        stderr: status === 'ERROR' ? actual : '',
+      });
+
+      return `- Test mẫu ${result.sequence}: ${why}`;
+    });
+
+    return [`Lần chạy thử gần nhất: đạt ${run.testResults.length - failed.length}/${run.testResults.length} Test Case mẫu (mã có thể đã được sửa sau đó).`, ...lines].join('\n');
   }
 
   private async codeQuestion(sessionId: string, questionId: string) {

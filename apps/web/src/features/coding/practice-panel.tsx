@@ -101,7 +101,7 @@ export function PracticePanel({ problemId, sampleCount, testCount }: { problemId
         run && (
           <>
             <PracticeResults run={run} />
-            {run.hints.length > 0 && <Hints hints={run.hints} shown={hintsShown} onMore={() => setHintsShown((count) => count + 1)} />}
+            {run.hints.length > 0 && <Hints hints={run.hints} pitfalls={run.pitfalls} shown={hintsShown} onMore={() => setHintsShown((count) => count + 1)} />}
           </>
         )
       )}
@@ -111,7 +111,7 @@ export function PracticePanel({ problemId, sampleCount, testCount }: { problemId
   );
 }
 
-function Hints({ hints, shown, onMore }: { hints: string[]; shown: number; onMore: () => void }) {
+function Hints({ hints, pitfalls, shown, onMore }: { hints: string[]; pitfalls: string[]; shown: number; onMore: () => void }) {
   return (
     <div className="space-y-2 rounded-md border border-border bg-muted p-4">
       <h3 className="text-sm font-medium">Gợi ý</h3>
@@ -127,6 +127,16 @@ function Hints({ hints, shown, onMore }: { hints: string[]; shown: number; onMor
         <button type="button" className="btn btn-secondary" onClick={onMore}>
           {shown === 0 ? "Xem gợi ý 1" : `Xem gợi ý ${shown + 1} (còn ${hints.length - shown})`}
         </button>
+      )}
+      {shown > 0 && pitfalls.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer font-medium">Lỗi và trường hợp biên thường gặp ở bài này</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5 leading-6">
+            {pitfalls.map((pitfall) => (
+              <li key={pitfall}>{pitfall}</li>
+            ))}
+          </ul>
+        </details>
       )}
     </div>
   );

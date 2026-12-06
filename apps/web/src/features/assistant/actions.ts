@@ -9,6 +9,8 @@ export type AssistantAnswer = {
   /** AI: written by an external model. LOCAL: found by the built-in knowledge search in the question bank and the system document. */
   source: "AI" | "LOCAL";
   aiError: string | null;
+  /** Other curated questions close to the one asked, offered apart from the answer. */
+  related?: string[];
 };
 
 export type AskOutcome = { ok: true; value: AssistantAnswer } | { ok: false; error: string };

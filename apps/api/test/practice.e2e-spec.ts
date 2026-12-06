@@ -207,6 +207,12 @@ describe('Failure diagnosis', () => {
     expect(diagnose({ ...base, status: 'FAIL', expected: 'a\nb', stdout: 'a' })).toContain('Số dòng in ra là 1, cần 2');
   });
 
+  it('points at an off-by-one when a number is out by exactly one, and not when it is further off', () => {
+    expect(diagnose({ ...base, status: 'FAIL', expected: '3', stdout: '2' })).toContain('lệch đúng 1 đơn vị');
+    expect(diagnose({ ...base, status: 'FAIL', expected: '3', stdout: '5' })).not.toContain('lệch đúng 1 đơn vị');
+    expect(diagnose({ ...base, status: 'FAIL', expected: 'abc', stdout: 'abd' })).not.toContain('lệch đúng 1 đơn vị');
+  });
+
   it('never quotes the expected output of a hidden test', () => {
     const text = diagnose({ ...base, isSample: false, label: 'Dữ liệu lớn', status: 'FAIL', expected: 'SECRET-42', stdout: 'SECRET-43' });
 

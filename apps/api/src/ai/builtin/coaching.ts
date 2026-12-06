@@ -52,9 +52,11 @@ export function discussionHint(missing: string[], hintNumber: number): string {
   return `Ý quan trọng chưa nêu là: ${first}${second ? ` Và: ${second}` : ''}`;
 }
 
-/** A hint for a coding problem from the bank: the stored hints in order, the last one repeated when asked for more. */
-export function codingHint(stored: string[], hintNumber: number): string {
-  return stored[Math.min(Math.max(hintNumber, 1), stored.length) - 1] ?? FALLBACK_HINT;
+/** A hint for a coding problem from the bank: the stored ladder in order, then its usual pitfalls one by one; the last one repeats after that. */
+export function codingHint(stored: string[], pitfalls: string[], hintNumber: number): string {
+  const extra = pitfalls[hintNumber - stored.length - 1];
+
+  return hintNumber > stored.length && extra ? `Hãy tự kiểm tra lại: ${extra}` : (stored[Math.min(Math.max(hintNumber, 1), stored.length) - 1] ?? FALLBACK_HINT);
 }
 
 export interface Criterion {

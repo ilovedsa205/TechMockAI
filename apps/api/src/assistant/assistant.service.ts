@@ -12,6 +12,8 @@ export interface AssistantAnswer {
   source: 'AI' | 'LOCAL';
   /** Why the external model was not used, when it was configured but failed. */
   aiError: string | null;
+  /** Other curated questions close to the one asked, kept apart from the answer. */
+  related?: string[];
 }
 
 @Injectable()
@@ -24,7 +26,7 @@ export class AssistantService {
 
   async ask(question: string): Promise<AssistantAnswer> {
     if (await this.ai.usesBuiltinEngine()) {
-      return { answer: (await this.local.answer(question)).text, source: 'LOCAL', aiError: null };
+      return this.fromLocal(question, null);
     }
 
     try {
@@ -34,8 +36,14 @@ export class AssistantService {
     } catch (error) {
       if (!(error instanceof AiError)) throw error;
 
-      return { answer: (await this.local.answer(question)).text, source: 'LOCAL', aiError: error.message };
+      return this.fromLocal(question, error.message);
     }
+  }
+
+  private async fromLocal(question: string, aiError: string | null): Promise<AssistantAnswer> {
+    const { text, related } = await this.local.answer(question);
+
+    return { answer: text, source: 'LOCAL', aiError, ...(related?.length ? { related } : {}) };
   }
 
   /** Curated answers closest to the question, so an external model grades its reply against the bank rather than memory. */

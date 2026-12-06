@@ -66,7 +66,12 @@ export function diagnose(input: DiagnosisInput): string | null {
 
       const first = actual.findIndex((line, index) => line !== wanted[index]);
 
-      return `Dòng ${first + 1} khác nhau: chương trình in "${clip(actual[first] ?? '')}" nhưng cần "${clip(wanted[first] ?? '')}".`;
+      const got = Number(actual[first]);
+      const want = Number(wanted[first]);
+      // A count that is out by exactly one is almost always an off-by-one in the loop bounds or in a "+ 1".
+      const offByOne = Number.isInteger(got) && Number.isInteger(want) && Math.abs(got - want) === 1;
+
+      return `Dòng ${first + 1} khác nhau: chương trình in "${clip(actual[first] ?? '')}" nhưng cần "${clip(wanted[first] ?? '')}".${offByOne ? ' Kết quả lệch đúng 1 đơn vị: kiểm tra chỗ cộng hoặc trừ 1 khi đếm hay tính độ dài, và điều kiện biên của vòng lặp.' : ''}`;
     }
   }
 }

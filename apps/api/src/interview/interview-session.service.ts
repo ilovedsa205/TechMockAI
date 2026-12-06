@@ -24,7 +24,7 @@ import {
 } from './interview.common.js';
 import type { CreateSessionDto, ListSessionsDto, RequestHintDto, SubmitAnswerDto, SubmitSessionDto } from './interview.dto.js';
 import { IdeaJudgeService } from './idea-judge.service.js';
-import { buildSnapshot, feedbackReference, feedbackSections, hintGivesAway, hintReference, readSnapshot, singleHint, withoutFalseClaims } from './knowledge-reference.js';
+import { buildSnapshot, codingHintReference, feedbackReference, feedbackSections, hintGivesAway, hintReference, readSnapshot, singleHint, withoutFalseClaims } from './knowledge-reference.js';
 import { personalizeQuestion, type ProfileFacts } from './personalization.js';
 import { InterviewReportService } from './interview-report.service.js';
 import { InterviewRunService, type RunView } from './interview-run.service.js';
@@ -830,6 +830,10 @@ export class InterviewSessionService {
     this.hintsInFlight.add(sessionId);
 
     try {
+      // A coding question has no key points: its reference is the problem's own ladder, pitfalls and what the latest run showed.
+      const reference = pending.question.problem
+        ? await this.codeHintReference(pending.question.problem.id, pending.id, used + 1)
+        : hintReference(pending.question.referenceSnapshot, dto.draft ?? '');
       let accepted: { text: string; promptVersionId: string } | null = null;
 
       // A small model sometimes writes a hint that fails the checks below; one more try usually passes and costs the candidate no hint.
@@ -844,7 +848,7 @@ export class InterviewSessionService {
             answer: dto.draft ?? '',
             history: buildHistory(session.entries),
             hintNumber: String(used + 1),
-            reference: hintReference(pending.question.referenceSnapshot, dto.draft ?? ''),
+            reference,
           });
         } catch (error) {
           this.ai.toHttp(error);
@@ -896,6 +900,12 @@ export class InterviewSessionService {
     }
 
     return this.getState(userId, sessionId);
+  }
+
+  private async codeHintReference(problemId: string, questionId: string, level: number): Promise<string> {
+    const problem = await this.prisma.codingProblem.findUnique({ where: { id: problemId }, select: { hints: true, pitfalls: true } });
+
+    return codingHintReference(problem ?? { hints: [], pitfalls: [] }, level, await this.runs.sampleDiagnosis(questionId));
   }
 
   // ---------------------------------------------------------------- UC13: submit

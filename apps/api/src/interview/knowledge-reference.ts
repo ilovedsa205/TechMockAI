@@ -167,6 +167,25 @@ export function hintReference(value: unknown, draft: string): string {
   return ['Ý chính ứng viên chưa nêu (định hướng gợi ý vào đây, không nêu thẳng):', bullets(checkCoverage(snapshot, draft).missing, '(không có)')].join('\n');
 }
 
+/**
+ * HINT for a coding question: the problem's own ladder at the level asked, its usual pitfalls and what the latest sample run
+ * showed. Rungs above the level stay out, so a hint cannot give away more than the candidate has earned; past the last rung
+ * the pitfalls carry on. The rungs below are named so the hint does not repeat what was already said.
+ */
+export function codingHintReference(problem: { hints: string[]; pitfalls: string[] }, level: number, runSummary: string): string {
+  const index = Math.min(Math.max(level, 1), Math.max(problem.hints.length, 1)) - 1;
+  const rung = problem.hints[index];
+
+  return [
+    rung ? `Thang gợi ý của bài này. Gợi ý số ${level} lấy ý của mức ${index + 1} sau làm lõi, nói lại bằng lời của bạn và gắn với mã nháp và kết quả chạy:\n- ${rung}` : '',
+    index > 0 ? `Các mức thấp hơn của thang (ứng viên có thể đã nghe, đừng lặp lại):\n${bullets(problem.hints.slice(0, index), '')}` : '',
+    problem.pitfalls.length ? `Lỗi và trường hợp biên thường gặp ở bài này (chọn MỘT điều liên quan nhất tới mã nháp, nêu bằng câu hỏi gợi mở, không liệt kê hết):\n${bullets(problem.pitfalls, '')}` : '',
+    runSummary,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
 /** A small model sometimes writes all levels in one reply ("Gợi ý số 1: ... Gợi ý số 2: ..."); keep only the requested level. */
 export function singleHint(text: string, level: number): string {
   const marker = /Gợi ý(?: số)?\s*(\d+)\s*[:.\-–]\s*/gi;

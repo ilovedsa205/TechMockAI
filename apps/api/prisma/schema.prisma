@@ -189,6 +189,7 @@ model CodingProblem {
   status        String   @default("DRAFT") @map("trang_thai") @db.VarChar(9)
   lastEditorId  String   @map("quan_tri_id") @db.Uuid
   hints         String[] @default([]) @map("goi_y")
+  pitfalls      String[] @default([]) @map("loi_thuong_gap")
   approach      String?  @map("huong_giai") @db.Text
   createdAt     DateTime @default(dbgenerated("clock_timestamp()")) @map("created_at") @db.Timestamptz(6)
   updatedAt     DateTime @default(dbgenerated("clock_timestamp()")) @map("updated_at") @db.Timestamptz(6)

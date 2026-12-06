@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 import { normalize } from '../../interview/knowledge-reference.js';
-import { PROJECT_SECTIONS, relevantSections } from '../../assistant/project-knowledge.js';
+import { PROJECT_SECTIONS, relevantSections, sentencesOf, type ProjectSection } from '../../assistant/project-knowledge.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 
 /** Question words and connectives that say nothing about the topic, without diacritics. */
@@ -20,6 +20,8 @@ const tokens = (text: string, accented: boolean) =>
 
 export interface LocalAnswer {
   text: string;
+  /** Other curated questions close to this one, offered apart from the answer so that they are not mixed into it. */
+  related?: string[];
   /** KNOWLEDGE: a question of the bank; PROJECT: a passage of the system document; NONE: nothing matched. */
   kind: 'KNOWLEDGE' | 'PROJECT' | 'NONE';
 }
@@ -63,7 +65,7 @@ export class LocalKnowledgeService {
       where: { isActive: true },
       select: { question: true, difficulty: true, keyPoints: true, referenceAnswer: true, commonMistakes: true, topic: { select: { name: true } } },
     });
-    const entries = items.map((item) => ({ item, doc: this.doc(item.question, `${item.keyPoints.join(' ')} ${item.referenceAnswer}`) }));
+    const entries = items.map((item) => ({ item, doc: this.doc(item.question, `${item.topic.name} ${item.keyPoints.join(' ')} ${item.referenceAnswer}`) }));
 
     this.cache = { at: Date.now(), entries };
 
@@ -81,7 +83,15 @@ export class LocalKnowledgeService {
     const knowledge = this.rank(question, await this.knowledge());
     // A section whose match terms occur in the question gets a head start over a section that only shares common words.
     const termHits = new Set(relevantSections(question, PROJECT_SECTIONS.length).map((section) => section.title));
-    const sections = this.rank(question, PROJECT_SECTIONS.map((item) => ({ item, doc: this.doc(item.title, `${item.terms.join(' ')} ${item.body}`), boost: termHits.has(item.title) ? 0.3 : 0 })));
+    // The share of the question's words that a section's title names: the section a question is about beats one that only mentions the same words.
+    const accented = /[^\p{ASCII}]/u.test(question);
+    const asked = new Set(tokens(question, accented));
+    const titleShare = (section: ProjectSection) => {
+      const title = new Set(tokens(section.title, accented));
+
+      return asked.size ? [...asked].filter((word) => title.has(word)).length / asked.size : 0;
+    };
+    const sections = this.rank(question, PROJECT_SECTIONS.map((item) => ({ item, doc: this.doc(item.title, `${item.terms.join(' ')} ${item.body}`), boost: (termHits.has(item.title) ? 0.3 : 0) + 0.6 * titleShare(item) })));
     const bestKnowledge = knowledge.find((entry) => entry.coverage >= KNOWLEDGE_MIN);
     const bestSection = sections[0];
 
@@ -100,22 +110,42 @@ export class LocalKnowledgeService {
           `Trả lời: ${item.referenceAnswer}`,
           `Các ý chính cần nêu:\n${bullets(item.keyPoints)}`,
           item.commonMistakes.length ? `Lỗi thường gặp:\n${bullets(item.commonMistakes)}` : '',
-          alsoAsk.length ? `Câu hỏi liên quan: ${alsoAsk.join(' | ')}` : '',
         ].filter(Boolean).join('\n\n'),
+        related: alsoAsk,
       };
     }
 
+    // Which section answers is decided on the whole section; inside it only the sentences that match are quoted, so neither the rest of the
+    // section nor another section is attached to the answer.
     if (bestSection && bestSection.ratio >= SECTION_MIN) {
-      const second = sections[1];
-      const picked = [bestSection, ...(second && second.ratio >= bestSection.ratio * 0.6 ? [second] : [])];
+      const section = bestSection.item;
+      // "Gồm những bước nào", "diễn ra thế nào", "là gì": the section named by the question is the answer as a whole, in its own order.
+      if (/ (gom|buoc|quy trinh|dien ra|tong quan|la gi|nhu the nao) /.test(normalize(question)) && titleShare(section) >= 0.5) {
+        return { kind: 'PROJECT', text: `${section.title}\n${section.body}` };
+      }
 
-      return { kind: 'PROJECT', text: picked.map((entry) => `${entry.item.title}\n${entry.item.body}`).join('\n\n') };
+      const inside = this.rank(question, this.passages().filter((passage) => passage.section === section).map((passage) => ({ item: passage, doc: passage.doc })));
+      const best = inside[0];
+      const answering = best && best.coverage > 0 ? inside.filter((entry) => entry.coverage > 0 && entry.ratio >= best.ratio * 0.55).slice(0, 2).map((entry) => entry.item).sort((a, b) => a.index - b.index) : [];
+
+      return { kind: 'PROJECT', text: `${section.title}\n${answering.length ? answering.map((passage) => passage.sentence).join(' ') : section.body}` };
     }
 
     return {
       kind: 'NONE',
       text: `Mình chưa tìm thấy nội dung phù hợp trong tài liệu hệ thống hay ngân hàng kiến thức. Bạn có thể hỏi về cách hệ thống hoạt động (${PROJECT_SECTIONS.map((section) => section.title.toLowerCase()).join('; ')}) hoặc một khái niệm lập trình có trong ngân hàng câu hỏi (mảng và chuỗi, cấu trúc dữ liệu, JavaScript và TypeScript, SQL, HTTP và REST, Git, thiết kế API, frontend, OOP và design pattern, kiểm thử và Docker, bảo mật, thiết kế hệ thống, hệ điều hành và mạng, kỹ năng phỏng vấn hành vi, Python, Java, C#, C++).`,
     };
+  }
+
+  private passageIndex?: { section: ProjectSection; sentence: string; index: number; doc: Doc }[];
+
+  /** Every sentence of the system document with its own words only: the section's title and match terms are left out, or every sentence of a section would match whatever its title matches. */
+  private passages() {
+    this.passageIndex ??= PROJECT_SECTIONS.flatMap((section) =>
+      sentencesOf(section.body).map((sentence, index) => ({ section, sentence, index, doc: this.doc('', sentence) })),
+    );
+
+    return this.passageIndex;
   }
 
   private doc(head: string, body: string): Doc {

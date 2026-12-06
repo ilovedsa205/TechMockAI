@@ -86,9 +86,9 @@ export class BuiltinEngine {
     const title = problemTitle(vars['question'] ?? '');
 
     if (title) {
-      const problem = await this.prisma.codingProblem.findFirst({ where: { title }, select: { hints: true } });
+      const problem = await this.prisma.codingProblem.findFirst({ where: { title }, select: { hints: true, pitfalls: true } });
 
-      return codingHint(problem?.hints ?? [], hintNumber);
+      return codingHint(problem?.hints ?? [], problem?.pitfalls ?? [], hintNumber);
     }
 
     return discussionHint(bulletsAfter(vars['reference'] ?? '', 'Ý chính ứng viên chưa nêu'), hintNumber);

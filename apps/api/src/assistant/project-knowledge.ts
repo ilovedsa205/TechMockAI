@@ -41,7 +41,7 @@ export const PROJECT_SECTIONS: ProjectSection[] = [
   {
     title: 'Gợi ý trong phiên',
     terms: ['gợi ý', 'hint', 'bí', 'bế tắc', 'giúp đỡ'],
-    body: 'Trong phiên có thể xin gợi ý theo hạn mức đã chụp lại lúc tạo phiên (gói Miễn phí: 3 lượt). Gợi ý bám vào các ý ứng viên chưa nêu, tăng dần mức chi tiết, không đưa đáp án. Số gợi ý đã dùng được ghi vào báo cáo. Nếu AI lỗi thì gợi ý không bị tính. Mỗi phiên chỉ xử lý một yêu cầu gợi ý tại một thời điểm.',
+    body: 'Mỗi phiên được xin gợi ý tối đa theo hạn mức của gói, đã chụp lại lúc tạo phiên (gói Miễn phí: 3 lượt, mỗi lần xin tính một lượt). Gợi ý bám vào các ý ứng viên chưa nêu, tăng dần mức chi tiết, không đưa đáp án. Số gợi ý đã dùng được ghi vào báo cáo. Nếu AI lỗi thì gợi ý không bị tính. Mỗi phiên chỉ xử lý một yêu cầu gợi ý tại một thời điểm.',
   },
   {
     title: 'Chấm điểm và báo cáo',
@@ -100,6 +100,14 @@ export function relevantSections(question: string, limit = 3): ProjectSection[] 
     .sort((a, b) => b.hits - a.hits)
     .slice(0, limit)
     .map((item) => item.section);
+}
+
+/** A section split into its sentences, so an answer can quote the one that answers the question instead of the whole section. */
+export function sentencesOf(body: string): string[] {
+  return body
+    .split(/(?<=[.!?])\s+(?=[\p{Lu}\d"(])/u)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
 }
 
 export function projectDocument(): string {

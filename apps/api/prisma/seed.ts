@@ -222,6 +222,7 @@ interface BankProblem {
 interface LearningMaterial {
   title: string;
   hints: string[];
+  pitfalls?: string[];
   explanation: string;
   solutions: { language: string; sourceCode: string }[];
 }
@@ -426,7 +427,7 @@ async function importCatalog(db: Prisma.TransactionClient, adminId: string): Pro
     if (!problemId) continue;
 
     if (!catalogOnly || newProblemIds.has(problemId)) {
-      await db.codingProblem.update({ where: { id: problemId }, data: { hints: material.hints, approach: material.explanation } });
+      await db.codingProblem.update({ where: { id: problemId }, data: { hints: material.hints, approach: material.explanation, pitfalls: material.pitfalls ?? [] } });
     }
 
     for (const solution of material.solutions) {

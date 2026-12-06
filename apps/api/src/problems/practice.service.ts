@@ -36,6 +36,7 @@ export class PracticeService {
       where: { id: problemId, status: 'PUBLISHED', topic: { isActive: true }, jobPosition: { isActive: true } },
       select: {
         hints: true,
+        pitfalls: true,
         testCases: {
           where: { isActive: true, ...(dto.scope === 'SAMPLE' ? { visibility: 'SAMPLE' } : {}) },
           orderBy: { sequence: 'asc' },
@@ -100,6 +101,7 @@ export class PracticeService {
         results,
         // Progressive hints are offered only when something failed.
         hints: passed < results.length ? problem.hints : [],
+        pitfalls: passed < results.length ? problem.pitfalls : [],
       };
     } finally {
       await prepared.dispose();

@@ -108,6 +108,28 @@ describe('Assistant answers questions about the system', () => {
     aiUp = true;
   });
 
+  it('answers with the sentences that match the question, not the whole section or the next one', async () => {
+    aiUp = false;
+
+    const free = await ask('Gói miễn phí được bao nhiêu lượt phỏng vấn?').expect(200);
+
+    expect(free.body.answer).toContain('5 lượt phỏng vấn và 3 lượt gợi ý');
+    expect(free.body.answer).not.toContain('Mã QR hiện là mã ảo');
+    expect(free.body.answer).not.toContain('Quản trị viên vẫn có thể cấp');
+
+    const qr = await ask('Mã QR thanh toán có phải tiền thật không?').expect(200);
+
+    expect(qr.body.answer).toContain('Mã QR hiện là mã ảo');
+    expect(qr.body.answer).not.toContain('5 lượt phỏng vấn và 3 lượt gợi ý');
+
+    // The next question shows its own answer; nothing of the previous one is carried over.
+    const expiry = await ask('Hết lượt thì có phải đăng ký lại không?').expect(200);
+
+    expect(expiry.body.answer).toContain('không cần đăng ký lại tài khoản');
+    expect(expiry.body.answer).not.toContain('Mã QR hiện là mã ảo');
+    aiUp = true;
+  });
+
   it('is for signed-in learners and validates the question', async () => {
     await http().post('/assistant/ask').send({ question: 'x' }).expect(401);
     await ask('x', adminToken).expect(403);

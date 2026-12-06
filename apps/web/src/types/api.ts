@@ -74,6 +74,7 @@ export type PracticeRun = {
   total: number;
   results: PracticeResult[];
   hints: string[];
+  pitfalls: string[];
 };
 
 export type ProblemSolutions = {
